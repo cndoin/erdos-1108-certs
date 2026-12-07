@@ -1,0 +1,10 @@
+.lake/
+*.olean
+*.ilean
+*.dll
+*.so
+*.dylib
+__pycache__/
+*.pyc
+/repro/
+/compute/repro/

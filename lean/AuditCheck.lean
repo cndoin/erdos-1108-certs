@@ -1,0 +1,16 @@
+import Erdos1108Certs
+
+#check Erdos1108.not_powerful_of_min_eq_two_mul_prime_sub_one
+#check Erdos1108.not_pow_of_min_eq_two_mul_prime_sub_one
+#check Erdos1108.locked_range_iff_family
+#print axioms Erdos1108.locked_range_iff_family
+#check Erdos1108.not_sq_of_min_eq_even_mul_prime_sub_one
+#print axioms Erdos1108.not_sq_of_min_eq_even_mul_prime_sub_one
+#check Erdos1108.powerful_iff_mem_powerfulSets8Full
+#print axioms Erdos1108.powerful_iff_mem_powerfulSets8Full
+#check Erdos1108.powerful_iff_mem_powerfulSets10Full
+#print axioms Erdos1108.powerful_iff_mem_powerfulSets10Full
+#check Erdos1108.powerful_iff_mem_powerfulSets12Full
+#print axioms Erdos1108.powerful_iff_mem_powerfulSets12Full
+#check Erdos1108.square_iff_mem_squares15Full
+#print axioms Erdos1108.square_iff_mem_squares15Full

@@ -1,0 +1,8 @@
+* text=auto eol=lf
+
+# Preserve the exact sealed bytes across Git checkouts.
+compute/hunt_1108_core.c -text !eol whitespace=cr-at-eol
+compute/hunt_1108_fast.py -text !eol whitespace=cr-at-eol
+compute/build_v32_final.py -text !eol whitespace=cr-at-eol
+compute/result_1108_release_v321.json -text !eol whitespace=cr-at-eol
+compute/result_1108_v321_*.json -text !eol whitespace=cr-at-eol

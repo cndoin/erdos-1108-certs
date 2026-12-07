@@ -1,0 +1,10 @@
+{
+  "mode": "regression_N_1_to_19_v321",
+  "core_version": 321,
+  "elapsed_sec": 0.2678,
+  "perfect_power_count": 19,
+  "powerful_count": 26,
+  "verification_failures": 0,
+  "max_value": "1401602635449",
+  "regression_passed": true
+}

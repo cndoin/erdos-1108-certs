@@ -1,0 +1,9 @@
+import Erdos1108Certs.Core
+import Erdos1108Certs.InfiniteFamilies
+import Erdos1108Certs.FiniteClassification
+import Erdos1108Certs.LockedExclusions
+import Erdos1108Certs.Classification8
+import Erdos1108Certs.PositiveCases8
+import Erdos1108Certs.ValuationObstructions8
+import Erdos1108Certs.Closure8
+import Erdos1108Certs.Closure8Full
