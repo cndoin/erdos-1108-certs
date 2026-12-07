@@ -490,6 +490,12 @@ def run_track2_for_N(lib, N: int, workers: int = 24) -> dict:
         ok, sub, val_str, fac_str = _verify_mask_worker((m, N))
         if ok:
             hits.append({"subset": sub, "value": val_str, "factors": fac_str})
+        else:
+            failures += 1
+
+    # The C prime sieve covers the complete fifth-root bound through N=29.
+    if N <= 29 and failures != 0:
+        raise RuntimeError(f"Track 2 N={N}: {failures} C survivor(s) failed powerful verification")
 
     b5_val = int(lib.get_init_diagnostics(100 + N))
     rec = {

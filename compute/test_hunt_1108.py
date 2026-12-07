@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Automated Anti-Regression & Adversarial Unit Tests for Erdős #1108 v3.2.1 (10 Tests).
+Automated Anti-Regression & Adversarial Unit Tests for Erdős #1108 v3.2.1 (11 Tests).
 
 Tests 1-6 (v3.2 baseline):
   1. 32-thread concurrent init_all() stress test & prime-count diagnostics.
@@ -17,6 +17,7 @@ Tests 7-10 (v3.2.1 adversarial additions):
   9. `python -O` mode tampering interception tests in build_v32_final.py (bad version 310,
      fake DFS tree counts, emptied/mismatched top-level all_hits).
  10. End-to-end `--mode full_v32 --t1-end 5 --t2-end 5` CLI execution & provenance test.
+ 11. Track 2 counts a rejected survivor and aborts within complete B5 coverage.
 """
 import argparse
 import ctypes
@@ -28,6 +29,7 @@ import sys
 import tempfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from unittest.mock import patch
 from sympy import isprime, nextprime
 
 SCRIPT_DIR = Path(__file__).resolve().parent
@@ -283,7 +285,28 @@ def main():
 
         print("[PASS] Test 9: Under `python -O`, build_v32_final.py explicitly rejects version=310, fake DFS tree, and emptied all_hits")
 
-    print("\nALL 10 v3.2.1 UNIT & ADVERSARIAL TESTS PASSED!")
+    # Inject the singleton {N} at the C/Python boundary. Both factorials have
+    # a prime factor of exponent one (29 for 29!, 17 for 30!).
+    for N in (29, 30):
+        masks = [1 << N]
+        stats = [1, 0, 1, 0, 0, 0, 0]
+        with patch.object(h, "_run_c_chunks_parallel", return_value=(masks, stats, 1)):
+            if N == 29:
+                expected = "Track 2 N=29: 1 C survivor(s) failed powerful verification"
+                try:
+                    h.run_track2_for_N(lib, N)
+                except RuntimeError as exc:
+                    if str(exc) != expected:
+                        raise
+                else:
+                    raise RuntimeError("Track 2 accepted a false positive at N=29")
+            else:
+                row = h.run_track2_for_N(lib, N)
+                if row["verification_failures"] != 1 or row["hits"]:
+                    raise RuntimeError(f"Track 2 did not count the rejected survivor: {row}")
+
+    print("[PASS] Test 11: Track 2 counts a rejected survivor and aborts through N=29")
+    print("\nALL 11 UNIT & ADVERSARIAL TESTS PASSED!")
 
 
 if __name__ == "__main__":

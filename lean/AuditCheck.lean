@@ -14,3 +14,5 @@ import Erdos1108Certs
 #print axioms Erdos1108.powerful_iff_mem_powerfulSets12Full
 #check Erdos1108.square_iff_mem_squares15Full
 #print axioms Erdos1108.square_iff_mem_squares15Full
+#check Erdos1108.isPowerful_iff_sq_or_cube_of_lt_pow_five
+#print axioms Erdos1108.isPowerful_iff_sq_or_cube_of_lt_pow_five

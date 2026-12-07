@@ -1,4 +1,5 @@
 import Erdos1108Certs.Core
+import Erdos1108Certs.PowerfulReduction
 import Erdos1108Certs.InfiniteFamilies
 import Erdos1108Certs.FiniteClassification
 import Erdos1108Certs.LockedExclusions
@@ -18,7 +19,7 @@ import Erdos1108Certs.PowerfulClosure12
 /-!
 # Erdős #1108 certificates
 
-Aggregate root for the `Erdos1108Certs` library: sixteen modules, four complete bidirectional
+Aggregate root for the `Erdos1108Certs` library: seventeen modules, four complete bidirectional
 classifications, and three infinite excluded families. Every statement here is proved outright —
 there is no proof hole anywhere, no kernel-bypassing evaluation tactic, and only the three
 standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) throughout.

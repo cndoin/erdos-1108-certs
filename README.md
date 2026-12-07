@@ -4,7 +4,7 @@ This repository contains partial results on [Erdős Problem #1108](https://www.e
 
 The results are infinite-family exclusions, complete Lean classifications at specified finite bounds, and deterministic computations at larger finite bounds. Both global finiteness questions remain open.
 
-The [inherited module overview](lean/Erdos1108Certs.lean#L21-L33) groups the case
+The [inherited module overview](lean/Erdos1108Certs.lean#L22-L34) groups the case
 $m=q-1$ with the exclusion families. For that case the lemma establishes zero valuation at $q$
 for $(q-1)!$, and sums with that minimum have the same valuation. The two proved exclusion
 families are listed below. The `locked_range_iff_family` equivalence concerns valuation one
@@ -47,7 +47,9 @@ lake build Erdos1108Certs
 lake env lean AuditCheck.lean
 ```
 
-The full entry point includes all 16 certificate modules. `AuditCheck.lean` reports types and transitive axioms for six flagship declarations. The expected reports contain `propext`, `Classical.choice` and `Quot.sound`.
+The full entry point includes all 17 certificate modules. `AuditCheck.lean` reports types and transitive axioms for seven declarations. The expected reports contain `propext`, `Classical.choice` and `Quot.sound`.
+
+[PowerfulReduction.lean](lean/Erdos1108Certs/PowerfulReduction.lean) proves the remainder criterion used by Track 2. If $R>0$ and $R<p^5$ for every prime divisor $p$ of $R$, then $R$ is powerful exactly when it is a square or a cube. A remainder $R\le S$ after stripping all prime factors at most $\lfloor S^{1/5}\rfloor$ satisfies this fifth-power condition.
 
 The following measurements are from separate Windows compilations of the two heavyweight source modules with dependency artifacts already present.
 
@@ -98,25 +100,25 @@ python -X utf8 test_hunt_1108.py --dll-path repro/hunt_1108_core.so
 python -X utf8 hunt_1108_fast.py --mode full_v32 --t1-end 45 --t2-end 26 --workers 24 --time-limit 600 --dll-path repro/hunt_1108_core.so --compiler-cmd clang --out-dir repro
 ```
 
-The test suite reports 10 tests, including a small end-to-end run and malformed-input checks under `python -O`. The full command runs the $N\le19$ regression, completes both search ranges and assembles `repro/result_1108_release_v321.json`. Adjust the worker count and time limit for the host. Compare the reproduced search bounds, results and exact counts against the published JSON. Timings, system metadata and locally rebuilt binary hashes can differ.
+The test suite reports 11 tests, including a small end-to-end run, malformed-input checks under `python -O`, and a Track 2 injection test at $N=29$ and $N=30$. The full command runs the $N\le19$ regression, completes both search ranges and assembles `repro/result_1108_release_v321.json`. Adjust the worker count and time limit for the host. Compare the reproduced search bounds, results and exact counts against the published JSON. Timings, system metadata and locally rebuilt binary hashes can differ.
 
 ### Sealed SHA-256 values
 
-These are the seven provenance entries recorded in [the published result](compute/result_1108_release_v321.json). The historical DLL hash documents the original run. The repository ships C source for rebuilding the shared library.
+These are the seven provenance entries recorded in [the published result](compute/result_1108_release_v321.json). The DLL hash identifies the locally rebuilt library used for the v1.0.1 run. The repository ships C source for rebuilding the shared library.
 
 | File | SHA-256 |
 | --- | --- |
 | `hunt_1108_core.c` | `f11a84433f2e026c8205f6b6a062ef320776b53ba528f71eaac15c1e412e00b9` |
-| `hunt_1108_core.dll` (historical binary) | `96c1ce23bd637f35678643a6dd013f6601cf2c64293fe7634dbff9d7faba1195` |
-| `hunt_1108_fast.py` | `ed8fe9be5c895aaf13a9ce2bf1ec7961ea9c3e9f83e1694996f04b3b16a51bce` |
+| `hunt_1108_core.dll` (local run binary) | `ec429ba902a1679be3c30e697f47b02872b9596007d68b056884109b929845f5` |
+| `hunt_1108_fast.py` | `d4e2b4adf9c4dd2f0622043821db07330aba145bdb4549cfb4257d2675f5d757` |
 | `build_v32_final.py` | `440546ec506f4bdb93ba5afa7451f61f82ce9962972c5407414552b3ada608bc` |
-| `result_1108_v321_regression.json` | `0e54e90c089d89f48dfb19c69e1978b4cc8e5fc4c3552e0536eb831d95d85470` |
-| `result_1108_v321_track1.json` | `c889863b0a1f1ca8fb0ba5ae576a6b02e89f22dc235eb3b9656b2b7ca3d8ad7f` |
-| `result_1108_v321_track2.json` | `8a74df7ea1be5dc8844fe708ebef8c0ca92ef1ef6b8ddd1e653f007e93ed3d8f` |
+| `result_1108_v321_regression.json` | `e54206a3ccd394ea41bb7ef85e32f1c62f64a6256e6dcaafc10d601b56d76dfc` |
+| `result_1108_v321_track1.json` | `f5320588fd34c0b5c2f0782cea5acc3f6580aec4f7f483696f64378824d3a754` |
+| `result_1108_v321_track2.json` | `6946459160c9bbfa03af92abadced2b2adbc23e6854e469b4681010802f5d67c` |
 
 The containing `result_1108_release_v321.json` has SHA-256
-`7355d8dcc60b1c7b82fc1aaccb40515c9f531027460592a44a050eafe94f45cc`.
-The release regression script includes a Windows UTF-8 fix and checks the expected rejection messages.
+`ca12bfa2453a3e6959079f4924823e41d217149c45158b27bf379f54291c7116`.
+Track 2 counts each survivor rejected by exact Python verification and aborts if this count is nonzero at $N\le29$, where the C prime sieve covers the complete fifth-root bound. The v1.0.1 run completed with zero verification failures.
 
 ## References and license
 
