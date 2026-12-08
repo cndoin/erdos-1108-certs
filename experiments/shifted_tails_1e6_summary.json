@@ -1,0 +1,53 @@
+{
+  "schema": "erdos1108.shifted_tails_sieve.v1",
+  "max_n": 1000000,
+  "primes_used_count": 22,
+  "witness_primes": [
+    1000003,
+    1000033,
+    1000039,
+    1000081,
+    1000099,
+    1000117,
+    1000159,
+    1000171,
+    1000183,
+    1000213,
+    1000231,
+    1000249,
+    1000273,
+    1000291,
+    1000303,
+    1000333,
+    1000357,
+    1000381,
+    1000393,
+    1000423,
+    1000429,
+    1000453
+  ],
+  "sieve_elapsed_sec": 0.8634,
+  "total_elapsed_sec": 1.1567,
+  "eight_add_fact_cubes": {
+    "range": [
+      4,
+      1000000
+    ],
+    "solutions": [],
+    "verified_by_exact_mod_witness": true
+  },
+  "oneFourFour_add_fact_squares": {
+    "range": [
+      6,
+      1000000
+    ],
+    "solutions": [
+      7
+    ],
+    "solution_values": {
+      "7": "5184 = 72^2"
+    },
+    "verified_by_exact_mod_witness": true
+  },
+  "python_bigint_crosscheck_n_le_200": "PASS (0 mismatches)"
+}

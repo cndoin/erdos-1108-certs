@@ -90,8 +90,8 @@ jobs:
               raise SystemExit("ERROR: sorryAx detected in AuditCoreCheck.lean output!")
           allowed = {"propext", "Classical.choice", "Quot.sound"}
           lines = [ln for ln in text.splitlines() if "depends on axioms:" in ln]
-          if len(lines) != 26:
-              raise SystemExit(f"ERROR: expected 26 #print axioms lines, got {len(lines)}")
+          if len(lines) != 42:
+              raise SystemExit(f"ERROR: expected 42 #print axioms lines, got {len(lines)}")
           for ln in lines:
               m = re.search(r"depends on axioms:\s*\[([^\]]*)\]", ln)
               if not m:
@@ -232,6 +232,29 @@ jobs:
               if bf[j] != int(out[1 * 7 + j]):
                   raise SystemExit(f"Brute-force mismatch at X=10000 {k}: bf={bf[j]} vs c={out[7+j]}")
           print("OK: density_scan.c matches published JSON (X <= 1e5) and brute-force Legendre (X = 1e4) 7/7.")
+          PY
+      - name: Verify Milestone 2 shifted-tails sieve (n <= 1e6) and Milestone 3 ABC clustering audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m pip install --no-cache-dir sympy==1.14.0
+          python3 -O -X utf8 experiments/run_shifted_tails_sieve.py --json-out /tmp/shifted_tails_ci.json
+          python3 -O -X utf8 experiments/abc_clustering_audit.py --json-out /tmp/abc_clustering_ci.json
+          python3 -O - <<'PY'
+          import json
+          m2 = json.loads(open("/tmp/shifted_tails_ci.json", encoding="utf-8").read())
+          m2_ref = json.loads(open("experiments/shifted_tails_1e6_summary.json", encoding="utf-8").read())
+          if m2["eight_add_fact_cubes"]["solutions"] != []:
+              raise SystemExit(f"ERROR: unexpected M2 cube solutions: {m2['eight_add_fact_cubes']['solutions']}")
+          if m2["oneFourFour_add_fact_squares"]["solutions"] != [7]:
+              raise SystemExit(f"ERROR: unexpected M2 square solutions: {m2['oneFourFour_add_fact_squares']['solutions']}")
+          if m2["witness_primes"] != m2_ref["witness_primes"]:
+              raise SystemExit("ERROR: M2 witness primes differ from committed JSON!")
+          m3 = json.loads(open("/tmp/abc_clustering_ci.json", encoding="utf-8").read())
+          m3_ref = json.loads(open("experiments/abc_clustering_summary.json", encoding="utf-8").read())
+          if m3 != m3_ref:
+              raise SystemExit("ERROR: Milestone 3 ABC clustering audit output differs from committed JSON!")
+          print("OK: Milestone 2 sieve (n <= 1e6) and Milestone 3 ABC audit verified identically.")
           PY
 
   prime-certificate-audit:

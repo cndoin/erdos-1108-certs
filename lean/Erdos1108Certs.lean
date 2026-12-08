@@ -18,6 +18,9 @@ import Erdos1108Certs.SquareClosure15Full
 import Erdos1108Certs.PowerfulClassification10
 import Erdos1108Certs.PowerfulClosure10
 import Erdos1108Certs.PowerfulClosure12
+import Erdos1108Certs.ShiftedTails
+import Erdos1108Certs.ABCBoundary
+import Erdos1108Certs.AnalyticBridge
 
 /-!
 # Erdős #1108 certificates

@@ -60,3 +60,38 @@ Suitable for fast CI execution on standard GitHub Actions runners.
 #print axioms Erdos1108.GVal_dvd_digit_sum_sub
 #check Erdos1108.padicValNat_factorial_mod_pred
 #print axioms Erdos1108.padicValNat_factorial_mod_pred
+
+#check Erdos1108.eight_add_factorial_val_two
+#print axioms Erdos1108.eight_add_factorial_val_two
+#check Erdos1108.eight_add_factorial_not_pow_of_ne_three
+#print axioms Erdos1108.eight_add_factorial_not_pow_of_ne_three
+#check Erdos1108.eight_add_factorial_pow_complete_ne_three
+#print axioms Erdos1108.eight_add_factorial_pow_complete_ne_three
+#check Erdos1108.oneFourFour_add_factorial_val_three
+#print axioms Erdos1108.oneFourFour_add_factorial_val_three
+#check Erdos1108.oneFourFour_add_factorial_not_pow_of_ge_three
+#print axioms Erdos1108.oneFourFour_add_factorial_not_pow_of_ge_three
+#check Erdos1108.three_term_ge_four_power_on_admissible_prefixes
+#print axioms Erdos1108.three_term_ge_four_power_on_admissible_prefixes
+
+#check Erdos1108.gcd_mul_rad_div_le
+#print axioms Erdos1108.gcd_mul_rad_div_le
+#check Erdos1108.dvd_pred_factorial_of_composite
+#print axioms Erdos1108.dvd_pred_factorial_of_composite
+#check Erdos1108.coprime_one_add_pred_factorial_factorial
+#print axioms Erdos1108.coprime_one_add_pred_factorial_factorial
+
+#check Erdos1108.chebyshevTheta_sub_le_log_of_dvd
+#print axioms Erdos1108.chebyshevTheta_sub_le_log_of_dvd
+#check Erdos1108.log_cofactor_A2_le
+#print axioms Erdos1108.log_cofactor_A2_le
+#check Erdos1108.log_cofactor_A3_le
+#print axioms Erdos1108.log_cofactor_A3_le
+#check Erdos1108.two_term_not_powerful_of_theta_gt
+#print axioms Erdos1108.two_term_not_powerful_of_theta_gt
+#check Erdos1108.three_term_not_powerful_of_theta_gt
+#print axioms Erdos1108.three_term_not_powerful_of_theta_gt
+#check Erdos1108.two_mul_abs_cos_le_two_sub_four_div_sq
+#print axioms Erdos1108.two_mul_abs_cos_le_two_sub_four_div_sq
+#check Erdos1108.jensen_contraction_iter
+#print axioms Erdos1108.jensen_contraction_iter
