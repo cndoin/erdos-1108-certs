@@ -1,0 +1,642 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\DeclareRobustCommand{\texttt}[1]{{\small\ttfamily\def\_{\textunderscore\allowbreak}#1}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\newtheorem{conjecture}[lemma]{Conjecture}
+
+\theoremstyle{definition}
+\newtheorem{definition}[lemma]{Definition}
+\newtheorem{remark}[lemma]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\dens}{\operatorname{dens}}
+\newcommand{\vp}{v_p}
+\newcommand{\e}[1]{e\!\left(#1\right)}
+\newcommand{\Pz}{\mathcal{P}(z)}
+
+\title[Growing-Exponent Exclusions and Narrow-Window Reduction for Erd\H{o}s \#1108]{%
+  Growing-Exponent Perfect-Power Exclusions and a Narrow-Window\\
+  Fourier Reduction for Sums of Distinct Factorials}
+
+\author{Dezhao Lin}
+\address{Independent Researcher}
+\email{lindz8866@gmail.com}
+\thanks{ORCID: \href{https://orcid.org/0009-0000-5056-1082}{0009-0000-5056-1082}}
+
+\subjclass[2020]{Primary 11A63, 11K65; Secondary 11D61, 11L07, 68V20}
+\keywords{Erd\H{o}s Problem \#1108, factorial valuations, strongly $b$-multiplicative functions, digit sums, perfect powers, Lean 4 formalization}
+
+\date{December 2026}
+
+\begin{document}
+
+\begin{abstract}
+For a nonempty finite subset $S \subset \N_{\ge 1}$ with $m = \min S$, minimal-index valuation locking fixes $v_p\!\left(\sum_{n \in S} n!\right) = v_p(m!)$ for every prime $p \mid (m+1)$. Defining
+\[
+  G(m) \coloneqq \gcd\{v_p(m!) : p \text{ prime},\; p \mid (m+1)\},
+\]
+any exponent $k \ge 2$ with $k \nmid G(m)$ unconditionally prevents $\sum_{n \in S} n!$ from being a $k$-th power for every finite suffix above $m$. In earlier work, the author conjectured that $G(m) = 1$ holds for a set of starting indices $m$ of natural density $1$.
+
+In this paper we make unconditional analytic progress toward this conjecture and isolate its exact remaining obstruction. First, using strongly $b$-multiplicative representations of $v_p(m!) \bmod q$ with explicit $L^2$ correlation contraction and coprime-base van der Corput differencing (Theorem~\ref{thm:quant-cancel}), we prove that for every function $\eta(X) \to 0$, a density-$1$ set of starting indices $m \le X$ simultaneously excludes all $k$-th power factorial sums across the entire growing exponent window $2 \le k \le \eta(X)\sqrt{\ln X / \ln\ln X}$ (Theorem~\ref{thm:growing-density}). Second, combining the exact digit-sum divisibility $G(m) \mid (s_{p_2}(m) - s_{p_1}(m))$ with base-$p$ block moment estimates, we unconditionally eliminate both the super-logarithmic prime tail $P^+(G(m)) > \psi(X)\ln X$ (for any slowly growing $\psi(X) \to \infty$) and the narrow-window diagonal Fourier contribution $O_z(X\sqrt{\ln\ln X / \ln X})$, thereby reducing the $G(m) = 1$ density-$1$ conjecture to a single signed off-diagonal Fourier criterion over primes $q \in (Q_1(X; z),\, \psi(X)\ln X]$ (Theorem~\ref{thm:tail-reduction}). Six supporting arithmetic reduction identities are formalized without \texttt{sorry} in Lean~4, and exact numerical diagnostics up to $X = 10^9$ corroborate the diagonal/off-diagonal structure. Both global finiteness questions of Erd\H{o}s Problem \#1108 remain open.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}\label{sec:intro}
+
+\subsection{Background: Erd\H{o}s Problem \#1108 and the locking invariant \texorpdfstring{$G(m)$}{G(m)}}
+Let $\N_{\ge 1} = \{1, 2, 3, \dots\}$ and consider the set of finite sums of distinct positive factorials
+\[
+  A = \left\{ F(S) \coloneqq \sum_{n \in S} n! : \varnothing \neq S \subset \N_{\ge 1} \text{ finite} \right\}.
+\]
+Erd\H{o}s Problem \#1108~\cite{BloomErdos1108,BrindzaErdos1991} asks whether $A$ contains only finitely many $k$-th powers for each integer $k \ge 2$, and more generally only finitely many powerful (squarefull) numbers. Both global finiteness questions remain completely open; in particular, restricting to $S = \{1, n\}$ recovers Brocard's problem $1 + n! = y^2$.
+
+In our companion release~\cite{Lin2026Erdos1108Repo} (release \texttt{v2.0.0}, commit \texttt{66ade2cd}), we studied minimal-index $p$-adic valuation locking: for any finite nonempty $S \subset \N_{\ge 1}$ with $m = \min S$ and any prime $p \mid (m+1)$, every summand $n! = (m+1)!\cdot (n!/(m+1)!)$ with $n > m$ satisfies $v_p(n!) \ge v_p((m+1)!) = v_p(m!) + 1$, whence $v_p(F(S)) = v_p(m!)$. Consequently, defining
+\[
+  G(m) \coloneqq \gcd\{v_p(m!) : p \text{ prime},\; p \mid (m+1)\}
+\]
+(with the convention $G(m) = 0$ if and only if $m+1$ is prime, since then $v_{m+1}(m!) = 0$), we obtain an immediate exclusion criterion across all finite subsets $S$ with $\min S = m$:
+\begin{equation}\label{eq:k-lock}
+  \text{if } k \ge 2 \text{ and } k \nmid G(m), \text{ then } F(S) \text{ is not a } k\text{-th power for any finite } S \subset \N_{\ge 1} \text{ with } \min S = m.
+\end{equation}
+In~\cite{Lin2026Erdos1108Repo}, this was formalized in Lean~4 (\texttt{GeneralPowerLocking.lean}): the single-prime theorem \texttt{not\_pow\_of\_not\_dvd\_val\_min} together with \texttt{Finset.dvd\_gcd} yields~\eqref{eq:k-lock}, and \texttt{not\_perfectPower\_of\_gcd\_val\_eq\_one} yields the simultaneous exclusion of all $k \ge 2$ whenever $G(m) = 1$. That work established positive-density exclusions for each fixed $k \ge 2$ (density $\frac{k-1}{k}\ln 2$ via explicit families $\mathcal{F}_k$, plus exact $2$-adic density $1/4$ for squares) and formulated the following conjecture (Conjecture~4.1 of~\cite{Lin2026Erdos1108Repo}):
+
+\begin{conjecture}[Density-$1$ locking conjecture]\label{conj:G-density-one}
+The set $\{m \in \N_{\ge 1} : G(m) = 1\}$ has natural density $1$. In particular, almost all starting indices $m \in \N_{\ge 1}$ are excluded from initiating any finite factorial sum $F(S)$ that is a $k$-th power for any $k \ge 2$.
+\end{conjecture}
+
+Note that Conjecture~\ref{conj:G-density-one} does not imply the global finiteness questions of Erd\H{o}s Problem \#1108, since a density-$0$ exceptional set of starting indices (for example, indices with $m + 1$ prime) still contains infinitely many candidates. Nevertheless, establishing how close $G(m)$ comes to having no small, intermediate, or large prime divisors is a natural analytic number theory problem linking Legendre's formula $v_p(m!) = (m - s_p(m))/(p - 1)$ to joint distribution of digit sums in coprime bases.
+
+\subsection{Relationship to prior literature}\label{sec:related}
+The joint distribution of base-$b$ digit sums and factorial valuations has a rich classical lineage. B{\'e}sineau~\cite{Besineau1972} proved statistical independence of sum-of-digits functions in coprime bases using correlation estimates and van der Corput differencing. Kim~\cite{Kim1999} extended joint distribution of completely $q$-additive functions to residue classes. For prime multiplicities $v_p(n!)$ in the factorization of $n!$, Luca and St{\u{a}}nic{\u{a}}~\cite{LucaStanica2003} established asymptotic parity and divisibility results, which were substantially strengthened by Berend and Kolesnik~\cite{BerendKolesnik2007}, who proved that for any fixed distinct primes $p_1, \dots, p_k$ and any fixed moduli $(m_1, \dots, m_k)$, the valuations $(v_{p_1}(n!), \dots, v_{p_k}(n!))$ are jointly uniformly distributed modulo $(m_1, \dots, m_k)$ via joint distribution theorems for completely $b$-additive functions (see also Berend and Kolesnik~\cite{BerendKolesnik2016} for joint distribution in residue classes, and the recent preprint of Howe, Huffman, Kohlmeyer, and Kruer~\cite{HoweHuffmanKohlmeyerKruer2026} for translated intervals and factorial units).
+
+We position the present paper conservatively and transparently with respect to this literature:
+\begin{itemize}[leftmargin=1.5em]
+  \item \emph{Fixed-modulus distribution input:} For fixed primes $p_1, \dots, p_k$ and fixed modulus $q$ on an arithmetic progression, joint equidistribution of $(v_{p_1}(m!), \dots, v_{p_k}(m!)) \bmod q$ already belongs to the B{\'e}sineau--Kim--Berend--Kolesnik framework~\cite{BerendKolesnik2007,BerendKolesnik2016,Kim1999}. In particular, Step~1 of our Theorem~\ref{thm:growing-density} (handling fixed small primes $q \le Q_0$) may be supplied directly by that fixed-modulus theory; our self-contained proof in Section~\ref{sec:fourier} is included to unify the two congruence regimes $q \nmid (p-1)$ and $q \mid (p-1)$ and to track the exact dependence on a growing prime modulus $q$.
+  \item \emph{Growing-modulus window and core originality:} Tracking a growing modulus $q$ through quadratic $L^2$ character contraction naturally produces an exponential decay of the form $\exp(-c \ln X / q^2)$, corresponding to a logarithmic window $q = o(\sqrt{\ln X / \ln\ln X})$. Our primary contribution is not priority on the underlying coprime-base correlation method itself, but rather its \emph{new application and structural reduction for Erd\H{o}s Problem \#1108 and $G(m)$}: (i)~unconditional density-$1$ exclusion across the growing exponent window $2 \le k \le \eta(X)\sqrt{\ln X / \ln\ln X}$ (Theorem~\ref{thm:growing-density}); (ii)~unconditional elimination of the super-logarithmic tail $P^+(G(m)) > \psi(X)\ln X$ and the narrow-window diagonal sum via the signed digit-sum difference identity $G(m) \mid (s_{p_2}(m) - s_{p_1}(m))$, reducing Conjecture~\ref{conj:G-density-one} to a single signed off-diagonal Fourier criterion (Theorem~\ref{thm:tail-reduction}); and (iii)~six machine-checked Lean~4 arithmetic reduction theorems alongside deterministic diagnostics through $X = 10^9$.
+\end{itemize}
+
+\subsection{Main theorems}
+Throughout, we write $e(t) \coloneqq e^{2\pi i t}$, $s_p(m)$ for the sum of base-$p$ digits of $m \ge 0$, and $P^+(n)$ for the largest prime factor of an integer $n \ge 2$. Our analytic inputs are encapsulated in the following quantitative cancellation theorem.
+
+\begin{theorem}[Quantitative coprime-base cancellation for factorial valuations]\label{thm:quant-cancel}
+Let $p_1 < p_2$ be primes, set $b_i \coloneqq p_i^2$ ($i = 1, 2$), $B \coloneqq b_1 b_2$, and define the explicit positive constants
+\begin{equation}\label{eq:c2-c4-def}
+  c_2 \coloneqq \frac{\ln b_1}{4\ln B}, \qquad c_4 \coloneqq \frac{1}{4 b_2^2 \ln B}.
+\end{equation}
+Then for every prime $q > p_2$, every pair $(r_1, r_2) \in (\Z/q\Z)^2 \setminus \{(0, 0)\}$, every real $\alpha \in \R$, and every integer $X \ge B^4$,
+\begin{equation}\label{eq:quant-two-base}
+  \left|\frac{1}{X}\sum_{m=0}^{X-1} e(\alpha m)\, e\!\left(\frac{r_1 v_{p_1}(m!) + r_2 v_{p_2}(m!)}{q}\right)\right|
+  \ll_{p_1, p_2} X^{-c_2/2} + \exp\!\left(-\frac{c_4 \ln X}{q^2}\right)
+  \ll_{p_1, p_2} \exp\!\left(-\frac{c_4 \ln X}{q^2}\right).
+\end{equation}
+Moreover, for any fixed $k \ge 1$, distinct primes $p_1, \dots, p_k$, fixed prime $q$, nonzero tuple $\mathbf{r} = (r_1, \dots, r_k) \in (\Z/q\Z)^k \setminus \{\mathbf{0}\}$ (with no restriction on $q \mid (p_i - 1)$), and real $\alpha \in \R$,
+\begin{equation}\label{eq:fixed-q-cancel}
+  \lim_{X \to \infty} \frac{1}{X}\sum_{m=0}^{X-1} e(\alpha m)\, e\!\left(\frac{1}{q}\sum_{i=1}^{k} r_i v_{p_i}(m!)\right) = 0.
+\end{equation}
+\end{theorem}
+
+Theorem~\ref{thm:quant-cancel} yields our first main application to Erd\H{o}s Problem \#1108, upgrading fixed-$k$ positive-density exclusions to a simultaneous density-$1$ exclusion across a growing window of exponents.
+
+\begin{theorem}[Unconditional density-$1$ exclusion across growing exponents]\label{thm:growing-density}
+Let $\eta : [3, \infty) \to (0, \infty)$ be any function satisfying $\lim_{X \to \infty} \eta(X) = 0$ (no monotonicity is assumed), and set $K(X) \coloneqq \max\!\left(2,\, \lfloor \eta(X)\sqrt{\ln X / \ln\ln X} \rfloor\right)$ for $X \ge e^e$. Then
+\[
+  \#\bigl\{m \in [1, X] : \exists\, k \in [2, K(X)] \text{ with } k \mid G(m)\bigr\} = o(X)
+  \qquad (X \to \infty).
+\]
+Consequently, there is a set of starting indices of natural density $1$ such that, for all sufficiently large $X$ and every $m \le X$ in this set, no finite nonempty subset $S \subset \N_{\ge 1}$ with $\min S = m$ has $F(S) = x^k$ for any integer $k$ in the growing window $2 \le k \le K(X)$ and any $x \ge 1$.
+\end{theorem}
+
+To isolate what remains between Theorem~\ref{thm:growing-density} and Conjecture~\ref{conj:G-density-one}, fix any $z \ge 3$, let $c(z) \coloneqq \min_{p_1 < p_2 \le z} c_4(p_1, p_2) > 0$, and define the growing-modulus threshold
+\begin{equation}\label{eq:Q1-def}
+  Q_1(X; z) \coloneqq \sqrt{\frac{c(z)\ln X}{2\ln\ln X}}.
+\end{equation}
+For any pair of primes $p_1 < p_2$ and any prime $q > p_2$, define the joint divisibility count on the progression $p_1 p_2 \mid (m + 1)$ and its exact diagonal ($r_1 + r_2 \equiv 0 \pmod q$) and signed off-diagonal ($r_1 + r_2 \not\equiv 0 \pmod q$) components:
+\begin{align}
+  N_q(X; p_1, p_2) &\coloneqq \#\bigl\{m \in [1, X] : p_1 p_2 \mid (m+1),\; q \mid v_{p_1}(m!),\; q \mid v_{p_2}(m!)\bigr\}, \label{eq:Nq-def}\\
+  N_q^{\mathrm{diag}}(X; p_1, p_2) &\coloneqq \frac{1}{q}\#\bigl\{m \in [1, X] : p_1 p_2 \mid (m+1),\; q \mid (s_{p_2}(m) - s_{p_1}(m))\bigr\}, \label{eq:Nq-diag-def}\\
+  R_q(X; p_1, p_2) &\coloneqq N_q(X; p_1, p_2) - N_q^{\mathrm{diag}}(X; p_1, p_2) \nonumber\\
+  &= \frac{1}{q^2}\sum_{\substack{r_1, r_2 \bmod q \\ r_1 + r_2 \not\equiv 0 \pmod q}} \sum_{\substack{1 \le m \le X \\ p_1 p_2 \mid (m+1)}} e\!\left(\frac{(r_1 + r_2)m - r_1 s_{p_1}(m) - r_2 s_{p_2}(m)}{q}\right). \label{eq:Rq-def}
+\end{align}
+
+\begin{theorem}[Super-logarithmic tail, narrow-window diagonal, and off-diagonal reduction]\label{thm:tail-reduction}
+Let $\psi : [3, \infty) \to (0, \infty)$ be any slowly growing function satisfying $\psi(X) \to \infty$ and $\psi(X) \le \ln X$ (for instance $\psi(X) = \ln\ln X$).
+\begin{enumerate}[label=(\arabic*)]
+  \item \emph{(Unconditional super-logarithmic tail elimination.)} As $X \to \infty$,
+  \[
+    \#\bigl\{m \in [1, X] : G(m) > 1 \text{ and } P^+(G(m)) > \psi(X)\ln X\bigr\} = o(X).
+  \]
+  \item \emph{(Unconditional narrow-window diagonal elimination.)} For every fixed $z \ge 3$ and every pair of primes $p_1 < p_2 \le z$,
+  \[
+    \sum_{\substack{Q_1(X; z) < q \le \psi(X)\ln X \\ q \text{ prime}}} N_q^{\mathrm{diag}}(X; p_1, p_2)
+    = O_z\!\left(X\sqrt{\frac{\ln\ln X}{\ln X}}\right).
+  \]
+  \item \emph{(Signed off-diagonal reduction of Conjecture~\ref{conj:G-density-one}.)} If, for every fixed $z \ge 3$ and every pair of primes $p_1 < p_2 \le z$, the signed narrow-window off-diagonal sum satisfies
+  \begin{equation}\label{eq:offdiag-criterion}
+    \sum_{\substack{Q_1(X; z) < q \le \psi(X)\ln X \\ q \text{ prime}}} R_q(X; p_1, p_2) = o_z(X)
+    \qquad (X \to \infty),
+  \end{equation}
+  then Conjecture~\ref{conj:G-density-one} holds, i.e., $\dens\{m \in \N_{\ge 1} : G(m) = 1\} = 1$.
+\end{enumerate}
+\end{theorem}
+
+\section{Strongly \texorpdfstring{$b$}{b}-Multiplicative Functions and Correlation Contraction}\label{sec:fourier}
+
+\begin{definition}[Strongly $b$-multiplicative function]\label{def:b-mult}
+Let $b \ge 2$ be an integer. A function $u : \N_{\ge 0} \to \C$ with $|u(n)| = 1$ for all $n \ge 0$ is called \emph{strongly $b$-multiplicative} if $u(0) = 1$ and
+\[
+  u(b m + a) = u(m)\, u(a) \qquad \text{for all } m \ge 0 \text{ and all } 0 \le a < b.
+\]
+\end{definition}
+
+Throughout this section we state and prove Lemmas~\ref{lem:b-mult-rep}--\ref{lem:coprime-cancel} for positive integers $X \in \N_{\ge 1}$; passing to an arbitrary real cutoff $X \ge 1$ replaces $X$ by $\lfloor X \rfloor$ and alters any bounded sum $\sum_{0 \le m < X}$ by at most $O(1)$, which is absorbed into the stated error bounds. For any $u$ as in Definition~\ref{def:b-mult} and any $s \in \{0, 1, \dots, b - 1\}$, define the no-carry and carry branch coefficients
+\begin{equation}\label{eq:alpha-beta-def}
+  \alpha_s \coloneqq \frac{1}{b}\sum_{a=0}^{b-1-s} u(a + s)\overline{u(a)},
+  \qquad
+  \beta_s \coloneqq \frac{1}{b}\sum_{a=b-s}^{b-1} u(a + s - b)\overline{u(a)}
+\end{equation}
+(with the empty sum $\beta_0 = 0$). Trivially $|\alpha_s| \le (b - s)/b$ and $|\beta_s| \le s/b$, so $|\alpha_s| + |\beta_s| \le 1$ for every $0 \le s < b$.
+
+\begin{lemma}[Unified strongly $b$-multiplicative representation]\label{lem:b-mult-rep}
+Let $p$ and $q$ be primes and let $r \in \{1, \dots, q - 1\}$. There exist an integer base $b_p$ (a power of $p$), a linear frequency $\alpha \in \R$, and a strongly $b_p$-multiplicative function $u : \N_{\ge 0} \to \T$ such that
+\[
+  e\!\left(\frac{r\, v_p(m!)}{q}\right) = e(\alpha m)\, u(m) \qquad \text{for all } m \ge 0,
+\]
+and the $s = 1$ branch coefficients of $u$ satisfy
+\begin{equation}\label{eq:d-contraction}
+  |\alpha_1| + |\beta_1| \le 1 - \frac{4}{b_p q^2}.
+\end{equation}
+Specifically:
+\begin{enumerate}[label=(\alph*)]
+  \item If $q \nmid (p - 1)$, one may take $b_p = p^2$, $\alpha = r'/q$ where $(p - 1)r' \equiv r \pmod q$, and $u(m) = e(-r' s_p(m)/q)$.
+  \item If $q \mid (p - 1)$, one may take $b_p = p^q$, $\alpha = 0$, and $u(m) = e(r\, w_{p,q}(m)/q)$, where $w_{p,q}(m) \coloneqq \sum_{j \ge 0} (j \bmod q)\, d_j^{(p)}(m)$ and $m = \sum_{j \ge 0} d_j^{(p)}(m)\, p^j$ is the base-$p$ expansion of $m$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We establish the explicit trigonometric bound first. For any integer $r \in \{1, \dots, q - 1\}$, set $a_* \coloneqq \min(r, q - r) \in \{1, \dots, \lfloor q/2 \rfloor\}$. Then $0 < \frac{\pi a_*}{q} \le \frac{\pi}{2}$ and $|\cos(\pi r / q)| = \cos(\pi a_* / q) \le \cos(\pi / q)$. Using the concavity inequality $\sin x \ge \frac{2}{\pi} x$ for $x \in [0, \pi/2]$ at $x = \frac{\pi}{2q}$, we obtain
+\begin{equation}\label{eq:cos-bound}
+  |1 + e(r/q)| = 2\left|\cos\!\left(\frac{\pi r}{q}\right)\right|
+  \le 2\cos\!\left(\frac{\pi}{q}\right)
+  = 2 - 4\sin^2\!\left(\frac{\pi}{2q}\right)
+  \le 2 - 4\left(\frac{2}{\pi}\cdot\frac{\pi}{2q}\right)^2
+  = 2 - \frac{4}{q^2}.
+\end{equation}
+
+\emph{Case (a): $q \nmid (p - 1)$.} By Legendre's identity $(p - 1)v_p(m!) = m - s_p(m)$ and $(p - 1)r' \equiv r \pmod q$, we have
+\[
+  e\!\left(\frac{r\, v_p(m!)}{q}\right) = e\!\left(\frac{r'(m - s_p(m))}{q}\right) = e\!\left(\frac{r' m}{q}\right) u(m),
+\]
+where $u(m) = e(-r' s_p(m)/q)$ is strongly $p$-multiplicative and therefore strongly $b_p$-multiplicative for $b_p = p^2$. Consider the two starting digits $a_1 = 0$ and $a_2 = p - 1$ in $\{0, 1, \dots, b_p - 2\}$. Since $p \ge 2$, we have $0 < p - 1$ and $(p - 1) + 1 = p \le p^2 - 1 = b_p - 1$ (explicitly, when $p = 2$, $b_2 = 4$ and the two indices $a_1 = 0$, $a_2 = 1$ remain distinct elements of $\{0, 1, 2\}$ with $a_1 + 1 = 1$ and $a_2 + 1 = 2 < 4$). Their base-$p$ digit sums satisfy $s_p(0) = 0$, $s_p(1) = 1$, $s_p(p - 1) = p - 1$, and $s_p(p) = 1$, giving the two adjacent increments
+\[
+  u(1)\overline{u(0)} = e\!\left(-\frac{r'}{q}\right),
+  \qquad
+  u(p)\overline{u(p - 1)} = e\!\left(\frac{r'(p - 2)}{q}\right),
+\]
+whose relative phase is
+\[
+  \frac{u(p)\overline{u(p - 1)}}{u(1)\overline{u(0)}} = e\!\left(\frac{r'(p - 1)}{q}\right) = e\!\left(\frac{r}{q}\right).
+\]
+Pairing the two distinct terms $a = 0$ and $a = p - 1$ inside $\alpha_1 = \frac{1}{b_p}\sum_{a=0}^{b_p-2} u(a+1)\overline{u(a)}$ and applying~\eqref{eq:cos-bound} yields
+\[
+  |\alpha_1| \le \frac{(b_p - 3) + |1 + e(r/q)|}{b_p} \le \frac{b_p - 1 - 4/q^2}{b_p} = 1 - \frac{1}{b_p} - \frac{4}{b_p q^2}.
+\]
+Since $|\beta_1| = \frac{1}{b_p}|u(0)\overline{u(b_p - 1)}| = \frac{1}{b_p}$, adding $|\alpha_1| + |\beta_1|$ establishes~\eqref{eq:d-contraction}.
+
+\emph{Case (b): $q \mid (p - 1)$.} Note that $p \ge 3$ and $q \ge 2$, so $b_p = p^q \ge 9$. By the weighted digit congruence $v_p(m!) \equiv \sum_{j \ge 0} j\, d_j^{(p)}(m) \pmod{p - 1}$ (formalized in Lean~4 as \texttt{padicValNat\_factorial\_mod\_pred} in Section~\ref{sec:formal}) and $q \mid (p - 1)$, we have $v_p(m!) \equiv w_{p,q}(m) \pmod q$, so $e(r v_p(m!)/q) = u(m)$ with $\alpha = 0$. Writing $m = p^q m' + a$ ($0 \le a < p^q$) shifts every base-$p$ digit of $m'$ by $q$ positions, leaving $j \bmod q$ invariant; hence $w_{p,q}(p^q m' + a) = w_{p,q}(m') + w_{p,q}(a)$ and $u$ is strongly $b_p$-multiplicative. Taking the two distinct indices $a_1 = 0$ and $a_2 = p - 1$ in $\{0, \dots, b_p - 2\}$ (since $p < p^q$), we have $w_{p,q}(0) = w_{p,q}(1) = w_{p,q}(p - 1) = 0$ (all supported at $j = 0$) whereas $w_{p,q}(p) = 1$ (supported at $j = 1$, and $1 \bmod q = 1$). Thus $u(1)\overline{u(0)} = 1$ and $u(p)\overline{u(p - 1)} = e(r/q)$, so the relative phase is again $e(r/q)$, and the identical triangle inequality with~\eqref{eq:cos-bound} yields~\eqref{eq:d-contraction}.
+\end{proof}
+
+\begin{lemma}[Quantitative $L^2$ correlation contraction]\label{lem:L2-contraction}
+Let $b \ge 2$ and let $u : \N_{\ge 0} \to \T$ be strongly $b$-multiplicative.
+\begin{enumerate}[label=(\alph*)]
+  \item For every integer $h \ge 0$ and every $L \ge 1$ with $B \coloneqq b^L > h$, define the $B$-periodic truncation
+  \[
+    g_{h, L}(n) \coloneqq
+    \begin{cases}
+      u(t + h)\overline{u(t)}, & \text{if } t \coloneqq (n \bmod B) < B - h, \\
+      0, & \text{if } B - h \le (n \bmod B) < B,
+    \end{cases}
+  \]
+  and its period mean $M(g_{h, L}) \coloneqq \frac{1}{B}\sum_{t=0}^{B-1} g_{h, L}(t)$. Then for every integer $X \ge 1$, the number of indices $n \in [0, X - 1]$ where $u(n + h)\overline{u(n)} \neq g_{h, L}(n)$ is at most $h\lfloor X/B \rfloor + h$. Consequently, the correlation limit
+  \[
+    \gamma_u(h) \coloneqq \lim_{X \to \infty} \frac{1}{X}\sum_{n=0}^{X-1} u(n + h)\overline{u(n)}
+  \]
+  exists for every $h \ge 0$, equals $\lim_{L \to \infty} M(g_{h, L})$, and satisfies
+  \begin{equation}\label{eq:mean-vs-gamma}
+    |M(g_{h, L}) - \gamma_u(h)| \le \frac{h}{b^L} \qquad \text{whenever } b^L > h.
+  \end{equation}
+  \item For every $h' \ge 0$ and every $0 \le s < b$, the correlations satisfy the two-branch recurrence
+  \begin{equation}\label{eq:gamma-rec}
+    \gamma_u(b h' + s) = \alpha_s \gamma_u(h') + \beta_s \gamma_u(h' + 1).
+  \end{equation}
+  \item If $|\alpha_1| + |\beta_1| \le 1 - d$ for some $d \in (0, 1]$ (in particular $d = 4/(b q^2)$ from Lemma~\ref{lem:b-mult-rep}), then for every integer $L \ge 1$,
+  \begin{equation}\label{eq:L1-L2-decay}
+    \frac{1}{b^L}\sum_{h=0}^{b^L - 1} |\gamma_u(h)|^2 \le \exp\!\left(-\frac{d L}{b}\right)
+    \qquad\text{and}\qquad
+    \frac{1}{b^L}\sum_{h=0}^{b^L - 1} |\gamma_u(h)| \le \exp\!\left(-\frac{d L}{2b}\right).
+  \end{equation}
+  When $d = 4/(b q^2)$, the second bound reads $\frac{1}{b^L}\sum_{h=0}^{b^L - 1} |\gamma_u(h)| \le \exp(-2L/(b^2 q^2))$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{Part (a).} Write $n = B m + t$ ($0 \le t < B$). Whenever $t < B - h$, strong $b$-multiplicativity gives $u(B m + t + h)\overline{u(B m + t)} = u(m)u(t+h)\overline{u(m)}\,\overline{u(t)} = u(t+h)\overline{u(t)} = g_{h,L}(n)$. Hence $u(n+h)\overline{u(n)}$ and $g_{h,L}(n)$ can differ only when $B - h \le t < B$, and there are at most $h\lfloor X/B \rfloor + h$ such bad positions in $[0, X - 1]$ (exactly $h$ in each of the $\lfloor X/B \rfloor$ complete blocks of length $B$, and at most $h$ in the final partial block). Since $|u(n+h)\overline{u(n)} - g_{h,L}(n)| = 1$ on bad positions and $\left|\sum_{n=0}^{X-1} g_{h,L}(n) - X M(g_{h,L})\right| \le 2B$, we obtain for every $X \ge 1$ and every $L$ with $b^L > h$:
+\begin{equation}\label{eq:single-trunc}
+  \left|\frac{1}{X}\sum_{n=0}^{X-1} u(n+h)\overline{u(n)} - M(g_{h,L})\right|
+  \le \frac{h\lfloor X/b^L \rfloor + h}{X} + \frac{2 b^L}{X}
+  \le \frac{h}{b^L} + \frac{h + 2b^L}{X}.
+\end{equation}
+To see that $\{M(g_{h,L})\}_L$ is Cauchy with the sharp constant $h/b^L$, let $L_2 > L_1$ with $b^{L_1} > h$. Writing $t_2 \in [0, b^{L_2} - 1]$ as $t_2 = b^{L_1} m + t_1$ ($0 \le t_1 < b^{L_1}$), we have $g_{h,L_2}(t_2) = g_{h,L_1}(t_1)$ whenever $t_1 < b^{L_1} - h$, while for $b^{L_1} - h \le t_1 < b^{L_1}$ we have $g_{h,L_1}(t_1) = 0$ and $|g_{h,L_2}(t_2)| \le 1$. Averaging over all $b^{L_2}$ values of $t_2$ gives
+\[
+  |M(g_{h,L_2}) - M(g_{h,L_1})| \le \frac{h \cdot b^{L_2 - L_1}}{b^{L_2}} = \frac{h}{b^{L_1}}.
+\]
+(Alternatively, comparing~\eqref{eq:single-trunc} at two depths $L_1, L_2$ and letting $X \to \infty$ already shows $\{M(g_{h,L})\}$ is Cauchy.) Thus $\gamma_u(h) \coloneqq \lim_{L \to \infty} M(g_{h,L})$ exists, letting $L_2 \to \infty$ gives~\eqref{eq:mean-vs-gamma}, and letting $X \to \infty$ followed by $L \to \infty$ in~\eqref{eq:single-trunc} proves $\gamma_u(h) = \lim_{X \to \infty} \frac{1}{X}\sum_{n=0}^{X-1} u(n+h)\overline{u(n)}$.
+
+\emph{Part (b).} For $h = b h' + s$ ($0 \le s < b$), partition $n = b m + a$ ($0 \le a < b$). If $0 \le a < b - s$ (no carry), then $n + h = b(m + h') + (a + s)$, so $u(n+h)\overline{u(n)} = u(a+s)\overline{u(a)}\, u(m+h')\overline{u(m)}$. If $b - s \le a < b$ (carry), then $n + h = b(m + h' + 1) + (a + s - b)$, so $u(n+h)\overline{u(n)} = u(a+s-b)\overline{u(a)}\, u(m+h'+1)\overline{u(m)}$. Summing over $0 \le n < b M$, dividing by $b M$, and letting $M \to \infty$ yields~\eqref{eq:gamma-rec}.
+
+\emph{Part (c).} Set $\lambda_s \coloneqq |\alpha_s| + |\beta_s| \in [0, 1]$ for $0 \le s < b$. By~\eqref{eq:gamma-rec} and Jensen's inequality for the convex map $t \mapsto t^2$ (trivially valid also when $\lambda_s = 0$),
+\[
+  |\gamma_u(b h' + s)|^2
+  \le \bigl(|\alpha_s||\gamma_u(h')| + |\beta_s||\gamma_u(h' + 1)|\bigr)^2
+  \le \lambda_s\bigl(|\alpha_s||\gamma_u(h')|^2 + |\beta_s||\gamma_u(h' + 1)|^2\bigr).
+\]
+Sum over $0 \le h' < b^{L-1}$ and $0 \le s < b$. Since $\gamma_u(0) = 1$ and $|\gamma_u(b^{L-1})| \le 1$, the endpoint difference is non-positive:
+\[
+  \sum_{h'=0}^{b^{L-1}-1} |\gamma_u(h' + 1)|^2 - \sum_{h'=0}^{b^{L-1}-1} |\gamma_u(h')|^2
+  = |\gamma_u(b^{L-1})|^2 - |\gamma_u(0)|^2 \le 0.
+\]
+Hence, setting $S(L) \coloneqq \frac{1}{b^L}\sum_{h=0}^{b^L - 1} |\gamma_u(h)|^2$ and $\theta_u \coloneqq \frac{1}{b}\sum_{s=0}^{b-1} \lambda_s^2$, we obtain
+\[
+  S(L) \le \frac{1}{b}\sum_{s=0}^{b-1} \lambda_s(|\alpha_s| + |\beta_s|)\, S(L - 1) = \theta_u\, S(L - 1).
+\]
+Since $\lambda_s \le 1$ for $s \neq 1$, $\lambda_1 \le 1 - d$ with $d \in (0, 1]$, and $(1 - d)^2 \le 1 - d$ on $[0, 1]$, we have
+\[
+  \theta_u \le \frac{(b - 1) + (1 - d)^2}{b} \le \frac{b - d}{b} = 1 - \frac{d}{b} \le \exp\!\left(-\frac{d}{b}\right).
+\]
+Iterating from $S(0) = |\gamma_u(0)|^2 = 1$ gives $S(L) \le \theta_u^L \le \exp(-d L / b)$, and Cauchy--Schwarz gives $\frac{1}{b^L}\sum_{h=0}^{b^L - 1} |\gamma_u(h)| \le \sqrt{S(L)} \le \exp(-d L / (2b))$.
+\end{proof}
+
+\begin{lemma}[Coprime-base joint cancellation]\label{lem:coprime-cancel}
+\begin{enumerate}[label=(\alph*)]
+  \item \emph{(Fixed-$q$ multi-base cancellation.)} Let $b_1, \dots, b_k \ge 2$ be pairwise coprime integers, let $u_i : \N_{\ge 0} \to \T$ be strongly $b_i$-multiplicative, and let $F(n) \coloneqq e(\alpha n)\prod_{i=1}^k u_i(n)$ for $\alpha \in \R$. If at least one factor $u_{i_0}$ satisfies $|\alpha_1(u_{i_0})| + |\beta_1(u_{i_0})| \le 1 - d$ with $d > 0$, then $\lim_{X \to \infty} \frac{1}{X}\sum_{n=0}^{X-1} F(n) = 0$.
+  \item \emph{(Quantitative two-base cancellation.)} Let $p_1 < p_2 < q$ be primes, $b_1 = p_1^2 < b_2 = p_2^2$, $B = b_1 b_2$, and let $(r_1, r_2) \in (\Z/q\Z)^2 \setminus \{(0, 0)\}$. Let $u_1, u_2$ be the corresponding strongly $b_i$-multiplicative functions from Lemma~\ref{lem:b-mult-rep}(a) (taking $u_i \equiv 1$ if $r_i = 0$), and let $F(n) \coloneqq e(\alpha n) u_1(n) u_2(n)$ for any $\alpha \in \R$. For any integer $X \ge B^4$, set $L_2 \coloneqq \lfloor \frac{\ln X}{2\ln B} \rfloor \ge 2$, $L \coloneqq \lfloor L_2 / 2 \rfloor \ge 1$, and $M \coloneqq B^{L_2} \le X^{1/2}$. With $c_2 = \frac{\ln b_1}{4\ln B}$ and $c_4 = \frac{1}{4 b_2^2 \ln B}$, we have
+  \[
+    \left|\frac{1}{X}\sum_{n=0}^{X-1} F(n)\right|
+    \ll_{p_1, p_2} X^{-c_2/2} + \exp\!\left(-\frac{c_4 \ln X}{q^2}\right).
+  \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Extend $F$ by zero outside $\{0, 1, \dots, X - 1\}$. For any integer $H \ge 1$, the zero-extended van der Corput inequality gives
+\[
+  \sum_{n=0}^{X-1} F(n) = \frac{1}{H}\sum_{m = -H+1}^{X-1}\sum_{j=0}^{H-1} F(m + j),
+\]
+and applying Cauchy--Schwarz over the $X + H - 1$ indices $m$ yields
+\begin{equation}\label{eq:vdc}
+  \left|\frac{1}{X}\sum_{n=0}^{X-1} F(n)\right|^2
+  \le \left(1 + \frac{H}{X}\right)\left(\frac{1}{H} + \frac{2}{H}\sum_{h=1}^{H-1} |C_X(h)|\right),
+  \qquad
+  C_X(h) \coloneqq \frac{1}{X}\sum_{n=0}^{X-1-h} F(n + h)\overline{F(n)}.
+\end{equation}
+
+\emph{Part (a).} Fix $h \ge 0$ and truncation depths $L_1, \dots, L_k$ with $B_i \coloneqq b_i^{L_i} > h$. Since $B_1, \dots, B_k$ are pairwise coprime, the Chinese Remainder Theorem implies that the product $G_h(n) \coloneqq \prod_{i=1}^k g_{i, h, L_i}(n)$ (periodic of period $\prod_i B_i$) has exact period mean $M(G_h) = \prod_{i=1}^k M(g_{i, h, L_i})$. Telescoping $F(n+h)\overline{F(n)} - e(\alpha h) G_h(n)$ as in Lemma~\ref{lem:L2-contraction}(a) and taking $X \to \infty$ first (for fixed $h$ and $L_1, \dots, L_k$) gives
+\[
+  \limsup_{X \to \infty} \left|C_X(h) - e(\alpha h)\prod_{i=1}^k M(g_{i, h, L_i})\right|
+  \le \sum_{i=1}^k \frac{h}{b_i^{L_i}}.
+\]
+Letting $L_1, \dots, L_k \to \infty$ establishes that $\gamma_F(h) \coloneqq \lim_{X \to \infty} C_X(h) = e(\alpha h)\prod_{i=1}^k \gamma_{u_i}(h)$ exists and satisfies $|\gamma_F(h)| \le |\gamma_{u_{i_0}}(h)|$. Now in~\eqref{eq:vdc}, fix $H = b_{i_0}^L$ and let $X \to \infty$ first:
+\[
+  \limsup_{X \to \infty} \left|\frac{1}{X}\sum_{n=0}^{X-1} F(n)\right|^2
+  \le \frac{1}{b_{i_0}^L} + \frac{2}{b_{i_0}^L}\sum_{h=1}^{b_{i_0}^L - 1} |\gamma_{u_{i_0}}(h)|
+  \le \frac{1}{b_{i_0}^L} + 2\exp\!\left(-\frac{d L}{2 b_{i_0}}\right),
+\]
+by Lemma~\ref{lem:L2-contraction}(c). Letting $L \to \infty$ completes Part~(a).
+
+\emph{Part (b).} We distinguish the active-base configuration so that every truncated factor strictly obeys the hypothesis $h < b_i^{L_2}$ of Lemma~\ref{lem:L2-contraction}(a):
+\begin{itemize}[leftmargin=1.5em]
+  \item \emph{Subcase 1 ($r_1 \neq 0$ and $r_2 \neq 0$, both bases active):} Set $H \coloneqq b_1^L$. Since $L = \lfloor L_2 / 2 \rfloor < L_2$ and $b_1 < b_2$, every $1 \le h < H$ satisfies $h < b_1^{L_2} < b_2^{L_2}$. Truncate both $u_1$ and $u_2$ at depth $L_2$ with periods $B_1 = b_1^{L_2}$ and $B_2 = b_2^{L_2}$ (so $G_h = g_{1,h,L_2} g_{2,h,L_2}$ has period $M = B_1 B_2 = B^{L_2}$ and mean $M(g_{1,h,L_2}) M(g_{2,h,L_2})$). Comparing $C_X(h)$ to $\gamma_F(h) = e(\alpha h)\gamma_{u_1}(h)\gamma_{u_2}(h)$ splits into four error terms:
+  \begin{enumerate}[label=(\roman*)]
+    \item restoring $X - h \le n < X$ in the sum for $C_X(h)$: at most $h/X$;
+    \item bad carry positions for $u_1$ and $u_2$ via $|a_1 a_2 - b_1 b_2| \le |a_1 - b_1| + |a_2 - b_2|$: at most $\frac{h\lfloor X/B_1\rfloor + h}{X} + \frac{h\lfloor X/B_2\rfloor + h}{X} \le \frac{h}{B_1} + \frac{h}{B_2} + \frac{2h}{X} \le \frac{2h}{b_1^{L_2}} + \frac{2h}{X}$;
+    \item incomplete period remainder of the $M$-periodic function $G_h$: at most $2M/X$;
+    \item replacing $M(g_{1,h,L_2})M(g_{2,h,L_2})$ by $\gamma_{u_1}(h)\gamma_{u_2}(h)$ via~\eqref{eq:mean-vs-gamma}: at most $\frac{h}{B_1} + \frac{h}{B_2} \le \frac{2h}{b_1^{L_2}}$.
+  \end{enumerate}
+  Summing (i)--(iv) gives
+  \begin{equation}\label{eq:four-term-err}
+    |C_X(h) - \gamma_F(h)| \le \frac{4h}{b_1^{L_2}} + \frac{3h}{X} + \frac{2M}{X}.
+  \end{equation}
+  Moreover, $|\gamma_F(h)| \le |\gamma_{u_1}(h)|$, and by Lemma~\ref{lem:L2-contraction}(c) with $d = 4/(b_1 q^2)$,
+  \[
+    \frac{1}{H}\sum_{h=1}^{H-1} |\gamma_F(h)| \le \exp\!\left(-\frac{2L}{b_1^2 q^2}\right) \le \exp\!\left(-\frac{2L}{b_2^2 q^2}\right).
+  \]
+  \item \emph{Subcase 2 ($r_1 \neq 0$ and $r_2 = 0$, only $b_1$ active):} Here $u_2 \equiv 1$ is not truncated. Set $H \coloneqq b_1^L < b_1^{L_2}$ and truncate only $u_1$ at depth $L_2$ (period $B_1 = b_1^{L_2} \le M$). The same four pieces give $|C_X(h) - \gamma_F(h)| \le \frac{2h}{b_1^{L_2}} + \frac{2h}{X} + \frac{2B_1}{X}$, which is bounded by~\eqref{eq:four-term-err}, and the correlation average obeys the same $\exp(-2L/(b_2^2 q^2))$ bound.
+  \item \emph{Subcase 3 ($r_1 = 0$ and $r_2 \neq 0$, only $b_2$ active):} Here $u_1 \equiv 1$ identically, so we do \emph{not} truncate base $b_1$. Instead, set $H \coloneqq b_2^L$ and truncate only the active factor $u_2$ at depth $L_2$ (period $B_2 = b_2^{L_2} \le M$). Because $L < L_2$, every $1 \le h < H = b_2^L$ strictly satisfies $h < b_2^{L_2}$ as required by Lemma~\ref{lem:L2-contraction}(a). The four error pieces yield
+  \[
+    |C_X(h) - \gamma_F(h)| \le \frac{2h}{b_2^{L_2}} + \frac{2h}{X} + \frac{2B_2}{X}
+    \le 2 b_2^{-(L_2 - L)} + \frac{3H}{X} + \frac{2M}{X},
+  \]
+  where the truncation term satisfies $\frac{h}{b_2^{L_2}} < b_2^{-(L_2 - L)} < b_1^{-(L_2 - L)}$, and Lemma~\ref{lem:L2-contraction}(c) on base $b_2$ gives $\frac{1}{H}\sum_{h=1}^{H-1} |\gamma_{u_2}(h)| \le \exp(-2L/(b_2^2 q^2))$.
+\end{itemize}
+In all three subcases, $H \le b_2^L \le B^{L_2/2} \le X^{1/4} \le X$, so $1 + H/X \le 2$, and substituting $|C_X(h)| \le |\gamma_F(h)| + |C_X(h) - \gamma_F(h)|$ into~\eqref{eq:vdc} gives (using $h < H$ in the $(4, 3, 2)$ error bound to produce $(8, 6, 4)$):
+\[
+  \left|\frac{1}{X}\sum_{n=0}^{X-1} F(n)\right|^2
+  \le 2\left(b_1^{-L} + 2\exp\!\left(-\frac{2L}{b_2^2 q^2}\right) + 8 b_1^{-(L_2 - L)} + \frac{6H}{X} + \frac{4M}{X}\right).
+\]
+Since $L \ge \frac{L_2 - 1}{2} \ge \frac{\ln X}{4\ln B} - 1$ and $L_2 - L \ge \frac{L_2}{2} \ge \frac{\ln X}{4\ln B} - \frac{1}{2}$, we have $b_1^{-L} \ll_B X^{-c_2}$, $b_1^{-(L_2 - L)} \ll_B X^{-c_2}$, $H/X \le X^{-3/4} \le X^{-c_2}$, $M/X \le X^{-1/2} \le X^{-c_2}$ (noting $c_2 = \frac{\ln b_1}{4\ln B} < \frac{1}{8}$), and
+\[
+  \exp\!\left(-\frac{2L}{b_2^2 q^2}\right) \le e^{2/(b_2^2 q^2)} \exp\!\left(-\frac{\ln X}{2 b_2^2 q^2 \ln B}\right)
+  = e^{2/(b_2^2 q^2)} \exp\!\left(-\frac{2 c_4 \ln X}{q^2}\right).
+\]
+Taking square roots yields the claimed bound $\ll_{p_1, p_2} X^{-c_2/2} + \exp(-c_4 \ln X / q^2)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:quant-cancel}]
+For~\eqref{eq:quant-two-base}, apply Lemma~\ref{lem:b-mult-rep}(a) to each active index $i \in \{1, 2\}$ (since $q > p_2 > p_1$ implies $q \nmid (p_i - 1)$), absorb the resulting linear phases $e(r'_i m / q)$ into $e(\alpha m)$, and apply Lemma~\ref{lem:coprime-cancel}(b). Notice that $c_2 / 2 = \frac{\ln b_1}{8 \ln B}$ whereas $c_4 / q^2 = \frac{1}{4 b_2^2 q^2 \ln B}$; since $b_1 \ge 4$, $b_2 \ge 9$, and $q \ge 5$, we have $\frac{c_2/2}{c_4/q^2} = \frac{1}{2} b_2^2 q^2 \ln b_1 > 1400$, so $X^{-c_2/2} \le \exp(-c_4 \ln X / q^2)$ for all $X \ge 1$. For~\eqref{eq:fixed-q-cancel}, apply Lemma~\ref{lem:b-mult-rep} (parts (a) or (b) according to $q \nmid (p_i - 1)$ or $q \mid (p_i - 1)$) to each active $i$ with $r_i \neq 0$; the resulting bases $b_{p_i}$ are powers of distinct primes $p_i$ and therefore pairwise coprime, so Lemma~\ref{lem:coprime-cancel}(a) applies directly.
+\end{proof}
+
+\section{Growing-Exponent Density-1 Exclusions (Proof of Theorem~\ref{thm:growing-density})}\label{sec:growing}
+
+For any $z \ge 3$, let $\Pz$ denote the set of primes $\le z$, let $P(z) \coloneqq \prod_{p \in \Pz} p$, and define the small-prime-count exceptional set
+\[
+  \mathcal{E}_z \coloneqq \bigl\{m \in \N_{\ge 1} : \#\{p \in \Pz : p \mid (m+1)\} \le 1\bigr\}.
+\]
+Since $\mathcal{E}_z$ is periodic modulo $P(z)$, it has exact natural density
+\begin{equation}\label{eq:Ez-density}
+  \delta(\mathcal{E}_z) = \left(1 + \sum_{p \le z} \frac{1}{p - 1}\right) \prod_{p \le z}\left(1 - \frac{1}{p}\right).
+\end{equation}
+By Mertens' estimates~\cite[Theorem~2.7]{MontgomeryVaughan2007}, $\prod_{p \le z}(1 - 1/p) \asymp (\ln z)^{-1}$ and $\sum_{p \le z}(p - 1)^{-1} = \ln\ln z + O(1)$, so $\delta(\mathcal{E}_z) = O((\ln\ln z)/\ln z) \to 0$ as $z \to \infty$, and likewise $\prod_{p \le z}(1 - \frac{1}{2p}) \asymp (\ln z)^{-1/2} \to 0$.
+
+We first isolate the fixed-$z$ growing-modulus window bound (Step~2 of Theorem~\ref{thm:growing-density}) as a standalone proposition so that Theorem~\ref{thm:tail-reduction}(3) can invoke it directly without quantifier circularity.
+
+\begin{proposition}[Fixed-$z$ growing-modulus window bound]\label{prop:step2-window}
+Fix $z \ge 3$, let $c(z) \coloneqq \min_{p_1 < p_2 \le z} c_4(p_1, p_2) > 0$, and let $Q_1(X; z) = \sqrt{\frac{c(z)\ln X}{2\ln\ln X}}$ as in~\eqref{eq:Q1-def}. Then for every real threshold $Q_0 \ge z$ and all sufficiently large $X$,
+\begin{equation}\label{eq:step2-bound}
+  \sum_{\substack{Q_0 < q \le Q_1(X; z) \\ q \text{ prime}}} \#\bigl\{m \in [1, X] \setminus \mathcal{E}_z : q \mid G(m)\bigr\}
+  \le \left(\sum_{q > Q_0} \frac{1}{q^2}\right) X + O_z\!\left(\frac{X}{(\ln X)^{3/2}}\right).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Partition $[1, X] \setminus \mathcal{E}_z$ into the pairwise disjoint sets $\mathcal{C}_{p_1, p_2}(X)$ ($p_1 < p_2 \le z$) consisting of those $m \in [1, X]$ whose two smallest prime divisors of $m + 1$ are $p_1$ and $p_2$. Each set $\mathcal{C}_{p_1, p_2}$ is a union of arithmetic progressions modulo $D_{p_2} \coloneqq P(p_2) \le P(z)$ with natural density $\delta_{p_1, p_2}$, and by disjointness
+\begin{equation}\label{eq:disjoint-sum-le-1}
+  \sum_{p_1 < p_2 \le z} \delta_{p_1, p_2} = 1 - \delta(\mathcal{E}_z) \le 1.
+\end{equation}
+For any prime $q > Q_0 \ge z$ and any $m \in \mathcal{C}_{p_1, p_2}(X)$, we have $p_1 < p_2 < q$ and $q \mid G(m) \implies q \mid v_{p_1}(m!)$ and $q \mid v_{p_2}(m!)$. Writing the indicator of each residue class $m \equiv a \pmod{D_{p_2}}$ via finite Fourier expansion $\frac{1}{D_{p_2}}\sum_{c \bmod D_{p_2}} e(c(m - a)/D_{p_2})$ and detecting $q \mid v_{p_1}(m!)$ and $q \mid v_{p_2}(m!)$ via $\frac{1}{q^2}\sum_{r_1, r_2 \bmod q}$, we isolate the $(r_1, r_2) = (0, 0)$ main term $\frac{\delta_{p_1, p_2} X}{q^2} + O_z(1/q^2)$ and bound every nonzero pair $(r_1, r_2) \neq (0, 0)$ using Theorem~\ref{thm:quant-cancel} (equation~\eqref{eq:quant-two-base}, with $\alpha = c/D_{p_2}$):
+\[
+  \#\bigl\{m \in \mathcal{C}_{p_1, p_2}(X) : q \mid v_{p_1}(m!),\; q \mid v_{p_2}(m!)\bigr\}
+  = \frac{\delta_{p_1, p_2} X}{q^2} + O_z\!\left(X\exp\!\left(-\frac{c(z)\ln X}{q^2}\right) + 1\right),
+\]
+where the factor $(q^2 - 1)/q^2 < 1$ cancels the sum over the $q^2 - 1$ nonzero pairs $(r_1, r_2)$. Summing over all $\binom{\pi(z)}{2}$ pairs $p_1 < p_2 \le z$ (using~\eqref{eq:disjoint-sum-le-1}) and over all primes $q \in (Q_0, Q_1(X; z)]$ gives
+\[
+  \sum_{Q_0 < q \le Q_1(X; z)} \#\bigl\{m \in [1, X] \setminus \mathcal{E}_z : q \mid G(m)\bigr\}
+  \le \left(\sum_{q > Q_0} \frac{1}{q^2}\right) X
+  + O_z\!\left(Q_1(X; z)\, X \exp\!\left(-\frac{c(z)\ln X}{Q_1(X; z)^2}\right) + Q_1(X; z)\right).
+\]
+By~\eqref{eq:Q1-def}, $\exp(-c(z)\ln X / Q_1(X; z)^2) = \exp(-2\ln\ln X) = (\ln X)^{-2}$, while $Q_1(X; z) \ll_z \sqrt{\ln X}$, so the error term is $O_z(X / (\ln X)^{3/2})$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:growing-density}]
+If $k \in [2, K(X)]$ divides $G(m)$, then every prime factor $q \mid k$ satisfies $q \le K(X)$ and $q \mid G(m)$. Thus it suffices to prove that for every $\varepsilon \in (0, 1)$ there exists $X_0 = X_0(\varepsilon, \eta)$ such that for all $X \ge X_0$,
+\[
+  \#\mathcal{B}(X) \coloneqq \#\bigl\{m \in [1, X] : \exists\, q \le K(X) \text{ prime with } q \mid G(m)\bigr\} < \varepsilon X.
+\]
+We follow the explicit quantifier chain $\varepsilon \to z \to Q_0 \to c(\varepsilon) \to X_0(\varepsilon, \eta)$:
+\begin{enumerate}[label=\textbf{Step \arabic*.}, leftmargin=4.2em]
+  \item \emph{Choice of $z = z(\varepsilon)$ and $Q_0 = Q_0(\varepsilon)$:} Since $\delta(\mathcal{E}_z) \to 0$ and $\prod_{p \le z}(1 - \frac{1}{2p}) \to 0$ as $z \to \infty$, fix $z = z(\varepsilon) \ge 3$ such that
+  \[
+    \delta(\mathcal{E}_z) < \frac{\varepsilon}{5}
+    \qquad\text{and}\qquad
+    3\prod_{p \le z}\left(1 - \frac{1}{2p}\right) < \frac{\varepsilon}{5}.
+  \]
+  Next fix $Q_0 = Q_0(\varepsilon) > \max(z,\, 5/\varepsilon)$, so that $\sum_{q > Q_0} q^{-2} < Q_0^{-1} < \varepsilon/5$. Finally set $c(\varepsilon) \coloneqq \sqrt{c(z)/2} > 0$, so $Q_1(X; z) = c(\varepsilon)\sqrt{\ln X / \ln\ln X}$. Since $\eta(X) \to 0$ (without assuming monotonicity), there exists $X_1(\varepsilon, \eta)$ such that $\eta(X) \le c(\varepsilon)$ and hence $K(X) \le Q_1(X; z)$ for all $X \ge X_1(\varepsilon, \eta)$.
+
+  \item \emph{Fixed primes $q \le Q_0$:} Partition $[1, X] \setminus \mathcal{E}_z$ into the disjoint sets $\mathcal{A}_T(X) \coloneqq \{m \in [1, X] : \{p \in \Pz : p \mid (m+1)\} = T\}$ over all $T \subseteq \Pz$ with $|T| \ge 2$. Each $\mathcal{A}_T$ is a union of arithmetic progressions modulo $P(z)$ of natural density $\delta_T = \prod_{p \in T} p^{-1} \prod_{p \in \Pz \setminus T}(1 - p^{-1})$. For each fixed prime $q \le Q_0$ and each $T$ with $|T| \ge 2$, the fixed-modulus joint equidistribution~\eqref{eq:fixed-q-cancel} (or directly Berend and Kolesnik~\cite{BerendKolesnik2007} along the progressions of $\mathcal{A}_T$) gives
+  \[
+    \#\bigl\{m \in \mathcal{A}_T(X) : \forall p \in T,\; q \mid v_p(m!)\bigr\}
+    = \delta_T\, q^{-|T|}\, X + o_{z, Q_0}(X).
+  \]
+  Summing over the finitely many primes $q \le Q_0$ and subsets $T \subseteq \Pz$ with $|T| \ge 2$, and using $\sum_{q \ge 2} q^{-r} \le 2^{-r} + \int_2^\infty t^{-r}\, dt \le 3\cdot 2^{-r}$ for every $r \ge 2$, we obtain
+  \begin{align*}
+    \sum_{q \le Q_0} \#\bigl\{m \in [1, X] \setminus \mathcal{E}_z : q \mid G(m)\bigr\}
+    &\le X \sum_{\substack{T \subseteq \Pz \\ |T| \ge 2}} \delta_T \sum_{q \le Q_0} q^{-|T|} + o_{z, Q_0}(X) \\
+    &\le 3 X \sum_{T \subseteq \Pz} \delta_T 2^{-|T|} + o_{z, Q_0}(X)
+    = 3\prod_{p \le z}\left(1 - \frac{1}{2p}\right) X + o_{z, Q_0}(X).
+  \end{align*}
+
+  \item \emph{Growing primes $Q_0 < q \le K(X)$:} For $X \ge X_1(\varepsilon, \eta)$, we have $K(X) \le Q_1(X; z)$, so Proposition~\ref{prop:step2-window} bounds the contribution of all primes $q \in (Q_0, K(X)]$ by $\bigl(\sum_{q > Q_0} q^{-2}\bigr) X + O_z(X / (\ln X)^{3/2})$.
+\end{enumerate}
+Combining the counts from $\mathcal{E}_z$ ($\delta(\mathcal{E}_z) X + O_z(1)$), Step~2, and Step~3, there exists $X_0(\varepsilon, \eta) \ge X_1(\varepsilon, \eta)$ such that for all $X \ge X_0(\varepsilon, \eta)$,
+\[
+  \#\mathcal{B}(X) < \left(\frac{\varepsilon}{5} + \frac{\varepsilon}{5} + \frac{\varepsilon}{5} + \frac{\varepsilon}{5}\right) X < \varepsilon X.
+\]
+Finally, for every $m \in [1, X] \setminus \mathcal{B}(X)$ and every $k \in [2, K(X)]$, we have $k \nmid G(m)$, so~\eqref{eq:k-lock} (backed by \texttt{not\_pow\_of\_not\_dvd\_val\_min} and \texttt{Finset.dvd\_gcd} in Lean~4) excludes $F(S) = x^k$ for all finite nonempty $S \subset \N_{\ge 1}$ with $\min S = m$.
+\end{proof}
+
+\section{Digit-Sum Moments, Tail Elimination, and Off-Diagonal Reduction}\label{sec:tail}
+
+\begin{lemma}[Aligned base-$p$ block moments and equality bound]\label{lem:moments}
+Let $p \ge 2$ be a prime and let $X \ge p$ be an integer. With expectation $\E_X$ and variance $\Var_X$ taken uniformly over $m \in \{0, 1, \dots, X - 1\}$,
+\begin{equation}\label{eq:moments}
+  \E_X[s_p] = \frac{p - 1}{2\ln p}\ln X + O_p(1),
+  \qquad
+  \Var_X(s_p) = O_p(\ln X).
+\end{equation}
+Consequently, for any two distinct primes $p_1 < p_2$,
+\begin{equation}\label{eq:sp-eq-bound}
+  \#\bigl\{m \in [1, X] : s_{p_1}(m) = s_{p_2}(m)\bigr\} = O_{p_1, p_2}\!\left(\frac{X}{\ln X}\right).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Set $K \coloneqq \lfloor \log_p X \rfloor \ge 1$ and write the base-$p$ expansion $X = \sum_{k=0}^{K} c_k p^k$ with $0 \le c_k < p$ and $c_K \ge 1$. Decompose $[0, X)$ into $\sum_{k=0}^{K} c_k$ pairwise disjoint aligned base-$p$ blocks $I_{k, j}$ ($0 \le k \le K$, $0 \le j < c_k$) of length $p^k$, where every element of $I_{k, j}$ shares a fixed high-digit prefix above $p^k$ with digit sum $a_{k, j}$ and varies uniformly over all $p^k$ tuples of low digits in $\{0, \dots, p - 1\}^k$. Let $M$ be uniform in $[0, X)$ and let $J$ be the block containing $M$. Setting $r \coloneqq K - k \ge 0$, the total probability weight at level $k = K - r$ satisfies
+\[
+  w_{K - r} \coloneqq \frac{c_{K - r} p^{K - r}}{X} \le \frac{(p - 1) p^{K - r}}{p^K} = (p - 1) p^{-r},
+\]
+and the prefix digit sum of every block at level $K - r$ satisfies $0 \le a_{K - r, j} \le (p - 1)(r + 1)$ (at most $r + 1$ digits above $p^{K - r}$). Within each level-$k$ block $I_{k, j}$, the $k$ low digits are i.i.d.\ uniform on $\{0, \dots, p - 1\}$ with mean $(p - 1)/2$ and variance $(p^2 - 1)/12$, so
+\[
+  \E[s_p(M) \mid J = I_{k, j}] = a_{k, j} + \frac{p - 1}{2}\, k,
+  \qquad
+  \Var(s_p(M) \mid J = I_{k, j}) = \frac{p^2 - 1}{12}\, k.
+\]
+Writing $k = K - r$ and $K = \frac{\ln X}{\ln p} + O(1)$, averaging over $J$ gives
+\[
+  \left|\E_X[s_p] - \frac{p - 1}{2} K\right|
+  \le \sum_{r=0}^{K} w_{K - r} \cdot (p - 1)(r + 1)
+  \le (p - 1)^2 \sum_{r=0}^{\infty} (r + 1) p^{-r} = O_p(1),
+\]
+proving the mean estimate in~\eqref{eq:moments}. For the variance, the law of total variance gives
+\[
+  \Var_X(s_p) = \E\bigl[\Var(s_p(M) \mid J)\bigr] + \Var\bigl(\E[s_p(M) \mid J]\bigr).
+\]
+The first term is $\sum_{k=0}^{K} w_k \frac{p^2 - 1}{12} k \le \frac{p^2 - 1}{12} K = O_p(\ln X)$. Shifting by the constant $\frac{p - 1}{2} K$, the second term is bounded by
+\[
+  \E\!\left[\left(\E[s_p(M) \mid J] - \frac{p - 1}{2} K\right)^2\right]
+  \le \sum_{r=0}^{K} w_{K - r} \bigl((p - 1)(r + 1)\bigr)^2
+  \le (p - 1)^3 \sum_{r=0}^{\infty} (r + 1)^2 p^{-r} = O_p(1),
+\]
+completing~\eqref{eq:moments}.
+
+Now let $p_1 < p_2$. For $t > 1$, the derivative of $f(t) \coloneqq (t - 1)/\ln t$ is $(\ln t - 1 + 1/t)/(\ln t)^2 > 0$, so
+\[
+  \Delta \coloneqq \frac{p_2 - 1}{2\ln p_2} - \frac{p_1 - 1}{2\ln p_1} > 0.
+\]
+By~\eqref{eq:moments}, for $X$ sufficiently large we have $\E_X[s_{p_2}] - \E_X[s_{p_1}] \ge \frac{1}{2}\Delta \ln X$. Hence any $m \in [1, X]$ with $s_{p_1}(m) = s_{p_2}(m)$ must satisfy either $|s_{p_1}(m) - \E_X[s_{p_1}]| \ge \frac{1}{4}\Delta\ln X$ or $|s_{p_2}(m) - \E_X[s_{p_2}]| \ge \frac{1}{4}\Delta\ln X$. Applying Chebyshev's inequality to each event separately (requiring no independence between $s_{p_1}$ and $s_{p_2}$) and using~\eqref{eq:moments} yields
+\[
+  \#\bigl\{m \in [1, X] : s_{p_1}(m) = s_{p_2}(m)\bigr\}
+  \le 1 + X\cdot\frac{\Var_X(s_{p_1}) + \Var_X(s_{p_2})}{\bigl(\frac{1}{4}\Delta\ln X\bigr)^2}
+  = O_{p_1, p_2}\!\left(\frac{X}{\ln X}\right). \qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:tail-reduction}]
+\emph{Part (1) (Super-logarithmic tail).} Fix any $\varepsilon > 0$ and choose $z = z(\varepsilon) \ge 3$ so that $\delta(\mathcal{E}_z) < \varepsilon / 2$. For every $m \in [1, X] \setminus \mathcal{E}_z$, let $p_1 < p_2 \le z$ be the two smallest prime factors of $m + 1$. By Legendre's formula (formalized in Lean~4 as \texttt{GVal\_dvd\_digit\_sum\_sub} in Section~\ref{sec:formal}),
+\begin{equation}\label{eq:G-dvd-diff}
+  G(m) \mid \bigl(s_{p_2}(m) - s_{p_1}(m)\bigr).
+\end{equation}
+Set $D(m) \coloneqq |s_{p_2}(m) - s_{p_1}(m)|$. For every $p \le z$ and $m \le X$, $0 \le s_p(m) \le (p - 1)(\lfloor \log_p X \rfloor + 1) \le C_z \ln X$ for $C_z \coloneqq \frac{z}{\ln 2} + z$ (when $X \ge 2$). Since $\psi(X) \to \infty$, once $X$ is large enough that $\psi(X) > C_z$, any prime $q > \psi(X)\ln X$ satisfies $q > D(m)$, so $q \mid G(m) \mid D(m)$ forces $D(m) = 0$, i.e., $s_{p_1}(m) = s_{p_2}(m)$. Summing~\eqref{eq:sp-eq-bound} over all $\binom{\pi(z)}{2}$ pairs $p_1 < p_2 \le z$,
+\[
+  \#\bigl\{m \in [1, X] : G(m) > 1,\; P^+(G(m)) > \psi(X)\ln X\bigr\}
+  \le \#(\mathcal{E}_z \cap [1, X]) + O_z\!\left(\frac{X}{\ln X}\right),
+\]
+whose upper density is at most $\delta(\mathcal{E}_z) < \varepsilon/2$. Letting $\varepsilon \to 0$ proves Part~(1).
+
+\emph{Part (2) (Narrow-window diagonal elimination).} Fix $z \ge 3$ and primes $p_1 < p_2 \le z$, and write $D(m) \coloneqq |s_{p_2}(m) - s_{p_1}(m)| \le C_z \ln X$. Split $N_q^{\mathrm{diag}}(X; p_1, p_2)$ into the $D(m) = 0$ and $D(m) \ge 1$ contributions:
+\begin{itemize}[leftmargin=1.5em]
+  \item For $D(m) = 0$: since $\psi(X) \le \ln X$, Mertens' theorem gives $\sum_{Q_1(X; z) < q \le \psi(X)\ln X} q^{-1} = \ln\frac{\ln(\psi(X)\ln X)}{\ln Q_1(X; z)} + O(1) = O_z(1)$, so by~\eqref{eq:sp-eq-bound} the total contribution of $D(m) = 0$ is $O_z(X/\ln X)$.
+  \item For $D(m) \ge 1$: by~\eqref{eq:Q1-def}, $Q_1(X; z)^3 = (c(z)/2)^{3/2} (\ln X)^{3/2} / (\ln\ln X)^{3/2} > C_z \ln X \ge D(m)$ for all sufficiently large $X$. Hence every $m \in [1, X]$ with $D(m) \ge 1$ has \emph{at most two} prime factors $q > Q_1(X; z)$. Swapping the order of summation over $q$ and $m$, each such $m$ contributes at most $2 / Q_1(X; z)$, giving
+  \[
+    \sum_{\substack{Q_1(X; z) < q \le \psi(X)\ln X \\ q \text{ prime}}}
+    \frac{1}{q}\#\bigl\{m \le X : p_1 p_2 \mid (m+1),\; D(m) \ge 1,\; q \mid D(m)\bigr\}
+    \le \frac{2 X}{Q_1(X; z)} = O_z\!\left(X\sqrt{\frac{\ln\ln X}{\ln X}}\right).
+  \]
+\end{itemize}
+Combining both contributions establishes Part~(2).
+
+\emph{Part (3) (Signed off-diagonal reduction).} Assume~\eqref{eq:offdiag-criterion} holds for every fixed $z \ge 3$ and every pair $p_1 < p_2 \le z$. Fix $\varepsilon \in (0, 1)$, and choose $z = z(\varepsilon)$ and $Q_0 = Q_0(\varepsilon) > \max(z,\, 5/\varepsilon)$ exactly as in Step~1 of the proof of Theorem~\ref{thm:growing-density}. Every $m \in [1, X]$ with $G(m) \neq 1$ either lies in $\mathcal{E}_z$ (note that all $m$ with $m + 1$ prime, i.e.\ $G(m) = 0$, either lie in $\mathcal{E}_z$ or satisfy $m+1 \le z$, contributing $O(z)$), or lies in $[1, X] \setminus \mathcal{E}_z$ and admits a prime divisor $q \mid G(m)$ in one of four exhaustive ranges:
+\begin{enumerate}[label=(\roman*)]
+  \item $q \le Q_0$: bounded by $3\prod_{p \le z}(1 - \frac{1}{2p}) X + o_{z, Q_0}(X) < \frac{\varepsilon}{4} X$ (Theorem~\ref{thm:growing-density}, Step~2);
+  \item $Q_0 < q \le Q_1(X; z)$: bounded by $\bigl(\sum_{q > Q_0} q^{-2}\bigr) X + O_z(X/(\ln X)^{3/2}) < \frac{\varepsilon}{4} X$ by Proposition~\ref{prop:step2-window} (invoked directly at fixed $z$);
+  \item $Q_1(X; z) < q \le \psi(X)\ln X$: each such $m \notin \mathcal{E}_z$ has two primes $p_1 < p_2 \le z$ dividing $m + 1$ with $q \mid v_{p_1}(m!)$ and $q \mid v_{p_2}(m!)$, so the union over $q$ in this window is at most
+  \[
+    \sum_{p_1 < p_2 \le z} \sum_{\substack{Q_1(X; z) < q \le \psi(X)\ln X \\ q \text{ prime}}}
+    \bigl(N_q^{\mathrm{diag}}(X; p_1, p_2) + R_q(X; p_1, p_2)\bigr)
+    = O_z\!\left(X\sqrt{\frac{\ln\ln X}{\ln X}}\right) + o_z(X) = o_z(X)
+  \]
+  by Part~(2) and~\eqref{eq:offdiag-criterion} (note that the signed residual $R_q$ is summed directly without taking absolute values);
+  \item $q > \psi(X)\ln X$: bounded by $o(X)$ by Part~(1).
+\end{enumerate}
+Summing $\mathcal{E}_z$ and (i)--(iv) shows $\limsup_{X \to \infty} \frac{1}{X}\#\{m \le X : G(m) \neq 1\} \le \varepsilon$. Since $\varepsilon > 0$ was arbitrary, $\dens\{m \in \N_{\ge 1} : G(m) = 1\} = 1$.
+\end{proof}
+
+\section{Lean 4 Arithmetic Reductions and Numerical Diagnostics}\label{sec:formal}
+
+\subsection{Strict separation of machine-checked vs.\ analytic results}
+Following the evidence discipline of~\cite{Lin2026Erdos1108Repo}, we explicitly separate what is machine-checked in Lean~4 from what is proved analytically on paper. On branch \texttt{feat/v3-g-density}, we added \texttt{lean/Erdos1108Certs/GDensityReduction.lean} defining \texttt{GVal} and proving six supporting arithmetic theorems with zero \texttt{sorry}, zero \texttt{admit}, and zero \texttt{native\_decide}. These six declarations are audited in both the lightweight CI target \texttt{AuditCoreCheck.lean} ($26/26$ declarations) and the full library audit \texttt{AuditCheck.lean} ($27/27$ declarations), depending strictly on \texttt{[propext, Classical.choice, Quot.sound]}. By contrast, Theorems~\ref{thm:quant-cancel}--\ref{thm:tail-reduction}, Lemmas~\ref{lem:b-mult-rep}--\ref{lem:coprime-cancel}, \ref{lem:moments}, and Proposition~\ref{prop:step2-window} are paper analytic proofs and are \emph{not} formalized in Lean~4. Table~\ref{tab:lean-scope} records the exact boundary.
+
+\begin{table}[htbp]
+\centering
+\caption{Strict boundary between machine-checked Lean~4 arithmetic reductions (\texttt{GDensityReduction.lean}; $26/26$ core and $27/27$ full standard-axiom audits) and paper analytic theorems.}
+\label{tab:lean-scope}
+\footnotesize
+\begin{tabular}{@{}lll@{}}
+\toprule
+Scope / Identifier & Mathematical Statement & Verification Tier \\
+\midrule
+\texttt{prime\_power\_GVal\_eq\_one\_iff} & $G(p^e - 1) = \sum_{i < e} p^i - e$; equals $1 \iff (p,e)=(2,2)$ & Lean~4 (Tier~1) \\
+\texttt{two\_mul\_prime\_GVal\_eq\_one} & For odd prime $p$, $G(2p - 1) = 1$ & Lean~4 (Tier~1) \\
+\texttt{pow2\_mul\_prime\_GVal\_reduction} & For $2^t < p$, $G(2^t p - 1) = \gcd(2^t - 1, v_2((2^t p - 1)!))$ & Lean~4 (Tier~1) \\
+\texttt{GVal\_eq\_zero\_iff\_succ\_prime} & For $m \ge 1$, $G(m) = 0 \iff m + 1$ is prime & Lean~4 (Tier~1) \\
+\texttt{GVal\_dvd\_digit\_sum\_sub} & For primes $p_1, p_2 \mid (m+1)$, $G(m) \mid (s_{p_2}(m) - s_{p_1}(m))$ & Lean~4 (Tier~1) \\
+\texttt{padicValNat\_factorial\_mod\_pred} & $v_p(m!) \equiv \sum_{j \ge 0} j\, d_j^{(p)}(m) \pmod{p - 1}$ & Lean~4 (Tier~1) \\
+\midrule
+Theorems~\ref{thm:quant-cancel}--\ref{thm:tail-reduction}, Prop.~\ref{prop:step2-window} & Quantitative cancellation, growing-$k$ density~$1$, reduction & Paper proof (Tier~2) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Exact numerical diagnostics up to \texorpdfstring{$X = 10^9$}{X = 10\textasciicircum 9}}
+To ground the asymptotic framework in exact finite-scale measurements, we ran five exact-integer C11/Python computational studies archived in the repository. All numbers below are finite-scale diagnostics and are not extrapolated as asymptotic proofs.
+
+\textbf{1. Global $G(m)$ distribution to $X = 10^9$ (\texttt{g\_density\_1e9\_summary.json}).}
+An OpenMP segmented smallest-prime-factor sieve evaluated $G(m)$ for all $m \in [1, 10^9]$ in $8.54\text{ s}$ (28 threads), cross-checked pointwise against brute-force Python up to $10^4$, against the \texttt{v2.0.0} reference table at $10^5$ and $10^8$, and against $\pi(X + 1)$ for $G(m) = 0$ at all five checkpoints. As summarized in Table~\ref{tab:g-1e9}, the $G(m) = 1$ share increases monotonically from $69.733\%$ at $10^5$ to $77.907\%$ at $10^9$ ($779{,}074{,}410$ indices). Stratifying by $\omega(m + 1)$ at $X = 10^9$ shows that the exception rate $G(m) > 1$ drops steeply as $\omega(m + 1)$ grows: $99.973\%$ on prime powers $p^e$ ($e \ge 2$; $3{,}688/3{,}689$, the sole $G = 1$ case being $m = 3$, $n = 2^2$), $46.817\%$ at $\omega = 2$, $16.274\%$ at $\omega = 3$, $5.761\%$ at $\omega = 4$, $2.947\%$ at $\omega = 5$, and $1.570\%$ at $\omega \ge 6$.
+
+\begin{table}[htbp]
+\centering
+\caption{Exact proportions of $G(m)$ buckets over $m \in [1, X]$ up to $X = 10^9$ (\texttt{experiments/g\_density\_1e9\_summary.json}). At every checkpoint, $\#\{G(m)=0\} = \pi(X+1)$ identically.}
+\label{tab:g-1e9}
+\footnotesize
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$X$ & $G = 0$ (prime $m+1$) & $G = 1$ & $G = 2$ & $G = 3$ & $G \ge 4$ \\
+\midrule
+$10^5$ & $0.095920$ & $0.697330$ & $0.109320$ & $0.034980$ & $0.062450$ \\
+$10^6$ & $0.078498$ & $0.726137$ & $0.103943$ & $0.033164$ & $0.058258$ \\
+$10^7$ & $0.066458$ & $0.747960$ & $0.099901$ & $0.031103$ & $0.054578$ \\
+$10^8$ & $0.057615$ & $0.765224$ & $0.096443$ & $0.029247$ & $0.051471$ \\
+$10^9$ & $0.050848$ & $0.779074$ & $0.093475$ & $0.027736$ & $0.048867$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{2. Skeleton $A_{\mathrm{even}}$ and $P^+(G(m))$ tail at $X = 10^8$ (\texttt{target12\_aeven\_density.json}, \texttt{target12b\_g\_tail.json}).}
+On the even-multiplier skeleton $A_{\mathrm{even}} = \{m : m + 1 = ap,\; a \text{ even},\; 2 \le a < p\}$ (proportion $0.342643$ of $X = 10^8$, approaching $\frac{1}{2}\ln 2 \approx 0.346574$), the two-prime lock $\gcd(a - 1, v_2(m!)) = 1$ alone certifies $82.069\%$ of $A_{\mathrm{even}}$, while full $G(m) = 1$ reaches $94.321\%$ (rising monotonically from $92.459\%$ at $10^5$). Across all $94{,}238{,}545$ composite values of $m + 1 \le 10^8 + 1$ ($17{,}716{,}104$ with $G(m) > 1$), the $P^+(G)$ mass is overwhelmingly concentrated at small primes: $P^+ = 2$ ($11.746\%$ of $X$), $P^+ = 3$ ($4.184\%$), $P^+ = 5$ ($0.981\%$), $P^+ = 7$ ($0.454\%$), $11 \le P^+ \le 19$ ($0.267\%$), $20 \le P^+ \le 100$ ($0.0766\%$), $101 \le P^+ \le 1000$ ($6.95 \times 10^{-5}$), and $P^+ > 1000$ ($262$ indices, $2.62 \times 10^{-6}$ of $X$). Only $35{,}699$ indices ($0.0357\%$ of $X$) satisfy $P^+(G(m)) > 2\ln X \approx 36.84$. All $263{,}957$ pairs checked on $m \le 10^5$ satisfy $G(m) \mid (s_{p_2}(m) - s_{p_1}(m))$ with $0$ violations, and all $461{,}688$ triples checked satisfy $v_p(m!) \equiv w_{p,q}(m) \pmod q$ with $0$ violations.
+
+\textbf{3. Diagonal vs.\ signed off-diagonal structure (\texttt{target12b\_midq\_probe.json}, \texttt{target12b\_offdiag\_verify.json}).}
+For $(p_1, p_2) = (2, 3)$ on $6 \mid (m+1)$ at $X = 10^7$ ($1{,}666{,}666$ indices), Table~\ref{tab:offdiag} illustrates the exact phenomenon behind Theorem~\ref{thm:tail-reduction}. While each marginal condition $q \mid v_{p_i}(m!)$ is uniform to within $0.5\%$ across all $q \in \{3, \dots, 61\}$, the naive independence ratio $\mathrm{ratio}_q = (N_q / (X/6)) q^2$ grows linearly once $q$ exceeds the finite-scale spread of $s_3(m) - s_2(m) \in [-13, 20]$ (reaching $4.302$ at $q = 61$), driven entirely by the diagonal peak $\max_{r_1 + r_2 \equiv 0} |S|/X$ (reaching $0.9290$ at $q = 61$). Once $N_q^{\mathrm{diag}}$ is separated out, the signed off-diagonal residual $R_q = N_q - N_q^{\mathrm{diag}}$ stays within $\pm 3.4\%$ of $N_q^{\mathrm{diag}}$, oscillates in sign across primes, and exhibits small off-diagonal exponential sums ($\max_{r_1+r_2 \not\equiv 0} |S|/X \le 0.0175$). Separately, for $q = 2$ on $15 \mid (m+1)$, the joint-even proportion across $X = 10^5, 10^6, 10^7, 10^8, 10^9$ approaches $1/4$ monotonically with signed errors $-0.013426, -0.006953, -0.002387, -0.001095, -0.000368$ (empirically $\approx -c X^{-0.393}$ over these five decades, illustrating slow finite-scale convergence of coprime-base parity correlations).
+
+\begin{table}[htbp]
+\centering
+\caption{Diagonal vs.\ signed off-diagonal decomposition of $N_q(X; 2, 3)$ on $6 \mid (m+1)$ at $X = 10^7$ ($1{,}666{,}666$ indices; \texttt{experiments/target12b\_offdiag\_verify.json}). Here $\mathrm{ratio}_q = (N_q/(X/6))q^2$, and $\max_{\mathrm{diag}}, \max_{\mathrm{off}}$ denote $\max |S(r_1, r_2; q)| / X$ over $r_1 + r_2 \equiv 0$ and $r_1 + r_2 \not\equiv 0 \pmod q$, respectively.}
+\label{tab:offdiag}
+\footnotesize
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$q$ & $N_q$ & $N_q^{\mathrm{diag}}$ & $R_q / N_q^{\mathrm{diag}}$ & $\mathrm{ratio}_q$ & $\max_{\mathrm{diag}}$ & $\max_{\mathrm{off}}$ \\
+\midrule
+3  & 185{,}361 & 185{,}397.3 & $-0.020\%$ & $1.001$ & $0.00023$ & $0.00051$ \\
+5  &  69{,}006 &  66{,}935.2 & $+3.094\%$ & $1.035$ & $0.00112$ & $0.00046$ \\
+7  &  32{,}929 &  33{,}561.0 & $-1.883\%$ & $0.968$ & $0.00575$ & $0.00111$ \\
+11 &  12{,}821 &  12{,}885.5 & $-0.500\%$ & $0.931$ & $0.10388$ & $0.00089$ \\
+13 &   9{,}311 &   9{,}633.1 & $-3.343\%$ & $0.944$ & $0.19600$ & $0.01747$ \\
+23 &   5{,}229 &   5{,}121.0 & $+2.108\%$ & $1.660$ & $0.59463$ & $0.00086$ \\
+37 &   3{,}248 &   3{,}183.4 & $+2.031\%$ & $2.668$ & $0.81838$ & $0.00107$ \\
+61 &   1{,}927 &   1{,}930.9 & $-0.201\%$ & $4.302$ & $0.92898$ & $0.00127$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Concluding Remarks and Open Problems}\label{sec:concl}
+
+Theorem~\ref{thm:tail-reduction} pinpoints the exact analytic barrier separating our unconditional growing-exponent theorem (Theorem~\ref{thm:growing-density}) from Conjecture~\ref{conj:G-density-one}: proving the single signed off-diagonal cancellation estimate~\eqref{eq:offdiag-criterion} over primes $q \in \bigl(Q_1(X; z),\, \psi(X)\ln X\bigr]$. Any substantial widening of the coprime-base cancellation window beyond $q \ll \sqrt{\ln X / \ln\ln X}$---for example, replacing the quadratic $L^2$ contraction $1 - 4/(b^2 q^2)$ by a bound handling off-diagonal phases $e(((r_1 + r_2)m - r_1 s_{p_1}(m) - r_2 s_{p_2}(m))/q)$ up to $q \asymp \psi(X)\ln X$ on average over $q$ and $(r_1, r_2)$---would immediately resolve Conjecture~\ref{conj:G-density-one}. Even then, both global finiteness questions of Erd\H{o}s Problem \#1108 would remain open because the density-$0$ set of prime successors $m + 1$ (where $G(m) = 0$) is outside the reach of minimal-index valuation locking.
+
+\subsection*{AI-assisted development statement}
+AI-assisted tools were used in the development of the Lean~4 formalizations, C11/Python computational scripts, and manuscript drafting. The author takes full responsibility for all mathematical proofs, literature attributions, and reported computational results.
+
+\bibliographystyle{amsplain}
+\bibliography{references_v3}
+
+\end{document}
