@@ -8,7 +8,10 @@
 \usepackage{enumitem}
 \usepackage{microtype}
 \usepackage[margin=1in]{geometry}
+\usepackage{xurl}
 \usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\DeclareRobustCommand{\texttt}[1]{{\small\ttfamily\def\_{\textunderscore\allowbreak}#1}}
 
 \theoremstyle{plain}
 \newtheorem{theorem}{Theorem}
@@ -253,7 +256,7 @@ Multiplying by $X + 1$ and combining with~\eqref{eq:Fk-exact} yields
 with an absolute implied constant independent of $k$.
 \end{proof}
 
-\subsection{The $2$-adic block-parity argument and Theorem~\ref{thm:two-adic}}
+\subsection{The \texorpdfstring{$2$}{2}-adic block-parity argument and Theorem~\ref{thm:two-adic}}
 
 \begin{proof}[Proof of Theorem~\ref{thm:two-adic}]
 \textbf{(a)} If $m = \min S \in \Etwo$, then $2 \mid (m+1)$ and $v_2(m!)$ is odd, so $2 \nmid v_2(m!)$. Theorem~\ref{thm:general-locking}(a) with $p = 2, k = 2$ gives $F(S) \neq x^2$.
@@ -271,14 +274,14 @@ Theorem~\ref{thm:two-adic} is formalized without \texttt{sorry} in \texttt{TwoAd
 
 \section{Effective Classification for Two and Three Factorials}\label{sec:effective}
 
-\subsection{Lean-formalized $p$-adic reduction lemmas}
+\subsection{Lean-formalized \texorpdfstring{$p$}{p}-adic reduction lemmas}
 For $2 \le n_1 < n_2$ (and $n_2 < n_3$), define the normalized cofactors
 \[
   A_2 \coloneqq 1 + \frac{n_2!}{n_1!} = 1 + \prod_{j=n_1+1}^{n_2} j,
   \qquad
   A_3 \coloneqq 1 + \frac{n_2!}{n_1!} + \frac{n_3!}{n_1!} = 1 + \prod_{j=n_1+1}^{n_2} j + \prod_{j=n_1+1}^{n_3} j.
 \]
-All seven lemmas below are formally verified in \texttt{lean/Erdos1108Certs/EffectiveTwoThree.lean} (audited in both \texttt{AuditCoreCheck.lean} and \texttt{AuditCheck.lean}):
+All seven lemmas below are formally verified in \texttt{lean/\allowbreak Erdos1108Certs/\allowbreak EffectiveTwoThree.lean} (audited in both \texttt{AuditCoreCheck.lean} and \texttt{AuditCheck.lean}):
 
 \begin{lemma}[Effective $r=2,3$ reduction engine; Tier~1, Lean~4]\label{lem:effective-engine}
 Let $2 \le n_1 < n_2$ (and $n_2 < n_3$ where $n_3$ appears).
@@ -308,7 +311,7 @@ Let $\vartheta(t) = \sum_{p \le t} \ln p$. We use two explicit estimates of Dusa
 
 To avoid any circularity between Theorems~\ref{thm:r2-effective} and~\ref{thm:r3-effective}, we isolate the non-dividing prime existence lemma used by both proofs.
 
-\begin{lemma}[Existence of a non-dividing prime $p_2 \in (n_2/2,\, n_1]$]\label{lem:cofactor-nondiv}
+\begin{lemma}[{Existence of a non-dividing prime $p_2 \in (n_2/2,\, n_1]$}]\label{lem:cofactor-nondiv}
 Let $n_1 \ge 200{,}000$, set $x \coloneqq n_1/2 \ge 100{,}000$ and $L \coloneqq \ln x$, and let $n_2$ be any integer satisfying $n_1 < n_2 \le n_1(1 + L^{-3})$. Then
 \begin{equation}\label{eq:r2-strict}
   \vartheta(n_1) - \vartheta(n_2/2) > (n_2 - n_1)\ln n_2 + \ln 2 \ge \ln A_2.
@@ -341,7 +344,7 @@ which is strictly decreasing in $L$ and $n_1$. At $n_1 = 200{,}000$, this upper 
 (80-digit audit: $\le 0.0080026$). Thus $\text{LHS}/n_1 \ge 0.488 > 0.009 \ge \text{RHS}/n_1$ (a clean rational ratio $> 54\times$, exact ratio $> 61.04\times$), proving~\eqref{eq:r2-strict}. If every prime $q \in (n_2/2, n_1]$ divided $A_2$, then $\prod_{n_2/2 < q \le n_1} q \mid A_2$ and hence $\vartheta(n_1) - \vartheta(n_2/2) \le \ln A_2$, contradicting~\eqref{eq:r2-strict}.
 \end{proof}
 
-\subsection{Proof of Theorem~\ref{thm:r2-effective} ($r = 2$)}
+\subsection{Proof of Theorem~\ref{thm:r2-effective} (\texorpdfstring{$r = 2$}{r = 2})}
 
 \begin{proof}[Proof of Theorem~\ref{thm:r2-effective}]
 Suppose $2 \le n_1 < n_2$ and $n_1! + n_2!$ is powerful.
@@ -360,7 +363,7 @@ For every $n_1 \ge 2$, since $\lfloor n_1/2 \rfloor \ge 1$, Bertrand's postulate
 (Independently, the direct inequality $\vartheta(n_1) - \vartheta(p_0) > (2p_0 - 1 - n_1)\ln(2p_0) + \ln 2$ fails at exactly $51$ indices $n_1 \in [2, 10^7]$, with maximum failure $n_1 = 234$ and minimum positive margin $+3.353$ at $n_1 = 235$, verified in exact integer arithmetic.) Combining Cases~1 and~2 proves Theorem~\ref{thm:r2-effective}.
 \end{proof}
 
-\subsection{Proof of Theorem~\ref{thm:r3-effective} ($r = 3$)}
+\subsection{Proof of Theorem~\ref{thm:r3-effective} (\texorpdfstring{$r = 3$}{r = 3})}
 
 \begin{proof}[Proof of Theorem~\ref{thm:r3-effective}]
 Suppose $2 \le n_1 < n_2 < n_3$, $(n_1, n_2) \notin \{(2,3),(4,5)\}$, and $n_1! + n_2! + n_3!$ is powerful.
@@ -482,7 +485,7 @@ $n_3$ & Certified witness prime $p$ ($p \parallel (6! + 9! + n_3!)$) & Digits \\
 The inductive mechanism of Lemma~\ref{lem:effective-engine} extends to any fixed $r \ge 2$ on the non-exceptional branch: each step multiplies the upper bound on $n_j - n_1$ by $O(\ln n_1)$, yielding $n_2 - n_1 \ll n_1/\ln^3 n_1$, $n_3 - n_1 \ll n_1/\ln^2 n_1$, and $n_4 - n_1 \ll n_1/\ln n_1$. Consequently, at $r = 4$ the upper bound $(n_4 - n_1)\ln n_4$ is $O(n_1)$, of the same order as the lower bound $\vartheta(n_1) - \vartheta(n_4/2) \sim \frac{1}{2}n_1$. The present explicit estimates~\eqref{eq:dusart-gap}--\eqref{eq:dusart-k2} do not yield a sufficiently small coefficient to complete the corresponding argument for $r = 4$ without sharper short-interval prime bounds at much larger thresholds.
 \end{remark}
 
-\section{Numerical Density Evidence up to $X = 10^8$}\label{sec:num-density}
+\section{Numerical Density Evidence up to \texorpdfstring{$X = 10^8$}{X = 10^8}}\label{sec:num-density}
 
 To complement Theorems~\ref{thm:general-locking}--\ref{thm:two-adic}, we implemented an exact pure-integer linear Euler smallest-prime-factor sieve (\texttt{experiments/density\_scan.c}) evaluating all starting indices $m \in [1, 10^8]$ in $11.48\text{ s}$, cross-checked $7/7$ against a brute-force pure-Python Legendre scan up to $X = 10{,}000$ (and in CI up to $X = 10^5$). Table~\ref{tab:density-1e8} reports exact proportions across nine checkpoints up to $10^8$, separating proved limits (Theorems~\ref{thm:Fk-density} and~\ref{thm:two-adic}) from heuristic/conjectured limits.
 
@@ -537,7 +540,7 @@ The sealed \texttt{v3.2.1} C11/Python computational engine (\texttt{compute/hunt
   \item \textbf{Track 1 (all perfect powers $k \ge 2$, $N \le 45$, $2^{45}-1$ subsets):} Multi-modulus C11 DFS ($k \in \{2,3,5\}$) + exact factorial-base inversion ($k \ge 7$) + Python integer root check, with $135/135$ tree-conservation checks. Result: exactly \textbf{19} perfect powers (\textbf{18} nontrivial), all with $\max S \le 15$.
   \item \textbf{Track 2 (all powerful numbers, $N \le 26$, $2^{26}-1$ subsets):} Exact \texttt{uint128\_t} prime-block stripping up to $B_5 = \lfloor S_N^{1/5} \rfloor$ + exact square/cube check (backed by Lean's $B_5$ theorem), with $26/26$ tree-conservation checks. Result: exactly \textbf{26} powerful numbers (\textbf{25} nontrivial), all with $\max S \le 15$.
 \end{itemize}
-All seven sealed input/output files carry published SHA-256 digests in \texttt{README.md}. Following an independent Linux reproduction by an external reviewer (resolved in \texttt{v1.0.2}), GitHub Actions CI (\texttt{.github/workflows/ci.yml}) continuously executes seven independent verification jobs on every pull request:
+All seven sealed input/output files carry published SHA-256 digests in \texttt{README.md}. Following an independent Linux reproduction by an external reviewer (resolved in \texttt{v1.0.2}), GitHub Actions CI (\texttt{.github/\allowbreak workflows/\allowbreak ci.yml}) continuously executes seven independent verification jobs on every pull request:
 \begin{enumerate}[label=(\arabic*)]
   \item Ubuntu GCC/Clang \texttt{compute/} regression, witness, and tamper suite;
   \item Windows MinGW-w64 \texttt{compute/} regression, witness, and tamper suite;
