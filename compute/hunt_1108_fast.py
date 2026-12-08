@@ -586,7 +586,7 @@ def run_track1_range(lib, start_n: int, end_n: int, time_limit: float, workers: 
 
     print(f"=== TRACK 1 v3.2.1 (Single-Version Run, {workers} threads): N={start_n}..{end_n} ===", flush=True)
     for N in range(start_n, end_n + 1):
-        if time.monotonic() - t0 > time_limit:
+        if time.monotonic() - t0 >= time_limit:
             print(f"[TIME LIMIT] Stopping Track 1 before N={N}", flush=True)
             save("time_limit")
             if not allow_partial:
@@ -637,7 +637,7 @@ def run_track2_range(lib, start_n: int, end_n: int, time_limit: float, workers: 
 
     print(f"=== TRACK 2 v3.2.1 (Deterministic B=floor(S_N^(1/5)) Engine, {workers} threads): N={start_n}..{end_n} ===", flush=True)
     for N in range(start_n, end_n + 1):
-        if time.monotonic() - t0 > time_limit:
+        if time.monotonic() - t0 >= time_limit:
             print(f"[TIME LIMIT] Stopping Track 2 before N={N}", flush=True)
             save("time_limit")
             if not allow_partial:
