@@ -1,0 +1,5857 @@
+{
+  "generated_utc": "2026-12-08T14:14:09.848991+00:00",
+  "target": "Erdos #1108 Target 1.2a — large-prime skeleton m+1 = a*p",
+  "parameters": {
+    "a_max": 500,
+    "K_values": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "M_cap": 20000,
+    "verify_limit": 1000000,
+    "ln2": 0.6931471805599453
+  },
+  "definition": {
+    "skeleton": "m + 1 = a * p, 2 <= a < p, p prime",
+    "v_p_value": "v_p(m!) = a - 1 exactly (p^2 > m + 1)",
+    "G_on_skeleton": "G(m) = gcd(a - 1, gcd_{r | a} v_r(m!))",
+    "M_a": "prod_{r^e || a} r^(e + K)",
+    "skeleton_density": 0.6931471805599453,
+    "density_formula_per_class": "ln2 / (a * phi(M_a))",
+    "locking_criterion_used": "a class counts as locked only when, for every q | (a-1) and every r | a, v_r((a p - 1)!) mod q is CONSTANT and non-zero over the primes p = c (mod M_a); observing G = 1 on a finite sample is not sufficient"
+  },
+  "a2_family": {
+    "argument": "m + 1 = 2p with p >= 3 gives p^2 > 2p - 1, so v_p((2p-1)!) = a - 1 = 1. Since m = 2p - 1 is odd, m+1 is even and v_2(m!) >= 1, so gcd over p | (m+1) contains the value 1 and equals 1. This holds unconditionally for every odd prime p: no congruence condition, no truncation, no Dirichlet.",
+    "counting_function": "#{m <= X : m+1 = 2p, p prime} = pi(X/2) (up to the p>2 shift)",
+    "natural_density": 0.0,
+    "why_density_is_zero": "pi(X/2)/X -> 0 as X -> infinity, so this family has natural density 0 even though it is infinite and every member satisfies G = 1",
+    "model_weight_ln2_over_2": 0.34657359027997264,
+    "note_on_model_weight": "ln2/2 is the a = 2 term of the skeleton's ln2 after summing over a, i.e. a share of sum_a pi(X/a)/X, not the density of this one stratum",
+    "primes_checked": 78497,
+    "exceptions": 0,
+    "verified": true
+  },
+  "density_model_audit": {
+    "model_formula": "d(a, c) = ln2 / (a * phi(M_a))",
+    "problem_1_single_a_has_density_zero": {
+      "explanation": "for a fixed a the admissible primes are p <= (X+1)/a, so the count is pi(X/a) ~ X/(a ln(X/a)); divided by X this tends to 0. The constant ln2 appears only after summing over a, not inside any single stratum.",
+      "measurements": [
+        {
+          "a": 2,
+          "model_weight_ln2_over_a": 0.34657359027997264,
+          "measured": [
+            {
+              "X": 100000,
+              "count": 5132,
+              "ratio": 0.05132
+            },
+            {
+              "X": 1000000,
+              "count": 41537,
+              "ratio": 0.041537
+            },
+            {
+              "X": 10000000,
+              "count": 348512,
+              "ratio": 0.0348512
+            }
+          ],
+          "ratio_is_decaying": true
+        },
+        {
+          "a": 3,
+          "model_weight_ln2_over_a": 0.23104906018664842,
+          "measured": [
+            {
+              "X": 100000,
+              "count": 3567,
+              "ratio": 0.03567
+            },
+            {
+              "X": 1000000,
+              "count": 28663,
+              "ratio": 0.028663
+            },
+            {
+              "X": 10000000,
+              "count": 239117,
+              "ratio": 0.0239117
+            }
+          ],
+          "ratio_is_decaying": true
+        },
+        {
+          "a": 5,
+          "model_weight_ln2_over_a": 0.13862943611198905,
+          "measured": [
+            {
+              "X": 100000,
+              "count": 2259,
+              "ratio": 0.02259
+            },
+            {
+              "X": 1000000,
+              "count": 17981,
+              "ratio": 0.017981
+            },
+            {
+              "X": 10000000,
+              "count": 148930,
+              "ratio": 0.014893
+            }
+          ],
+          "ratio_is_decaying": true
+        },
+        {
+          "a": 10,
+          "model_weight_ln2_over_a": 0.06931471805599453,
+          "measured": [
+            {
+              "X": 100000,
+              "count": 1225,
+              "ratio": 0.01225
+            },
+            {
+              "X": 1000000,
+              "count": 9588,
+              "ratio": 0.009588
+            },
+            {
+              "X": 10000000,
+              "count": 78494,
+              "ratio": 0.0078494
+            }
+          ],
+          "ratio_is_decaying": true
+        },
+        {
+          "a": 100,
+          "model_weight_ln2_over_a": 0.006931471805599453,
+          "measured": [
+            {
+              "X": 100000,
+              "count": 143,
+              "ratio": 0.00143
+            },
+            {
+              "X": 1000000,
+              "count": 1204,
+              "ratio": 0.001204
+            },
+            {
+              "X": 10000000,
+              "count": 9567,
+              "ratio": 0.0009567
+            }
+          ],
+          "ratio_is_decaying": true
+        }
+      ]
+    },
+    "problem_2_weights_exceed_unity": {
+      "explanation": "sum_{a=2}^{500} ln2/a = 4.015 > 1, so the weights cannot be added as natural densities; the correct total for the full skeleton is ln2, recovered by summing over a up to X rather than over a fixed range.",
+      "sum_ln2_over_a_a_le_500": 4.015279227979524
+    },
+    "full_skeleton_measured": {
+      "explanation": "summing over all a jointly gives the correct constant ln2",
+      "measurements": [
+        {
+          "X": 100000,
+          "count": 63731,
+          "ratio": 0.63731
+        },
+        {
+          "X": 1000000,
+          "count": 653163,
+          "ratio": 0.653163
+        },
+        {
+          "X": 10000000,
+          "count": 6615688,
+          "ratio": 0.6615688
+        }
+      ],
+      "ln2": 0.6931471805599453
+    },
+    "conclusion": "the weight ln2/(a*phi(M_a)) is a per-class share of the skeleton's total ln2, not a natural density of that class; the only unconditional positive statement here is G = 1 on the a = 2 family, whose counting function is pi(X/2) and whose natural density is therefore 0"
+  },
+  "sum_ln2_over_a_upper_limit": 4.015279227979524,
+  "results_by_K": {
+    "1": {
+      "K": 1,
+      "model_weight_sum": 0.34657359027997264,
+      "locked_classes": 2,
+      "safe_candidate_classes": 712010,
+      "two_representative_accepts": 441280,
+      "lock_rate_among_safe": 2.808949312509656e-06,
+      "a_values_skipped_M_too_large": 283,
+      "per_a": [
+        {
+          "a": 2,
+          "M_a": 4,
+          "phi_M_a": 2,
+          "prime_factors_of_a": {
+            "2": 1
+          },
+          "a_minus_1": 1,
+          "safe_classes": 2,
+          "locked_classes": 2,
+          "model_weight_from_a": 0.34657359027997264
+        },
+        {
+          "a": 3,
+          "M_a": 9,
+          "phi_M_a": 6,
+          "prime_factors_of_a": {
+            "3": 1
+          },
+          "a_minus_1": 2,
+          "safe_classes": 6,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 4,
+          "M_a": 8,
+          "phi_M_a": 4,
+          "prime_factors_of_a": {
+            "2": 2
+          },
+          "a_minus_1": 3,
+          "safe_classes": 4,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 5,
+          "M_a": 25,
+          "phi_M_a": 20,
+          "prime_factors_of_a": {
+            "5": 1
+          },
+          "a_minus_1": 4,
+          "safe_classes": 20,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 6,
+          "M_a": 36,
+          "phi_M_a": 12,
+          "prime_factors_of_a": {
+            "2": 1,
+            "3": 1
+          },
+          "a_minus_1": 5,
+          "safe_classes": 12,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 7,
+          "M_a": 49,
+          "phi_M_a": 42,
+          "prime_factors_of_a": {
+            "7": 1
+          },
+          "a_minus_1": 6,
+          "safe_classes": 42,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 8,
+          "M_a": 16,
+          "phi_M_a": 8,
+          "prime_factors_of_a": {
+            "2": 3
+          },
+          "a_minus_1": 7,
+          "safe_classes": 8,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 9,
+          "M_a": 27,
+          "phi_M_a": 18,
+          "prime_factors_of_a": {
+            "3": 2
+          },
+          "a_minus_1": 8,
+          "safe_classes": 18,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 10,
+          "M_a": 100,
+          "phi_M_a": 40,
+          "prime_factors_of_a": {
+            "2": 1,
+            "5": 1
+          },
+          "a_minus_1": 9,
+          "safe_classes": 40,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 11,
+          "M_a": 121,
+          "phi_M_a": 110,
+          "prime_factors_of_a": {
+            "11": 1
+          },
+          "a_minus_1": 10,
+          "safe_classes": 110,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 12,
+          "M_a": 72,
+          "phi_M_a": 24,
+          "prime_factors_of_a": {
+            "2": 2,
+            "3": 1
+          },
+          "a_minus_1": 11,
+          "safe_classes": 24,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 13,
+          "M_a": 169,
+          "phi_M_a": 156,
+          "prime_factors_of_a": {
+            "13": 1
+          },
+          "a_minus_1": 12,
+          "safe_classes": 156,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 14,
+          "M_a": 196,
+          "phi_M_a": 84,
+          "prime_factors_of_a": {
+            "2": 1,
+            "7": 1
+          },
+          "a_minus_1": 13,
+          "safe_classes": 84,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 15,
+          "M_a": 225,
+          "phi_M_a": 120,
+          "prime_factors_of_a": {
+            "3": 1,
+            "5": 1
+          },
+          "a_minus_1": 14,
+          "safe_classes": 120,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 16,
+          "M_a": 32,
+          "phi_M_a": 16,
+          "prime_factors_of_a": {
+            "2": 4
+          },
+          "a_minus_1": 15,
+          "safe_classes": 16,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 17,
+          "M_a": 289,
+          "phi_M_a": 272,
+          "prime_factors_of_a": {
+            "17": 1
+          },
+          "a_minus_1": 16,
+          "safe_classes": 272,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 18,
+          "M_a": 108,
+          "phi_M_a": 36,
+          "prime_factors_of_a": {
+            "2": 1,
+            "3": 2
+          },
+          "a_minus_1": 17,
+          "safe_classes": 36,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 19,
+          "M_a": 361,
+          "phi_M_a": 342,
+          "prime_factors_of_a": {
+            "19": 1
+          },
+          "a_minus_1": 18,
+          "safe_classes": 342,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 20,
+          "M_a": 200,
+          "phi_M_a": 80,
+          "prime_factors_of_a": {
+            "2": 2,
+            "5": 1
+          },
+          "a_minus_1": 19,
+          "safe_classes": 80,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 21,
+          "M_a": 441,
+          "phi_M_a": 252,
+          "prime_factors_of_a": {
+            "3": 1,
+            "7": 1
+          },
+          "a_minus_1": 20,
+          "safe_classes": 252,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 22,
+          "M_a": 484,
+          "phi_M_a": 220,
+          "prime_factors_of_a": {
+            "2": 1,
+            "11": 1
+          },
+          "a_minus_1": 21,
+          "safe_classes": 220,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 23,
+          "M_a": 529,
+          "phi_M_a": 506,
+          "prime_factors_of_a": {
+            "23": 1
+          },
+          "a_minus_1": 22,
+          "safe_classes": 506,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 24,
+          "M_a": 144,
+          "phi_M_a": 48,
+          "prime_factors_of_a": {
+            "2": 3,
+            "3": 1
+          },
+          "a_minus_1": 23,
+          "safe_classes": 48,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 25,
+          "M_a": 125,
+          "phi_M_a": 100,
+          "prime_factors_of_a": {
+            "5": 2
+          },
+          "a_minus_1": 24,
+          "safe_classes": 100,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 26,
+          "M_a": 676,
+          "phi_M_a": 312,
+          "prime_factors_of_a": {
+            "2": 1,
+            "13": 1
+          },
+          "a_minus_1": 25,
+          "safe_classes": 312,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 27,
+          "M_a": 81,
+          "phi_M_a": 54,
+          "prime_factors_of_a": {
+            "3": 3
+          },
+          "a_minus_1": 26,
+          "safe_classes": 54,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 28,
+          "M_a": 392,
+          "phi_M_a": 168,
+          "prime_factors_of_a": {
+            "2": 2,
+            "7": 1
+          },
+          "a_minus_1": 27,
+          "safe_classes": 168,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 29,
+          "M_a": 841,
+          "phi_M_a": 812,
+          "prime_factors_of_a": {
+            "29": 1
+          },
+          "a_minus_1": 28,
+          "safe_classes": 812,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 30,
+          "M_a": 900,
+          "phi_M_a": 240,
+          "prime_factors_of_a": {
+            "2": 1,
+            "3": 1,
+            "5": 1
+          },
+          "a_minus_1": 29,
+          "safe_classes": 240,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 31,
+          "M_a": 961,
+          "phi_M_a": 930,
+          "prime_factors_of_a": {
+            "31": 1
+          },
+          "a_minus_1": 30,
+          "safe_classes": 930,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 32,
+          "M_a": 64,
+          "phi_M_a": 32,
+          "prime_factors_of_a": {
+            "2": 5
+          },
+          "a_minus_1": 31,
+          "safe_classes": 32,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 33,
+          "M_a": 1089,
+          "phi_M_a": 660,
+          "prime_factors_of_a": {
+            "3": 1,
+            "11": 1
+          },
+          "a_minus_1": 32,
+          "safe_classes": 660,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 34,
+          "M_a": 1156,
+          "phi_M_a": 544,
+          "prime_factors_of_a": {
+            "2": 1,
+            "17": 1
+          },
+          "a_minus_1": 33,
+          "safe_classes": 544,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 35,
+          "M_a": 1225,
+          "phi_M_a": 840,
+          "prime_factors_of_a": {
+            "5": 1,
+            "7": 1
+          },
+          "a_minus_1": 34,
+          "safe_classes": 840,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 36,
+          "M_a": 216,
+          "phi_M_a": 72,
+          "prime_factors_of_a": {
+            "2": 2,
+            "3": 2
+          },
+          "a_minus_1": 35,
+          "safe_classes": 72,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 37,
+          "M_a": 1369,
+          "phi_M_a": 1332,
+          "prime_factors_of_a": {
+            "37": 1
+          },
+          "a_minus_1": 36,
+          "safe_classes": 1332,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 38,
+          "M_a": 1444,
+          "phi_M_a": 684,
+          "prime_factors_of_a": {
+            "2": 1,
+            "19": 1
+          },
+          "a_minus_1": 37,
+          "safe_classes": 684,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 39,
+          "M_a": 1521,
+          "phi_M_a": 936,
+          "prime_factors_of_a": {
+            "3": 1,
+            "13": 1
+          },
+          "a_minus_1": 38,
+          "safe_classes": 936,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 40,
+          "M_a": 400,
+          "phi_M_a": 160,
+          "prime_factors_of_a": {
+            "2": 3,
+            "5": 1
+          },
+          "a_minus_1": 39,
+          "safe_classes": 160,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 41,
+          "M_a": 1681,
+          "phi_M_a": 1640,
+          "prime_factors_of_a": {
+            "41": 1
+          },
+          "a_minus_1": 40,
+          "safe_classes": 1640,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 42,
+          "M_a": 1764,
+          "phi_M_a": 504,
+          "prime_factors_of_a": {
+            "2": 1,
+            "3": 1,
+            "7": 1
+          },
+          "a_minus_1": 41,
+          "safe_classes": 504,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 43,
+          "M_a": 1849,
+          "phi_M_a": 1806,
+          "prime_factors_of_a": {
+            "43": 1
+          },
+          "a_minus_1": 42,
+          "safe_classes": 1806,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 44,
+          "M_a": 968,
+          "phi_M_a": 440,
+          "prime_factors_of_a": {
+            "2": 2,
+            "11": 1
+          },
+          "a_minus_1": 43,
+          "safe_classes": 440,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 45,
+          "M_a": 675,
+          "phi_M_a": 360,
+          "prime_factors_of_a": {
+            "3": 2,
+            "5": 1
+          },
+          "a_minus_1": 44,
+          "safe_classes": 360,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 46,
+          "M_a": 2116,
+          "phi_M_a": 1012,
+          "prime_factors_of_a": {
+            "2": 1,
+            "23": 1
+          },
+          "a_minus_1": 45,
+          "safe_classes": 1012,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 47,
+          "M_a": 2209,
+          "phi_M_a": 2162,
+          "prime_factors_of_a": {
+            "47": 1
+          },
+          "a_minus_1": 46,
+          "safe_classes": 2162,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 48,
+          "M_a": 288,
+          "phi_M_a": 96,
+          "prime_factors_of_a": {
+            "2": 4,
+            "3": 1
+          },
+          "a_minus_1": 47,
+          "safe_classes": 96,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 49,
+          "M_a": 343,
+          "phi_M_a": 294,
+          "prime_factors_of_a": {
+            "7": 2
+          },
+          "a_minus_1": 48,
+          "safe_classes": 294,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 50,
+          "M_a": 500,
+          "phi_M_a": 200,
+          "prime_factors_of_a": {
+            "2": 1,
+            "5": 2
+          },
+          "a_minus_1": 49,
+          "safe_classes": 200,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 51,
+          "M_a": 2601,
+          "phi_M_a": 1632,
+          "prime_factors_of_a": {
+            "3": 1,
+            "17": 1
+          },
+          "a_minus_1": 50,
+          "safe_classes": 1632,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 52,
+          "M_a": 1352,
+          "phi_M_a": 624,
+          "prime_factors_of_a": {
+            "2": 2,
+            "13": 1
+          },
+          "a_minus_1": 51,
+          "safe_classes": 624,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 53,
+          "M_a": 2809,
+          "phi_M_a": 2756,
+          "prime_factors_of_a": {
+            "53": 1
+          },
+          "a_minus_1": 52,
+          "safe_classes": 2756,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 54,
+          "M_a": 324,
+          "phi_M_a": 108,
+          "prime_factors_of_a": {
+            "2": 1,
+            "3": 3
+          },
+          "a_minus_1": 53,
+          "safe_classes": 108,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 55,
+          "M_a": 3025,
+          "phi_M_a": 2200,
+          "prime_factors_of_a": {
+            "5": 1,
+            "11": 1
+          },
+          "a_minus_1": 54,
+          "safe_classes": 2200,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 56,
+          "M_a": 784,
+          "phi_M_a": 336,
+          "prime_factors_of_a": {
+            "2": 3,
+            "7": 1
+          },
+          "a_minus_1": 55,
+          "safe_classes": 336,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 57,
+          "M_a": 3249,
+          "phi_M_a": 2052,
+          "prime_factors_of_a": {
+            "3": 1,
+            "19": 1
+          },
+          "a_minus_1": 56,
+          "safe_classes": 2052,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 58,
+          "M_a": 3364,
+          "phi_M_a": 1624,
+          "prime_factors_of_a": {
+            "2": 1,
+            "29": 1
+          },
+          "a_minus_1": 57,
+          "safe_classes": 1624,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 59,
+          "M_a": 3481,
+          "phi_M_a": 3422,
+          "prime_factors_of_a": {
+            "59": 1
+          },
+          "a_minus_1": 58,
+          "safe_classes": 3422,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 60,
+          "M_a": 1800,
+          "phi_M_a": 480,
+          "prime_factors_of_a": {
+            "2": 2,
+            "3": 1,
+            "5": 1
+          },
+          "a_minus_1": 59,
+          "safe_classes": 480,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 61,
+          "M_a": 3721,
+          "phi_M_a": 3660,
+          "prime_factors_of_a": {
+            "61": 1
+          },
+          "a_minus_1": 60,
+          "safe_classes": 3660,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 62,
+          "M_a": 3844,
+          "phi_M_a": 1860,
+          "prime_factors_of_a": {
+            "2": 1,
+            "31": 1
+          },
+          "a_minus_1": 61,
+          "safe_classes": 1860,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 63,
+          "M_a": 1323,
+          "phi_M_a": 756,
+          "prime_factors_of_a": {
+            "3": 2,
+            "7": 1
+          },
+          "a_minus_1": 62,
+          "safe_classes": 756,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 64,
+          "M_a": 128,
+          "phi_M_a": 64,
+          "prime_factors_of_a": {
+            "2": 6
+          },
+          "a_minus_1": 63,
+          "safe_classes": 64,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 65,
+          "M_a": 4225,
+          "phi_M_a": 3120,
+          "prime_factors_of_a": {
+            "5": 1,
+            "13": 1
+          },
+          "a_minus_1": 64,
+          "safe_classes": 3120,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 66,
+          "M_a": 4356,
+          "phi_M_a": 1320,
+          "prime_factors_of_a": {
+            "2": 1,
+            "3": 1,
+            "11": 1
+          },
+          "a_minus_1": 65,
+          "safe_classes": 1320,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 67,
+          "M_a": 4489,
+          "phi_M_a": 4422,
+          "prime_factors_of_a": {
+            "67": 1
+          },
+          "a_minus_1": 66,
+          "safe_classes": 4422,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 68,
+          "M_a": 2312,
+          "phi_M_a": 1088,
+          "prime_factors_of_a": {
+            "2": 2,
+            "17": 1
+          },
+          "a_minus_1": 67,
+          "safe_classes": 1088,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 69,
+          "M_a": 4761,
+          "phi_M_a": 3036,
+          "prime_factors_of_a": {
+            "3": 1,
+            "23": 1
+          },
+          "a_minus_1": 68,
+          "safe_classes": 3036,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 70,
+          "M_a": 4900,
+          "phi_M_a": 1680,
+          "prime_factors_of_a": {
+            "2": 1,
+            "5": 1,
+            "7": 1
+          },
+          "a_minus_1": 69,
+          "safe_classes": 1680,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 71,
+          "M_a": 5041,
+          "phi_M_a": 4970,
+          "prime_factors_of_a": {
+            "71": 1
+          },
+          "a_minus_1": 70,
+          "safe_classes": 4970,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 72,
+          "M_a": 432,
+          "phi_M_a": 144,
+          "prime_factors_of_a": {
+            "2": 3,
+            "3": 2
+          },
+          "a_minus_1": 71,
+          "safe_classes": 144,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 73,
+          "M_a": 5329,
+          "phi_M_a": 5256,
+          "prime_factors_of_a": {
+            "73": 1
+          },
+          "a_minus_1": 72,
+          "safe_classes": 5256,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 74,
+          "M_a": 5476,
+          "phi_M_a": 2664,
+          "prime_factors_of_a": {
+            "2": 1,
+            "37": 1
+          },
+          "a_minus_1": 73,
+          "safe_classes": 2664,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 75,
+          "M_a": 1125,
+          "phi_M_a": 600,
+          "prime_factors_of_a": {
+            "3": 1,
+            "5": 2
+          },
+          "a_minus_1": 74,
+          "safe_classes": 600,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 76,
+          "M_a": 2888,
+          "phi_M_a": 1368,
+          "prime_factors_of_a": {
+            "2": 2,
+            "19": 1
+          },
+          "a_minus_1": 75,
+          "safe_classes": 1368,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 77,
+          "M_a": 5929,
+          "phi_M_a": 4620,
+          "prime_factors_of_a": {
+            "7": 1,
+            "11": 1
+          },
+          "a_minus_1": 76,
+          "safe_classes": 4620,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 78,
+          "M_a": 6084,
+          "phi_M_a": 1872,
+          "prime_factors_of_a": {
+            "2": 1,
+            "3": 1,
+            "13": 1
+          },
+          "a_minus_1": 77,
+          "safe_classes": 1872,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 79,
+          "M_a": 6241,
+          "phi_M_a": 6162,
+          "prime_factors_of_a": {
+            "79": 1
+          },
+          "a_minus_1": 78,
+          "safe_classes": 6162,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 80,
+          "M_a": 800,
+          "phi_M_a": 320,
+          "prime_factors_of_a": {
+            "2": 4,
+            "5": 1
+          },
+          "a_minus_1": 79,
+          "safe_classes": 320,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 81,
+          "M_a": 243,
+          "phi_M_a": 162,
+          "prime_factors_of_a": {
+            "3": 4
+          },
+          "a_minus_1": 80,
+          "safe_classes": 162,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 82,
+          "M_a": 6724,
+          "phi_M_a": 3280,
+          "prime_factors_of_a": {
+            "2": 1,
+            "41": 1
+          },
+          "a_minus_1": 81,
+          "safe_classes": 3280,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 83,
+          "M_a": 6889,
+          "phi_M_a": 6806,
+          "prime_factors_of_a": {
+            "83": 1
+          },
+          "a_minus_1": 82,
+          "safe_classes": 6806,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 84,
+          "M_a": 3528,
+          "phi_M_a": 1008,
+          "prime_factors_of_a": {
+            "2": 2,
+            "3": 1,
+            "7": 1
+          },
+          "a_minus_1": 83,
+          "safe_classes": 1008,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 85,
+          "M_a": 7225,
+          "phi_M_a": 5440,
+          "prime_factors_of_a": {
+            "5": 1,
+            "17": 1
+          },
+          "a_minus_1": 84,
+          "safe_classes": 5440,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 86,
+          "M_a": 7396,
+          "phi_M_a": 3612,
+          "prime_factors_of_a": {
+            "2": 1,
+            "43": 1
+          },
+          "a_minus_1": 85,
+          "safe_classes": 3612,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 87,
+          "M_a": 7569,
+          "phi_M_a": 4872,
+          "prime_factors_of_a": {
+            "3": 1,
+            "29": 1
+          },
+          "a_minus_1": 86,
+          "safe_classes": 4872,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 88,
+          "M_a": 1936,
+          "phi_M_a": 880,
+          "prime_factors_of_a": {
+            "2": 3,
+            "11": 1
+          },
+          "a_minus_1": 87,
+          "safe_classes": 880,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 89,
+          "M_a": 7921,
+          "phi_M_a": 7832,
+          "prime_factors_of_a": {
+            "89": 1
+          },
+          "a_minus_1": 88,
+          "safe_classes": 7832,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 90,
+          "M_a": 2700,
+          "phi_M_a": 720,
+          "prime_factors_of_a": {
+            "2": 1,
+            "3": 2,
+            "5": 1
+          },
+          "a_minus_1": 89,
+          "safe_classes": 720,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 91,
+          "M_a": 8281,
+          "phi_M_a": 6552,
+          "prime_factors_of_a": {
+            "7": 1,
+            "13": 1
+          },
+          "a_minus_1": 90,
+          "safe_classes": 6552,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 92,
+          "M_a": 4232,
+          "phi_M_a": 2024,
+          "prime_factors_of_a": {
+            "2": 2,
+            "23": 1
+          },
+          "a_minus_1": 91,
+          "safe_classes": 2024,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 93,
+          "M_a": 8649,
+          "phi_M_a": 5580,
+          "prime_factors_of_a": {
+            "3": 1,
+            "31": 1
+          },
+          "a_minus_1": 92,
+          "safe_classes": 5580,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 94,
+          "M_a": 8836,
+          "phi_M_a": 4324,
+          "prime_factors_of_a": {
+            "2": 1,
+            "47": 1
+          },
+          "a_minus_1": 93,
+          "safe_classes": 4324,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 95,
+          "M_a": 9025,
+          "phi_M_a": 6840,
+          "prime_factors_of_a": {
+            "5": 1,
+            "19": 1
+          },
+          "a_minus_1": 94,
+          "safe_classes": 6840,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 96,
+          "M_a": 576,
+          "phi_M_a": 192,
+          "prime_factors_of_a": {
+            "2": 5,
+            "3": 1
+          },
+          "a_minus_1": 95,
+          "safe_classes": 192,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 97,
+          "M_a": 9409,
+          "phi_M_a": 9312,
+          "prime_factors_of_a": {
+            "97": 1
+          },
+          "a_minus_1": 96,
+          "safe_classes": 9312,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 98,
+          "M_a": 1372,
+          "phi_M_a": 588,
+          "prime_factors_of_a": {
+            "2": 1,
+            "7": 2
+          },
+          "a_minus_1": 97,
+          "safe_classes": 588,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 99,
+          "M_a": 3267,
+          "phi_M_a": 1980,
+          "prime_factors_of_a": {
+            "3": 2,
+            "11": 1
+          },
+          "a_minus_1": 98,
+          "safe_classes": 1980,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 100,
+          "M_a": 1000,
+          "phi_M_a": 400,
+          "prime_factors_of_a": {
+            "2": 2,
+            "5": 2
+          },
+          "a_minus_1": 99,
+          "safe_classes": 400,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 101,
+          "M_a": 10201,
+          "phi_M_a": 10100,
+          "prime_factors_of_a": {
+            "101": 1
+          },
+          "a_minus_1": 100,
+          "safe_classes": 10100,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 102,
+          "M_a": 10404,
+          "phi_M_a": 3264,
+          "prime_factors_of_a": {
+            "2": 1,
+            "3": 1,
+            "17": 1
+          },
+          "a_minus_1": 101,
+          "safe_classes": 3264,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 103,
+          "M_a": 10609,
+          "phi_M_a": 10506,
+          "prime_factors_of_a": {
+            "103": 1
+          },
+          "a_minus_1": 102,
+          "safe_classes": 10506,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 104,
+          "M_a": 2704,
+          "phi_M_a": 1248,
+          "prime_factors_of_a": {
+            "2": 3,
+            "13": 1
+          },
+          "a_minus_1": 103,
+          "safe_classes": 1248,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 105,
+          "M_a": 11025,
+          "phi_M_a": 5040,
+          "prime_factors_of_a": {
+            "3": 1,
+            "5": 1,
+            "7": 1
+          },
+          "a_minus_1": 104,
+          "safe_classes": 5040,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 106,
+          "M_a": 11236,
+          "phi_M_a": 5512,
+          "prime_factors_of_a": {
+            "2": 1,
+            "53": 1
+          },
+          "a_minus_1": 105,
+          "safe_classes": 5512,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 107,
+          "M_a": 11449,
+          "phi_M_a": 11342,
+          "prime_factors_of_a": {
+            "107": 1
+          },
+          "a_minus_1": 106,
+          "safe_classes": 11342,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 108,
+          "M_a": 648,
+          "phi_M_a": 216,
+          "prime_factors_of_a": {
+            "2": 2,
+            "3": 3
+          },
+          "a_minus_1": 107,
+          "safe_classes": 216,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 109,
+          "M_a": 11881,
+          "phi_M_a": 11772,
+          "prime_factors_of_a": {
+            "109": 1
+          },
+          "a_minus_1": 108,
+          "safe_classes": 11772,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 110,
+          "M_a": 12100,
+          "phi_M_a": 4400,
+          "prime_factors_of_a": {
+            "2": 1,
+            "5": 1,
+            "11": 1
+          },
+          "a_minus_1": 109,
+          "safe_classes": 4400,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 111,
+          "M_a": 12321,
+          "phi_M_a": 7992,
+          "prime_factors_of_a": {
+            "3": 1,
+            "37": 1
+          },
+          "a_minus_1": 110,
+          "safe_classes": 7992,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 112,
+          "M_a": 1568,
+          "phi_M_a": 672,
+          "prime_factors_of_a": {
+            "2": 4,
+            "7": 1
+          },
+          "a_minus_1": 111,
+          "safe_classes": 672,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 113,
+          "M_a": 12769,
+          "phi_M_a": 12656,
+          "prime_factors_of_a": {
+            "113": 1
+          },
+          "a_minus_1": 112,
+          "safe_classes": 12656,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 114,
+          "M_a": 12996,
+          "phi_M_a": 4104,
+          "prime_factors_of_a": {
+            "2": 1,
+            "3": 1,
+            "19": 1
+          },
+          "a_minus_1": 113,
+          "safe_classes": 4104,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 115,
+          "M_a": 13225,
+          "phi_M_a": 10120,
+          "prime_factors_of_a": {
+            "5": 1,
+            "23": 1
+          },
+          "a_minus_1": 114,
+          "safe_classes": 10120,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 116,
+          "M_a": 6728,
+          "phi_M_a": 3248,
+          "prime_factors_of_a": {
+            "2": 2,
+            "29": 1
+          },
+          "a_minus_1": 115,
+          "safe_classes": 3248,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 117,
+          "M_a": 4563,
+          "phi_M_a": 2808,
+          "prime_factors_of_a": {
+            "3": 2,
+            "13": 1
+          },
+          "a_minus_1": 116,
+          "safe_classes": 2808,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 118,
+          "M_a": 13924,
+          "phi_M_a": 6844,
+          "prime_factors_of_a": {
+            "2": 1,
+            "59": 1
+          },
+          "a_minus_1": 117,
+          "safe_classes": 6844,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 119,
+          "M_a": 14161,
+          "phi_M_a": 11424,
+          "prime_factors_of_a": {
+            "7": 1,
+            "17": 1
+          },
+          "a_minus_1": 118,
+          "safe_classes": 11424,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 120,
+          "M_a": 3600,
+          "phi_M_a": 960,
+          "prime_factors_of_a": {
+            "2": 3,
+            "3": 1,
+            "5": 1
+          },
+          "a_minus_1": 119,
+          "safe_classes": 960,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 121,
+          "M_a": 1331,
+          "phi_M_a": 1210,
+          "prime_factors_of_a": {
+            "11": 2
+          },
+          "a_minus_1": 120,
+          "safe_classes": 1210,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 122,
+          "M_a": 14884,
+          "phi_M_a": 7320,
+          "prime_factors_of_a": {
+            "2": 1,
+            "61": 1
+          },
+          "a_minus_1": 121,
+          "safe_classes": 7320,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 123,
+          "M_a": 15129,
+          "phi_M_a": 9840,
+          "prime_factors_of_a": {
+            "3": 1,
+            "41": 1
+          },
+          "a_minus_1": 122,
+          "safe_classes": 9840,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 124,
+          "M_a": 7688,
+          "phi_M_a": 3720,
+          "prime_factors_of_a": {
+            "2": 2,
+            "31": 1
+          },
+          "a_minus_1": 123,
+          "safe_classes": 3720,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 125,
+          "M_a": 625,
+          "phi_M_a": 500,
+          "prime_factors_of_a": {
+            "5": 3
+          },
+          "a_minus_1": 124,
+          "safe_classes": 500,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 126,
+          "M_a": 5292,
+          "phi_M_a": 1512,
+          "prime_factors_of_a": {
+            "2": 1,
+            "3": 2,
+            "7": 1
+          },
+          "a_minus_1": 125,
+          "safe_classes": 1512,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 127,
+          "M_a": 16129,
+          "phi_M_a": 16002,
+          "prime_factors_of_a": {
+            "127": 1
+          },
+          "a_minus_1": 126,
+          "safe_classes": 16002,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 128,
+          "M_a": 256,
+          "phi_M_a": 128,
+          "prime_factors_of_a": {
+            "2": 7
+          },
+          "a_minus_1": 127,
+          "safe_classes": 128,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 129,
+          "M_a": 16641,
+          "phi_M_a": 10836,
+          "prime_factors_of_a": {
+            "3": 1,
+            "43": 1
+          },
+          "a_minus_1": 128,
+          "safe_classes": 10836,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 130,
+          "M_a": 16900,
+          "phi_M_a": 6240,
+          "prime_factors_of_a": {
+            "2": 1,
+            "5": 1,
+            "13": 1
+          },
+          "a_minus_1": 129,
+          "safe_classes": 6240,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 131,
+          "M_a": 17161,
+          "phi_M_a": 17030,
+          "prime_factors_of_a": {
+            "131": 1
+          },
+          "a_minus_1": 130,
+          "safe_classes": 17030,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 132,
+          "M_a": 8712,
+          "phi_M_a": 2640,
+          "prime_factors_of_a": {
+            "2": 2,
+            "3": 1,
+            "11": 1
+          },
+          "a_minus_1": 131,
+          "safe_classes": 2640,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 133,
+          "M_a": 17689,
+          "phi_M_a": 14364,
+          "prime_factors_of_a": {
+            "7": 1,
+            "19": 1
+          },
+          "a_minus_1": 132,
+          "safe_classes": 14364,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 134,
+          "M_a": 17956,
+          "phi_M_a": 8844,
+          "prime_factors_of_a": {
+            "2": 1,
+            "67": 1
+          },
+          "a_minus_1": 133,
+          "safe_classes": 8844,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 135,
+          "M_a": 2025,
+          "phi_M_a": 1080,
+          "prime_factors_of_a": {
+            "3": 3,
+            "5": 1
+          },
+          "a_minus_1": 134,
+          "safe_classes": 1080,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 136,
+          "M_a": 4624,
+          "phi_M_a": 2176,
+          "prime_factors_of_a": {
+            "2": 3,
+            "17": 1
+          },
+          "a_minus_1": 135,
+          "safe_classes": 2176,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 137,
+          "M_a": 18769,
+          "phi_M_a": 18632,
+          "prime_factors_of_a": {
+            "137": 1
+          },
+          "a_minus_1": 136,
+          "safe_classes": 18632,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 138,
+          "M_a": 19044,
+          "phi_M_a": 6072,
+          "prime_factors_of_a": {
+            "2": 1,
+            "3": 1,
+            "23": 1
+          },
+          "a_minus_1": 137,
+          "safe_classes": 6072,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 139,
+          "M_a": 19321,
+          "phi_M_a": 19182,
+          "prime_factors_of_a": {
+            "139": 1
+          },
+          "a_minus_1": 138,
+          "safe_classes": 19182,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 140,
+          "M_a": 9800,
+          "phi_M_a": 3360,
+          "prime_factors_of_a": {
+            "2": 2,
+            "5": 1,
+            "7": 1
+          },
+          "a_minus_1": 139,
+          "safe_classes": 3360,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 141,
+          "M_a": 19881,
+          "phi_M_a": 12972,
+          "prime_factors_of_a": {
+            "3": 1,
+            "47": 1
+          },
+          "a_minus_1": 140,
+          "safe_classes": 12972,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 144,
+          "M_a": 864,
+          "phi_M_a": 288,
+          "prime_factors_of_a": {
+            "2": 4,
+            "3": 2
+          },
+          "a_minus_1": 143,
+          "safe_classes": 288,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 147,
+          "M_a": 3087,
+          "phi_M_a": 1764,
+          "prime_factors_of_a": {
+            "3": 1,
+            "7": 2
+          },
+          "a_minus_1": 146,
+          "safe_classes": 1764,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 148,
+          "M_a": 10952,
+          "phi_M_a": 5328,
+          "prime_factors_of_a": {
+            "2": 2,
+            "37": 1
+          },
+          "a_minus_1": 147,
+          "safe_classes": 5328,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 150,
+          "M_a": 4500,
+          "phi_M_a": 1200,
+          "prime_factors_of_a": {
+            "2": 1,
+            "3": 1,
+            "5": 2
+          },
+          "a_minus_1": 149,
+          "safe_classes": 1200,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 152,
+          "M_a": 5776,
+          "phi_M_a": 2736,
+          "prime_factors_of_a": {
+            "2": 3,
+            "19": 1
+          },
+          "a_minus_1": 151,
+          "safe_classes": 2736,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 153,
+          "M_a": 7803,
+          "phi_M_a": 4896,
+          "prime_factors_of_a": {
+            "3": 2,
+            "17": 1
+          },
+          "a_minus_1": 152,
+          "safe_classes": 4896,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 156,
+          "M_a": 12168,
+          "phi_M_a": 3744,
+          "prime_factors_of_a": {
+            "2": 2,
+            "3": 1,
+            "13": 1
+          },
+          "a_minus_1": 155,
+          "safe_classes": 3744,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 160,
+          "M_a": 1600,
+          "phi_M_a": 640,
+          "prime_factors_of_a": {
+            "2": 5,
+            "5": 1
+          },
+          "a_minus_1": 159,
+          "safe_classes": 640,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 162,
+          "M_a": 972,
+          "phi_M_a": 324,
+          "prime_factors_of_a": {
+            "2": 1,
+            "3": 4
+          },
+          "a_minus_1": 161,
+          "safe_classes": 324,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 164,
+          "M_a": 13448,
+          "phi_M_a": 6560,
+          "prime_factors_of_a": {
+            "2": 2,
+            "41": 1
+          },
+          "a_minus_1": 163,
+          "safe_classes": 6560,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 168,
+          "M_a": 7056,
+          "phi_M_a": 2016,
+          "prime_factors_of_a": {
+            "2": 3,
+            "3": 1,
+            "7": 1
+          },
+          "a_minus_1": 167,
+          "safe_classes": 2016,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 169,
+          "M_a": 2197,
+          "phi_M_a": 2028,
+          "prime_factors_of_a": {
+            "13": 2
+          },
+          "a_minus_1": 168,
+          "safe_classes": 2028,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 171,
+          "M_a": 9747,
+          "phi_M_a": 6156,
+          "prime_factors_of_a": {
+            "3": 2,
+            "19": 1
+          },
+          "a_minus_1": 170,
+          "safe_classes": 6156,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 172,
+          "M_a": 14792,
+          "phi_M_a": 7224,
+          "prime_factors_of_a": {
+            "2": 2,
+            "43": 1
+          },
+          "a_minus_1": 171,
+          "safe_classes": 7224,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 175,
+          "M_a": 6125,
+          "phi_M_a": 4200,
+          "prime_factors_of_a": {
+            "5": 2,
+            "7": 1
+          },
+          "a_minus_1": 174,
+          "safe_classes": 4200,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 176,
+          "M_a": 3872,
+          "phi_M_a": 1760,
+          "prime_factors_of_a": {
+            "2": 4,
+            "11": 1
+          },
+          "a_minus_1": 175,
+          "safe_classes": 1760,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 180,
+          "M_a": 5400,
+          "phi_M_a": 1440,
+          "prime_factors_of_a": {
+            "2": 2,
+            "3": 2,
+            "5": 1
+          },
+          "a_minus_1": 179,
+          "safe_classes": 1440,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 184,
+          "M_a": 8464,
+          "phi_M_a": 4048,
+          "prime_factors_of_a": {
+            "2": 3,
+            "23": 1
+          },
+          "a_minus_1": 183,
+          "safe_classes": 4048,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 188,
+          "M_a": 17672,
+          "phi_M_a": 8648,
+          "prime_factors_of_a": {
+            "2": 2,
+            "47": 1
+          },
+          "a_minus_1": 187,
+          "safe_classes": 8648,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 189,
+          "M_a": 3969,
+          "phi_M_a": 2268,
+          "prime_factors_of_a": {
+            "3": 3,
+            "7": 1
+          },
+          "a_minus_1": 188,
+          "safe_classes": 2268,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 192,
+          "M_a": 1152,
+          "phi_M_a": 384,
+          "prime_factors_of_a": {
+            "2": 6,
+            "3": 1
+          },
+          "a_minus_1": 191,
+          "safe_classes": 384,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 196,
+          "M_a": 2744,
+          "phi_M_a": 1176,
+          "prime_factors_of_a": {
+            "2": 2,
+            "7": 2
+          },
+          "a_minus_1": 195,
+          "safe_classes": 1176,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 198,
+          "M_a": 13068,
+          "phi_M_a": 3960,
+          "prime_factors_of_a": {
+            "2": 1,
+            "3": 2,
+            "11": 1
+          },
+          "a_minus_1": 197,
+          "safe_classes": 3960,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 200,
+          "M_a": 2000,
+          "phi_M_a": 800,
+          "prime_factors_of_a": {
+            "2": 3,
+            "5": 2
+          },
+          "a_minus_1": 199,
+          "safe_classes": 800,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 207,
+          "M_a": 14283,
+          "phi_M_a": 9108,
+          "prime_factors_of_a": {
+            "3": 2,
+            "23": 1
+          },
+          "a_minus_1": 206,
+          "safe_classes": 9108,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 208,
+          "M_a": 5408,
+          "phi_M_a": 2496,
+          "prime_factors_of_a": {
+            "2": 4,
+            "13": 1
+          },
+          "a_minus_1": 207,
+          "safe_classes": 2496,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 216,
+          "M_a": 1296,
+          "phi_M_a": 432,
+          "prime_factors_of_a": {
+            "2": 3,
+            "3": 3
+          },
+          "a_minus_1": 215,
+          "safe_classes": 432,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 224,
+          "M_a": 3136,
+          "phi_M_a": 1344,
+          "prime_factors_of_a": {
+            "2": 5,
+            "7": 1
+          },
+          "a_minus_1": 223,
+          "safe_classes": 1344,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 225,
+          "M_a": 3375,
+          "phi_M_a": 1800,
+          "prime_factors_of_a": {
+            "3": 2,
+            "5": 2
+          },
+          "a_minus_1": 224,
+          "safe_classes": 1800,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 232,
+          "M_a": 13456,
+          "phi_M_a": 6496,
+          "prime_factors_of_a": {
+            "2": 3,
+            "29": 1
+          },
+          "a_minus_1": 231,
+          "safe_classes": 6496,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 234,
+          "M_a": 18252,
+          "phi_M_a": 5616,
+          "prime_factors_of_a": {
+            "2": 1,
+            "3": 2,
+            "13": 1
+          },
+          "a_minus_1": 233,
+          "safe_classes": 5616,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 240,
+          "M_a": 7200,
+          "phi_M_a": 1920,
+          "prime_factors_of_a": {
+            "2": 4,
+            "3": 1,
+            "5": 1
+          },
+          "a_minus_1": 239,
+          "safe_classes": 1920,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 242,
+          "M_a": 5324,
+          "phi_M_a": 2420,
+          "prime_factors_of_a": {
+            "2": 1,
+            "11": 2
+          },
+          "a_minus_1": 241,
+          "safe_classes": 2420,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 243,
+          "M_a": 729,
+          "phi_M_a": 486,
+          "prime_factors_of_a": {
+            "3": 5
+          },
+          "a_minus_1": 242,
+          "safe_classes": 486,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 245,
+          "M_a": 8575,
+          "phi_M_a": 5880,
+          "prime_factors_of_a": {
+            "5": 1,
+            "7": 2
+          },
+          "a_minus_1": 244,
+          "safe_classes": 5880,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 248,
+          "M_a": 15376,
+          "phi_M_a": 7440,
+          "prime_factors_of_a": {
+            "2": 3,
+            "31": 1
+          },
+          "a_minus_1": 247,
+          "safe_classes": 7440,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 250,
+          "M_a": 2500,
+          "phi_M_a": 1000,
+          "prime_factors_of_a": {
+            "2": 1,
+            "5": 3
+          },
+          "a_minus_1": 249,
+          "safe_classes": 1000,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 252,
+          "M_a": 10584,
+          "phi_M_a": 3024,
+          "prime_factors_of_a": {
+            "2": 2,
+            "3": 2,
+            "7": 1
+          },
+          "a_minus_1": 251,
+          "safe_classes": 3024,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 256,
+          "M_a": 512,
+          "phi_M_a": 256,
+          "prime_factors_of_a": {
+            "2": 8
+          },
+          "a_minus_1": 255,
+          "safe_classes": 256,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 264,
+          "M_a": 17424,
+          "phi_M_a": 5280,
+          "prime_factors_of_a": {
+            "2": 3,
+            "3": 1,
+            "11": 1
+          },
+          "a_minus_1": 263,
+          "safe_classes": 5280,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 270,
+          "M_a": 8100,
+          "phi_M_a": 2160,
+          "prime_factors_of_a": {
+            "2": 1,
+            "3": 3,
+            "5": 1
+          },
+          "a_minus_1": 269,
+          "safe_classes": 2160,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 272,
+          "M_a": 9248,
+          "phi_M_a": 4352,
+          "prime_factors_of_a": {
+            "2": 4,
+            "17": 1
+          },
+          "a_minus_1": 271,
+          "safe_classes": 4352,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 275,
+          "M_a": 15125,
+          "phi_M_a": 11000,
+          "prime_factors_of_a": {
+            "5": 2,
+            "11": 1
+          },
+          "a_minus_1": 274,
+          "safe_classes": 11000,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 280,
+          "M_a": 19600,
+          "phi_M_a": 6720,
+          "prime_factors_of_a": {
+            "2": 3,
+            "5": 1,
+            "7": 1
+          },
+          "a_minus_1": 279,
+          "safe_classes": 6720,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 288,
+          "M_a": 1728,
+          "phi_M_a": 576,
+          "prime_factors_of_a": {
+            "2": 5,
+            "3": 2
+          },
+          "a_minus_1": 287,
+          "safe_classes": 576,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 289,
+          "M_a": 4913,
+          "phi_M_a": 4624,
+          "prime_factors_of_a": {
+            "17": 2
+          },
+          "a_minus_1": 288,
+          "safe_classes": 4624,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 294,
+          "M_a": 12348,
+          "phi_M_a": 3528,
+          "prime_factors_of_a": {
+            "2": 1,
+            "3": 1,
+            "7": 2
+          },
+          "a_minus_1": 293,
+          "safe_classes": 3528,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 297,
+          "M_a": 9801,
+          "phi_M_a": 5940,
+          "prime_factors_of_a": {
+            "3": 3,
+            "11": 1
+          },
+          "a_minus_1": 296,
+          "safe_classes": 5940,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 300,
+          "M_a": 9000,
+          "phi_M_a": 2400,
+          "prime_factors_of_a": {
+            "2": 2,
+            "3": 1,
+            "5": 2
+          },
+          "a_minus_1": 299,
+          "safe_classes": 2400,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 304,
+          "M_a": 11552,
+          "phi_M_a": 5472,
+          "prime_factors_of_a": {
+            "2": 4,
+            "19": 1
+          },
+          "a_minus_1": 303,
+          "safe_classes": 5472,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 320,
+          "M_a": 3200,
+          "phi_M_a": 1280,
+          "prime_factors_of_a": {
+            "2": 6,
+            "5": 1
+          },
+          "a_minus_1": 319,
+          "safe_classes": 1280,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 324,
+          "M_a": 1944,
+          "phi_M_a": 648,
+          "prime_factors_of_a": {
+            "2": 2,
+            "3": 4
+          },
+          "a_minus_1": 323,
+          "safe_classes": 648,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 336,
+          "M_a": 14112,
+          "phi_M_a": 4032,
+          "prime_factors_of_a": {
+            "2": 4,
+            "3": 1,
+            "7": 1
+          },
+          "a_minus_1": 335,
+          "safe_classes": 4032,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 338,
+          "M_a": 8788,
+          "phi_M_a": 4056,
+          "prime_factors_of_a": {
+            "2": 1,
+            "13": 2
+          },
+          "a_minus_1": 337,
+          "safe_classes": 4056,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 343,
+          "M_a": 2401,
+          "phi_M_a": 2058,
+          "prime_factors_of_a": {
+            "7": 3
+          },
+          "a_minus_1": 342,
+          "safe_classes": 2058,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 351,
+          "M_a": 13689,
+          "phi_M_a": 8424,
+          "prime_factors_of_a": {
+            "3": 3,
+            "13": 1
+          },
+          "a_minus_1": 350,
+          "safe_classes": 8424,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 352,
+          "M_a": 7744,
+          "phi_M_a": 3520,
+          "prime_factors_of_a": {
+            "2": 5,
+            "11": 1
+          },
+          "a_minus_1": 351,
+          "safe_classes": 3520,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 360,
+          "M_a": 10800,
+          "phi_M_a": 2880,
+          "prime_factors_of_a": {
+            "2": 3,
+            "3": 2,
+            "5": 1
+          },
+          "a_minus_1": 359,
+          "safe_classes": 2880,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 361,
+          "M_a": 6859,
+          "phi_M_a": 6498,
+          "prime_factors_of_a": {
+            "19": 2
+          },
+          "a_minus_1": 360,
+          "safe_classes": 6498,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 363,
+          "M_a": 11979,
+          "phi_M_a": 7260,
+          "prime_factors_of_a": {
+            "3": 1,
+            "11": 2
+          },
+          "a_minus_1": 362,
+          "safe_classes": 7260,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 368,
+          "M_a": 16928,
+          "phi_M_a": 8096,
+          "prime_factors_of_a": {
+            "2": 4,
+            "23": 1
+          },
+          "a_minus_1": 367,
+          "safe_classes": 8096,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 375,
+          "M_a": 5625,
+          "phi_M_a": 3000,
+          "prime_factors_of_a": {
+            "3": 1,
+            "5": 3
+          },
+          "a_minus_1": 374,
+          "safe_classes": 3000,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 378,
+          "M_a": 15876,
+          "phi_M_a": 4536,
+          "prime_factors_of_a": {
+            "2": 1,
+            "3": 3,
+            "7": 1
+          },
+          "a_minus_1": 377,
+          "safe_classes": 4536,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 384,
+          "M_a": 2304,
+          "phi_M_a": 768,
+          "prime_factors_of_a": {
+            "2": 7,
+            "3": 1
+          },
+          "a_minus_1": 383,
+          "safe_classes": 768,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 392,
+          "M_a": 5488,
+          "phi_M_a": 2352,
+          "prime_factors_of_a": {
+            "2": 3,
+            "7": 2
+          },
+          "a_minus_1": 391,
+          "safe_classes": 2352,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 400,
+          "M_a": 4000,
+          "phi_M_a": 1600,
+          "prime_factors_of_a": {
+            "2": 4,
+            "5": 2
+          },
+          "a_minus_1": 399,
+          "safe_classes": 1600,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 405,
+          "M_a": 6075,
+          "phi_M_a": 3240,
+          "prime_factors_of_a": {
+            "3": 4,
+            "5": 1
+          },
+          "a_minus_1": 404,
+          "safe_classes": 3240,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 416,
+          "M_a": 10816,
+          "phi_M_a": 4992,
+          "prime_factors_of_a": {
+            "2": 5,
+            "13": 1
+          },
+          "a_minus_1": 415,
+          "safe_classes": 4992,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 432,
+          "M_a": 2592,
+          "phi_M_a": 864,
+          "prime_factors_of_a": {
+            "2": 4,
+            "3": 3
+          },
+          "a_minus_1": 431,
+          "safe_classes": 864,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 441,
+          "M_a": 9261,
+          "phi_M_a": 5292,
+          "prime_factors_of_a": {
+            "3": 2,
+            "7": 2
+          },
+          "a_minus_1": 440,
+          "safe_classes": 5292,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 448,
+          "M_a": 6272,
+          "phi_M_a": 2688,
+          "prime_factors_of_a": {
+            "2": 6,
+            "7": 1
+          },
+          "a_minus_1": 447,
+          "safe_classes": 2688,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 450,
+          "M_a": 13500,
+          "phi_M_a": 3600,
+          "prime_factors_of_a": {
+            "2": 1,
+            "3": 2,
+            "5": 2
+          },
+          "a_minus_1": 449,
+          "safe_classes": 3600,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 480,
+          "M_a": 14400,
+          "phi_M_a": 3840,
+          "prime_factors_of_a": {
+            "2": 5,
+            "3": 1,
+            "5": 1
+          },
+          "a_minus_1": 479,
+          "safe_classes": 3840,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 484,
+          "M_a": 10648,
+          "phi_M_a": 4840,
+          "prime_factors_of_a": {
+            "2": 2,
+            "11": 2
+          },
+          "a_minus_1": 483,
+          "safe_classes": 4840,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 486,
+          "M_a": 2916,
+          "phi_M_a": 972,
+          "prime_factors_of_a": {
+            "2": 1,
+            "3": 5
+          },
+          "a_minus_1": 485,
+          "safe_classes": 972,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 500,
+          "M_a": 5000,
+          "phi_M_a": 2000,
+          "prime_factors_of_a": {
+            "2": 2,
+            "5": 3
+          },
+          "a_minus_1": 499,
+          "safe_classes": 2000,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        }
+      ],
+      "classes_falsified_by_exhaustive_test": [
+        {
+          "a": 3,
+          "K": 1,
+          "c": 5,
+          "M_a": 9,
+          "two_representatives_claimed_lock": true,
+          "stage": "valuation_not_pinned",
+          "valuation_not_pinned": {
+            "r": 3,
+            "q": 2,
+            "distinct_values_seen": [
+              0,
+              1
+            ]
+          },
+          "note": "two-point test accepts, valuation test refutes"
+        },
+        {
+          "a": 4,
+          "K": 1,
+          "c": 5,
+          "M_a": 8,
+          "two_representatives_claimed_lock": true,
+          "stage": "valuation_not_pinned",
+          "valuation_not_pinned": {
+            "r": 2,
+            "q": 3,
+            "distinct_values_seen": [
+              0,
+              1,
+              2
+            ]
+          },
+          "note": "two-point test accepts, valuation test refutes"
+        },
+        {
+          "a": 4,
+          "K": 1,
+          "c": 7,
+          "M_a": 8,
+          "two_representatives_claimed_lock": true,
+          "stage": "valuation_not_pinned",
+          "valuation_not_pinned": {
+            "r": 2,
+            "q": 3,
+            "distinct_values_seen": [
+              0,
+              1,
+              2
+            ]
+          },
+          "note": "two-point test accepts, valuation test refutes"
+        },
+        {
+          "a": 5,
+          "K": 1,
+          "c": 2,
+          "M_a": 25,
+          "two_representatives_claimed_lock": true,
+          "stage": "valuation_not_pinned",
+          "valuation_not_pinned": {
+            "r": 5,
+            "q": 2,
+            "distinct_values_seen": [
+              0,
+              1
+            ]
+          },
+          "note": "two-point test accepts, valuation test refutes"
+        },
+        {
+          "a": 5,
+          "K": 1,
+          "c": 7,
+          "M_a": 25,
+          "two_representatives_claimed_lock": true,
+          "stage": "valuation_not_pinned",
+          "valuation_not_pinned": {
+            "r": 5,
+            "q": 2,
+            "distinct_values_seen": [
+              0,
+              1
+            ]
+          },
+          "note": "two-point test accepts, valuation test refutes"
+        },
+        {
+          "a": 5,
+          "K": 1,
+          "c": 9,
+          "M_a": 25,
+          "two_representatives_claimed_lock": true,
+          "stage": "valuation_not_pinned",
+          "valuation_not_pinned": {
+            "r": 5,
+            "q": 2,
+            "distinct_values_seen": [
+              0,
+              1
+            ]
+          },
+          "note": "two-point test accepts, valuation test refutes"
+        },
+        {
+          "a": 5,
+          "K": 1,
+          "c": 17,
+          "M_a": 25,
+          "two_representatives_claimed_lock": true,
+          "stage": "valuation_not_pinned",
+          "valuation_not_pinned": {
+            "r": 5,
+            "q": 2,
+            "distinct_values_seen": [
+              0,
+              1
+            ]
+          },
+          "note": "two-point test accepts, valuation test refutes"
+        },
+        {
+          "a": 5,
+          "K": 1,
+          "c": 19,
+          "M_a": 25,
+          "two_representatives_claimed_lock": true,
+          "stage": "valuation_not_pinned",
+          "valuation_not_pinned": {
+            "r": 5,
+            "q": 2,
+            "distinct_values_seen": [
+              0,
+              1
+            ]
+          },
+          "note": "two-point test accepts, valuation test refutes"
+        },
+        {
+          "a": 5,
+          "K": 1,
+          "c": 24,
+          "M_a": 25,
+          "two_representatives_claimed_lock": true,
+          "stage": "valuation_not_pinned",
+          "valuation_not_pinned": {
+            "r": 5,
+            "q": 2,
+            "distinct_values_seen": [
+              0,
+              1
+            ]
+          },
+          "note": "two-point test accepts, valuation test refutes"
+        },
+        {
+          "a": 6,
+          "K": 1,
+          "c": 1,
+          "M_a": 36,
+          "two_representatives_claimed_lock": true,
+          "stage": "valuation_not_pinned",
+          "valuation_not_pinned": {
+            "r": 2,
+            "q": 5,
+            "distinct_values_seen": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          "note": "two-point test accepts, valuation test refutes"
+        }
+      ]
+    },
+    "2": {
+      "K": 2,
+      "model_weight_sum": 0.34657359027997264,
+      "locked_classes": 4,
+      "safe_candidate_classes": 176896,
+      "two_representative_accepts": 109449,
+      "lock_rate_among_safe": 2.261215629522431e-05,
+      "a_values_skipped_M_too_large": 437,
+      "per_a": [
+        {
+          "a": 2,
+          "M_a": 8,
+          "phi_M_a": 4,
+          "prime_factors_of_a": {
+            "2": 1
+          },
+          "a_minus_1": 1,
+          "safe_classes": 4,
+          "locked_classes": 4,
+          "model_weight_from_a": 0.34657359027997264
+        },
+        {
+          "a": 3,
+          "M_a": 27,
+          "phi_M_a": 18,
+          "prime_factors_of_a": {
+            "3": 1
+          },
+          "a_minus_1": 2,
+          "safe_classes": 18,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 4,
+          "M_a": 16,
+          "phi_M_a": 8,
+          "prime_factors_of_a": {
+            "2": 2
+          },
+          "a_minus_1": 3,
+          "safe_classes": 8,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 5,
+          "M_a": 125,
+          "phi_M_a": 100,
+          "prime_factors_of_a": {
+            "5": 1
+          },
+          "a_minus_1": 4,
+          "safe_classes": 100,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 6,
+          "M_a": 216,
+          "phi_M_a": 72,
+          "prime_factors_of_a": {
+            "2": 1,
+            "3": 1
+          },
+          "a_minus_1": 5,
+          "safe_classes": 72,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 7,
+          "M_a": 343,
+          "phi_M_a": 294,
+          "prime_factors_of_a": {
+            "7": 1
+          },
+          "a_minus_1": 6,
+          "safe_classes": 294,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 8,
+          "M_a": 32,
+          "phi_M_a": 16,
+          "prime_factors_of_a": {
+            "2": 3
+          },
+          "a_minus_1": 7,
+          "safe_classes": 16,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 9,
+          "M_a": 81,
+          "phi_M_a": 54,
+          "prime_factors_of_a": {
+            "3": 2
+          },
+          "a_minus_1": 8,
+          "safe_classes": 54,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 10,
+          "M_a": 1000,
+          "phi_M_a": 400,
+          "prime_factors_of_a": {
+            "2": 1,
+            "5": 1
+          },
+          "a_minus_1": 9,
+          "safe_classes": 400,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 11,
+          "M_a": 1331,
+          "phi_M_a": 1210,
+          "prime_factors_of_a": {
+            "11": 1
+          },
+          "a_minus_1": 10,
+          "safe_classes": 1210,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 12,
+          "M_a": 432,
+          "phi_M_a": 144,
+          "prime_factors_of_a": {
+            "2": 2,
+            "3": 1
+          },
+          "a_minus_1": 11,
+          "safe_classes": 144,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 13,
+          "M_a": 2197,
+          "phi_M_a": 2028,
+          "prime_factors_of_a": {
+            "13": 1
+          },
+          "a_minus_1": 12,
+          "safe_classes": 2028,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 14,
+          "M_a": 2744,
+          "phi_M_a": 1176,
+          "prime_factors_of_a": {
+            "2": 1,
+            "7": 1
+          },
+          "a_minus_1": 13,
+          "safe_classes": 1176,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 15,
+          "M_a": 3375,
+          "phi_M_a": 1800,
+          "prime_factors_of_a": {
+            "3": 1,
+            "5": 1
+          },
+          "a_minus_1": 14,
+          "safe_classes": 1800,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 16,
+          "M_a": 64,
+          "phi_M_a": 32,
+          "prime_factors_of_a": {
+            "2": 4
+          },
+          "a_minus_1": 15,
+          "safe_classes": 32,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 17,
+          "M_a": 4913,
+          "phi_M_a": 4624,
+          "prime_factors_of_a": {
+            "17": 1
+          },
+          "a_minus_1": 16,
+          "safe_classes": 4624,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 18,
+          "M_a": 648,
+          "phi_M_a": 216,
+          "prime_factors_of_a": {
+            "2": 1,
+            "3": 2
+          },
+          "a_minus_1": 17,
+          "safe_classes": 216,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 19,
+          "M_a": 6859,
+          "phi_M_a": 6498,
+          "prime_factors_of_a": {
+            "19": 1
+          },
+          "a_minus_1": 18,
+          "safe_classes": 6498,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 20,
+          "M_a": 2000,
+          "phi_M_a": 800,
+          "prime_factors_of_a": {
+            "2": 2,
+            "5": 1
+          },
+          "a_minus_1": 19,
+          "safe_classes": 800,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 21,
+          "M_a": 9261,
+          "phi_M_a": 5292,
+          "prime_factors_of_a": {
+            "3": 1,
+            "7": 1
+          },
+          "a_minus_1": 20,
+          "safe_classes": 5292,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 22,
+          "M_a": 10648,
+          "phi_M_a": 4840,
+          "prime_factors_of_a": {
+            "2": 1,
+            "11": 1
+          },
+          "a_minus_1": 21,
+          "safe_classes": 4840,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 23,
+          "M_a": 12167,
+          "phi_M_a": 11638,
+          "prime_factors_of_a": {
+            "23": 1
+          },
+          "a_minus_1": 22,
+          "safe_classes": 11638,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 24,
+          "M_a": 864,
+          "phi_M_a": 288,
+          "prime_factors_of_a": {
+            "2": 3,
+            "3": 1
+          },
+          "a_minus_1": 23,
+          "safe_classes": 288,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 25,
+          "M_a": 625,
+          "phi_M_a": 500,
+          "prime_factors_of_a": {
+            "5": 2
+          },
+          "a_minus_1": 24,
+          "safe_classes": 500,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 26,
+          "M_a": 17576,
+          "phi_M_a": 8112,
+          "prime_factors_of_a": {
+            "2": 1,
+            "13": 1
+          },
+          "a_minus_1": 25,
+          "safe_classes": 8112,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 27,
+          "M_a": 243,
+          "phi_M_a": 162,
+          "prime_factors_of_a": {
+            "3": 3
+          },
+          "a_minus_1": 26,
+          "safe_classes": 162,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 28,
+          "M_a": 5488,
+          "phi_M_a": 2352,
+          "prime_factors_of_a": {
+            "2": 2,
+            "7": 1
+          },
+          "a_minus_1": 27,
+          "safe_classes": 2352,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 32,
+          "M_a": 128,
+          "phi_M_a": 64,
+          "prime_factors_of_a": {
+            "2": 5
+          },
+          "a_minus_1": 31,
+          "safe_classes": 64,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 36,
+          "M_a": 1296,
+          "phi_M_a": 432,
+          "prime_factors_of_a": {
+            "2": 2,
+            "3": 2
+          },
+          "a_minus_1": 35,
+          "safe_classes": 432,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 40,
+          "M_a": 4000,
+          "phi_M_a": 1600,
+          "prime_factors_of_a": {
+            "2": 3,
+            "5": 1
+          },
+          "a_minus_1": 39,
+          "safe_classes": 1600,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 45,
+          "M_a": 10125,
+          "phi_M_a": 5400,
+          "prime_factors_of_a": {
+            "3": 2,
+            "5": 1
+          },
+          "a_minus_1": 44,
+          "safe_classes": 5400,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 48,
+          "M_a": 1728,
+          "phi_M_a": 576,
+          "prime_factors_of_a": {
+            "2": 4,
+            "3": 1
+          },
+          "a_minus_1": 47,
+          "safe_classes": 576,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 49,
+          "M_a": 2401,
+          "phi_M_a": 2058,
+          "prime_factors_of_a": {
+            "7": 2
+          },
+          "a_minus_1": 48,
+          "safe_classes": 2058,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 50,
+          "M_a": 5000,
+          "phi_M_a": 2000,
+          "prime_factors_of_a": {
+            "2": 1,
+            "5": 2
+          },
+          "a_minus_1": 49,
+          "safe_classes": 2000,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 54,
+          "M_a": 1944,
+          "phi_M_a": 648,
+          "prime_factors_of_a": {
+            "2": 1,
+            "3": 3
+          },
+          "a_minus_1": 53,
+          "safe_classes": 648,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 56,
+          "M_a": 10976,
+          "phi_M_a": 4704,
+          "prime_factors_of_a": {
+            "2": 3,
+            "7": 1
+          },
+          "a_minus_1": 55,
+          "safe_classes": 4704,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 64,
+          "M_a": 256,
+          "phi_M_a": 128,
+          "prime_factors_of_a": {
+            "2": 6
+          },
+          "a_minus_1": 63,
+          "safe_classes": 128,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 72,
+          "M_a": 2592,
+          "phi_M_a": 864,
+          "prime_factors_of_a": {
+            "2": 3,
+            "3": 2
+          },
+          "a_minus_1": 71,
+          "safe_classes": 864,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 75,
+          "M_a": 16875,
+          "phi_M_a": 9000,
+          "prime_factors_of_a": {
+            "3": 1,
+            "5": 2
+          },
+          "a_minus_1": 74,
+          "safe_classes": 9000,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 80,
+          "M_a": 8000,
+          "phi_M_a": 3200,
+          "prime_factors_of_a": {
+            "2": 4,
+            "5": 1
+          },
+          "a_minus_1": 79,
+          "safe_classes": 3200,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 81,
+          "M_a": 729,
+          "phi_M_a": 486,
+          "prime_factors_of_a": {
+            "3": 4
+          },
+          "a_minus_1": 80,
+          "safe_classes": 486,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 96,
+          "M_a": 3456,
+          "phi_M_a": 1152,
+          "prime_factors_of_a": {
+            "2": 5,
+            "3": 1
+          },
+          "a_minus_1": 95,
+          "safe_classes": 1152,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 98,
+          "M_a": 19208,
+          "phi_M_a": 8232,
+          "prime_factors_of_a": {
+            "2": 1,
+            "7": 2
+          },
+          "a_minus_1": 97,
+          "safe_classes": 8232,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 100,
+          "M_a": 10000,
+          "phi_M_a": 4000,
+          "prime_factors_of_a": {
+            "2": 2,
+            "5": 2
+          },
+          "a_minus_1": 99,
+          "safe_classes": 4000,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 108,
+          "M_a": 3888,
+          "phi_M_a": 1296,
+          "prime_factors_of_a": {
+            "2": 2,
+            "3": 3
+          },
+          "a_minus_1": 107,
+          "safe_classes": 1296,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 121,
+          "M_a": 14641,
+          "phi_M_a": 13310,
+          "prime_factors_of_a": {
+            "11": 2
+          },
+          "a_minus_1": 120,
+          "safe_classes": 13310,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 125,
+          "M_a": 3125,
+          "phi_M_a": 2500,
+          "prime_factors_of_a": {
+            "5": 3
+          },
+          "a_minus_1": 124,
+          "safe_classes": 2500,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 128,
+          "M_a": 512,
+          "phi_M_a": 256,
+          "prime_factors_of_a": {
+            "2": 7
+          },
+          "a_minus_1": 127,
+          "safe_classes": 256,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 144,
+          "M_a": 5184,
+          "phi_M_a": 1728,
+          "prime_factors_of_a": {
+            "2": 4,
+            "3": 2
+          },
+          "a_minus_1": 143,
+          "safe_classes": 1728,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 160,
+          "M_a": 16000,
+          "phi_M_a": 6400,
+          "prime_factors_of_a": {
+            "2": 5,
+            "5": 1
+          },
+          "a_minus_1": 159,
+          "safe_classes": 6400,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 162,
+          "M_a": 5832,
+          "phi_M_a": 1944,
+          "prime_factors_of_a": {
+            "2": 1,
+            "3": 4
+          },
+          "a_minus_1": 161,
+          "safe_classes": 1944,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 192,
+          "M_a": 6912,
+          "phi_M_a": 2304,
+          "prime_factors_of_a": {
+            "2": 6,
+            "3": 1
+          },
+          "a_minus_1": 191,
+          "safe_classes": 2304,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 200,
+          "M_a": 20000,
+          "phi_M_a": 8000,
+          "prime_factors_of_a": {
+            "2": 3,
+            "5": 2
+          },
+          "a_minus_1": 199,
+          "safe_classes": 8000,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 216,
+          "M_a": 7776,
+          "phi_M_a": 2592,
+          "prime_factors_of_a": {
+            "2": 3,
+            "3": 3
+          },
+          "a_minus_1": 215,
+          "safe_classes": 2592,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 243,
+          "M_a": 2187,
+          "phi_M_a": 1458,
+          "prime_factors_of_a": {
+            "3": 5
+          },
+          "a_minus_1": 242,
+          "safe_classes": 1458,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 256,
+          "M_a": 1024,
+          "phi_M_a": 512,
+          "prime_factors_of_a": {
+            "2": 8
+          },
+          "a_minus_1": 255,
+          "safe_classes": 512,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 288,
+          "M_a": 10368,
+          "phi_M_a": 3456,
+          "prime_factors_of_a": {
+            "2": 5,
+            "3": 2
+          },
+          "a_minus_1": 287,
+          "safe_classes": 3456,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 324,
+          "M_a": 11664,
+          "phi_M_a": 3888,
+          "prime_factors_of_a": {
+            "2": 2,
+            "3": 4
+          },
+          "a_minus_1": 323,
+          "safe_classes": 3888,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 343,
+          "M_a": 16807,
+          "phi_M_a": 14406,
+          "prime_factors_of_a": {
+            "7": 3
+          },
+          "a_minus_1": 342,
+          "safe_classes": 14406,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 384,
+          "M_a": 13824,
+          "phi_M_a": 4608,
+          "prime_factors_of_a": {
+            "2": 7,
+            "3": 1
+          },
+          "a_minus_1": 383,
+          "safe_classes": 4608,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 432,
+          "M_a": 15552,
+          "phi_M_a": 5184,
+          "prime_factors_of_a": {
+            "2": 4,
+            "3": 3
+          },
+          "a_minus_1": 431,
+          "safe_classes": 5184,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 486,
+          "M_a": 17496,
+          "phi_M_a": 5832,
+          "prime_factors_of_a": {
+            "2": 1,
+            "3": 5
+          },
+          "a_minus_1": 485,
+          "safe_classes": 5832,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        }
+      ],
+      "classes_falsified_by_exhaustive_test": [
+        {
+          "a": 3,
+          "K": 2,
+          "c": 5,
+          "M_a": 27,
+          "two_representatives_claimed_lock": true,
+          "stage": "valuation_not_pinned",
+          "valuation_not_pinned": {
+            "r": 3,
+            "q": 2,
+            "distinct_values_seen": [
+              0,
+              1
+            ]
+          },
+          "note": "two-point test accepts, valuation test refutes"
+        },
+        {
+          "a": 3,
+          "K": 2,
+          "c": 10,
+          "M_a": 27,
+          "two_representatives_claimed_lock": true,
+          "stage": "valuation_not_pinned",
+          "valuation_not_pinned": {
+            "r": 3,
+            "q": 2,
+            "distinct_values_seen": [
+              0,
+              1
+            ]
+          },
+          "note": "two-point test accepts, valuation test refutes"
+        },
+        {
+          "a": 3,
+          "K": 2,
+          "c": 13,
+          "M_a": 27,
+          "two_representatives_claimed_lock": true,
+          "stage": "valuation_not_pinned",
+          "valuation_not_pinned": {
+            "r": 3,
+            "q": 2,
+            "distinct_values_seen": [
+              0,
+              1
+            ]
+          },
+          "note": "two-point test accepts, valuation test refutes"
+        },
+        {
+          "a": 3,
+          "K": 2,
+          "c": 22,
+          "M_a": 27,
+          "two_representatives_claimed_lock": true,
+          "stage": "valuation_not_pinned",
+          "valuation_not_pinned": {
+            "r": 3,
+            "q": 2,
+            "distinct_values_seen": [
+              0,
+              1
+            ]
+          },
+          "note": "two-point test accepts, valuation test refutes"
+        },
+        {
+          "a": 4,
+          "K": 2,
+          "c": 1,
+          "M_a": 16,
+          "two_representatives_claimed_lock": true,
+          "stage": "valuation_not_pinned",
+          "valuation_not_pinned": {
+            "r": 2,
+            "q": 3,
+            "distinct_values_seen": [
+              0,
+              1,
+              2
+            ]
+          },
+          "note": "two-point test accepts, valuation test refutes"
+        },
+        {
+          "a": 4,
+          "K": 2,
+          "c": 3,
+          "M_a": 16,
+          "two_representatives_claimed_lock": true,
+          "stage": "valuation_not_pinned",
+          "valuation_not_pinned": {
+            "r": 2,
+            "q": 3,
+            "distinct_values_seen": [
+              0,
+              1,
+              2
+            ]
+          },
+          "note": "two-point test accepts, valuation test refutes"
+        },
+        {
+          "a": 4,
+          "K": 2,
+          "c": 5,
+          "M_a": 16,
+          "two_representatives_claimed_lock": true,
+          "stage": "valuation_not_pinned",
+          "valuation_not_pinned": {
+            "r": 2,
+            "q": 3,
+            "distinct_values_seen": [
+              0,
+              1,
+              2
+            ]
+          },
+          "note": "two-point test accepts, valuation test refutes"
+        },
+        {
+          "a": 4,
+          "K": 2,
+          "c": 7,
+          "M_a": 16,
+          "two_representatives_claimed_lock": true,
+          "stage": "valuation_not_pinned",
+          "valuation_not_pinned": {
+            "r": 2,
+            "q": 3,
+            "distinct_values_seen": [
+              0,
+              1,
+              2
+            ]
+          },
+          "note": "two-point test accepts, valuation test refutes"
+        },
+        {
+          "a": 4,
+          "K": 2,
+          "c": 13,
+          "M_a": 16,
+          "two_representatives_claimed_lock": true,
+          "stage": "valuation_not_pinned",
+          "valuation_not_pinned": {
+            "r": 2,
+            "q": 3,
+            "distinct_values_seen": [
+              0,
+              1,
+              2
+            ]
+          },
+          "note": "two-point test accepts, valuation test refutes"
+        },
+        {
+          "a": 5,
+          "K": 2,
+          "c": 7,
+          "M_a": 125,
+          "two_representatives_claimed_lock": true,
+          "stage": "valuation_not_pinned",
+          "valuation_not_pinned": {
+            "r": 5,
+            "q": 2,
+            "distinct_values_seen": [
+              0,
+              1
+            ]
+          },
+          "note": "two-point test accepts, valuation test refutes"
+        }
+      ]
+    },
+    "3": {
+      "K": 3,
+      "model_weight_sum": 0.34657359027997264,
+      "locked_classes": 8,
+      "safe_candidate_classes": 85288,
+      "two_representative_accepts": 40076,
+      "lock_rate_among_safe": 9.379983116030391e-05,
+      "a_values_skipped_M_too_large": 470,
+      "per_a": [
+        {
+          "a": 2,
+          "M_a": 16,
+          "phi_M_a": 8,
+          "prime_factors_of_a": {
+            "2": 1
+          },
+          "a_minus_1": 1,
+          "safe_classes": 8,
+          "locked_classes": 8,
+          "model_weight_from_a": 0.34657359027997264
+        },
+        {
+          "a": 3,
+          "M_a": 81,
+          "phi_M_a": 54,
+          "prime_factors_of_a": {
+            "3": 1
+          },
+          "a_minus_1": 2,
+          "safe_classes": 54,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 4,
+          "M_a": 32,
+          "phi_M_a": 16,
+          "prime_factors_of_a": {
+            "2": 2
+          },
+          "a_minus_1": 3,
+          "safe_classes": 16,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 5,
+          "M_a": 625,
+          "phi_M_a": 500,
+          "prime_factors_of_a": {
+            "5": 1
+          },
+          "a_minus_1": 4,
+          "safe_classes": 500,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 6,
+          "M_a": 1296,
+          "phi_M_a": 432,
+          "prime_factors_of_a": {
+            "2": 1,
+            "3": 1
+          },
+          "a_minus_1": 5,
+          "safe_classes": 432,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 7,
+          "M_a": 2401,
+          "phi_M_a": 2058,
+          "prime_factors_of_a": {
+            "7": 1
+          },
+          "a_minus_1": 6,
+          "safe_classes": 2058,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 8,
+          "M_a": 64,
+          "phi_M_a": 32,
+          "prime_factors_of_a": {
+            "2": 3
+          },
+          "a_minus_1": 7,
+          "safe_classes": 32,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 9,
+          "M_a": 243,
+          "phi_M_a": 162,
+          "prime_factors_of_a": {
+            "3": 2
+          },
+          "a_minus_1": 8,
+          "safe_classes": 162,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 10,
+          "M_a": 10000,
+          "phi_M_a": 4000,
+          "prime_factors_of_a": {
+            "2": 1,
+            "5": 1
+          },
+          "a_minus_1": 9,
+          "safe_classes": 4000,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 11,
+          "M_a": 14641,
+          "phi_M_a": 13310,
+          "prime_factors_of_a": {
+            "11": 1
+          },
+          "a_minus_1": 10,
+          "safe_classes": 13310,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 12,
+          "M_a": 2592,
+          "phi_M_a": 864,
+          "prime_factors_of_a": {
+            "2": 2,
+            "3": 1
+          },
+          "a_minus_1": 11,
+          "safe_classes": 864,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 16,
+          "M_a": 128,
+          "phi_M_a": 64,
+          "prime_factors_of_a": {
+            "2": 4
+          },
+          "a_minus_1": 15,
+          "safe_classes": 64,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 18,
+          "M_a": 3888,
+          "phi_M_a": 1296,
+          "prime_factors_of_a": {
+            "2": 1,
+            "3": 2
+          },
+          "a_minus_1": 17,
+          "safe_classes": 1296,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 20,
+          "M_a": 20000,
+          "phi_M_a": 8000,
+          "prime_factors_of_a": {
+            "2": 2,
+            "5": 1
+          },
+          "a_minus_1": 19,
+          "safe_classes": 8000,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 24,
+          "M_a": 5184,
+          "phi_M_a": 1728,
+          "prime_factors_of_a": {
+            "2": 3,
+            "3": 1
+          },
+          "a_minus_1": 23,
+          "safe_classes": 1728,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 25,
+          "M_a": 3125,
+          "phi_M_a": 2500,
+          "prime_factors_of_a": {
+            "5": 2
+          },
+          "a_minus_1": 24,
+          "safe_classes": 2500,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 27,
+          "M_a": 729,
+          "phi_M_a": 486,
+          "prime_factors_of_a": {
+            "3": 3
+          },
+          "a_minus_1": 26,
+          "safe_classes": 486,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 32,
+          "M_a": 256,
+          "phi_M_a": 128,
+          "prime_factors_of_a": {
+            "2": 5
+          },
+          "a_minus_1": 31,
+          "safe_classes": 128,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 36,
+          "M_a": 7776,
+          "phi_M_a": 2592,
+          "prime_factors_of_a": {
+            "2": 2,
+            "3": 2
+          },
+          "a_minus_1": 35,
+          "safe_classes": 2592,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 48,
+          "M_a": 10368,
+          "phi_M_a": 3456,
+          "prime_factors_of_a": {
+            "2": 4,
+            "3": 1
+          },
+          "a_minus_1": 47,
+          "safe_classes": 3456,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 49,
+          "M_a": 16807,
+          "phi_M_a": 14406,
+          "prime_factors_of_a": {
+            "7": 2
+          },
+          "a_minus_1": 48,
+          "safe_classes": 14406,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 54,
+          "M_a": 11664,
+          "phi_M_a": 3888,
+          "prime_factors_of_a": {
+            "2": 1,
+            "3": 3
+          },
+          "a_minus_1": 53,
+          "safe_classes": 3888,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 64,
+          "M_a": 512,
+          "phi_M_a": 256,
+          "prime_factors_of_a": {
+            "2": 6
+          },
+          "a_minus_1": 63,
+          "safe_classes": 256,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 72,
+          "M_a": 15552,
+          "phi_M_a": 5184,
+          "prime_factors_of_a": {
+            "2": 3,
+            "3": 2
+          },
+          "a_minus_1": 71,
+          "safe_classes": 5184,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 81,
+          "M_a": 2187,
+          "phi_M_a": 1458,
+          "prime_factors_of_a": {
+            "3": 4
+          },
+          "a_minus_1": 80,
+          "safe_classes": 1458,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 125,
+          "M_a": 15625,
+          "phi_M_a": 12500,
+          "prime_factors_of_a": {
+            "5": 3
+          },
+          "a_minus_1": 124,
+          "safe_classes": 12500,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 128,
+          "M_a": 1024,
+          "phi_M_a": 512,
+          "prime_factors_of_a": {
+            "2": 7
+          },
+          "a_minus_1": 127,
+          "safe_classes": 512,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 243,
+          "M_a": 6561,
+          "phi_M_a": 4374,
+          "prime_factors_of_a": {
+            "3": 5
+          },
+          "a_minus_1": 242,
+          "safe_classes": 4374,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 256,
+          "M_a": 2048,
+          "phi_M_a": 1024,
+          "prime_factors_of_a": {
+            "2": 8
+          },
+          "a_minus_1": 255,
+          "safe_classes": 1024,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        }
+      ],
+      "classes_falsified_by_exhaustive_test": [
+        {
+          "a": 3,
+          "K": 3,
+          "c": 5,
+          "M_a": 81,
+          "two_representatives_claimed_lock": true,
+          "stage": "valuation_not_pinned",
+          "valuation_not_pinned": {
+            "r": 3,
+            "q": 2,
+            "distinct_values_seen": [
+              0,
+              1
+            ]
+          },
+          "note": "two-point test accepts, valuation test refutes"
+        },
+        {
+          "a": 3,
+          "K": 3,
+          "c": 22,
+          "M_a": 81,
+          "two_representatives_claimed_lock": true,
+          "stage": "valuation_not_pinned",
+          "valuation_not_pinned": {
+            "r": 3,
+            "q": 2,
+            "distinct_values_seen": [
+              0,
+              1
+            ]
+          },
+          "note": "two-point test accepts, valuation test refutes"
+        },
+        {
+          "a": 3,
+          "K": 3,
+          "c": 29,
+          "M_a": 81,
+          "two_representatives_claimed_lock": true,
+          "stage": "valuation_not_pinned",
+          "valuation_not_pinned": {
+            "r": 3,
+            "q": 2,
+            "distinct_values_seen": [
+              0,
+              1
+            ]
+          },
+          "note": "two-point test accepts, valuation test refutes"
+        },
+        {
+          "a": 3,
+          "K": 3,
+          "c": 37,
+          "M_a": 81,
+          "two_representatives_claimed_lock": true,
+          "stage": "valuation_not_pinned",
+          "valuation_not_pinned": {
+            "r": 3,
+            "q": 2,
+            "distinct_values_seen": [
+              0,
+              1
+            ]
+          },
+          "note": "two-point test accepts, valuation test refutes"
+        },
+        {
+          "a": 3,
+          "K": 3,
+          "c": 46,
+          "M_a": 81,
+          "two_representatives_claimed_lock": true,
+          "stage": "valuation_not_pinned",
+          "valuation_not_pinned": {
+            "r": 3,
+            "q": 2,
+            "distinct_values_seen": [
+              0,
+              1
+            ]
+          },
+          "note": "two-point test accepts, valuation test refutes"
+        },
+        {
+          "a": 3,
+          "K": 3,
+          "c": 47,
+          "M_a": 81,
+          "two_representatives_claimed_lock": true,
+          "stage": "valuation_not_pinned",
+          "valuation_not_pinned": {
+            "r": 3,
+            "q": 2,
+            "distinct_values_seen": [
+              0,
+              1
+            ]
+          },
+          "note": "two-point test accepts, valuation test refutes"
+        },
+        {
+          "a": 3,
+          "K": 3,
+          "c": 53,
+          "M_a": 81,
+          "two_representatives_claimed_lock": true,
+          "stage": "valuation_not_pinned",
+          "valuation_not_pinned": {
+            "r": 3,
+            "q": 2,
+            "distinct_values_seen": [
+              0,
+              1
+            ]
+          },
+          "note": "two-point test accepts, valuation test refutes"
+        },
+        {
+          "a": 3,
+          "K": 3,
+          "c": 67,
+          "M_a": 81,
+          "two_representatives_claimed_lock": true,
+          "stage": "valuation_not_pinned",
+          "valuation_not_pinned": {
+            "r": 3,
+            "q": 2,
+            "distinct_values_seen": [
+              0,
+              1
+            ]
+          },
+          "note": "two-point test accepts, valuation test refutes"
+        },
+        {
+          "a": 3,
+          "K": 3,
+          "c": 74,
+          "M_a": 81,
+          "two_representatives_claimed_lock": true,
+          "stage": "valuation_not_pinned",
+          "valuation_not_pinned": {
+            "r": 3,
+            "q": 2,
+            "distinct_values_seen": [
+              0,
+              1
+            ]
+          },
+          "note": "two-point test accepts, valuation test refutes"
+        },
+        {
+          "a": 3,
+          "K": 3,
+          "c": 76,
+          "M_a": 81,
+          "two_representatives_claimed_lock": true,
+          "stage": "valuation_not_pinned",
+          "valuation_not_pinned": {
+            "r": 3,
+            "q": 2,
+            "distinct_values_seen": [
+              0,
+              1
+            ]
+          },
+          "note": "two-point test accepts, valuation test refutes"
+        }
+      ]
+    },
+    "4": {
+      "K": 4,
+      "model_weight_sum": 0.34657359027997264,
+      "locked_classes": 16,
+      "safe_candidate_classes": 60864,
+      "two_representative_accepts": 17084,
+      "lock_rate_among_safe": 0.0002628811777076761,
+      "a_values_skipped_M_too_large": 481,
+      "per_a": [
+        {
+          "a": 2,
+          "M_a": 32,
+          "phi_M_a": 16,
+          "prime_factors_of_a": {
+            "2": 1
+          },
+          "a_minus_1": 1,
+          "safe_classes": 16,
+          "locked_classes": 16,
+          "model_weight_from_a": 0.34657359027997264
+        },
+        {
+          "a": 3,
+          "M_a": 243,
+          "phi_M_a": 162,
+          "prime_factors_of_a": {
+            "3": 1
+          },
+          "a_minus_1": 2,
+          "safe_classes": 162,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 4,
+          "M_a": 64,
+          "phi_M_a": 32,
+          "prime_factors_of_a": {
+            "2": 2
+          },
+          "a_minus_1": 3,
+          "safe_classes": 32,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 5,
+          "M_a": 3125,
+          "phi_M_a": 2500,
+          "prime_factors_of_a": {
+            "5": 1
+          },
+          "a_minus_1": 4,
+          "safe_classes": 2500,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 6,
+          "M_a": 7776,
+          "phi_M_a": 2592,
+          "prime_factors_of_a": {
+            "2": 1,
+            "3": 1
+          },
+          "a_minus_1": 5,
+          "safe_classes": 2592,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 7,
+          "M_a": 16807,
+          "phi_M_a": 14406,
+          "prime_factors_of_a": {
+            "7": 1
+          },
+          "a_minus_1": 6,
+          "safe_classes": 14406,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 8,
+          "M_a": 128,
+          "phi_M_a": 64,
+          "prime_factors_of_a": {
+            "2": 3
+          },
+          "a_minus_1": 7,
+          "safe_classes": 64,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 9,
+          "M_a": 729,
+          "phi_M_a": 486,
+          "prime_factors_of_a": {
+            "3": 2
+          },
+          "a_minus_1": 8,
+          "safe_classes": 486,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 12,
+          "M_a": 15552,
+          "phi_M_a": 5184,
+          "prime_factors_of_a": {
+            "2": 2,
+            "3": 1
+          },
+          "a_minus_1": 11,
+          "safe_classes": 5184,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 16,
+          "M_a": 256,
+          "phi_M_a": 128,
+          "prime_factors_of_a": {
+            "2": 4
+          },
+          "a_minus_1": 15,
+          "safe_classes": 128,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 25,
+          "M_a": 15625,
+          "phi_M_a": 12500,
+          "prime_factors_of_a": {
+            "5": 2
+          },
+          "a_minus_1": 24,
+          "safe_classes": 12500,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 27,
+          "M_a": 2187,
+          "phi_M_a": 1458,
+          "prime_factors_of_a": {
+            "3": 3
+          },
+          "a_minus_1": 26,
+          "safe_classes": 1458,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 32,
+          "M_a": 512,
+          "phi_M_a": 256,
+          "prime_factors_of_a": {
+            "2": 5
+          },
+          "a_minus_1": 31,
+          "safe_classes": 256,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 64,
+          "M_a": 1024,
+          "phi_M_a": 512,
+          "prime_factors_of_a": {
+            "2": 6
+          },
+          "a_minus_1": 63,
+          "safe_classes": 512,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 81,
+          "M_a": 6561,
+          "phi_M_a": 4374,
+          "prime_factors_of_a": {
+            "3": 4
+          },
+          "a_minus_1": 80,
+          "safe_classes": 4374,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 128,
+          "M_a": 2048,
+          "phi_M_a": 1024,
+          "prime_factors_of_a": {
+            "2": 7
+          },
+          "a_minus_1": 127,
+          "safe_classes": 1024,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 243,
+          "M_a": 19683,
+          "phi_M_a": 13122,
+          "prime_factors_of_a": {
+            "3": 5
+          },
+          "a_minus_1": 242,
+          "safe_classes": 13122,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        },
+        {
+          "a": 256,
+          "M_a": 4096,
+          "phi_M_a": 2048,
+          "prime_factors_of_a": {
+            "2": 8
+          },
+          "a_minus_1": 255,
+          "safe_classes": 2048,
+          "locked_classes": 0,
+          "model_weight_from_a": 0.0
+        }
+      ],
+      "classes_falsified_by_exhaustive_test": [
+        {
+          "a": 3,
+          "K": 4,
+          "c": 5,
+          "M_a": 243,
+          "two_representatives_claimed_lock": true,
+          "stage": "valuation_not_pinned",
+          "valuation_not_pinned": {
+            "r": 3,
+            "q": 2,
+            "distinct_values_seen": [
+              0,
+              1
+            ]
+          },
+          "note": "two-point test accepts, valuation test refutes"
+        },
+        {
+          "a": 3,
+          "K": 4,
+          "c": 13,
+          "M_a": 243,
+          "two_representatives_claimed_lock": true,
+          "stage": "valuation_not_pinned",
+          "valuation_not_pinned": {
+            "r": 3,
+            "q": 2,
+            "distinct_values_seen": [
+              0,
+              1
+            ]
+          },
+          "note": "two-point test accepts, valuation test refutes"
+        },
+        {
+          "a": 3,
+          "K": 4,
+          "c": 20,
+          "M_a": 243,
+          "two_representatives_claimed_lock": true,
+          "stage": "valuation_not_pinned",
+          "valuation_not_pinned": {
+            "r": 3,
+            "q": 2,
+            "distinct_values_seen": [
+              0,
+              1
+            ]
+          },
+          "note": "two-point test accepts, valuation test refutes"
+        },
+        {
+          "a": 3,
+          "K": 4,
+          "c": 22,
+          "M_a": 243,
+          "two_representatives_claimed_lock": true,
+          "stage": "valuation_not_pinned",
+          "valuation_not_pinned": {
+            "r": 3,
+            "q": 2,
+            "distinct_values_seen": [
+              0,
+              1
+            ]
+          },
+          "note": "two-point test accepts, valuation test refutes"
+        },
+        {
+          "a": 3,
+          "K": 4,
+          "c": 23,
+          "M_a": 243,
+          "two_representatives_claimed_lock": true,
+          "stage": "valuation_not_pinned",
+          "valuation_not_pinned": {
+            "r": 3,
+            "q": 2,
+            "distinct_values_seen": [
+              0,
+              1
+            ]
+          },
+          "note": "two-point test accepts, valuation test refutes"
+        },
+        {
+          "a": 3,
+          "K": 4,
+          "c": 26,
+          "M_a": 243,
+          "two_representatives_claimed_lock": true,
+          "stage": "valuation_not_pinned",
+          "valuation_not_pinned": {
+            "r": 3,
+            "q": 2,
+            "distinct_values_seen": [
+              0,
+              1
+            ]
+          },
+          "note": "two-point test accepts, valuation test refutes"
+        },
+        {
+          "a": 3,
+          "K": 4,
+          "c": 29,
+          "M_a": 243,
+          "two_representatives_claimed_lock": true,
+          "stage": "valuation_not_pinned",
+          "valuation_not_pinned": {
+            "r": 3,
+            "q": 2,
+            "distinct_values_seen": [
+              0,
+              1
+            ]
+          },
+          "note": "two-point test accepts, valuation test refutes"
+        },
+        {
+          "a": 3,
+          "K": 4,
+          "c": 35,
+          "M_a": 243,
+          "two_representatives_claimed_lock": true,
+          "stage": "valuation_not_pinned",
+          "valuation_not_pinned": {
+            "r": 3,
+            "q": 2,
+            "distinct_values_seen": [
+              0,
+              1
+            ]
+          },
+          "note": "two-point test accepts, valuation test refutes"
+        },
+        {
+          "a": 3,
+          "K": 4,
+          "c": 37,
+          "M_a": 243,
+          "two_representatives_claimed_lock": true,
+          "stage": "valuation_not_pinned",
+          "valuation_not_pinned": {
+            "r": 3,
+            "q": 2,
+            "distinct_values_seen": [
+              0,
+              1
+            ]
+          },
+          "note": "two-point test accepts, valuation test refutes"
+        },
+        {
+          "a": 3,
+          "K": 4,
+          "c": 43,
+          "M_a": 243,
+          "two_representatives_claimed_lock": true,
+          "stage": "valuation_not_pinned",
+          "valuation_not_pinned": {
+            "r": 3,
+            "q": 2,
+            "distinct_values_seen": [
+              0,
+              1
+            ]
+          },
+          "note": "two-point test accepts, valuation test refutes"
+        }
+      ]
+    }
+  },
+  "failclosed_audit": {
+    "method": "every locked (a,c,K) triple probed with up to 50 primes inside the sieve window, plus 2000 more beyond it for a = 2",
+    "classes_audited": 30,
+    "primes_tested_total": 13500,
+    "total_failures": 0,
+    "zero_exceptions": true,
+    "checks": [
+      {
+        "a": 2,
+        "K": 1,
+        "c": 1,
+        "M_a": 4,
+        "primes_tested": 450,
+        "beyond_sieve_window": 400,
+        "first_primes": [
+          5,
+          13,
+          17,
+          29,
+          37,
+          41
+        ],
+        "last_primes": [
+          1010329,
+          1010353,
+          1010357
+        ],
+        "G_equals_1_for_all": true,
+        "failures": []
+      },
+      {
+        "a": 2,
+        "K": 1,
+        "c": 3,
+        "M_a": 4,
+        "primes_tested": 450,
+        "beyond_sieve_window": 400,
+        "first_primes": [
+          3,
+          7,
+          11,
+          19,
+          23,
+          31
+        ],
+        "last_primes": [
+          1010983,
+          1011067,
+          1011071
+        ],
+        "G_equals_1_for_all": true,
+        "failures": []
+      },
+      {
+        "a": 2,
+        "K": 2,
+        "c": 1,
+        "M_a": 8,
+        "primes_tested": 450,
+        "beyond_sieve_window": 400,
+        "first_primes": [
+          17,
+          41,
+          73,
+          89,
+          97,
+          113
+        ],
+        "last_primes": [
+          1020361,
+          1020401,
+          1020457
+        ],
+        "G_equals_1_for_all": true,
+        "failures": []
+      },
+      {
+        "a": 2,
+        "K": 2,
+        "c": 3,
+        "M_a": 8,
+        "primes_tested": 450,
+        "beyond_sieve_window": 400,
+        "first_primes": [
+          3,
+          11,
+          19,
+          43,
+          59,
+          67
+        ],
+        "last_primes": [
+          1022083,
+          1022123,
+          1022179
+        ],
+        "G_equals_1_for_all": true,
+        "failures": []
+      },
+      {
+        "a": 2,
+        "K": 2,
+        "c": 5,
+        "M_a": 8,
+        "primes_tested": 450,
+        "beyond_sieve_window": 400,
+        "first_primes": [
+          5,
+          13,
+          29,
+          37,
+          53,
+          61
+        ],
+        "last_primes": [
+          1021333,
+          1021373,
+          1021381
+        ],
+        "G_equals_1_for_all": true,
+        "failures": []
+      },
+      {
+        "a": 2,
+        "K": 2,
+        "c": 7,
+        "M_a": 8,
+        "primes_tested": 450,
+        "beyond_sieve_window": 400,
+        "first_primes": [
+          7,
+          23,
+          31,
+          47,
+          71,
+          79
+        ],
+        "last_primes": [
+          1022183,
+          1022191,
+          1022303
+        ],
+        "G_equals_1_for_all": true,
+        "failures": []
+      },
+      {
+        "a": 2,
+        "K": 3,
+        "c": 1,
+        "M_a": 16,
+        "primes_tested": 450,
+        "beyond_sieve_window": 400,
+        "first_primes": [
+          17,
+          97,
+          113,
+          193,
+          241,
+          257
+        ],
+        "last_primes": [
+          1042193,
+          1042241,
+          1042273
+        ],
+        "G_equals_1_for_all": true,
+        "failures": []
+      },
+      {
+        "a": 2,
+        "K": 3,
+        "c": 3,
+        "M_a": 16,
+        "primes_tested": 450,
+        "beyond_sieve_window": 400,
+        "first_primes": [
+          3,
+          19,
+          67,
+          83,
+          131,
+          163
+        ],
+        "last_primes": [
+          1045043,
+          1045123,
+          1045411
+        ],
+        "G_equals_1_for_all": true,
+        "failures": []
+      },
+      {
+        "a": 2,
+        "K": 3,
+        "c": 5,
+        "M_a": 16,
+        "primes_tested": 450,
+        "beyond_sieve_window": 400,
+        "first_primes": [
+          5,
+          37,
+          53,
+          101,
+          149,
+          181
+        ],
+        "last_primes": [
+          1044517,
+          1044613,
+          1044629
+        ],
+        "G_equals_1_for_all": true,
+        "failures": []
+      },
+      {
+        "a": 2,
+        "K": 3,
+        "c": 7,
+        "M_a": 16,
+        "primes_tested": 450,
+        "beyond_sieve_window": 400,
+        "first_primes": [
+          7,
+          23,
+          71,
+          103,
+          151,
+          167
+        ],
+        "last_primes": [
+          1043479,
+          1043543,
+          1043591
+        ],
+        "G_equals_1_for_all": true,
+        "failures": []
+      },
+      {
+        "a": 2,
+        "K": 3,
+        "c": 9,
+        "M_a": 16,
+        "primes_tested": 450,
+        "beyond_sieve_window": 400,
+        "first_primes": [
+          41,
+          73,
+          89,
+          137,
+          233,
+          281
+        ],
+        "last_primes": [
+          1043113,
+          1043177,
+          1043209
+        ],
+        "G_equals_1_for_all": true,
+        "failures": []
+      },
+      {
+        "a": 2,
+        "K": 3,
+        "c": 11,
+        "M_a": 16,
+        "primes_tested": 450,
+        "beyond_sieve_window": 400,
+        "first_primes": [
+          11,
+          43,
+          59,
+          107,
+          139,
+          251
+        ],
+        "last_primes": [
+          1044299,
+          1044347,
+          1044443
+        ],
+        "G_equals_1_for_all": true,
+        "failures": []
+      },
+      {
+        "a": 2,
+        "K": 3,
+        "c": 13,
+        "M_a": 16,
+        "primes_tested": 450,
+        "beyond_sieve_window": 400,
+        "first_primes": [
+          13,
+          29,
+          61,
+          109,
+          157,
+          173
+        ],
+        "last_primes": [
+          1043501,
+          1043597,
+          1043773
+        ],
+        "G_equals_1_for_all": true,
+        "failures": []
+      },
+      {
+        "a": 2,
+        "K": 3,
+        "c": 15,
+        "M_a": 16,
+        "primes_tested": 450,
+        "beyond_sieve_window": 400,
+        "first_primes": [
+          31,
+          47,
+          79,
+          127,
+          191,
+          223
+        ],
+        "last_primes": [
+          1044383,
+          1044479,
+          1044559
+        ],
+        "G_equals_1_for_all": true,
+        "failures": []
+      },
+      {
+        "a": 2,
+        "K": 4,
+        "c": 1,
+        "M_a": 32,
+        "primes_tested": 450,
+        "beyond_sieve_window": 400,
+        "first_primes": [
+          97,
+          193,
+          257,
+          353,
+          449,
+          577
+        ],
+        "last_primes": [
+          1084001,
+          1084609,
+          1084673
+        ],
+        "G_equals_1_for_all": true,
+        "failures": []
+      },
+      {
+        "a": 2,
+        "K": 4,
+        "c": 3,
+        "M_a": 32,
+        "primes_tested": 450,
+        "beyond_sieve_window": 400,
+        "first_primes": [
+          3,
+          67,
+          131,
+          163,
+          227,
+          419
+        ],
+        "last_primes": [
+          1091267,
+          1091459,
+          1091843
+        ],
+        "G_equals_1_for_all": true,
+        "failures": []
+      },
+      {
+        "a": 2,
+        "K": 4,
+        "c": 5,
+        "M_a": 32,
+        "primes_tested": 450,
+        "beyond_sieve_window": 400,
+        "first_primes": [
+          5,
+          37,
+          101,
+          197,
+          229,
+          293
+        ],
+        "last_primes": [
+          1087589,
+          1087621,
+          1087717
+        ],
+        "G_equals_1_for_all": true,
+        "failures": []
+      },
+      {
+        "a": 2,
+        "K": 4,
+        "c": 7,
+        "M_a": 32,
+        "primes_tested": 450,
+        "beyond_sieve_window": 400,
+        "first_primes": [
+          7,
+          71,
+          103,
+          167,
+          199,
+          263
+        ],
+        "last_primes": [
+          1089799,
+          1089863,
+          1090151
+        ],
+        "G_equals_1_for_all": true,
+        "failures": []
+      },
+      {
+        "a": 2,
+        "K": 4,
+        "c": 9,
+        "M_a": 32,
+        "primes_tested": 450,
+        "beyond_sieve_window": 400,
+        "first_primes": [
+          41,
+          73,
+          137,
+          233,
+          457,
+          521
+        ],
+        "last_primes": [
+          1090697,
+          1090889,
+          1091017
+        ],
+        "G_equals_1_for_all": true,
+        "failures": []
+      },
+      {
+        "a": 2,
+        "K": 4,
+        "c": 11,
+        "M_a": 32,
+        "primes_tested": 450,
+        "beyond_sieve_window": 400,
+        "first_primes": [
+          11,
+          43,
+          107,
+          139,
+          331,
+          491
+        ],
+        "last_primes": [
+          1085867,
+          1086091,
+          1086251
+        ],
+        "G_equals_1_for_all": true,
+        "failures": []
+      },
+      {
+        "a": 2,
+        "K": 4,
+        "c": 13,
+        "M_a": 32,
+        "primes_tested": 450,
+        "beyond_sieve_window": 400,
+        "first_primes": [
+          13,
+          109,
+          173,
+          269,
+          397,
+          461
+        ],
+        "last_primes": [
+          1085933,
+          1086413,
+          1086509
+        ],
+        "G_equals_1_for_all": true,
+        "failures": []
+      },
+      {
+        "a": 2,
+        "K": 4,
+        "c": 15,
+        "M_a": 32,
+        "primes_tested": 450,
+        "beyond_sieve_window": 400,
+        "first_primes": [
+          47,
+          79,
+          239,
+          271,
+          367,
+          431
+        ],
+        "last_primes": [
+          1091663,
+          1091887,
+          1091983
+        ],
+        "G_equals_1_for_all": true,
+        "failures": []
+      },
+      {
+        "a": 2,
+        "K": 4,
+        "c": 17,
+        "M_a": 32,
+        "primes_tested": 450,
+        "beyond_sieve_window": 400,
+        "first_primes": [
+          17,
+          113,
+          241,
+          337,
+          401,
+          433
+        ],
+        "last_primes": [
+          1085873,
+          1086161,
+          1086193
+        ],
+        "G_equals_1_for_all": true,
+        "failures": []
+      },
+      {
+        "a": 2,
+        "K": 4,
+        "c": 19,
+        "M_a": 32,
+        "primes_tested": 450,
+        "beyond_sieve_window": 400,
+        "first_primes": [
+          19,
+          83,
+          179,
+          211,
+          307,
+          467
+        ],
+        "last_primes": [
+          1090963,
+          1091059,
+          1091219
+        ],
+        "G_equals_1_for_all": true,
+        "failures": []
+      },
+      {
+        "a": 2,
+        "K": 4,
+        "c": 21,
+        "M_a": 32,
+        "primes_tested": 450,
+        "beyond_sieve_window": 400,
+        "first_primes": [
+          53,
+          149,
+          181,
+          277,
+          373,
+          661
+        ],
+        "last_primes": [
+          1089461,
+          1089653,
+          1089877
+        ],
+        "G_equals_1_for_all": true,
+        "failures": []
+      },
+      {
+        "a": 2,
+        "K": 4,
+        "c": 23,
+        "M_a": 32,
+        "primes_tested": 450,
+        "beyond_sieve_window": 400,
+        "first_primes": [
+          23,
+          151,
+          311,
+          439,
+          503,
+          599
+        ],
+        "last_primes": [
+          1087159,
+          1087543,
+          1087799
+        ],
+        "G_equals_1_for_all": true,
+        "failures": []
+      },
+      {
+        "a": 2,
+        "K": 4,
+        "c": 25,
+        "M_a": 32,
+        "primes_tested": 450,
+        "beyond_sieve_window": 400,
+        "first_primes": [
+          89,
+          281,
+          313,
+          409,
+          569,
+          601
+        ],
+        "last_primes": [
+          1087001,
+          1087129,
+          1087673
+        ],
+        "G_equals_1_for_all": true,
+        "failures": []
+      },
+      {
+        "a": 2,
+        "K": 4,
+        "c": 27,
+        "M_a": 32,
+        "primes_tested": 450,
+        "beyond_sieve_window": 400,
+        "first_primes": [
+          59,
+          251,
+          283,
+          347,
+          379,
+          443
+        ],
+        "last_primes": [
+          1088603,
+          1088827,
+          1088987
+        ],
+        "G_equals_1_for_all": true,
+        "failures": []
+      },
+      {
+        "a": 2,
+        "K": 4,
+        "c": 29,
+        "M_a": 32,
+        "primes_tested": 450,
+        "beyond_sieve_window": 400,
+        "first_primes": [
+          29,
+          61,
+          157,
+          317,
+          349,
+          509
+        ],
+        "last_primes": [
+          1088093,
+          1088413,
+          1088669
+        ],
+        "G_equals_1_for_all": true,
+        "failures": []
+      },
+      {
+        "a": 2,
+        "K": 4,
+        "c": 31,
+        "M_a": 32,
+        "primes_tested": 450,
+        "beyond_sieve_window": 400,
+        "first_primes": [
+          31,
+          127,
+          191,
+          223,
+          383,
+          479
+        ],
+        "last_primes": [
+          1087231,
+          1087391,
+          1087423
+        ],
+        "G_equals_1_for_all": true,
+        "failures": []
+      }
+    ]
+  },
+  "two_point_test_evidence": {
+    "summary": "the model's two-representative test is not sound: it accepts classes whose valuations are not pinned",
+    "detail": [
+      {
+        "a": 3,
+        "K": 1,
+        "M_a": 9,
+        "classes_checked": 6,
+        "two_point_test_accepts": 1,
+        "valuation_pinned_accepts": 0,
+        "false_accepts": 1
+      },
+      {
+        "a": 6,
+        "K": 1,
+        "M_a": 36,
+        "classes_checked": 12,
+        "two_point_test_accepts": 12,
+        "valuation_pinned_accepts": 0,
+        "false_accepts": 12
+      },
+      {
+        "a": 6,
+        "K": 2,
+        "M_a": 216,
+        "classes_checked": 72,
+        "two_point_test_accepts": 68,
+        "valuation_pinned_accepts": 0,
+        "false_accepts": 68
+      },
+      {
+        "a": 10,
+        "K": 1,
+        "M_a": 100,
+        "classes_checked": 40,
+        "two_point_test_accepts": 28,
+        "valuation_pinned_accepts": 0,
+        "false_accepts": 28
+      },
+      {
+        "a": 14,
+        "K": 1,
+        "M_a": 196,
+        "classes_checked": 84,
+        "two_point_test_accepts": 81,
+        "valuation_pinned_accepts": 0,
+        "false_accepts": 81
+      },
+      {
+        "a": 30,
+        "K": 1,
+        "M_a": 900,
+        "classes_checked": 240,
+        "two_point_test_accepts": 240,
+        "valuation_pinned_accepts": 0,
+        "false_accepts": 240
+      },
+      {
+        "a": 5,
+        "K": 1,
+        "M_a": 25,
+        "classes_checked": 20,
+        "two_point_test_accepts": 6,
+        "valuation_pinned_accepts": 0,
+        "false_accepts": 6
+      }
+    ]
+  },
+  "obstruction": {
+    "claim_under_test": "for each q | (a-1) and each r | a, the residue class c mod M_a fixes v_r((a p - 1)!) mod q for all primes p = c (mod M_a), provided the low e + K base-r digits of (a c - 1) are not all r - 1",
+    "status": "false for every a >= 3 that has a prime q | (a - 1)",
+    "reason": "v_r(m!) = sum_{j=1}^{E} floor(m/r^j) + v_r(U!) with E = e + K and U = m // r^E. Truncation makes only the first E floor terms eventually periodic in p mod M_a; the tail is v_r at a point of size Theta(p), which is not periodic in p modulo any fixed integer. Hence v_r mod q keeps varying inside the class and no class can lock the gcd.",
+    "why_the_two_point_test_fails": "checking p = c and p = c + M_a samples two points of a non-periodic function; it cannot detect the tail's variation. For a = 62, K = 1 the classes c = 1 and c = 9 pass a two-point test and even give G = 1 on 3000 consecutive primes, while v_2((62p-1)!) mod 61 still takes all 61 values.",
+    "consequence": "the K in {1,2,3,4} truncation contributes no provable density beyond a = 2; increasing K only enlarges M_a and shrinks each class's share"
+  },
+  "exact_arithmetic": true,
+  "conclusion": {
+    "provable_statement": "G(m) = 1 for every m of the form 2p - 1 with p an odd prime; this is unconditional and verified.",
+    "provable_natural_density": 0.0,
+    "density_of_provable_set": "the provable set is {2p-1 : p odd prime}, whose counting function is pi(X/2); pi(X/2)/X -> 0, so the unconditional natural density is 0",
+    "model_weight_total_K1": 0.34657359027997264,
+    "model_weight_is_not_a_density": "ln2/(a*phi(M_a)) sums to 4.015 over a <= 500, which exceeds 1, and each individual stratum has density 0; the formula therefore describes a share of the skeleton's ln2, not an additive density",
+    "K_dependence": "the provable set is identical for K = 1,2,3,4",
+    "what_would_be_needed": "a positive-density statement requires bounding v_r(m!) modulo q on a positive-density set, which the truncation cannot do: the tail v_r(U!) with U = m // r^(e+K) is Theta(m / r^(e+K)) and is not periodic in p modulo any fixed M_a"
+  }
+}
