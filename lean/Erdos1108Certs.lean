@@ -21,6 +21,9 @@ import Erdos1108Certs.PowerfulClosure12
 import Erdos1108Certs.ShiftedTails
 import Erdos1108Certs.ABCBoundary
 import Erdos1108Certs.AnalyticBridge
+import Erdos1108Certs.PrefixLocking
+import Erdos1108Certs.CubeTailClosure
+import Erdos1108Certs.GeneralREffective
 
 /-!
 # Erdős #1108 certificates
