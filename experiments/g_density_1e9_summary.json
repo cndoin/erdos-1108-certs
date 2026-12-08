@@ -1,0 +1,717 @@
+{
+  "generated_utc": "2026-12-08T13:09:14.324388+00:00",
+  "target": "Erdős #1108 Target 1.1 - G(m) density to X = 10^9",
+  "definition": {
+    "G(m)": "gcd over distinct primes p | (m+1) of v_p(m!)",
+    "v_p(m!)": "(m - s_p(m)) / (p - 1)  [Legendre, s_p = base-p digit sum]",
+    "G(1)": 0,
+    "note": "m = 0 is excluded; the range is m in [1, X], i.e. n = m+1 in [2, X+1]"
+  },
+  "algorithm": {
+    "kernel": "OpenMP segmented smallest-prime-factor sieve",
+    "block_size_m": 1048576,
+    "base_prime_limit": 31622,
+    "base_prime_count": 3401,
+    "threads": 28,
+    "exact_integer_arithmetic": true,
+    "c_elapsed_sec": 8.5389,
+    "memory_note": "per-thread working set is four arrays (uint32 rem, uint64 G, uint32 omega, uint32 first-prime) over its own contiguous sub-range of one BLOCK, i.e. well under 1 MB per thread, plus the shared base prime table (3_401 entries); the measured peak RSS of the whole driver process at 28 threads is ~64 MB, far below the 32 GB budget"
+  },
+  "build": {
+    "compiler": "C:\\Users\\Ljj86\\AppData\\Local\\Temp\\mingw_omp\\mingw64\\bin\\gcc.exe",
+    "command": "C:\\Users\\Ljj86\\AppData\\Local\\Temp\\mingw_omp\\mingw64\\bin\\gcc.exe -std=c11 -O3 -march=native -fopenmp -shared H:\\天数计划\\erdos-1108-release\\experiments\\g_density_1e9.c -o C:\\Users\\Ljj86\\AppData\\Local\\Temp\\g_density_1e9.dll",
+    "artefact_location": "%TEMP% (not in repo)"
+  },
+  "verification": {
+    "legendre_identity_selfcheck": {
+      "range_m": [
+        1,
+        200000
+      ],
+      "mismatches": 0,
+      "passed": true
+    },
+    "python_bruteforce_1e4": {
+      "limit": 10000,
+      "aggregate_match": true,
+      "pointwise_mismatches": 0,
+      "pointwise_checks": 10000,
+      "digit_sum_identity_ok": true,
+      "digit_sum_identity_range_m": 2000,
+      "digit_sum_identity_mismatches": 0,
+      "python_bucket_counts": [
+        1229,
+        6560,
+        1153,
+        371,
+        687
+      ],
+      "c_bucket_counts": [
+        1229,
+        6560,
+        1153,
+        371,
+        687
+      ]
+    },
+    "reference_json_1e5_1e8": {
+      "all_match": true,
+      "checks": [
+        {
+          "X": 100000,
+          "json_gcd_eq_1": 69733,
+          "c_g_eq_1": 69733,
+          "exact_match": true
+        },
+        {
+          "X": 100000000,
+          "json_gcd_eq_1": 76522441,
+          "c_g_eq_1": 76522441,
+          "exact_match": true
+        }
+      ]
+    },
+    "structural_invariant_g0_is_prime_count": {
+      "all_match": true,
+      "checks": [
+        {
+          "X": 100000,
+          "c_g_eq_0": 9592,
+          "pi_of_X_plus_1": 9592,
+          "exact_match": true
+        },
+        {
+          "X": 1000000,
+          "c_g_eq_0": 78498,
+          "pi_of_X_plus_1": 78498,
+          "exact_match": true
+        },
+        {
+          "X": 10000000,
+          "c_g_eq_0": 664579,
+          "pi_of_X_plus_1": 664579,
+          "exact_match": true
+        },
+        {
+          "X": 100000000,
+          "c_g_eq_0": 5761455,
+          "pi_of_X_plus_1": 5761455,
+          "exact_match": true
+        },
+        {
+          "X": 1000000000,
+          "c_g_eq_0": 50847534,
+          "pi_of_X_plus_1": 50847534,
+          "exact_match": true
+        }
+      ]
+    },
+    "first_examples_are_the_true_smallest": {
+      "limit": 100000,
+      "count": 20,
+      "exact_match": true,
+      "c_first_m": [
+        11,
+        17,
+        20,
+        32,
+        43
+      ],
+      "python_first_m": [
+        11,
+        17,
+        20,
+        32,
+        43
+      ]
+    }
+  },
+  "checkpoints": [
+    100000,
+    1000000,
+    10000000,
+    100000000,
+    1000000000
+  ],
+  "rows": [
+    {
+      "X": 100000,
+      "g_buckets": {
+        "G=0": {
+          "count": 9592,
+          "ratio": 0.09592
+        },
+        "G=1": {
+          "count": 69733,
+          "ratio": 0.69733
+        },
+        "G=2": {
+          "count": 10932,
+          "ratio": 0.10932
+        },
+        "G=3": {
+          "count": 3498,
+          "ratio": 0.03498
+        },
+        "G>=4": {
+          "count": 6245,
+          "ratio": 0.06245
+        }
+      },
+      "total_m": 100000,
+      "strata": []
+    },
+    {
+      "X": 1000000,
+      "g_buckets": {
+        "G=0": {
+          "count": 78498,
+          "ratio": 0.078498
+        },
+        "G=1": {
+          "count": 726137,
+          "ratio": 0.726137
+        },
+        "G=2": {
+          "count": 103943,
+          "ratio": 0.103943
+        },
+        "G=3": {
+          "count": 33164,
+          "ratio": 0.033164
+        },
+        "G>=4": {
+          "count": 58258,
+          "ratio": 0.058258
+        }
+      },
+      "total_m": 1000000,
+      "strata": []
+    },
+    {
+      "X": 10000000,
+      "g_buckets": {
+        "G=0": {
+          "count": 664579,
+          "ratio": 0.0664579
+        },
+        "G=1": {
+          "count": 7479596,
+          "ratio": 0.7479596
+        },
+        "G=2": {
+          "count": 999014,
+          "ratio": 0.0999014
+        },
+        "G=3": {
+          "count": 311033,
+          "ratio": 0.0311033
+        },
+        "G>=4": {
+          "count": 545778,
+          "ratio": 0.0545778
+        }
+      },
+      "total_m": 10000000,
+      "strata": []
+    },
+    {
+      "X": 100000000,
+      "g_buckets": {
+        "G=0": {
+          "count": 5761455,
+          "ratio": 0.05761455
+        },
+        "G=1": {
+          "count": 76522441,
+          "ratio": 0.76522441
+        },
+        "G=2": {
+          "count": 9644309,
+          "ratio": 0.09644309
+        },
+        "G=3": {
+          "count": 2924677,
+          "ratio": 0.02924677
+        },
+        "G>=4": {
+          "count": 5147118,
+          "ratio": 0.05147118
+        }
+      },
+      "total_m": 100000000,
+      "strata": [
+        {
+          "stratum": "omega=1,p prime",
+          "g_eq_1": 0,
+          "g_gt_1": 5761455,
+          "total": 5761455,
+          "exception_ratio_g_gt_1": 1.0
+        },
+        {
+          "stratum": "omega=1,p^e (e>=2)",
+          "g_eq_1": 1,
+          "g_gt_1": 1403,
+          "total": 1404,
+          "exception_ratio_g_gt_1": 0.999287749288
+        },
+        {
+          "stratum": "omega=2",
+          "g_eq_1": 12260688,
+          "g_gt_1": 10463922,
+          "total": 22724610,
+          "exception_ratio_g_gt_1": 0.460466516257
+        },
+        {
+          "stratum": "omega=3",
+          "g_eq_1": 29333038,
+          "g_gt_1": 5467324,
+          "total": 34800362,
+          "exception_ratio_g_gt_1": 0.157105377237
+        },
+        {
+          "stratum": "omega=4",
+          "g_eq_1": 24316214,
+          "g_gt_1": 1473366,
+          "total": 25789580,
+          "exception_ratio_g_gt_1": 0.057130282851
+        },
+        {
+          "stratum": "omega=5",
+          "g_eq_1": 9066754,
+          "g_gt_1": 284539,
+          "total": 9351293,
+          "exception_ratio_g_gt_1": 0.030427770791
+        },
+        {
+          "stratum": "omega>=6",
+          "g_eq_1": 1545746,
+          "g_gt_1": 25550,
+          "total": 1571296,
+          "exception_ratio_g_gt_1": 0.016260462701
+        }
+      ]
+    },
+    {
+      "X": 1000000000,
+      "g_buckets": {
+        "G=0": {
+          "count": 50847534,
+          "ratio": 0.050847534
+        },
+        "G=1": {
+          "count": 779074410,
+          "ratio": 0.77907441
+        },
+        "G=2": {
+          "count": 93474818,
+          "ratio": 0.093474818
+        },
+        "G=3": {
+          "count": 27736314,
+          "ratio": 0.027736314
+        },
+        "G>=4": {
+          "count": 48866924,
+          "ratio": 0.048866924
+        }
+      },
+      "total_m": 1000000000,
+      "strata": [
+        {
+          "stratum": "omega=1,p prime",
+          "g_eq_1": 0,
+          "g_gt_1": 50847534,
+          "total": 50847534,
+          "exception_ratio_g_gt_1": 1.0
+        },
+        {
+          "stratum": "omega=1,p^e (e>=2)",
+          "g_eq_1": 1,
+          "g_gt_1": 3688,
+          "total": 3689,
+          "exception_ratio_g_gt_1": 0.999728923828
+        },
+        {
+          "stratum": "omega=2",
+          "g_eq_1": 109778629,
+          "g_gt_1": 96636479,
+          "total": 206415108,
+          "exception_ratio_g_gt_1": 0.468165726513
+        },
+        {
+          "stratum": "omega=3",
+          "g_eq_1": 278463904,
+          "g_gt_1": 54126213,
+          "total": 332590117,
+          "exception_ratio_g_gt_1": 0.162741495413
+        },
+        {
+          "stratum": "omega=4",
+          "g_eq_1": 254007854,
+          "g_gt_1": 15528524,
+          "total": 269536378,
+          "exception_ratio_g_gt_1": 0.057611978447
+        },
+        {
+          "stratum": "omega=5",
+          "g_eq_1": 111035734,
+          "g_gt_1": 3371778,
+          "total": 114407512,
+          "exception_ratio_g_gt_1": 0.02947164868
+        },
+        {
+          "stratum": "omega>=6",
+          "g_eq_1": 25788288,
+          "g_gt_1": 411374,
+          "total": 26199662,
+          "exception_ratio_g_gt_1": 0.015701500271
+        }
+      ]
+    }
+  ],
+  "examples_omega_ge_2_and_G_gt_1": [
+    {
+      "m": 11,
+      "G": 4,
+      "n": 12,
+      "omega": 2,
+      "factorisation": [
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "m": 17,
+      "G": 3,
+      "n": 18,
+      "omega": 2,
+      "factorisation": [
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "m": 20,
+      "G": 2,
+      "n": 21,
+      "omega": 2,
+      "factorisation": [
+        [
+          3,
+          1
+        ],
+        [
+          7,
+          1
+        ]
+      ]
+    },
+    {
+      "m": 32,
+      "G": 2,
+      "n": 33,
+      "omega": 2,
+      "factorisation": [
+        [
+          3,
+          1
+        ],
+        [
+          11,
+          1
+        ]
+      ]
+    },
+    {
+      "m": 43,
+      "G": 3,
+      "n": 44,
+      "omega": 2,
+      "factorisation": [
+        [
+          2,
+          2
+        ],
+        [
+          11,
+          1
+        ]
+      ]
+    },
+    {
+      "m": 47,
+      "G": 21,
+      "n": 48,
+      "omega": 2,
+      "factorisation": [
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "m": 49,
+      "G": 2,
+      "n": 50,
+      "omega": 2,
+      "factorisation": [
+        [
+          2,
+          1
+        ],
+        [
+          5,
+          2
+        ]
+      ]
+    },
+    {
+      "m": 50,
+      "G": 2,
+      "n": 51,
+      "omega": 2,
+      "factorisation": [
+        [
+          3,
+          1
+        ],
+        [
+          17,
+          1
+        ]
+      ]
+    },
+    {
+      "m": 54,
+      "G": 4,
+      "n": 55,
+      "omega": 2,
+      "factorisation": [
+        [
+          5,
+          1
+        ],
+        [
+          11,
+          1
+        ]
+      ]
+    },
+    {
+      "m": 55,
+      "G": 2,
+      "n": 56,
+      "omega": 2,
+      "factorisation": [
+        [
+          2,
+          3
+        ],
+        [
+          7,
+          1
+        ]
+      ]
+    },
+    {
+      "m": 56,
+      "G": 2,
+      "n": 57,
+      "omega": 2,
+      "factorisation": [
+        [
+          3,
+          1
+        ],
+        [
+          19,
+          1
+        ]
+      ]
+    },
+    {
+      "m": 64,
+      "G": 2,
+      "n": 65,
+      "omega": 2,
+      "factorisation": [
+        [
+          5,
+          1
+        ],
+        [
+          13,
+          1
+        ]
+      ]
+    },
+    {
+      "m": 74,
+      "G": 2,
+      "n": 75,
+      "omega": 2,
+      "factorisation": [
+        [
+          3,
+          1
+        ],
+        [
+          5,
+          2
+        ]
+      ]
+    },
+    {
+      "m": 79,
+      "G": 2,
+      "n": 80,
+      "omega": 2,
+      "factorisation": [
+        [
+          2,
+          4
+        ],
+        [
+          5,
+          1
+        ]
+      ]
+    },
+    {
+      "m": 92,
+      "G": 2,
+      "n": 93,
+      "omega": 2,
+      "factorisation": [
+        [
+          3,
+          1
+        ],
+        [
+          31,
+          1
+        ]
+      ]
+    },
+    {
+      "m": 97,
+      "G": 2,
+      "n": 98,
+      "omega": 2,
+      "factorisation": [
+        [
+          2,
+          1
+        ],
+        [
+          7,
+          2
+        ]
+      ]
+    },
+    {
+      "m": 98,
+      "G": 2,
+      "n": 99,
+      "omega": 2,
+      "factorisation": [
+        [
+          3,
+          2
+        ],
+        [
+          11,
+          1
+        ]
+      ]
+    },
+    {
+      "m": 103,
+      "G": 7,
+      "n": 104,
+      "omega": 2,
+      "factorisation": [
+        [
+          2,
+          3
+        ],
+        [
+          13,
+          1
+        ]
+      ]
+    },
+    {
+      "m": 107,
+      "G": 2,
+      "n": 108,
+      "omega": 2,
+      "factorisation": [
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "m": 114,
+      "G": 2,
+      "n": 115,
+      "omega": 2,
+      "factorisation": [
+        [
+          5,
+          1
+        ],
+        [
+          23,
+          1
+        ]
+      ]
+    }
+  ],
+  "totals_over_full_range": {
+    "X": 1000000000,
+    "g_buckets": {
+      "G=0": 50847534,
+      "G=1": 779074410,
+      "G=2": 93474818,
+      "G=3": 27736314,
+      "G>=4": 48866924
+    }
+  },
+  "conclusion": {
+    "G_eq_1_at_1e9": 779074410,
+    "G_eq_1_ratio_at_1e9": 0.77907441,
+    "G_eq_0_at_1e9": 50847534,
+    "G_gt_1_at_1e9": 170078056
+  },
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.5",
+    "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "logical_cpus": 28
+  }
+}
