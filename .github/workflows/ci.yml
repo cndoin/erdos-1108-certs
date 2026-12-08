@@ -83,8 +83,8 @@ jobs:
               raise SystemExit("ERROR: sorryAx detected in AuditCoreCheck.lean output!")
           allowed = {"propext", "Classical.choice", "Quot.sound"}
           lines = [ln for ln in text.splitlines() if "depends on axioms:" in ln]
-          if len(lines) != 12:
-              raise SystemExit(f"ERROR: expected 12 #print axioms lines, got {len(lines)}")
+          if len(lines) != 18:
+              raise SystemExit(f"ERROR: expected 18 #print axioms lines, got {len(lines)}")
           for ln in lines:
               m = re.search(r"depends on axioms:\s*\[([^\]]*)\]", ln)
               if not m:
