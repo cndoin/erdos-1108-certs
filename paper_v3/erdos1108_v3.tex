@@ -300,6 +300,7 @@ Iterating from $S(0) = |\gamma_u(0)|^2 = 1$ gives $S(L) \le \theta_u^L \le \exp(
 \end{proof}
 
 \begin{lemma}[Coprime-base joint cancellation]\label{lem:coprime-cancel}
+The following joint cancellation estimates hold for coprime bases.
 \begin{enumerate}[label=(\alph*)]
   \item \emph{(Fixed-$q$ multi-base cancellation.)} Let $b_1, \dots, b_k \ge 2$ be pairwise coprime integers, let $u_i : \N_{\ge 0} \to \T$ be strongly $b_i$-multiplicative, and let $F(n) \coloneqq e(\alpha n)\prod_{i=1}^k u_i(n)$ for $\alpha \in \R$. If at least one factor $u_{i_0}$ satisfies $|\alpha_1(u_{i_0})| + |\beta_1(u_{i_0})| \le 1 - d$ with $d > 0$, then
   \[
@@ -396,7 +397,7 @@ By Mertens' estimates~\cite[Theorem~2.7]{MontgomeryVaughan2007}, $\prod_{p \le z
 We first isolate the fixed-$z$ growing-modulus window bound (Step~2 of Theorem~\ref{thm:growing-density}) as a standalone proposition so that Theorem~\ref{thm:tail-reduction}(3) can invoke it directly without quantifier circularity.
 
 \begin{proposition}[Fixed-$z$ growing-modulus window bound]\label{prop:step2-window}
-Fix $z \ge 3$, set $c(z) \coloneqq \min_{p_1 < p_2 \le z} c_4(p_1, p_2) > 0$, and let $Q_1(X; z)$ be defined by~\eqref{eq:Q1-def}. Then for every real threshold $Q_0 \ge z$ and all sufficiently large $X$,
+Fix $z \ge 3$, and let $c(z) > 0$ and $Q_1(X; z)$ be as in~\eqref{eq:Q1-def}. Then for every real threshold $Q_0 \ge z$ and all sufficiently large $X$,
 \begin{equation}\label{eq:step2-bound}
   \sum_{\substack{Q_0 < q \le Q_1(X; z) \\ q \text{ prime}}} \#\bigl\{m \in [1, X] \setminus \mathcal{E}_z : q \mid G(m)\bigr\}
   \le \left(\sum_{q > Q_0} \frac{1}{q^2}\right) X + O_z\!\left(\frac{X}{(\ln X)^{3/2}}\right).
