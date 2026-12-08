@@ -18,6 +18,8 @@ Suitable for fast CI execution on standard GitHub Actions runners.
 #print axioms Erdos1108.powerful_iff_mem_powerfulSets8Full
 #check Erdos1108.isPowerful_iff_sq_or_cube_of_lt_pow_five
 #print axioms Erdos1108.isPowerful_iff_sq_or_cube_of_lt_pow_five
+#check Erdos1108.isPerfectPower_iff_exists_pos_base
+#print axioms Erdos1108.isPerfectPower_iff_exists_pos_base
 #check Erdos1108.not_pow_of_not_dvd_val_min
 #print axioms Erdos1108.not_pow_of_not_dvd_val_min
 #check Erdos1108.not_perfectPower_of_gcd_val_eq_one

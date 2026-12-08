@@ -29,6 +29,21 @@ open scoped BigOperators
 def IsPerfectPower (n : ℕ) : Prop :=
   ∃ k ≥ 2, ∃ x : ℕ, x ^ k = n
 
+/-- For every positive integer `n ≥ 1`, `IsPerfectPower n` is equivalent to the existence of
+a positive base `x ≥ 1` and exponent `k ≥ 2` with `x ^ k = n`. -/
+theorem isPerfectPower_iff_exists_pos_base {n : ℕ} (hn : 1 ≤ n) :
+    IsPerfectPower n ↔ ∃ x ≥ 1, ∃ k ≥ 2, x ^ k = n := by
+  constructor
+  · rintro ⟨k, hk, x, hx⟩
+    have hxpos : 1 ≤ x := by
+      by_contra h0
+      have hx0 : x = 0 := by omega
+      rw [hx0, zero_pow (by omega : k ≠ 0)] at hx
+      omega
+    exact ⟨x, hxpos, k, hk, hx⟩
+  · rintro ⟨x, _, k, hk, hx⟩
+    exact ⟨k, hk, x, hx⟩
+
 /-- **1. Single-prime general $k$-th power locking.**
 
 Let `S : Finset ℕ` be nonempty with all elements `≥ 1`, and let `m = S.min' hS`.

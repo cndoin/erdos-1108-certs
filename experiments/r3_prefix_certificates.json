@@ -1,0 +1,2956 @@
+{
+  "schema": "erdos1108.r3_prefix_certificates.v1",
+  "leaf_trial_limit": 10000000000,
+  "p72_certificate_metadata": {
+    "n3": 72,
+    "digits": 101,
+    "certificate_type": "morrison",
+    "factorization_elapsed_sec": 76.81,
+    "note": "Complete factorization of P72 + 1 (89-digit cofactor) via 18-thread FLINT SIQS; all sub-primes > 10^10 recursively Pratt-certified."
+  },
+  "statistics": {
+    "prefix_6_9": {
+      "total": 192,
+      "by_category": {
+        "small_prime_factor": {
+          "count": 161,
+          "min_digits": 2,
+          "max_digits": 7,
+          "n3_list": null
+        },
+        "prime_cofactor": {
+          "count": 12,
+          "min_digits": 4,
+          "max_digits": 101,
+          "n3_list": [
+            10,
+            12,
+            13,
+            14,
+            24,
+            25,
+            28,
+            29,
+            35,
+            46,
+            48,
+            72
+          ]
+        },
+        "factored_composite_cofactor": {
+          "count": 19,
+          "min_digits": 7,
+          "max_digits": 42,
+          "n3_list": [
+            34,
+            42,
+            43,
+            50,
+            52,
+            53,
+            56,
+            58,
+            63,
+            71,
+            74,
+            76,
+            82,
+            84,
+            96,
+            97,
+            99,
+            100,
+            146
+          ]
+        }
+      }
+    },
+    "prefix_10_12": {
+      "total": 25,
+      "by_category": {
+        "small_prime_factor": {
+          "count": 21,
+          "min_digits": 1,
+          "max_digits": 4,
+          "n3_list": null
+        },
+        "prime_cofactor": {
+          "count": 4,
+          "min_digits": 4,
+          "max_digits": 12,
+          "n3_list": [
+            15,
+            17,
+            18,
+            22
+          ]
+        },
+        "factored_composite_cofactor": {
+          "count": 0,
+          "min_digits": null,
+          "max_digits": null,
+          "n3_list": []
+        }
+      }
+    }
+  },
+  "prefix_6_9": [
+    {
+      "n3": 10,
+      "category": "prime_cofactor",
+      "witness_prime_p": "1109",
+      "digits": 4
+    },
+    {
+      "n3": 11,
+      "category": "small_prime_factor",
+      "witness_prime_p": "67",
+      "digits": 2
+    },
+    {
+      "n3": 12,
+      "category": "prime_cofactor",
+      "witness_prime_p": "133157",
+      "digits": 6
+    },
+    {
+      "n3": 13,
+      "category": "prime_cofactor",
+      "witness_prime_p": "1729829",
+      "digits": 7
+    },
+    {
+      "n3": 14,
+      "category": "prime_cofactor",
+      "witness_prime_p": "24216293",
+      "digits": 8
+    },
+    {
+      "n3": 15,
+      "category": "small_prime_factor",
+      "witness_prime_p": "97",
+      "digits": 2
+    },
+    {
+      "n3": 16,
+      "category": "small_prime_factor",
+      "witness_prime_p": "349",
+      "digits": 3
+    },
+    {
+      "n3": 17,
+      "category": "small_prime_factor",
+      "witness_prime_p": "47",
+      "digits": 2
+    },
+    {
+      "n3": 18,
+      "category": "small_prime_factor",
+      "witness_prime_p": "79",
+      "digits": 2
+    },
+    {
+      "n3": 19,
+      "category": "small_prime_factor",
+      "witness_prime_p": "97",
+      "digits": 2
+    },
+    {
+      "n3": 20,
+      "category": "small_prime_factor",
+      "witness_prime_p": "1009",
+      "digits": 4
+    },
+    {
+      "n3": 21,
+      "category": "small_prime_factor",
+      "witness_prime_p": "79",
+      "digits": 2
+    },
+    {
+      "n3": 22,
+      "category": "small_prime_factor",
+      "witness_prime_p": "157",
+      "digits": 3
+    },
+    {
+      "n3": 23,
+      "category": "small_prime_factor",
+      "witness_prime_p": "67",
+      "digits": 2
+    },
+    {
+      "n3": 24,
+      "category": "prime_cofactor",
+      "witness_prime_p": "172346778259233177701",
+      "digits": 21
+    },
+    {
+      "n3": 25,
+      "category": "prime_cofactor",
+      "witness_prime_p": "4308669456480829440101",
+      "digits": 22
+    },
+    {
+      "n3": 26,
+      "category": "small_prime_factor",
+      "witness_prime_p": "4021",
+      "digits": 4
+    },
+    {
+      "n3": 27,
+      "category": "small_prime_factor",
+      "witness_prime_p": "377999",
+      "digits": 6
+    },
+    {
+      "n3": 28,
+      "category": "prime_cofactor",
+      "witness_prime_p": "84691206836587183472640101",
+      "digits": 26
+    },
+    {
+      "n3": 29,
+      "category": "prime_cofactor",
+      "witness_prime_p": "2456044998261028320706560101",
+      "digits": 28
+    },
+    {
+      "n3": 30,
+      "category": "small_prime_factor",
+      "witness_prime_p": "31",
+      "digits": 2
+    },
+    {
+      "n3": 31,
+      "category": "small_prime_factor",
+      "witness_prime_p": "479",
+      "digits": 3
+    },
+    {
+      "n3": 32,
+      "category": "small_prime_factor",
+      "witness_prime_p": "1931",
+      "digits": 4
+    },
+    {
+      "n3": 33,
+      "category": "small_prime_factor",
+      "witness_prime_p": "8231",
+      "digits": 4
+    },
+    {
+      "n3": 34,
+      "category": "factored_composite_cofactor",
+      "witness_prime_p": "4335210301",
+      "digits": 10
+    },
+    {
+      "n3": 35,
+      "category": "prime_cofactor",
+      "witness_prime_p": "2870318879551706924907403149312000101",
+      "digits": 37
+    },
+    {
+      "n3": 36,
+      "category": "small_prime_factor",
+      "witness_prime_p": "37",
+      "digits": 2
+    },
+    {
+      "n3": 37,
+      "category": "small_prime_factor",
+      "witness_prime_p": "12541",
+      "digits": 5
+    },
+    {
+      "n3": 38,
+      "category": "small_prime_factor",
+      "witness_prime_p": "7589",
+      "digits": 4
+    },
+    {
+      "n3": 39,
+      "category": "small_prime_factor",
+      "witness_prime_p": "449",
+      "digits": 3
+    },
+    {
+      "n3": 40,
+      "category": "small_prime_factor",
+      "witness_prime_p": "521",
+      "digits": 3
+    },
+    {
+      "n3": 41,
+      "category": "small_prime_factor",
+      "witness_prime_p": "179",
+      "digits": 3
+    },
+    {
+      "n3": 42,
+      "category": "factored_composite_cofactor",
+      "witness_prime_p": "224851164719",
+      "digits": 12
+    },
+    {
+      "n3": 43,
+      "category": "factored_composite_cofactor",
+      "witness_prime_p": "1007007933395127259127309",
+      "digits": 25
+    },
+    {
+      "n3": 44,
+      "category": "small_prime_factor",
+      "witness_prime_p": "293",
+      "digits": 3
+    },
+    {
+      "n3": 45,
+      "category": "small_prime_factor",
+      "witness_prime_p": "541",
+      "digits": 3
+    },
+    {
+      "n3": 46,
+      "category": "prime_cofactor",
+      "witness_prime_p": "1528506155503358041625084841333404136933792153600000101",
+      "digits": 55
+    },
+    {
+      "n3": 47,
+      "category": "small_prime_factor",
+      "witness_prime_p": "97",
+      "digits": 2
+    },
+    {
+      "n3": 48,
+      "category": "prime_cofactor",
+      "witness_prime_p": "3448309886815575741906191402048159732922635098521600000101",
+      "digits": 58
+    },
+    {
+      "n3": 49,
+      "category": "small_prime_factor",
+      "witness_prime_p": "15973",
+      "digits": 5
+    },
+    {
+      "n3": 50,
+      "category": "factored_composite_cofactor",
+      "witness_prime_p": "17095322507171",
+      "digits": 14
+    },
+    {
+      "n3": 51,
+      "category": "small_prime_factor",
+      "witness_prime_p": "1847",
+      "digits": 4
+    },
+    {
+      "n3": 52,
+      "category": "factored_composite_cofactor",
+      "witness_prime_p": "2130521999",
+      "digits": 10
+    },
+    {
+      "n3": 53,
+      "category": "factored_composite_cofactor",
+      "witness_prime_p": "1929235177",
+      "digits": 10
+    },
+    {
+      "n3": 54,
+      "category": "small_prime_factor",
+      "witness_prime_p": "6199",
+      "digits": 4
+    },
+    {
+      "n3": 55,
+      "category": "small_prime_factor",
+      "witness_prime_p": "167",
+      "digits": 3
+    },
+    {
+      "n3": 56,
+      "category": "factored_composite_cofactor",
+      "witness_prime_p": "86787433",
+      "digits": 8
+    },
+    {
+      "n3": 57,
+      "category": "small_prime_factor",
+      "witness_prime_p": "17299",
+      "digits": 5
+    },
+    {
+      "n3": 58,
+      "category": "factored_composite_cofactor",
+      "witness_prime_p": "357934045341816211688951263",
+      "digits": 27
+    },
+    {
+      "n3": 59,
+      "category": "small_prime_factor",
+      "witness_prime_p": "67",
+      "digits": 2
+    },
+    {
+      "n3": 60,
+      "category": "small_prime_factor",
+      "witness_prime_p": "191",
+      "digits": 3
+    },
+    {
+      "n3": 61,
+      "category": "small_prime_factor",
+      "witness_prime_p": "461",
+      "digits": 3
+    },
+    {
+      "n3": 62,
+      "category": "small_prime_factor",
+      "witness_prime_p": "199",
+      "digits": 3
+    },
+    {
+      "n3": 63,
+      "category": "factored_composite_cofactor",
+      "witness_prime_p": "729303641147",
+      "digits": 12
+    },
+    {
+      "n3": 64,
+      "category": "small_prime_factor",
+      "witness_prime_p": "2053",
+      "digits": 4
+    },
+    {
+      "n3": 65,
+      "category": "small_prime_factor",
+      "witness_prime_p": "89",
+      "digits": 2
+    },
+    {
+      "n3": 66,
+      "category": "small_prime_factor",
+      "witness_prime_p": "173",
+      "digits": 3
+    },
+    {
+      "n3": 67,
+      "category": "small_prime_factor",
+      "witness_prime_p": "251",
+      "digits": 3
+    },
+    {
+      "n3": 68,
+      "category": "small_prime_factor",
+      "witness_prime_p": "19001",
+      "digits": 5
+    },
+    {
+      "n3": 69,
+      "category": "small_prime_factor",
+      "witness_prime_p": "433",
+      "digits": 3
+    },
+    {
+      "n3": 70,
+      "category": "small_prime_factor",
+      "witness_prime_p": "7853",
+      "digits": 4
+    },
+    {
+      "n3": 71,
+      "category": "factored_composite_cofactor",
+      "witness_prime_p": "2356201495035811693",
+      "digits": 19
+    },
+    {
+      "n3": 72,
+      "category": "prime_cofactor",
+      "witness_prime_p": "17009571771357246350423352884798520205771692162415924717728615267771773607561580353945600000000000101",
+      "digits": 101
+    },
+    {
+      "n3": 73,
+      "category": "small_prime_factor",
+      "witness_prime_p": "12791",
+      "digits": 5
+    },
+    {
+      "n3": 74,
+      "category": "factored_composite_cofactor",
+      "witness_prime_p": "3938671678062424666016013686883455959",
+      "digits": 37
+    },
+    {
+      "n3": 75,
+      "category": "small_prime_factor",
+      "witness_prime_p": "2863313",
+      "digits": 7
+    },
+    {
+      "n3": 76,
+      "category": "factored_composite_cofactor",
+      "witness_prime_p": "6050599",
+      "digits": 7
+    },
+    {
+      "n3": 77,
+      "category": "small_prime_factor",
+      "witness_prime_p": "168151",
+      "digits": 6
+    },
+    {
+      "n3": 78,
+      "category": "small_prime_factor",
+      "witness_prime_p": "58109",
+      "digits": 5
+    },
+    {
+      "n3": 79,
+      "category": "small_prime_factor",
+      "witness_prime_p": "163",
+      "digits": 3
+    },
+    {
+      "n3": 80,
+      "category": "small_prime_factor",
+      "witness_prime_p": "181",
+      "digits": 3
+    },
+    {
+      "n3": 81,
+      "category": "small_prime_factor",
+      "witness_prime_p": "149",
+      "digits": 3
+    },
+    {
+      "n3": 82,
+      "category": "factored_composite_cofactor",
+      "witness_prime_p": "812277762882511438889",
+      "digits": 21
+    },
+    {
+      "n3": 83,
+      "category": "small_prime_factor",
+      "witness_prime_p": "75431",
+      "digits": 5
+    },
+    {
+      "n3": 84,
+      "category": "factored_composite_cofactor",
+      "witness_prime_p": "317427536306878481047336248587186207063531",
+      "digits": 42
+    },
+    {
+      "n3": 85,
+      "category": "small_prime_factor",
+      "witness_prime_p": "167",
+      "digits": 3
+    },
+    {
+      "n3": 86,
+      "category": "small_prime_factor",
+      "witness_prime_p": "372241",
+      "digits": 6
+    },
+    {
+      "n3": 87,
+      "category": "small_prime_factor",
+      "witness_prime_p": "137",
+      "digits": 3
+    },
+    {
+      "n3": 88,
+      "category": "small_prime_factor",
+      "witness_prime_p": "139661",
+      "digits": 6
+    },
+    {
+      "n3": 89,
+      "category": "small_prime_factor",
+      "witness_prime_p": "4499401",
+      "digits": 7
+    },
+    {
+      "n3": 90,
+      "category": "small_prime_factor",
+      "witness_prime_p": "107",
+      "digits": 3
+    },
+    {
+      "n3": 91,
+      "category": "small_prime_factor",
+      "witness_prime_p": "317",
+      "digits": 3
+    },
+    {
+      "n3": 92,
+      "category": "small_prime_factor",
+      "witness_prime_p": "9601",
+      "digits": 4
+    },
+    {
+      "n3": 93,
+      "category": "small_prime_factor",
+      "witness_prime_p": "109",
+      "digits": 3
+    },
+    {
+      "n3": 94,
+      "category": "small_prime_factor",
+      "witness_prime_p": "151",
+      "digits": 3
+    },
+    {
+      "n3": 95,
+      "category": "small_prime_factor",
+      "witness_prime_p": "223",
+      "digits": 3
+    },
+    {
+      "n3": 96,
+      "category": "factored_composite_cofactor",
+      "witness_prime_p": "259320579857",
+      "digits": 12
+    },
+    {
+      "n3": 97,
+      "category": "factored_composite_cofactor",
+      "witness_prime_p": "65222893",
+      "digits": 8
+    },
+    {
+      "n3": 98,
+      "category": "small_prime_factor",
+      "witness_prime_p": "176609",
+      "digits": 6
+    },
+    {
+      "n3": 99,
+      "category": "factored_composite_cofactor",
+      "witness_prime_p": "176770861836519815589743",
+      "digits": 24
+    },
+    {
+      "n3": 100,
+      "category": "factored_composite_cofactor",
+      "witness_prime_p": "324637309",
+      "digits": 9
+    },
+    {
+      "n3": 101,
+      "category": "small_prime_factor",
+      "witness_prime_p": "101",
+      "digits": 3
+    },
+    {
+      "n3": 102,
+      "category": "small_prime_factor",
+      "witness_prime_p": "101",
+      "digits": 3
+    },
+    {
+      "n3": 103,
+      "category": "small_prime_factor",
+      "witness_prime_p": "101",
+      "digits": 3
+    },
+    {
+      "n3": 104,
+      "category": "small_prime_factor",
+      "witness_prime_p": "101",
+      "digits": 3
+    },
+    {
+      "n3": 105,
+      "category": "small_prime_factor",
+      "witness_prime_p": "101",
+      "digits": 3
+    },
+    {
+      "n3": 106,
+      "category": "small_prime_factor",
+      "witness_prime_p": "101",
+      "digits": 3
+    },
+    {
+      "n3": 107,
+      "category": "small_prime_factor",
+      "witness_prime_p": "101",
+      "digits": 3
+    },
+    {
+      "n3": 108,
+      "category": "small_prime_factor",
+      "witness_prime_p": "101",
+      "digits": 3
+    },
+    {
+      "n3": 109,
+      "category": "small_prime_factor",
+      "witness_prime_p": "101",
+      "digits": 3
+    },
+    {
+      "n3": 110,
+      "category": "small_prime_factor",
+      "witness_prime_p": "101",
+      "digits": 3
+    },
+    {
+      "n3": 111,
+      "category": "small_prime_factor",
+      "witness_prime_p": "101",
+      "digits": 3
+    },
+    {
+      "n3": 112,
+      "category": "small_prime_factor",
+      "witness_prime_p": "101",
+      "digits": 3
+    },
+    {
+      "n3": 113,
+      "category": "small_prime_factor",
+      "witness_prime_p": "101",
+      "digits": 3
+    },
+    {
+      "n3": 114,
+      "category": "small_prime_factor",
+      "witness_prime_p": "101",
+      "digits": 3
+    },
+    {
+      "n3": 115,
+      "category": "small_prime_factor",
+      "witness_prime_p": "101",
+      "digits": 3
+    },
+    {
+      "n3": 116,
+      "category": "small_prime_factor",
+      "witness_prime_p": "101",
+      "digits": 3
+    },
+    {
+      "n3": 117,
+      "category": "small_prime_factor",
+      "witness_prime_p": "101",
+      "digits": 3
+    },
+    {
+      "n3": 118,
+      "category": "small_prime_factor",
+      "witness_prime_p": "101",
+      "digits": 3
+    },
+    {
+      "n3": 119,
+      "category": "small_prime_factor",
+      "witness_prime_p": "101",
+      "digits": 3
+    },
+    {
+      "n3": 120,
+      "category": "small_prime_factor",
+      "witness_prime_p": "101",
+      "digits": 3
+    },
+    {
+      "n3": 121,
+      "category": "small_prime_factor",
+      "witness_prime_p": "101",
+      "digits": 3
+    },
+    {
+      "n3": 122,
+      "category": "small_prime_factor",
+      "witness_prime_p": "101",
+      "digits": 3
+    },
+    {
+      "n3": 123,
+      "category": "small_prime_factor",
+      "witness_prime_p": "101",
+      "digits": 3
+    },
+    {
+      "n3": 124,
+      "category": "small_prime_factor",
+      "witness_prime_p": "101",
+      "digits": 3
+    },
+    {
+      "n3": 125,
+      "category": "small_prime_factor",
+      "witness_prime_p": "101",
+      "digits": 3
+    },
+    {
+      "n3": 126,
+      "category": "small_prime_factor",
+      "witness_prime_p": "101",
+      "digits": 3
+    },
+    {
+      "n3": 127,
+      "category": "small_prime_factor",
+      "witness_prime_p": "101",
+      "digits": 3
+    },
+    {
+      "n3": 128,
+      "category": "small_prime_factor",
+      "witness_prime_p": "101",
+      "digits": 3
+    },
+    {
+      "n3": 129,
+      "category": "small_prime_factor",
+      "witness_prime_p": "101",
+      "digits": 3
+    },
+    {
+      "n3": 130,
+      "category": "small_prime_factor",
+      "witness_prime_p": "101",
+      "digits": 3
+    },
+    {
+      "n3": 131,
+      "category": "small_prime_factor",
+      "witness_prime_p": "101",
+      "digits": 3
+    },
+    {
+      "n3": 132,
+      "category": "small_prime_factor",
+      "witness_prime_p": "101",
+      "digits": 3
+    },
+    {
+      "n3": 133,
+      "category": "small_prime_factor",
+      "witness_prime_p": "101",
+      "digits": 3
+    },
+    {
+      "n3": 134,
+      "category": "small_prime_factor",
+      "witness_prime_p": "101",
+      "digits": 3
+    },
+    {
+      "n3": 135,
+      "category": "small_prime_factor",
+      "witness_prime_p": "101",
+      "digits": 3
+    },
+    {
+      "n3": 136,
+      "category": "small_prime_factor",
+      "witness_prime_p": "101",
+      "digits": 3
+    },
+    {
+      "n3": 137,
+      "category": "small_prime_factor",
+      "witness_prime_p": "101",
+      "digits": 3
+    },
+    {
+      "n3": 138,
+      "category": "small_prime_factor",
+      "witness_prime_p": "101",
+      "digits": 3
+    },
+    {
+      "n3": 139,
+      "category": "small_prime_factor",
+      "witness_prime_p": "101",
+      "digits": 3
+    },
+    {
+      "n3": 140,
+      "category": "small_prime_factor",
+      "witness_prime_p": "101",
+      "digits": 3
+    },
+    {
+      "n3": 141,
+      "category": "small_prime_factor",
+      "witness_prime_p": "101",
+      "digits": 3
+    },
+    {
+      "n3": 142,
+      "category": "small_prime_factor",
+      "witness_prime_p": "101",
+      "digits": 3
+    },
+    {
+      "n3": 143,
+      "category": "small_prime_factor",
+      "witness_prime_p": "101",
+      "digits": 3
+    },
+    {
+      "n3": 144,
+      "category": "small_prime_factor",
+      "witness_prime_p": "101",
+      "digits": 3
+    },
+    {
+      "n3": 145,
+      "category": "small_prime_factor",
+      "witness_prime_p": "101",
+      "digits": 3
+    },
+    {
+      "n3": 146,
+      "category": "factored_composite_cofactor",
+      "witness_prime_p": "273427611778462710604630921",
+      "digits": 27
+    },
+    {
+      "n3": 147,
+      "category": "small_prime_factor",
+      "witness_prime_p": "101",
+      "digits": 3
+    },
+    {
+      "n3": 148,
+      "category": "small_prime_factor",
+      "witness_prime_p": "101",
+      "digits": 3
+    },
+    {
+      "n3": 149,
+      "category": "small_prime_factor",
+      "witness_prime_p": "101",
+      "digits": 3
+    },
+    {
+      "n3": 150,
+      "category": "small_prime_factor",
+      "witness_prime_p": "101",
+      "digits": 3
+    },
+    {
+      "n3": 151,
+      "category": "small_prime_factor",
+      "witness_prime_p": "101",
+      "digits": 3
+    },
+    {
+      "n3": 152,
+      "category": "small_prime_factor",
+      "witness_prime_p": "101",
+      "digits": 3
+    },
+    {
+      "n3": 153,
+      "category": "small_prime_factor",
+      "witness_prime_p": "101",
+      "digits": 3
+    },
+    {
+      "n3": 154,
+      "category": "small_prime_factor",
+      "witness_prime_p": "101",
+      "digits": 3
+    },
+    {
+      "n3": 155,
+      "category": "small_prime_factor",
+      "witness_prime_p": "101",
+      "digits": 3
+    },
+    {
+      "n3": 156,
+      "category": "small_prime_factor",
+      "witness_prime_p": "101",
+      "digits": 3
+    },
+    {
+      "n3": 157,
+      "category": "small_prime_factor",
+      "witness_prime_p": "101",
+      "digits": 3
+    },
+    {
+      "n3": 158,
+      "category": "small_prime_factor",
+      "witness_prime_p": "101",
+      "digits": 3
+    },
+    {
+      "n3": 159,
+      "category": "small_prime_factor",
+      "witness_prime_p": "101",
+      "digits": 3
+    },
+    {
+      "n3": 160,
+      "category": "small_prime_factor",
+      "witness_prime_p": "101",
+      "digits": 3
+    },
+    {
+      "n3": 161,
+      "category": "small_prime_factor",
+      "witness_prime_p": "101",
+      "digits": 3
+    },
+    {
+      "n3": 162,
+      "category": "small_prime_factor",
+      "witness_prime_p": "101",
+      "digits": 3
+    },
+    {
+      "n3": 163,
+      "category": "small_prime_factor",
+      "witness_prime_p": "101",
+      "digits": 3
+    },
+    {
+      "n3": 164,
+      "category": "small_prime_factor",
+      "witness_prime_p": "101",
+      "digits": 3
+    },
+    {
+      "n3": 165,
+      "category": "small_prime_factor",
+      "witness_prime_p": "101",
+      "digits": 3
+    },
+    {
+      "n3": 166,
+      "category": "small_prime_factor",
+      "witness_prime_p": "101",
+      "digits": 3
+    },
+    {
+      "n3": 167,
+      "category": "small_prime_factor",
+      "witness_prime_p": "101",
+      "digits": 3
+    },
+    {
+      "n3": 168,
+      "category": "small_prime_factor",
+      "witness_prime_p": "101",
+      "digits": 3
+    },
+    {
+      "n3": 169,
+      "category": "small_prime_factor",
+      "witness_prime_p": "101",
+      "digits": 3
+    },
+    {
+      "n3": 170,
+      "category": "small_prime_factor",
+      "witness_prime_p": "101",
+      "digits": 3
+    },
+    {
+      "n3": 171,
+      "category": "small_prime_factor",
+      "witness_prime_p": "101",
+      "digits": 3
+    },
+    {
+      "n3": 172,
+      "category": "small_prime_factor",
+      "witness_prime_p": "101",
+      "digits": 3
+    },
+    {
+      "n3": 173,
+      "category": "small_prime_factor",
+      "witness_prime_p": "101",
+      "digits": 3
+    },
+    {
+      "n3": 174,
+      "category": "small_prime_factor",
+      "witness_prime_p": "101",
+      "digits": 3
+    },
+    {
+      "n3": 175,
+      "category": "small_prime_factor",
+      "witness_prime_p": "101",
+      "digits": 3
+    },
+    {
+      "n3": 176,
+      "category": "small_prime_factor",
+      "witness_prime_p": "101",
+      "digits": 3
+    },
+    {
+      "n3": 177,
+      "category": "small_prime_factor",
+      "witness_prime_p": "101",
+      "digits": 3
+    },
+    {
+      "n3": 178,
+      "category": "small_prime_factor",
+      "witness_prime_p": "101",
+      "digits": 3
+    },
+    {
+      "n3": 179,
+      "category": "small_prime_factor",
+      "witness_prime_p": "101",
+      "digits": 3
+    },
+    {
+      "n3": 180,
+      "category": "small_prime_factor",
+      "witness_prime_p": "101",
+      "digits": 3
+    },
+    {
+      "n3": 181,
+      "category": "small_prime_factor",
+      "witness_prime_p": "101",
+      "digits": 3
+    },
+    {
+      "n3": 182,
+      "category": "small_prime_factor",
+      "witness_prime_p": "101",
+      "digits": 3
+    },
+    {
+      "n3": 183,
+      "category": "small_prime_factor",
+      "witness_prime_p": "101",
+      "digits": 3
+    },
+    {
+      "n3": 184,
+      "category": "small_prime_factor",
+      "witness_prime_p": "101",
+      "digits": 3
+    },
+    {
+      "n3": 185,
+      "category": "small_prime_factor",
+      "witness_prime_p": "101",
+      "digits": 3
+    },
+    {
+      "n3": 186,
+      "category": "small_prime_factor",
+      "witness_prime_p": "101",
+      "digits": 3
+    },
+    {
+      "n3": 187,
+      "category": "small_prime_factor",
+      "witness_prime_p": "101",
+      "digits": 3
+    },
+    {
+      "n3": 188,
+      "category": "small_prime_factor",
+      "witness_prime_p": "101",
+      "digits": 3
+    },
+    {
+      "n3": 189,
+      "category": "small_prime_factor",
+      "witness_prime_p": "101",
+      "digits": 3
+    },
+    {
+      "n3": 190,
+      "category": "small_prime_factor",
+      "witness_prime_p": "101",
+      "digits": 3
+    },
+    {
+      "n3": 191,
+      "category": "small_prime_factor",
+      "witness_prime_p": "101",
+      "digits": 3
+    },
+    {
+      "n3": 192,
+      "category": "small_prime_factor",
+      "witness_prime_p": "101",
+      "digits": 3
+    },
+    {
+      "n3": 193,
+      "category": "small_prime_factor",
+      "witness_prime_p": "101",
+      "digits": 3
+    },
+    {
+      "n3": 194,
+      "category": "small_prime_factor",
+      "witness_prime_p": "101",
+      "digits": 3
+    },
+    {
+      "n3": 195,
+      "category": "small_prime_factor",
+      "witness_prime_p": "101",
+      "digits": 3
+    },
+    {
+      "n3": 196,
+      "category": "small_prime_factor",
+      "witness_prime_p": "101",
+      "digits": 3
+    },
+    {
+      "n3": 197,
+      "category": "small_prime_factor",
+      "witness_prime_p": "101",
+      "digits": 3
+    },
+    {
+      "n3": 198,
+      "category": "small_prime_factor",
+      "witness_prime_p": "101",
+      "digits": 3
+    },
+    {
+      "n3": 199,
+      "category": "small_prime_factor",
+      "witness_prime_p": "101",
+      "digits": 3
+    },
+    {
+      "n3": 200,
+      "category": "small_prime_factor",
+      "witness_prime_p": "101",
+      "digits": 3
+    },
+    {
+      "n3": 201,
+      "category": "small_prime_factor",
+      "witness_prime_p": "101",
+      "digits": 3
+    }
+  ],
+  "prefix_10_12": [
+    {
+      "n3": 13,
+      "category": "small_prime_factor",
+      "witness_prime_p": "7",
+      "digits": 1
+    },
+    {
+      "n3": 14,
+      "category": "small_prime_factor",
+      "witness_prime_p": "17",
+      "digits": 2
+    },
+    {
+      "n3": 15,
+      "category": "prime_cofactor",
+      "witness_prime_p": "1051",
+      "digits": 4
+    },
+    {
+      "n3": 16,
+      "category": "small_prime_factor",
+      "witness_prime_p": "23",
+      "digits": 2
+    },
+    {
+      "n3": 17,
+      "category": "prime_cofactor",
+      "witness_prime_p": "14002579",
+      "digits": 8
+    },
+    {
+      "n3": 18,
+      "category": "prime_cofactor",
+      "witness_prime_p": "252046099",
+      "digits": 9
+    },
+    {
+      "n3": 19,
+      "category": "small_prime_factor",
+      "witness_prime_p": "19",
+      "digits": 2
+    },
+    {
+      "n3": 20,
+      "category": "small_prime_factor",
+      "witness_prime_p": "19",
+      "digits": 2
+    },
+    {
+      "n3": 21,
+      "category": "small_prime_factor",
+      "witness_prime_p": "19",
+      "digits": 2
+    },
+    {
+      "n3": 22,
+      "category": "prime_cofactor",
+      "witness_prime_p": "122573988379",
+      "digits": 12
+    },
+    {
+      "n3": 23,
+      "category": "small_prime_factor",
+      "witness_prime_p": "19",
+      "digits": 2
+    },
+    {
+      "n3": 24,
+      "category": "small_prime_factor",
+      "witness_prime_p": "1291",
+      "digits": 4
+    },
+    {
+      "n3": 25,
+      "category": "small_prime_factor",
+      "witness_prime_p": "19",
+      "digits": 2
+    },
+    {
+      "n3": 26,
+      "category": "small_prime_factor",
+      "witness_prime_p": "19",
+      "digits": 2
+    },
+    {
+      "n3": 27,
+      "category": "small_prime_factor",
+      "witness_prime_p": "19",
+      "digits": 2
+    },
+    {
+      "n3": 28,
+      "category": "small_prime_factor",
+      "witness_prime_p": "19",
+      "digits": 2
+    },
+    {
+      "n3": 29,
+      "category": "small_prime_factor",
+      "witness_prime_p": "19",
+      "digits": 2
+    },
+    {
+      "n3": 30,
+      "category": "small_prime_factor",
+      "witness_prime_p": "19",
+      "digits": 2
+    },
+    {
+      "n3": 31,
+      "category": "small_prime_factor",
+      "witness_prime_p": "19",
+      "digits": 2
+    },
+    {
+      "n3": 32,
+      "category": "small_prime_factor",
+      "witness_prime_p": "19",
+      "digits": 2
+    },
+    {
+      "n3": 33,
+      "category": "small_prime_factor",
+      "witness_prime_p": "19",
+      "digits": 2
+    },
+    {
+      "n3": 34,
+      "category": "small_prime_factor",
+      "witness_prime_p": "19",
+      "digits": 2
+    },
+    {
+      "n3": 35,
+      "category": "small_prime_factor",
+      "witness_prime_p": "19",
+      "digits": 2
+    },
+    {
+      "n3": 36,
+      "category": "small_prime_factor",
+      "witness_prime_p": "19",
+      "digits": 2
+    },
+    {
+      "n3": 37,
+      "category": "small_prime_factor",
+      "witness_prime_p": "19",
+      "digits": 2
+    }
+  ],
+  "prime_certificates": {
+    "15146829961": {
+      "type": "pratt",
+      "digits": 11,
+      "factors": [
+        {
+          "q": "2",
+          "e": 3,
+          "a": 11
+        },
+        {
+          "q": "3",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "5",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "126223583",
+          "e": 1,
+          "a": 2
+        }
+      ]
+    },
+    "18995087171": {
+      "type": "pratt",
+      "digits": 11,
+      "factors": [
+        {
+          "q": "2",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "5",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "19",
+          "e": 2,
+          "a": 2
+        },
+        {
+          "q": "59",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "101",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "883",
+          "e": 1,
+          "a": 2
+        }
+      ]
+    },
+    "44354174083": {
+      "type": "pratt",
+      "digits": 11,
+      "factors": [
+        {
+          "q": "2",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "3",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "7392362347",
+          "e": 1,
+          "a": 2
+        }
+      ]
+    },
+    "122573988379": {
+      "type": "pratt",
+      "digits": 12,
+      "factors": [
+        {
+          "q": "2",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "3",
+          "e": 2,
+          "a": 2
+        },
+        {
+          "q": "50593",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "134597",
+          "e": 1,
+          "a": 2
+        }
+      ]
+    },
+    "224851164719": {
+      "type": "pratt",
+      "digits": 12,
+      "factors": [
+        {
+          "q": "2",
+          "e": 1,
+          "a": 11
+        },
+        {
+          "q": "31",
+          "e": 2,
+          "a": 2
+        },
+        {
+          "q": "53",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "2207323",
+          "e": 1,
+          "a": 2
+        }
+      ]
+    },
+    "259320579857": {
+      "type": "pratt",
+      "digits": 12,
+      "factors": [
+        {
+          "q": "2",
+          "e": 4,
+          "a": 3
+        },
+        {
+          "q": "13",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "383",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "3255179",
+          "e": 1,
+          "a": 2
+        }
+      ]
+    },
+    "278620921321": {
+      "type": "pratt",
+      "digits": 12,
+      "factors": [
+        {
+          "q": "2",
+          "e": 3,
+          "a": 11
+        },
+        {
+          "q": "3",
+          "e": 1,
+          "a": 3
+        },
+        {
+          "q": "5",
+          "e": 1,
+          "a": 3
+        },
+        {
+          "q": "7",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "17",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "3329",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "5861",
+          "e": 1,
+          "a": 2
+        }
+      ]
+    },
+    "346362885367": {
+      "type": "pratt",
+      "digits": 12,
+      "factors": [
+        {
+          "q": "2",
+          "e": 1,
+          "a": 3
+        },
+        {
+          "q": "3",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "4519",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "12774319",
+          "e": 1,
+          "a": 2
+        }
+      ]
+    },
+    "364651820573": {
+      "type": "pratt",
+      "digits": 12,
+      "factors": [
+        {
+          "q": "2",
+          "e": 2,
+          "a": 2
+        },
+        {
+          "q": "13",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "991",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "7076221",
+          "e": 1,
+          "a": 2
+        }
+      ]
+    },
+    "422041967647": {
+      "type": "pratt",
+      "digits": 12,
+      "factors": [
+        {
+          "q": "2",
+          "e": 1,
+          "a": 3
+        },
+        {
+          "q": "3",
+          "e": 1,
+          "a": 3
+        },
+        {
+          "q": "13",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "617",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "641",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "13681",
+          "e": 1,
+          "a": 2
+        }
+      ]
+    },
+    "729303641147": {
+      "type": "pratt",
+      "digits": 12,
+      "factors": [
+        {
+          "q": "2",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "364651820573",
+          "e": 1,
+          "a": 2
+        }
+      ]
+    },
+    "1688167870589": {
+      "type": "pratt",
+      "digits": 13,
+      "factors": [
+        {
+          "q": "2",
+          "e": 2,
+          "a": 2
+        },
+        {
+          "q": "422041967647",
+          "e": 1,
+          "a": 2
+        }
+      ]
+    },
+    "1704495385357": {
+      "type": "pratt",
+      "digits": 13,
+      "factors": [
+        {
+          "q": "2",
+          "e": 2,
+          "a": 2
+        },
+        {
+          "q": "3",
+          "e": 1,
+          "a": 3
+        },
+        {
+          "q": "199",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "1117",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "639011",
+          "e": 1,
+          "a": 2
+        }
+      ]
+    },
+    "4502213987123": {
+      "type": "pratt",
+      "digits": 13,
+      "factors": [
+        {
+          "q": "2",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "31",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "433",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "907",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "184901",
+          "e": 1,
+          "a": 2
+        }
+      ]
+    },
+    "12562072378741": {
+      "type": "pratt",
+      "digits": 14,
+      "factors": [
+        {
+          "q": "2",
+          "e": 2,
+          "a": 2
+        },
+        {
+          "q": "3",
+          "e": 2,
+          "a": 2
+        },
+        {
+          "q": "5",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "89",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "784149337",
+          "e": 1,
+          "a": 2
+        }
+      ]
+    },
+    "17095322507171": {
+      "type": "pratt",
+      "digits": 14,
+      "factors": [
+        {
+          "q": "2",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "5",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "47",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "2287",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "15904253",
+          "e": 1,
+          "a": 2
+        }
+      ]
+    },
+    "17946018678407": {
+      "type": "pratt",
+      "digits": 14,
+      "factors": [
+        {
+          "q": "2",
+          "e": 1,
+          "a": 5
+        },
+        {
+          "q": "7",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "13",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "15013",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "6567941",
+          "e": 1,
+          "a": 2
+        }
+      ]
+    },
+    "52120359820513": {
+      "type": "pratt",
+      "digits": 14,
+      "factors": [
+        {
+          "q": "2",
+          "e": 5,
+          "a": 5
+        },
+        {
+          "q": "3",
+          "e": 4,
+          "a": 13
+        },
+        {
+          "q": "179",
+          "e": 1,
+          "a": 3
+        },
+        {
+          "q": "7699",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "14591",
+          "e": 1,
+          "a": 2
+        }
+      ]
+    },
+    "150036170301767": {
+      "type": "pratt",
+      "digits": 15,
+      "factors": [
+        {
+          "q": "2",
+          "e": 1,
+          "a": 5
+        },
+        {
+          "q": "7",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "151",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "523",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "8423",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "16111",
+          "e": 1,
+          "a": 2
+        }
+      ]
+    },
+    "1674166177920571": {
+      "type": "pratt",
+      "digits": 16,
+      "factors": [
+        {
+          "q": "2",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "3",
+          "e": 1,
+          "a": 3
+        },
+        {
+          "q": "5",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "78139",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "714182921",
+          "e": 1,
+          "a": 2
+        }
+      ]
+    },
+    "21425506993937491": {
+      "type": "pratt",
+      "digits": 17,
+      "factors": [
+        {
+          "q": "2",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "3",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "5",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "419",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "1704495385357",
+          "e": 1,
+          "a": 2
+        }
+      ]
+    },
+    "454593778354514387": {
+      "type": "pratt",
+      "digits": 18,
+      "factors": [
+        {
+          "q": "2",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "7",
+          "e": 2,
+          "a": 2
+        },
+        {
+          "q": "89",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "52120359820513",
+          "e": 1,
+          "a": 2
+        }
+      ]
+    },
+    "2356201495035811693": {
+      "type": "pratt",
+      "digits": 19,
+      "factors": [
+        {
+          "q": "2",
+          "e": 2,
+          "a": 2
+        },
+        {
+          "q": "3",
+          "e": 5,
+          "a": 3
+        },
+        {
+          "q": "79",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "17293",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "1774388563",
+          "e": 1,
+          "a": 2
+        }
+      ]
+    },
+    "172346778259233177701": {
+      "type": "pratt",
+      "digits": 21,
+      "factors": [
+        {
+          "q": "2",
+          "e": 2,
+          "a": 2
+        },
+        {
+          "q": "5",
+          "e": 2,
+          "a": 7
+        },
+        {
+          "q": "29",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "457",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "320839",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "405323531",
+          "e": 1,
+          "a": 2
+        }
+      ]
+    },
+    "334615593980984525771": {
+      "type": "pratt",
+      "digits": 21,
+      "factors": [
+        {
+          "q": "2",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "5",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "11",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "23",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "79",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "1674166177920571",
+          "e": 1,
+          "a": 2
+        }
+      ]
+    },
+    "812277762882511438889": {
+      "type": "pratt",
+      "digits": 21,
+      "factors": [
+        {
+          "q": "2",
+          "e": 3,
+          "a": 3
+        },
+        {
+          "q": "23",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "211",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "601",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "343163",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "101444699",
+          "e": 1,
+          "a": 2
+        }
+      ]
+    },
+    "3354902084256316176061": {
+      "type": "pratt",
+      "digits": 22,
+      "factors": [
+        {
+          "q": "2",
+          "e": 2,
+          "a": 2
+        },
+        {
+          "q": "3",
+          "e": 2,
+          "a": 2
+        },
+        {
+          "q": "5",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "41",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "454593778354514387",
+          "e": 1,
+          "a": 2
+        }
+      ]
+    },
+    "4292944723437603644051": {
+      "type": "pratt",
+      "digits": 22,
+      "factors": [
+        {
+          "q": "2",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "5",
+          "e": 2,
+          "a": 2
+        },
+        {
+          "q": "43",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "347",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "829",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "1759",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "3946090051",
+          "e": 1,
+          "a": 2
+        }
+      ]
+    },
+    "4308669456480829440101": {
+      "type": "pratt",
+      "digits": 22,
+      "factors": [
+        {
+          "q": "2",
+          "e": 2,
+          "a": 2
+        },
+        {
+          "q": "5",
+          "e": 2,
+          "a": 2
+        },
+        {
+          "q": "2011",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "21425506993937491",
+          "e": 1,
+          "a": 2
+        }
+      ]
+    },
+    "20281862806476408194039": {
+      "type": "pratt",
+      "digits": 23,
+      "factors": [
+        {
+          "q": "2",
+          "e": 1,
+          "a": 11
+        },
+        {
+          "q": "19",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "191",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "617",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "1860643",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "2434123781",
+          "e": 1,
+          "a": 2
+        }
+      ]
+    },
+    "176770861836519815589743": {
+      "type": "pratt",
+      "digits": 24,
+      "factors": [
+        {
+          "q": "2",
+          "e": 1,
+          "a": 5
+        },
+        {
+          "q": "24083",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "193209647",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "18995087171",
+          "e": 1,
+          "a": 2
+        }
+      ]
+    },
+    "1007007933395127259127309": {
+      "type": "pratt",
+      "digits": 25,
+      "factors": [
+        {
+          "q": "2",
+          "e": 2,
+          "a": 2
+        },
+        {
+          "q": "7",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "2689",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "1064689",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "12562072378741",
+          "e": 1,
+          "a": 2
+        }
+      ]
+    },
+    "2717769616067838698001227": {
+      "type": "pratt",
+      "digits": 25,
+      "factors": [
+        {
+          "q": "2",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "67",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "20281862806476408194039",
+          "e": 1,
+          "a": 2
+        }
+      ]
+    },
+    "84691206836587183472640101": {
+      "type": "pratt",
+      "digits": 26,
+      "factors": [
+        {
+          "q": "2",
+          "e": 2,
+          "a": 2
+        },
+        {
+          "q": "5",
+          "e": 2,
+          "a": 2
+        },
+        {
+          "q": "2531",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "334615593980984525771",
+          "e": 1,
+          "a": 2
+        }
+      ]
+    },
+    "273427611778462710604630921": {
+      "type": "pratt",
+      "digits": 27,
+      "factors": [
+        {
+          "q": "2",
+          "e": 3,
+          "a": 11
+        },
+        {
+          "q": "3",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "5",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "13",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "490493",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "49076327",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "7281366737",
+          "e": 1,
+          "a": 2
+        }
+      ]
+    },
+    "357934045341816211688951263": {
+      "type": "pratt",
+      "digits": 27,
+      "factors": [
+        {
+          "q": "2",
+          "e": 1,
+          "a": 3
+        },
+        {
+          "q": "3",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "83",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "137",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "15146829961",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "346362885367",
+          "e": 1,
+          "a": 2
+        }
+      ]
+    },
+    "625087011695602900540282211": {
+      "type": "pratt",
+      "digits": 27,
+      "factors": [
+        {
+          "q": "2",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "5",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "23",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "2717769616067838698001227",
+          "e": 1,
+          "a": 2
+        }
+      ]
+    },
+    "2456044998261028320706560101": {
+      "type": "pratt",
+      "digits": 28,
+      "factors": [
+        {
+          "q": "2",
+          "e": 2,
+          "a": 2
+        },
+        {
+          "q": "5",
+          "e": 2,
+          "a": 2
+        },
+        {
+          "q": "17317",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "840132977",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "1688167870589",
+          "e": 1,
+          "a": 2
+        }
+      ]
+    },
+    "57699893982233262932692535173768157": {
+      "type": "pratt",
+      "digits": 35,
+      "factors": [
+        {
+          "q": "2",
+          "e": 2,
+          "a": 2
+        },
+        {
+          "q": "7907",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "543780257",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "3354902084256316176061",
+          "e": 1,
+          "a": 2
+        }
+      ]
+    },
+    "2870318879551706924907403149312000101": {
+      "type": "pratt",
+      "digits": 37,
+      "factors": [
+        {
+          "q": "2",
+          "e": 2,
+          "a": 2
+        },
+        {
+          "q": "5",
+          "e": 2,
+          "a": 2
+        },
+        {
+          "q": "188011",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "22330349",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "1518536533",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "4502213987123",
+          "e": 1,
+          "a": 2
+        }
+      ]
+    },
+    "3938671678062424666016013686883455959": {
+      "type": "pratt",
+      "digits": 37,
+      "factors": [
+        {
+          "q": "2",
+          "e": 1,
+          "a": 3
+        },
+        {
+          "q": "3",
+          "e": 3,
+          "a": 2
+        },
+        {
+          "q": "953",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "11503",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "493993",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "294391",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "1031507",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "44354174083",
+          "e": 1,
+          "a": 2
+        }
+      ]
+    },
+    "14717156447123054485906422988512734987": {
+      "type": "pratt",
+      "digits": 38,
+      "factors": [
+        {
+          "q": "2",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "7",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "409",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "4111801",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "625087011695602900540282211",
+          "e": 1,
+          "a": 2
+        }
+      ]
+    },
+    "317427536306878481047336248587186207063531": {
+      "type": "pratt",
+      "digits": 42,
+      "factors": [
+        {
+          "q": "2",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "5",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "6887249",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "110252671",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "278620921321",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "150036170301767",
+          "e": 1,
+          "a": 2
+        }
+      ]
+    },
+    "895567900384401621927589027805643513317935103": {
+      "type": "pratt",
+      "digits": 45,
+      "factors": [
+        {
+          "q": "2",
+          "e": 1,
+          "a": 5
+        },
+        {
+          "q": "281",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "20684203",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "17946018678407",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "4292944723437603644051",
+          "e": 1,
+          "a": 2
+        }
+      ]
+    },
+    "1528506155503358041625084841333404136933792153600000101": {
+      "type": "pratt",
+      "digits": 55,
+      "factors": [
+        {
+          "q": "2",
+          "e": 2,
+          "a": 2
+        },
+        {
+          "q": "5",
+          "e": 2,
+          "a": 3
+        },
+        {
+          "q": "151",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "1433",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "7349",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "7717",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "21587",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "57699893982233262932692535173768157",
+          "e": 1,
+          "a": 2
+        }
+      ]
+    },
+    "34483098868155757419061914020481597329226350985216000001": {
+      "type": "pratt",
+      "digits": 56,
+      "factors": [
+        {
+          "q": "2",
+          "e": 40,
+          "a": 53
+        },
+        {
+          "q": "3",
+          "e": 20,
+          "a": 2
+        },
+        {
+          "q": "5",
+          "e": 6,
+          "a": 2
+        },
+        {
+          "q": "7",
+          "e": 6,
+          "a": 2
+        },
+        {
+          "q": "11",
+          "e": 4,
+          "a": 2
+        },
+        {
+          "q": "13",
+          "e": 3,
+          "a": 2
+        },
+        {
+          "q": "17",
+          "e": 2,
+          "a": 2
+        },
+        {
+          "q": "19",
+          "e": 2,
+          "a": 2
+        },
+        {
+          "q": "23",
+          "e": 2,
+          "a": 2
+        },
+        {
+          "q": "29",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "31",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "37",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "41",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "43",
+          "e": 1,
+          "a": 2
+        },
+        {
+          "q": "47",
+          "e": 1,
+          "a": 2
+        }
+      ]
+    },
+    "3448309886815575741906191402048159732922635098521600000101": {
+      "type": "pratt",
+      "digits": 58,
+      "factors": [
+        {
+          "q": "2",
+          "e": 2,
+          "a": 2
+        },
+        {
+          "q": "5",
+          "e": 2,
+          "a": 2
+        },
+        {
+          "q": "34483098868155757419061914020481597329226350985216000001",
+          "e": 1,
+          "a": 2
+        }
+      ]
+    },
+    "17009571771357246350423352884798520205771692162415924717728615267771773607561580353945600000000000101": {
+      "type": "morrison",
+      "digits": 101,
+      "factors": [
+        {
+          "q": "2",
+          "e": 1,
+          "P": 1,
+          "Q": 2
+        },
+        {
+          "q": "3",
+          "e": 1,
+          "P": 1,
+          "Q": 1
+        },
+        {
+          "q": "17",
+          "e": 1,
+          "P": 1,
+          "Q": 2
+        },
+        {
+          "q": "4909",
+          "e": 1,
+          "P": 1,
+          "Q": 2
+        },
+        {
+          "q": "593213",
+          "e": 1,
+          "P": 1,
+          "Q": 2
+        },
+        {
+          "q": "4344773",
+          "e": 1,
+          "P": 1,
+          "Q": 2
+        },
+        {
+          "q": "14717156447123054485906422988512734987",
+          "e": 1,
+          "P": 1,
+          "Q": 2
+        },
+        {
+          "q": "895567900384401621927589027805643513317935103",
+          "e": 1,
+          "P": 1,
+          "Q": 2
+        }
+      ]
+    }
+  }
+}
