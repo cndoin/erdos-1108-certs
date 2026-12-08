@@ -301,7 +301,10 @@ Iterating from $S(0) = |\gamma_u(0)|^2 = 1$ gives $S(L) \le \theta_u^L \le \exp(
 
 \begin{lemma}[Coprime-base joint cancellation]\label{lem:coprime-cancel}
 \begin{enumerate}[label=(\alph*)]
-  \item \emph{(Fixed-$q$ multi-base cancellation.)} Let $b_1, \dots, b_k \ge 2$ be pairwise coprime integers, let $u_i : \N_{\ge 0} \to \T$ be strongly $b_i$-multiplicative, and let $F(n) \coloneqq e(\alpha n)\prod_{i=1}^k u_i(n)$ for $\alpha \in \R$. If at least one factor $u_{i_0}$ satisfies $|\alpha_1(u_{i_0})| + |\beta_1(u_{i_0})| \le 1 - d$ with $d > 0$, then $\lim_{X \to \infty} \frac{1}{X}\sum_{n=0}^{X-1} F(n) = 0$.
+  \item \emph{(Fixed-$q$ multi-base cancellation.)} Let $b_1, \dots, b_k \ge 2$ be pairwise coprime integers, let $u_i : \N_{\ge 0} \to \T$ be strongly $b_i$-multiplicative, and let $F(n) \coloneqq e(\alpha n)\prod_{i=1}^k u_i(n)$ for $\alpha \in \R$. If at least one factor $u_{i_0}$ satisfies $|\alpha_1(u_{i_0})| + |\beta_1(u_{i_0})| \le 1 - d$ with $d > 0$, then
+  \[
+    \lim_{X \to \infty} \frac{1}{X}\sum_{n=0}^{X-1} F(n) = 0.
+  \]
   \item \emph{(Quantitative two-base cancellation.)} Let $p_1 < p_2 < q$ be primes, $b_1 = p_1^2 < b_2 = p_2^2$, $B = b_1 b_2$, and let $(r_1, r_2) \in (\Z/q\Z)^2 \setminus \{(0, 0)\}$. Let $u_1, u_2$ be the corresponding strongly $b_i$-multiplicative functions from Lemma~\ref{lem:b-mult-rep}(a) (taking $u_i \equiv 1$ if $r_i = 0$), and let $F(n) \coloneqq e(\alpha n) u_1(n) u_2(n)$ for any $\alpha \in \R$. For any integer $X \ge B^4$, set $L_2 \coloneqq \lfloor \frac{\ln X}{2\ln B} \rfloor \ge 2$, $L \coloneqq \lfloor L_2 / 2 \rfloor \ge 1$, and $M \coloneqq B^{L_2} \le X^{1/2}$. With $c_2 = \frac{\ln b_1}{4\ln B}$ and $c_4 = \frac{1}{4 b_2^2 \ln B}$, we have
   \[
     \left|\frac{1}{X}\sum_{n=0}^{X-1} F(n)\right|
@@ -393,7 +396,7 @@ By Mertens' estimates~\cite[Theorem~2.7]{MontgomeryVaughan2007}, $\prod_{p \le z
 We first isolate the fixed-$z$ growing-modulus window bound (Step~2 of Theorem~\ref{thm:growing-density}) as a standalone proposition so that Theorem~\ref{thm:tail-reduction}(3) can invoke it directly without quantifier circularity.
 
 \begin{proposition}[Fixed-$z$ growing-modulus window bound]\label{prop:step2-window}
-Fix $z \ge 3$, let $c(z) \coloneqq \min_{p_1 < p_2 \le z} c_4(p_1, p_2) > 0$, and let $Q_1(X; z) = \sqrt{\frac{c(z)\ln X}{2\ln\ln X}}$ as in~\eqref{eq:Q1-def}. Then for every real threshold $Q_0 \ge z$ and all sufficiently large $X$,
+Fix $z \ge 3$, set $c(z) \coloneqq \min_{p_1 < p_2 \le z} c_4(p_1, p_2) > 0$, and let $Q_1(X; z)$ be defined by~\eqref{eq:Q1-def}. Then for every real threshold $Q_0 \ge z$ and all sufficiently large $X$,
 \begin{equation}\label{eq:step2-bound}
   \sum_{\substack{Q_0 < q \le Q_1(X; z) \\ q \text{ prime}}} \#\bigl\{m \in [1, X] \setminus \mathcal{E}_z : q \mid G(m)\bigr\}
   \le \left(\sum_{q > Q_0} \frac{1}{q^2}\right) X + O_z\!\left(\frac{X}{(\ln X)^{3/2}}\right).
@@ -411,11 +414,11 @@ For any prime $q > Q_0 \ge z$ and any $m \in \mathcal{C}_{p_1, p_2}(X)$, we have
   = \frac{\delta_{p_1, p_2} X}{q^2} + O_z\!\left(X\exp\!\left(-\frac{c(z)\ln X}{q^2}\right) + 1\right),
 \]
 where the factor $(q^2 - 1)/q^2 < 1$ cancels the sum over the $q^2 - 1$ nonzero pairs $(r_1, r_2)$. Summing over all $\binom{\pi(z)}{2}$ pairs $p_1 < p_2 \le z$ (using~\eqref{eq:disjoint-sum-le-1}) and over all primes $q \in (Q_0, Q_1(X; z)]$ gives
-\[
+\begin{align*}
   \sum_{Q_0 < q \le Q_1(X; z)} \#\bigl\{m \in [1, X] \setminus \mathcal{E}_z : q \mid G(m)\bigr\}
-  \le \left(\sum_{q > Q_0} \frac{1}{q^2}\right) X
-  + O_z\!\left(Q_1(X; z)\, X \exp\!\left(-\frac{c(z)\ln X}{Q_1(X; z)^2}\right) + Q_1(X; z)\right).
-\]
+  &\le \left(\sum_{q > Q_0} \frac{1}{q^2}\right) X \\
+  &\quad + O_z\!\left(Q_1(X; z)\, X \exp\!\left(-\frac{c(z)\ln X}{Q_1(X; z)^2}\right) + Q_1(X; z)\right).
+\end{align*}
 By~\eqref{eq:Q1-def}, $\exp(-c(z)\ln X / Q_1(X; z)^2) = \exp(-2\ln\ln X) = (\ln X)^{-2}$, while $Q_1(X; z) \ll_z \sqrt{\ln X}$, so the error term is $O_z(X / (\ln X)^{3/2})$.
 \end{proof}
 
@@ -443,8 +446,8 @@ We follow the explicit quantifier chain $\varepsilon \to z \to Q_0 \to c(\vareps
   \begin{align*}
     \sum_{q \le Q_0} \#\bigl\{m \in [1, X] \setminus \mathcal{E}_z : q \mid G(m)\bigr\}
     &\le X \sum_{\substack{T \subseteq \Pz \\ |T| \ge 2}} \delta_T \sum_{q \le Q_0} q^{-|T|} + o_{z, Q_0}(X) \\
-    &\le 3 X \sum_{T \subseteq \Pz} \delta_T 2^{-|T|} + o_{z, Q_0}(X)
-    = 3\prod_{p \le z}\left(1 - \frac{1}{2p}\right) X + o_{z, Q_0}(X).
+    &\le 3 X \sum_{T \subseteq \Pz} \delta_T 2^{-|T|} + o_{z, Q_0}(X) \\
+    &= 3\prod_{p \le z}\left(1 - \frac{1}{2p}\right) X + o_{z, Q_0}(X).
   \end{align*}
 
   \item \emph{Growing primes $Q_0 < q \le K(X)$:} For $X \ge X_1(\varepsilon, \eta)$, we have $K(X) \le Q_1(X; z)$, so Proposition~\ref{prop:step2-window} bounds the contribution of all primes $q \in (Q_0, K(X)]$ by $\bigl(\sum_{q > Q_0} q^{-2}\bigr) X + O_z(X / (\ln X)^{3/2})$.
@@ -528,11 +531,11 @@ whose upper density is at most $\delta(\mathcal{E}_z) < \varepsilon/2$. Letting 
 \begin{itemize}[leftmargin=1.5em]
   \item For $D(m) = 0$: since $\psi(X) \le \ln X$, Mertens' theorem gives $\sum_{Q_1(X; z) < q \le \psi(X)\ln X} q^{-1} = \ln\frac{\ln(\psi(X)\ln X)}{\ln Q_1(X; z)} + O(1) = O_z(1)$, so by~\eqref{eq:sp-eq-bound} the total contribution of $D(m) = 0$ is $O_z(X/\ln X)$.
   \item For $D(m) \ge 1$: by~\eqref{eq:Q1-def}, $Q_1(X; z)^3 = (c(z)/2)^{3/2} (\ln X)^{3/2} / (\ln\ln X)^{3/2} > C_z \ln X \ge D(m)$ for all sufficiently large $X$. Hence every $m \in [1, X]$ with $D(m) \ge 1$ has \emph{at most two} prime factors $q > Q_1(X; z)$. Swapping the order of summation over $q$ and $m$, each such $m$ contributes at most $2 / Q_1(X; z)$, giving
-  \[
+  \begin{align*}
     \sum_{\substack{Q_1(X; z) < q \le \psi(X)\ln X \\ q \text{ prime}}}
-    \frac{1}{q}\#\bigl\{m \le X : p_1 p_2 \mid (m+1),\; D(m) \ge 1,\; q \mid D(m)\bigr\}
-    \le \frac{2 X}{Q_1(X; z)} = O_z\!\left(X\sqrt{\frac{\ln\ln X}{\ln X}}\right).
-  \]
+    &\frac{1}{q}\#\bigl\{m \le X : p_1 p_2 \mid (m+1),\; D(m) \ge 1,\; q \mid D(m)\bigr\} \\
+    &\le \frac{2 X}{Q_1(X; z)} = O_z\!\left(X\sqrt{\frac{\ln\ln X}{\ln X}}\right).
+  \end{align*}
 \end{itemize}
 Combining both contributions establishes Part~(2).
 
@@ -555,25 +558,26 @@ Summing $\mathcal{E}_z$ and (i)--(iv) shows $\limsup_{X \to \infty} \frac{1}{X}\
 \section{Lean 4 Arithmetic Reductions and Numerical Diagnostics}\label{sec:formal}
 
 \subsection{Strict separation of machine-checked vs.\ analytic results}
-Following the evidence discipline of~\cite{Lin2026Erdos1108Repo}, we explicitly separate what is machine-checked in Lean~4 from what is proved analytically on paper. On branch \texttt{feat/v3-g-density}, we added \texttt{lean/Erdos1108Certs/GDensityReduction.lean} defining \texttt{GVal} and proving six supporting arithmetic theorems with zero \texttt{sorry}, zero \texttt{admit}, and zero \texttt{native\_decide}. These six declarations are audited in both the lightweight CI target \texttt{AuditCoreCheck.lean} ($26/26$ declarations) and the full library audit \texttt{AuditCheck.lean} ($27/27$ declarations), depending strictly on \texttt{[propext, Classical.choice, Quot.sound]}. By contrast, Theorems~\ref{thm:quant-cancel}--\ref{thm:tail-reduction}, Lemmas~\ref{lem:b-mult-rep}--\ref{lem:coprime-cancel}, \ref{lem:moments}, and Proposition~\ref{prop:step2-window} are paper analytic proofs and are \emph{not} formalized in Lean~4. Table~\ref{tab:lean-scope} records the exact boundary.
+Following the evidence discipline of~\cite{Lin2026Erdos1108Repo}, we explicitly separate what is machine-checked in Lean~4 from what is proved analytically on paper. On branch \texttt{feat/v3-g-density}, we added \texttt{lean/\allowbreak Erdos1108Certs/\allowbreak GDensityReduction.lean} defining \texttt{GVal} and proving six supporting arithmetic theorems with zero \texttt{sorry}, zero \texttt{admit}, and zero \texttt{native\_decide}. These six declarations are audited in both the CI target \texttt{AuditCoreCheck.lean} ($26/26$ declarations) and the full audit \texttt{AuditCheck.lean} ($27/27$ declarations), depending strictly on \texttt{[propext, Classical.choice, Quot.sound]}. By contrast, Theorems~\ref{thm:quant-cancel}--\ref{thm:tail-reduction}, Lemmas~\ref{lem:b-mult-rep}--\ref{lem:coprime-cancel}, \ref{lem:moments}, and Proposition~\ref{prop:step2-window} are paper analytic proofs and are \emph{not} formalized in Lean~4. Table~\ref{tab:lean-scope} records the exact boundary.
 
 \begin{table}[htbp]
 \centering
 \caption{Strict boundary between machine-checked Lean~4 arithmetic reductions (\texttt{GDensityReduction.lean}; $26/26$ core and $27/27$ full standard-axiom audits) and paper analytic theorems.}
 \label{tab:lean-scope}
 \footnotesize
+\setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}lll@{}}
 \toprule
-Scope / Identifier & Mathematical Statement & Verification Tier \\
+Scope / Identifier & Mathematical Statement & Tier \\
 \midrule
-\texttt{prime\_power\_GVal\_eq\_one\_iff} & $G(p^e - 1) = \sum_{i < e} p^i - e$; equals $1 \iff (p,e)=(2,2)$ & Lean~4 (Tier~1) \\
-\texttt{two\_mul\_prime\_GVal\_eq\_one} & For odd prime $p$, $G(2p - 1) = 1$ & Lean~4 (Tier~1) \\
-\texttt{pow2\_mul\_prime\_GVal\_reduction} & For $2^t < p$, $G(2^t p - 1) = \gcd(2^t - 1, v_2((2^t p - 1)!))$ & Lean~4 (Tier~1) \\
-\texttt{GVal\_eq\_zero\_iff\_succ\_prime} & For $m \ge 1$, $G(m) = 0 \iff m + 1$ is prime & Lean~4 (Tier~1) \\
-\texttt{GVal\_dvd\_digit\_sum\_sub} & For primes $p_1, p_2 \mid (m+1)$, $G(m) \mid (s_{p_2}(m) - s_{p_1}(m))$ & Lean~4 (Tier~1) \\
-\texttt{padicValNat\_factorial\_mod\_pred} & $v_p(m!) \equiv \sum_{j \ge 0} j\, d_j^{(p)}(m) \pmod{p - 1}$ & Lean~4 (Tier~1) \\
+\texttt{\footnotesize prime\_power\_GVal\_eq\_one\_iff} & $G(p^e - 1) = \sum_{i < e} p^i - e$; equals $1 \iff (p,e)=(2,2)$ & Tier~1 (Lean~4) \\
+\texttt{\footnotesize two\_mul\_prime\_GVal\_eq\_one} & For odd prime $p$, $G(2p - 1) = 1$ & Tier~1 (Lean~4) \\
+\texttt{\footnotesize pow2\_mul\_prime\_GVal\_reduction} & For $2^t < p$, $m=2^t p-1$: $G(m)=\gcd(2^t-1, v_2(m!))$ & Tier~1 (Lean~4) \\
+\texttt{\footnotesize GVal\_eq\_zero\_iff\_succ\_prime} & For $m \ge 1$, $G(m) = 0 \iff m + 1$ is prime & Tier~1 (Lean~4) \\
+\texttt{\footnotesize GVal\_dvd\_digit\_sum\_sub} & For primes $p_1, p_2 \mid (m+1)$, $G(m) \mid (s_{p_2}(m) - s_{p_1}(m))$ & Tier~1 (Lean~4) \\
+\texttt{\footnotesize padicValNat\_factorial\_mod\_pred} & $v_p(m!) \equiv \sum_{j \ge 0} j\, d_j^{(p)}(m) \pmod{p - 1}$ & Tier~1 (Lean~4) \\
 \midrule
-Theorems~\ref{thm:quant-cancel}--\ref{thm:tail-reduction}, Prop.~\ref{prop:step2-window} & Quantitative cancellation, growing-$k$ density~$1$, reduction & Paper proof (Tier~2) \\
+Thms.~\ref{thm:quant-cancel}--\ref{thm:tail-reduction}, Prop.~\ref{prop:step2-window} & Quantitative cancellation, growing-$k$ density~$1$, reduction & Tier~2 (Paper) \\
 \bottomrule
 \end{tabular}
 \end{table}
