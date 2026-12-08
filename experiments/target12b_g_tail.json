@@ -1,0 +1,625 @@
+{
+  "generated_utc": "2026-12-08T14:58:12.630817+00:00",
+  "target": "Erdos #1108 Target 1.2b — identity cross-checks and the P+(G(m)) tail at X = 1e8",
+  "definitions": {
+    "v_p(m!)": "(m - s_p(m)) / (p - 1), exact integer Legendre identity",
+    "G(m)": "gcd over distinct primes p | (m+1) of v_p(m!)",
+    "P_plus": "largest prime factor of G(m), defined only when G(m) > 1",
+    "denominator_note": "counts are over m in [1, X]; m+1 prime gives G = 0 and is excluded, so the P+ ratios are also given against the number of composite m+1"
+  },
+  "part1_identities": {
+    "range_m": [
+      1,
+      100000
+    ],
+    "identity_1_difference_divisibility": {
+      "statement": "G(m) divides s_{p2}(m) - s_{p1}(m) for every pair p1, p2 of primes dividing m+1",
+      "argument": "each (p-1) v_p(m!) = m - s_p(m), so s_{p2}(m) - s_{p1}(m) = (p1-1) v_{p1}(m!) - (p2-1) v_{p2}(m!), and both terms are multiples of G(m)",
+      "range_m": [
+        1,
+        100000
+      ],
+      "pairs_checked": 263957,
+      "violations": 0,
+      "passed": true,
+      "m_skipped_omega_lt_2": 9700,
+      "examples": []
+    },
+    "identity_2_weighted_digit_sum": {
+      "statement": "v_p(m!) mod q == (sum_j j * d_j^{(p)}(m)) mod q for every prime p dividing m+1 and every prime q dividing p-1, where d_j is the digit of p^j",
+      "argument": "v_p(m!) = sum_i d_i (1 + p + ... + p^{i-1}) = sum_i d_i (p^i-1)/(p-1); for q | (p-1), p == 1 (mod q) so each coefficient equals i mod q",
+      "range_m": [
+        1,
+        100000
+      ],
+      "triples_checked": 461688,
+      "violations": 0,
+      "passed": true,
+      "stronger_mod_p_minus_1": {
+        "statement": "v_p(m!) == sum_j j*d_j (mod p-1), i.e. modulo the whole p-1",
+        "pairs_checked": 216402,
+        "violations": 0,
+        "passed": true
+      },
+      "weight_sensitivity": {
+        "note": "using the off-by-one weight j+1 instead of the exponent j would produce the stated number of violations, so the weight must be j",
+        "violations_with_weight_j_plus_1": 290494
+      },
+      "examples": []
+    },
+    "all_passed": true
+  },
+  "part2_tail": {
+    "X": 100000000,
+    "ln_X": 18.420680743952367,
+    "2_ln_X": 36.841361487904734,
+    "composite_count": 94238545,
+    "composite_ratio_of_X": 0.94238545,
+    "buckets": [
+      {
+        "key": "P+=2",
+        "description": "P+(G) = 2",
+        "count": 11745681,
+        "ratio_of_X": 0.11745681,
+        "ratio_of_composite": 0.12463775836097639
+      },
+      {
+        "key": "P+=3",
+        "description": "P+(G) = 3",
+        "count": 4184085,
+        "ratio_of_X": 0.04184085,
+        "ratio_of_composite": 0.04439887097153293
+      },
+      {
+        "key": "P+=5",
+        "description": "P+(G) = 5",
+        "count": 980819,
+        "ratio_of_X": 0.00980819,
+        "ratio_of_composite": 0.01040783259121838
+      },
+      {
+        "key": "P+=7",
+        "description": "P+(G) = 7",
+        "count": 454274,
+        "ratio_of_X": 0.00454274,
+        "ratio_of_composite": 0.004820469161530455
+      },
+      {
+        "key": "P+=11..19",
+        "description": "11 <= P+(G) <= 19",
+        "count": 267454,
+        "ratio_of_X": 0.00267454,
+        "ratio_of_composite": 0.002838053155425946
+      },
+      {
+        "key": "P+=20..100",
+        "description": "20 <= P+(G) <= 100",
+        "count": 76581,
+        "ratio_of_X": 0.00076581,
+        "ratio_of_composite": 0.0008126292696900191
+      },
+      {
+        "key": "P+=101..1000",
+        "description": "101 <= P+(G) <= 1000",
+        "count": 6948,
+        "ratio_of_X": 6.948e-05,
+        "ratio_of_composite": 7.372779365386e-05
+      },
+      {
+        "key": "P+>1000",
+        "description": "P+(G) > 1000",
+        "count": 262,
+        "ratio_of_X": 2.62e-06,
+        "ratio_of_composite": 2.7801787474541335e-06
+      },
+      {
+        "key": "G=1",
+        "description": "G(m) = 1 (no P+ defined)",
+        "count": 76522441,
+        "ratio_of_X": 0.76522441,
+        "ratio_of_composite": 0.8120078785172246
+      },
+      {
+        "key": "G=0",
+        "description": "G(m) = 0 (m+1 prime; excluded from the report)",
+        "count": 0,
+        "ratio_of_X": 0.0,
+        "ratio_of_composite": 0.0
+      },
+      {
+        "key": "composite",
+        "description": "m+1 composite (denominator)",
+        "count": 94238545,
+        "ratio_of_X": 0.94238545,
+        "ratio_of_composite": 1.0
+      }
+    ],
+    "omega_ge2_and_G_gt_1": {
+      "count": 17714701,
+      "ratio_of_X": 0.17714701,
+      "ratio_of_composite": 0.1879772337316965
+    },
+    "sp1_equals_sp2": {
+      "count": 221864,
+      "ratio_within_omega_ge2_G_gt_1": 0.012524287031432255,
+      "ratio_of_X": 0.00221864,
+      "definition": "within omega(m+1) >= 2 and G(m) > 1: the two smallest prime factors p1 < p2 of m+1 satisfy s_{p2}(m) == s_{p1}(m)"
+    },
+    "prime_power_note": {
+      "comment": "omega(m+1) = 1 happens both when m+1 is prime (G = 0, excluded) and when m+1 = q^e with e >= 2. In the latter case G(m) = v_q(m!) > 0 and can exceed 1, so those m appear in the P+ buckets but not in the omega >= 2 set. For example m = 49728 has m+1 = 223^2 and G = 222.",
+      "count_G_gt_1_with_omega_eq_1": 1403
+    },
+    "tail_beyond_2lnX": {
+      "threshold": 36.841361487904734,
+      "count": 35699,
+      "ratio_of_X": 0.00035699,
+      "ratio_of_g_gt_1": 0.002015059292946124,
+      "samples": [
+        {
+          "m": 511,
+          "n": 512,
+          "G": 502,
+          "P_plus": 251,
+          "omega_n": 1,
+          "G_factorisation": [
+            [
+              2,
+              1
+            ],
+            [
+              251,
+              1
+            ]
+          ]
+        },
+        {
+          "m": 575,
+          "n": 576,
+          "G": 284,
+          "P_plus": 71,
+          "omega_n": 2,
+          "G_factorisation": [
+            [
+              2,
+              2
+            ],
+            [
+              71,
+              1
+            ]
+          ]
+        },
+        {
+          "m": 674,
+          "n": 675,
+          "G": 166,
+          "P_plus": 83,
+          "omega_n": 2,
+          "G_factorisation": [
+            [
+              2,
+              1
+            ],
+            [
+              83,
+              1
+            ]
+          ]
+        },
+        {
+          "m": 728,
+          "n": 729,
+          "G": 358,
+          "P_plus": 179,
+          "omega_n": 1,
+          "G_factorisation": [
+            [
+              2,
+              1
+            ],
+            [
+              179,
+              1
+            ]
+          ]
+        },
+        {
+          "m": 1023,
+          "n": 1024,
+          "G": 1013,
+          "P_plus": 1013,
+          "omega_n": 1,
+          "G_factorisation": [
+            [
+              1013,
+              1
+            ]
+          ]
+        },
+        {
+          "m": 1727,
+          "n": 1728,
+          "G": 859,
+          "P_plus": 859,
+          "omega_n": 2,
+          "G_factorisation": [
+            [
+              859,
+              1
+            ]
+          ]
+        },
+        {
+          "m": 2024,
+          "n": 2025,
+          "G": 503,
+          "P_plus": 503,
+          "omega_n": 2,
+          "G_factorisation": [
+            [
+              503,
+              1
+            ]
+          ]
+        },
+        {
+          "m": 2047,
+          "n": 2048,
+          "G": 2036,
+          "P_plus": 509,
+          "omega_n": 1,
+          "G_factorisation": [
+            [
+              2,
+              2
+            ],
+            [
+              509,
+              1
+            ]
+          ]
+        },
+        {
+          "m": 2186,
+          "n": 2187,
+          "G": 1086,
+          "P_plus": 181,
+          "omega_n": 1,
+          "G_factorisation": [
+            [
+              2,
+              1
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              181,
+              1
+            ]
+          ]
+        },
+        {
+          "m": 3124,
+          "n": 3125,
+          "G": 776,
+          "P_plus": 97,
+          "omega_n": 1,
+          "G_factorisation": [
+            [
+              2,
+              3
+            ],
+            [
+              97,
+              1
+            ]
+          ]
+        },
+        {
+          "m": 4095,
+          "n": 4096,
+          "G": 4083,
+          "P_plus": 1361,
+          "omega_n": 1,
+          "G_factorisation": [
+            [
+              3,
+              1
+            ],
+            [
+              1361,
+              1
+            ]
+          ]
+        },
+        {
+          "m": 5102,
+          "n": 5103,
+          "G": 848,
+          "P_plus": 53,
+          "omega_n": 2,
+          "G_factorisation": [
+            [
+              2,
+              4
+            ],
+            [
+              53,
+              1
+            ]
+          ]
+        },
+        {
+          "m": 6560,
+          "n": 6561,
+          "G": 3272,
+          "P_plus": 409,
+          "omega_n": 1,
+          "G_factorisation": [
+            [
+              2,
+              3
+            ],
+            [
+              409,
+              1
+            ]
+          ]
+        },
+        {
+          "m": 6888,
+          "n": 6889,
+          "G": 82,
+          "P_plus": 41,
+          "omega_n": 1,
+          "G_factorisation": [
+            [
+              2,
+              1
+            ],
+            [
+              41,
+              1
+            ]
+          ]
+        },
+        {
+          "m": 8191,
+          "n": 8192,
+          "G": 8178,
+          "P_plus": 47,
+          "omega_n": 1,
+          "G_factorisation": [
+            [
+              2,
+              1
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              29,
+              1
+            ],
+            [
+              47,
+              1
+            ]
+          ]
+        },
+        {
+          "m": 9215,
+          "n": 9216,
+          "G": 4602,
+          "P_plus": 59,
+          "omega_n": 2,
+          "G_factorisation": [
+            [
+              2,
+              1
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              13,
+              1
+            ],
+            [
+              59,
+              1
+            ]
+          ]
+        },
+        {
+          "m": 11448,
+          "n": 11449,
+          "G": 106,
+          "P_plus": 53,
+          "omega_n": 1,
+          "G_factorisation": [
+            [
+              2,
+              1
+            ],
+            [
+              53,
+              1
+            ]
+          ]
+        },
+        {
+          "m": 14640,
+          "n": 14641,
+          "G": 1460,
+          "P_plus": 73,
+          "omega_n": 1,
+          "G_factorisation": [
+            [
+              2,
+              2
+            ],
+            [
+              5,
+              1
+            ],
+            [
+              73,
+              1
+            ]
+          ]
+        },
+        {
+          "m": 16383,
+          "n": 16384,
+          "G": 16369,
+          "P_plus": 16369,
+          "omega_n": 1,
+          "G_factorisation": [
+            [
+              16369,
+              1
+            ]
+          ]
+        },
+        {
+          "m": 16806,
+          "n": 16807,
+          "G": 2796,
+          "P_plus": 233,
+          "omega_n": 1,
+          "G_factorisation": [
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              233,
+              1
+            ]
+          ]
+        },
+        {
+          "m": 17535,
+          "n": 17536,
+          "G": 127,
+          "P_plus": 127,
+          "omega_n": 2,
+          "G_factorisation": [
+            [
+              127,
+              1
+            ]
+          ]
+        },
+        {
+          "m": 18224,
+          "n": 18225,
+          "G": 4552,
+          "P_plus": 569,
+          "omega_n": 2,
+          "G_factorisation": [
+            [
+              2,
+              3
+            ],
+            [
+              569,
+              1
+            ]
+          ]
+        },
+        {
+          "m": 19682,
+          "n": 19683,
+          "G": 9832,
+          "P_plus": 1229,
+          "omega_n": 1,
+          "G_factorisation": [
+            [
+              2,
+              3
+            ],
+            [
+              1229,
+              1
+            ]
+          ]
+        },
+        {
+          "m": 22200,
+          "n": 22201,
+          "G": 148,
+          "P_plus": 37,
+          "omega_n": 1,
+          "G_factorisation": [
+            [
+              2,
+              2
+            ],
+            [
+              37,
+              1
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "cross_checks": {
+    "reference_density_table": {
+      "available": true,
+      "X": 100000000,
+      "json_gcd_eq_1": 76522441,
+      "kernel_G_eq_1": 76522441,
+      "exact_match": true
+    },
+    "random_spot_check": {
+      "method": "random m in [1, X]; skip m+1 prime; recompute G by trial-division factorisation and floor-sum valuations, then classify G",
+      "sample_checked": 3000,
+      "mismatches": 0,
+      "examples": [],
+      "passed": true
+    },
+    "brute_force_small_scale": {
+      "X": 200000,
+      "brute_force_buckets": [
+        26671,
+        9734,
+        2337,
+        1093,
+        602,
+        173,
+        23,
+        9,
+        141374,
+        0,
+        182016
+      ]
+    }
+  },
+  "build": {
+    "compiler": "C:\\Users\\Ljj86\\AppData\\Local\\Temp\\mingw_omp\\mingw64\\bin\\gcc.exe",
+    "command": "C:\\Users\\Ljj86\\AppData\\Local\\Temp\\mingw_omp\\mingw64\\bin\\gcc.exe -std=c11 -O3 -march=native -fopenmp -shared H:\\天数计划\\erdos-1108-release\\experiments\\g_tail_1e8.c -o C:\\Users\\Ljj86\\AppData\\Local\\Temp\\g_tail_1e8.dll",
+    "artefact": "%TEMP% (never committed)"
+  },
+  "performance": {
+    "kernel_elapsed_sec": 1.141,
+    "base_primes": 1229,
+    "base_prime_limit": 10000,
+    "threads": 28
+  },
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.5",
+    "logical_cpus": 28
+  }
+}
