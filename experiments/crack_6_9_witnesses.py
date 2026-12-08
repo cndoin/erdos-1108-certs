@@ -40,14 +40,16 @@ import sympy
 ALL_12_TARGETS = [42, 43, 50, 58, 63, 71, 74, 82, 84, 96, 99, 146]
 SPRINT_4_TARGETS = [58, 74, 84, 146]
 
-KNOWN_WITNESSES_10 = {
+KNOWN_WITNESSES_12 = {
     42: {"cofactor_bits": 159, "witness_p": 224851164719, "method": "brent_rho(c=3)"},
     43: {"cofactor_bits": 164, "witness_p": 1007007933395127259127309, "method": "ecm(B1=150000,B2=15000000,curve#107)"},
     50: {"cofactor_bits": 203, "witness_p": 17095322507171, "method": "pollard_pm1(5e5,2e7)"},
     58: {"cofactor_bits": 249, "witness_p": 357934045341816211688951263, "method": "ecm_D2310(B1=1000000,B2=50000000,sigma=627862585790)"},
     63: {"cofactor_bits": 279, "witness_p": 729303641147, "method": "brent_rho(c=7)"},
     71: {"cofactor_bits": 327, "witness_p": 2356201495035811693, "method": "ecm(B1=50000,B2=5000000,curve#59)"},
+    74: {"cofactor_bits": 346, "witness_p": 3938671678062424666016013686883455959, "method": "ecm_D2310(B1=5000000,B2=150000000,w=1,sigma=35009829151124)"},
     82: {"cofactor_bits": 396, "witness_p": 812277762882511438889, "method": "ecm(B1=50000,B2=5000000,curve#45)"},
+    84: {"cofactor_bits": 409, "witness_p": 317427536306878481047336248587186207063531, "method": "ecm_D2310(B1=11000000,B2=200000000,w=19,sigma=68510254818370)"},
     96: {"cofactor_bits": 487, "witness_p": 259320579857, "method": "brent_rho(c=7)"},
     99: {"cofactor_bits": 507, "witness_p": 176770861836519815589743, "method": "ecm(B1=150000,B2=15000000,curve#114)"},
     146: {"cofactor_bits": 819, "witness_p": 273427611778462710604630921, "method": "ecm_D2310(B1=1000000,B2=50000000,sigma=191011636933)"},
@@ -1306,31 +1308,320 @@ def run_sprint(budget_sec: float, n_workers: int, out_json: Path | None) -> None
         print(f"Wrote sprint report -> {out_json}")
 
 
+def flint_siqs_worker(n3: int, out_queue, n_threads: int) -> None:
+    """Run FLINT multi-threaded C SIQS/ECM on M(n3) in an isolated killable process."""
+    import flint
+    t0 = time.time()
+    flint.ctx.threads = n_threads
+    F, M = get_F_and_M(n3)
+    fac = flint.fmpz(M).factor()
+    # Extract smallest single prime factor p || F
+    for p_fmpz, _ in fac:
+        p = int(p_fmpz)
+        if p > 1 and is_verified_prime(p) and F % p == 0 and F % (p * p) != 0:
+            out_queue.put({
+                "n3": n3,
+                "cofactor_bits": M.bit_length(),
+                "witness_p": p,
+                "method": f"flint_siqs(threads={n_threads})",
+                "elapsed_sec": round(time.time() - t0, 2),
+                "full_factorization": [(str(int(q)), int(e)) for q, e in fac],
+            })
+            return
+
+
+def deep_ecm_worker(
+    worker_id: int,
+    n3: int,
+    lib_path_str: str,
+    primes_path_str: str,
+    n_primes: int,
+    deadline_ts: float,
+    stop_event,
+    out_queue,
+    curve_counter,
+) -> dict:
+    """High-B1 (3M..11M) C Montgomery D=2310 ECM worker for a single target n3."""
+    lib = load_lib(Path(lib_path_str))
+    primes_arr = load_primes_from_file(Path(primes_path_str), n_primes)
+    out_l = (ctypes.c_uint64 * 16)()
+
+    F, M = get_F_and_M(n3)
+    k = (M.bit_length() + 63) // 64
+    R = 1 << (64 * k)
+    mod_l = int_to_limbs(M, k)
+    one_m = int_to_limbs(R % M, k)
+
+    # Tiered deep ECM profiles: B1 in [3M, 5M, 8M, 11M], B2 in [100M, 150M, 200M]
+    profiles = [
+        (3_000_000, 100_000_000),
+        (5_000_000, 150_000_000),
+        (8_000_000, 200_000_000),
+        (11_000_000, 200_000_000),
+    ]
+    B1, B2 = profiles[worker_id % len(profiles)]
+    rng = random.Random(2026120899 + n3 * 100003 + worker_id * 7919)
+    t0 = time.time()
+    curves = 0
+    max_b1 = 0
+    max_b2 = 0
+
+    while not stop_event.is_set() and time.time() < deadline_ts:
+        rem = deadline_ts - time.time()
+        c_b1, c_b2 = B1, B2
+        if rem < 25.0:
+            if rem < 5.0:
+                break
+            c_b1, c_b2 = 3_000_000, 100_000_000
+
+        sigma = rng.randrange(6, 10**14)
+        u = (sigma * sigma - 5) % M
+        v = (4 * sigma) % M
+        x1 = pow(u, 3, M)
+        z1 = pow(v, 3, M)
+        denom = (16 * x1 * v) % M
+        g = math.gcd(denom, M)
+        if 1 < g < M:
+            w = extract_witness_from_factor(F, M, g)
+            if w is not None:
+                stop_event.set()
+                out_queue.put({
+                    "n3": n3, "cofactor_bits": M.bit_length(), "witness_p": w,
+                    "method": f"ecm_init(B1={c_b1},w={worker_id})",
+                    "elapsed_sec": round(time.time() - t0, 2),
+                })
+                break
+            continue
+        if g == M:
+            continue
+        num = (pow(v - u, 3, M) * (3 * u + v)) % M
+        a24 = (num * pow(denom, -1, M)) % M
+
+        rc = lib.run_ecm_curve(
+            mod_l, k,
+            int_to_limbs((x1 * R) % M, k),
+            int_to_limbs((z1 * R) % M, k),
+            int_to_limbs((a24 * R) % M, k),
+            one_m,
+            primes_arr, n_primes, c_b1, c_b2, out_l
+        )
+        curves += 1
+        max_b1 = max(max_b1, c_b1)
+        max_b2 = max(max_b2, c_b2)
+        with curve_counter.get_lock():
+            curve_counter.value += 1
+
+        if rc == 1:
+            d = math.gcd(limbs_to_int(out_l, k), M)
+            if 1 < d < M:
+                w = extract_witness_from_factor(F, M, d)
+                if w is not None:
+                    stop_event.set()
+                    out_queue.put({
+                        "n3": n3,
+                        "cofactor_bits": M.bit_length(),
+                        "witness_p": w,
+                        "method": f"ecm_D2310(B1={c_b1},B2={c_b2},w={worker_id},sigma={sigma})",
+                        "elapsed_sec": round(time.time() - t0, 2),
+                    })
+                    break
+
+    return {"curves": curves, "max_B1": max_b1, "max_B2": max_b2}
+
+
+def run_deep_phase(
+    n3: int,
+    lib_path: Path,
+    primes_path: Path,
+    n_primes: int,
+    phase_deadline_ts: float,
+    use_flint_threads: int,
+    n_ecm_workers: int,
+) -> dict:
+    """Run one deep factoring phase on target n3 (optional FLINT SIQS + parallel C ECM)."""
+    t0 = time.time()
+    ctx_mp = multiprocessing.get_context("spawn")
+    stop_event = ctx_mp.Event()
+    out_queue = ctx_mp.Queue()
+    curve_counter = ctx_mp.Value("i", 0)
+
+    flint_proc = None
+    if use_flint_threads > 0:
+        flint_proc = ctx_mp.Process(target=flint_siqs_worker, args=(n3, out_queue, use_flint_threads))
+        flint_proc.start()
+
+    ecm_procs = []
+    for wid in range(n_ecm_workers):
+        p = ctx_mp.Process(
+            target=deep_ecm_worker,
+            args=(wid, n3, str(lib_path), str(primes_path), n_primes, phase_deadline_ts, stop_event, out_queue, curve_counter),
+        )
+        p.start()
+        ecm_procs.append(p)
+
+    found = None
+    last_log = t0
+    try:
+        while time.time() < phase_deadline_ts:
+            try:
+                item = out_queue.get(timeout=1.0)
+                if item is not None and item.get("n3") == n3:
+                    F, _ = get_F_and_M(n3)
+                    wp = item["witness_p"]
+                    assert is_verified_prime(wp) and F % wp == 0 and F % (wp * wp) != 0
+                    found = item
+                    stop_event.set()
+                    print(f"      [CRACKED!] n3={n3} -> p = {wp} ({len(str(wp))} digits) "
+                          f"via {item['method']} in {time.time() - t0:.2f}s (ECM curves={curve_counter.value})", flush=True)
+                    break
+            except Exception:
+                pass
+
+            if flint_proc is not None and not flint_proc.is_alive() and all(not p.is_alive() for p in ecm_procs):
+                break
+            if flint_proc is None and all(not p.is_alive() for p in ecm_procs):
+                break
+
+            now = time.time()
+            if now - last_log >= 60.0:
+                print(f"      [progress] n3={n3}: elapsed={now - t0:.0f}s, ECM curves={curve_counter.value}, "
+                      f"FLINT alive={flint_proc.is_alive() if flint_proc else False}", flush=True)
+                last_log = now
+    finally:
+        stop_event.set()
+        if flint_proc is not None and flint_proc.is_alive():
+            flint_proc.terminate()
+            flint_proc.join(timeout=5.0)
+            if flint_proc.is_alive():
+                flint_proc.kill()
+        for p in ecm_procs:
+            p.join(timeout=15.0)
+            if p.is_alive():
+                p.terminate()
+                p.join(timeout=3.0)
+        # Drain queue in case a worker found a factor right at shutdown
+        while found is None:
+            try:
+                item = out_queue.get_nowait()
+                if item is not None and item.get("n3") == n3:
+                    F, _ = get_F_and_M(n3)
+                    wp = item["witness_p"]
+                    if is_verified_prime(wp) and F % wp == 0 and F % (wp * wp) != 0:
+                        found = item
+            except Exception:
+                break
+
+    elapsed = time.time() - t0
+    _, M = get_F_and_M(n3)
+    return {
+        "n3": n3,
+        "cofactor_bits": M.bit_length(),
+        "cofactor_digits": len(str(M)),
+        "found": found,
+        "ecm_curves": int(curve_counter.value),
+        "elapsed_sec": round(elapsed, 2),
+        "flint_threads": use_flint_threads,
+        "ecm_workers": n_ecm_workers,
+    }
+
+
+def run_deep_sprint(total_budget_sec: float, phase1_max_sec: float, out_json: Path | None) -> None:
+    """
+    45-minute (2700s) hard-capped deep sprint prioritizing n3=74 (346-bit, FLINT 18-thread SIQS + 10-core ECM),
+    then giving all remaining time to n3=84 (409-bit, 24-core deep ECM B1=3M..11M, B2=100M..200M).
+    """
+    t_wall0 = time.time()
+    hard_deadline = t_wall0 + max(30.0, total_budget_sec - 20.0)
+
+    print(f"[1/4] Preparing C Montgomery D=2310 ECM DLL & prime table <= 200,000,000...", flush=True)
+    t1 = time.perf_counter()
+    lib_path = compile_ecm_dll()
+    lib = load_lib(lib_path)
+    primes_path, n_primes = build_shared_primes_file(lib, limit=200_000_000)
+    primes_arr = load_primes_from_file(primes_path, n_primes)
+    self_test_c_engine(lib, primes_arr, n_primes)
+    del primes_arr
+    print(f"      Ready in {time.perf_counter() - t1:.2f}s ({n_primes:,} primes <= 2e8 -> {primes_path.name})", flush=True)
+
+    # Phase 1: n3 = 74 (346-bit = 104 digits)
+    p1_deadline = min(hard_deadline, time.time() + phase1_max_sec)
+    print(f"\n[2/4] Phase 1: Attacking n3 = 74 (346 bits, 104 digits) — FLINT 18-thread SIQS + 10-core C ECM (B1=3M..11M, B2=100M..200M)...", flush=True)
+    res74 = run_deep_phase(
+        n3=74, lib_path=lib_path, primes_path=primes_path, n_primes=n_primes,
+        phase_deadline_ts=p1_deadline, use_flint_threads=18, n_ecm_workers=10,
+    )
+
+    # Phase 2: n3 = 84 (409-bit = 123 digits) with ALL remaining time on 24 cores
+    rem_sec = hard_deadline - time.time()
+    print(f"\n[3/4] Phase 2: Attacking n3 = 84 (409 bits, 123 digits) — 24-core C ECM (B1=3M..11M, B2=100M..200M), budget={max(0.0, rem_sec):.0f}s...", flush=True)
+    if rem_sec > 15.0:
+        res84 = run_deep_phase(
+            n3=84, lib_path=lib_path, primes_path=primes_path, n_primes=n_primes,
+            phase_deadline_ts=hard_deadline, use_flint_threads=0, n_ecm_workers=24,
+        )
+    else:
+        _, M84 = get_F_and_M(84)
+        res84 = {"n3": 84, "cofactor_bits": M84.bit_length(), "cofactor_digits": len(str(M84)),
+                 "found": None, "ecm_curves": 0, "elapsed_sec": 0.0, "flint_threads": 0, "ecm_workers": 0}
+
+    total_wall = time.time() - t_wall0
+    print(f"\n[4/4] Deep Sprint Summary (total wall = {total_wall:.2f}s / {total_budget_sec:.0f}s cap)")
+    print("=" * 105)
+    for r in (res74, res84):
+        n3 = r["n3"]
+        if r["found"] is not None:
+            p = r["found"]["witness_p"]
+            F, _ = get_F_and_M(n3)
+            assert is_verified_prime(p) and F % p == 0 and F % (p * p) != 0
+            print(f"  n3={n3:3d} ({r['cofactor_bits']} bits): CRACKED -> p = {p} ({len(str(p))} digits) "
+                  f"PASS (exact) via {r['found']['method']} in {r['elapsed_sec']}s (ECM curves={r['ecm_curves']})")
+        else:
+            print(f"  n3={n3:3d} ({r['cofactor_bits']} bits): UNSOLVED after {r['elapsed_sec']}s "
+                  f"(ECM curves={r['ecm_curves']} at B1=3M..11M, B2=100M..200M; FLINT threads={r['flint_threads']})")
+    print("=" * 105)
+
+    if out_json is not None:
+        payload = {
+            "total_wall_sec": round(total_wall, 2),
+            "budget_sec": total_budget_sec,
+            "res74": res74,
+            "res84": res84,
+        }
+        # Convert large witness_p to str for JSON
+        for key in ("res74", "res84"):
+            if payload[key]["found"] is not None:
+                payload[key]["found"] = dict(payload[key]["found"])
+                payload[key]["found"]["witness_p"] = str(payload[key]["found"]["witness_p"])
+        out_json.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+        print(f"Wrote deep sprint report -> {out_json}", flush=True)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Erdős #1108 (6, 9, n3) single-prime witness cracker")
     parser.add_argument("--sprint", action="store_true", help="Run 24-core 300s sprint on {58, 74, 84, 146}")
-    parser.add_argument("--budget", type=float, default=300.0, help="Wall-clock budget in seconds (default: 300)")
+    parser.add_argument("--deep-sprint", action="store_true", help="Run 45-min hybrid FLINT-SIQS + 24-core deep ECM on {74, 84}")
+    parser.add_argument("--budget", type=float, default=300.0, help="Wall-clock budget in seconds")
+    parser.add_argument("--phase1-max", type=float, default=2200.0, help="Max seconds for Phase 1 (n3=74) in --deep-sprint")
     parser.add_argument("--workers", type=int, default=24, help="Parallel worker count (default: 24)")
     parser.add_argument("--out-json", type=Path, default=None, help="Optional JSON path to save sprint results")
     args = parser.parse_args()
 
-    if args.sprint:
+    if args.deep_sprint:
+        run_deep_sprint(total_budget_sec=args.budget, phase1_max_sec=args.phase1_max, out_json=args.out_json)
+    elif args.sprint:
         run_sprint(budget_sec=args.budget, n_workers=args.workers, out_json=args.out_json)
     else:
-        # Independent exact verification of all 10 cracked (6, 9, n3) prime witnesses + perfect-power check for all 12
-        print("Verifying all 10 cracked (6, 9, n3) prime witnesses (and perfect-power exclusion for all 12)...")
+        # Independent exact verification of ALL 12 cracked (6, 9, n3) prime witnesses
+        print("Verifying ALL 12/12 cracked (6, 9, n3) prime witnesses (and perfect-power exclusion)...")
         for n3 in ALL_12_TARGETS:
             F, M = get_F_and_M(n3)
             is_pp, _ = exact_kth_root_check(F)
             assert not is_pp
-            if n3 in KNOWN_WITNESSES_10:
-                info = KNOWN_WITNESSES_10[n3]
-                p = info["witness_p"]
-                assert is_verified_prime(p) and F % p == 0 and F % (p * p) != 0
-                print(f"  n3={n3:3d} ({M.bit_length():3d} bits): p = {p} ({len(str(p))} digits) PASS (exact)")
-            else:
-                print(f"  n3={n3:3d} ({M.bit_length():3d} bits): not perfect power; single-prime witness still open")
-        print("Use `--sprint --workers 24 --budget 300` to run the 24-core sprint.")
+            info = KNOWN_WITNESSES_12[n3]
+            p = info["witness_p"]
+            assert is_verified_prime(p) and F % p == 0 and F % (p * p) != 0
+            print(f"  n3={n3:3d} ({M.bit_length():3d} bits): p = {p} ({len(str(p))} digits) PASS (exact)")
+        print("ALL 12/12 HARD (6, 9, n3) CASES 100% DISPROVED.")
 
 
 if __name__ == "__main__":

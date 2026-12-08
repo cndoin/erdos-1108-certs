@@ -38,6 +38,8 @@ Suitable for fast CI execution on standard GitHub Actions runners.
 #print axioms Erdos1108.three_term_n2_upper_bound
 #check Erdos1108.three_term_n3_upper_bound
 #print axioms Erdos1108.three_term_n3_upper_bound
+#check Erdos1108.three_term_prime_dvd_cofactor
+#print axioms Erdos1108.three_term_prime_dvd_cofactor
 #check Erdos1108.prefix_6_9_n3_bound
 #print axioms Erdos1108.prefix_6_9_n3_bound
 #check Erdos1108.prefix_10_12_n3_bound

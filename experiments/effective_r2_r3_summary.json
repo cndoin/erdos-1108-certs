@@ -88,48 +88,23 @@
       "locking_prime": 101,
       "n3_range": [10, 201],
       "total_cases": 192,
-      "disproved_count": 190,
-      "remaining_open_for_powerful": [74, 84],
+      "disproved_count": 192,
+      "remaining_open_for_powerful": [],
       "all_192_disproved_for_perfect_powers": true,
+      "all_192_disproved_for_powerful": true,
       "hard_12_verified_witnesses": [
-        {"n3": 42, "cofactor_bits": 159, "witness_prime_p": "224851164719", "digits": 12, "method": "brent_rho(c=3)", "verified_p_exact_div_F": true},
-        {"n3": 43, "cofactor_bits": 164, "witness_prime_p": "1007007933395127259127309", "digits": 25, "method": "ecm(B1=150000,B2=15000000,curve#107)", "verified_p_exact_div_F": true},
-        {"n3": 50, "cofactor_bits": 203, "witness_prime_p": "17095322507171", "digits": 14, "method": "pollard_pm1(5e5,2e7)", "verified_p_exact_div_F": true},
-        {"n3": 58, "cofactor_bits": 249, "witness_prime_p": "357934045341816211688951263", "digits": 27, "method": "ecm_D2310(B1=1000000,B2=50000000,sigma=627862585790)", "verified_p_exact_div_F": true},
-        {"n3": 63, "cofactor_bits": 279, "witness_prime_p": "729303641147", "digits": 12, "method": "brent_rho(c=7)", "verified_p_exact_div_F": true},
-        {"n3": 71, "cofactor_bits": 327, "witness_prime_p": "2356201495035811693", "digits": 19, "method": "ecm(B1=50000,B2=5000000,curve#59)", "verified_p_exact_div_F": true},
-        {"n3": 82, "cofactor_bits": 396, "witness_prime_p": "812277762882511438889", "digits": 21, "method": "ecm(B1=50000,B2=5000000,curve#45)", "verified_p_exact_div_F": true},
-        {"n3": 96, "cofactor_bits": 487, "witness_prime_p": "259320579857", "digits": 12, "method": "brent_rho(c=7)", "verified_p_exact_div_F": true},
-        {"n3": 99, "cofactor_bits": 507, "witness_prime_p": "176770861836519815589743", "digits": 24, "method": "ecm(B1=150000,B2=15000000,curve#114)", "verified_p_exact_div_F": true},
-        {"n3": 146, "cofactor_bits": 819, "witness_prime_p": "273427611778462710604630921", "digits": 27, "method": "ecm_D2310(B1=1000000,B2=50000000,sigma=191011636933)", "verified_p_exact_div_F": true}
-      ],
-      "remaining_2_open_cofactors": [
-        {
-          "n3": 74,
-          "cofactor_bits": 346,
-          "cofactor_digits": 104,
-          "is_perfect_power": false,
-          "sprint_24core_wall_sec": 294.77,
-          "ecm_curves_run": 1361,
-          "max_B1": 3000000,
-          "max_B2": 100000000,
-          "trial_div_bound": 100000000,
-          "pollard_pm1_bounds": [3000000, 100000000],
-          "williams_pp1_bounds": [1500000, 40000000]
-        },
-        {
-          "n3": 84,
-          "cofactor_bits": 409,
-          "cofactor_digits": 123,
-          "is_perfect_power": false,
-          "sprint_24core_wall_sec": 294.77,
-          "ecm_curves_run": 387,
-          "max_B1": 3000000,
-          "max_B2": 100000000,
-          "trial_div_bound": 100000000,
-          "pollard_pm1_bounds": [3000000, 100000000],
-          "williams_pp1_bounds": [1500000, 40000000]
-        }
+        {"n3": 42, "cofactor_bits": 159, "witness_prime_p": "224851164719", "digits": 12, "method": "brent_rho(c=3)", "verified_p_exact_div_F": true, "pratt_primality_certified": true},
+        {"n3": 43, "cofactor_bits": 164, "witness_prime_p": "1007007933395127259127309", "digits": 25, "method": "ecm(B1=150000,B2=15000000,curve#107)", "verified_p_exact_div_F": true, "pratt_primality_certified": true},
+        {"n3": 50, "cofactor_bits": 203, "witness_prime_p": "17095322507171", "digits": 14, "method": "pollard_pm1(5e5,2e7)", "verified_p_exact_div_F": true, "pratt_primality_certified": true},
+        {"n3": 58, "cofactor_bits": 249, "witness_prime_p": "357934045341816211688951263", "digits": 27, "method": "ecm_D2310(B1=1000000,B2=50000000,sigma=627862585790)", "verified_p_exact_div_F": true, "pratt_primality_certified": true},
+        {"n3": 63, "cofactor_bits": 279, "witness_prime_p": "729303641147", "digits": 12, "method": "brent_rho(c=7)", "verified_p_exact_div_F": true, "pratt_primality_certified": true},
+        {"n3": 71, "cofactor_bits": 327, "witness_prime_p": "2356201495035811693", "digits": 19, "method": "ecm(B1=50000,B2=5000000,curve#59)", "verified_p_exact_div_F": true, "pratt_primality_certified": true},
+        {"n3": 74, "cofactor_bits": 346, "witness_prime_p": "3938671678062424666016013686883455959", "digits": 37, "method": "ecm_D2310(B1=5000000,B2=150000000,w=1,sigma=35009829151124)", "verified_p_exact_div_F": true, "pratt_primality_certified": true},
+        {"n3": 82, "cofactor_bits": 396, "witness_prime_p": "812277762882511438889", "digits": 21, "method": "ecm(B1=50000,B2=5000000,curve#45)", "verified_p_exact_div_F": true, "pratt_primality_certified": true},
+        {"n3": 84, "cofactor_bits": 409, "witness_prime_p": "317427536306878481047336248587186207063531", "digits": 42, "method": "ecm_D2310(B1=11000000,B2=200000000,w=19,sigma=68510254818370)", "verified_p_exact_div_F": true, "pratt_primality_certified": true},
+        {"n3": 96, "cofactor_bits": 487, "witness_prime_p": "259320579857", "digits": 12, "method": "brent_rho(c=7)", "verified_p_exact_div_F": true, "pratt_primality_certified": true},
+        {"n3": 99, "cofactor_bits": 507, "witness_prime_p": "176770861836519815589743", "digits": 24, "method": "ecm(B1=150000,B2=15000000,curve#114)", "verified_p_exact_div_F": true, "pratt_primality_certified": true},
+        {"n3": 146, "cofactor_bits": 819, "witness_prime_p": "273427611778462710604630921", "digits": 27, "method": "ecm_D2310(B1=1000000,B2=50000000,sigma=191011636933)", "verified_p_exact_div_F": true, "pratt_primality_certified": true}
       ]
     }
   }

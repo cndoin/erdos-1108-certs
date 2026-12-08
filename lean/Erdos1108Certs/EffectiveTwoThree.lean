@@ -177,6 +177,30 @@ theorem three_term_n3_upper_bound {n1 n2 n3 p2 : ℕ}
   have h3 : p2 ^ 2 ∣ n3.factorial := sq_dvd_factorial_of_two_mul_le hp2 h
   exact not_powerful_add_of_exact_one_and_sq_dvd hp2 h1 h2 h3 hpow
 
+/-- **4b. Every prime `q ∈ (n3 / 2, n1]` must divide the three-term cofactor
+`1 + n2! / n1! + n3! / n1!`.** -/
+theorem three_term_prime_dvd_cofactor {n1 n2 n3 q : ℕ}
+    (_hn1 : 2 ≤ n1) (hn12 : n1 < n2) (hn23 : n2 < n3) (hq : q.Prime)
+    (hle : q ≤ n1) (hlt : n3 < 2 * q)
+    (hpow : IsPowerful (n1.factorial + n2.factorial + n3.factorial)) :
+    q ∣ (1 + n2.factorial / n1.factorial + n3.factorial / n1.factorial) := by
+  by_contra hndvd
+  have hdvd12 : n1.factorial ∣ n2.factorial := Nat.factorial_dvd_factorial (by omega)
+  have hdvd13 : n1.factorial ∣ n3.factorial := Nat.factorial_dvd_factorial (by omega)
+  have hfac_eq : n1.factorial + n2.factorial + n3.factorial =
+      n1.factorial * (1 + n2.factorial / n1.factorial + n3.factorial / n1.factorial) := by
+    rw [Nat.mul_add, Nat.mul_add, mul_one, Nat.mul_div_cancel' hdvd12, Nat.mul_div_cancel' hdvd13]
+  have hv_n1 : (n1.factorial).factorization q = 1 :=
+    factorization_factorial_eq_one_of_lt_two_mul hq hle (by omega)
+  have hv_cof : (1 + n2.factorial / n1.factorial + n3.factorial / n1.factorial).factorization q = 0 :=
+    Nat.factorization_eq_zero_of_not_dvd hndvd
+  have hne1 : n1.factorial ≠ 0 := Nat.factorial_ne_zero n1
+  have hne2 : 1 + n2.factorial / n1.factorial + n3.factorial / n1.factorial ≠ 0 := by
+    simp [Nat.add_assoc]
+  have hv_sum : (n1.factorial + n2.factorial + n3.factorial).factorization q = 1 := by
+    rw [hfac_eq, Nat.factorization_mul hne1 hne2, Finsupp.add_apply, hv_n1, hv_cof]
+  exact not_powerful_of_factorization_eq_one hq hv_sum hpow
+
 /-- **5a. Exceptional prefix `(6, 9)` upper bound:** locked by `p = 101` (`6! + 9! = 6! · 5 · 101`). -/
 theorem prefix_6_9_n3_bound {n3 : ℕ} (_h9 : 9 < n3)
     (hpow : IsPowerful ((6 : ℕ).factorial + (9 : ℕ).factorial + n3.factorial)) :
