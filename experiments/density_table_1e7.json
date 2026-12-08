@@ -1,0 +1,242 @@
+{
+  "generated_utc": "2026-12-08T05:40:21.986144+00:00",
+  "max_x": 10000000,
+  "checkpoints": [
+    1000,
+    10000,
+    100000,
+    300000,
+    1000000,
+    3000000,
+    10000000
+  ],
+  "exact_integer_arithmetic": true,
+  "brute_force_verified_up_to": 10000,
+  "brute_force_exact_match": true,
+  "c_scan_elapsed_sec": 0.9062,
+  "theoretical_limits": {
+    "F2_half_ln2": 0.346574,
+    "F3_two_thirds_ln2": 0.462098,
+    "F5_four_fifths_ln2": 0.554518,
+    "two_adic_odd_quarter": 0.25
+  },
+  "rows": [
+    {
+      "X": 1000,
+      "F2": {
+        "count": 303,
+        "ratio": 0.303,
+        "diff_from_theory": -0.043574
+      },
+      "F3": {
+        "count": 400,
+        "ratio": 0.4,
+        "diff_from_theory": -0.062098
+      },
+      "F5": {
+        "count": 471,
+        "ratio": 0.471,
+        "diff_from_theory": -0.083518
+      },
+      "any_odd_vp_squares": {
+        "count": 640,
+        "ratio": 0.64
+      },
+      "gcd_eq_1_perfect_powers": {
+        "count": 583,
+        "ratio": 0.583
+      },
+      "two_adic_odd": {
+        "count": 250,
+        "ratio": 0.25,
+        "diff_from_quarter": 0.0
+      }
+    },
+    {
+      "X": 10000,
+      "F2": {
+        "count": 3251,
+        "ratio": 0.3251,
+        "diff_from_theory": -0.021474
+      },
+      "F3": {
+        "count": 4301,
+        "ratio": 0.4301,
+        "diff_from_theory": -0.031998
+      },
+      "F5": {
+        "count": 5110,
+        "ratio": 0.511,
+        "diff_from_theory": -0.043518
+      },
+      "any_odd_vp_squares": {
+        "count": 7095,
+        "ratio": 0.7095
+      },
+      "gcd_eq_1_perfect_powers": {
+        "count": 6560,
+        "ratio": 0.656
+      },
+      "two_adic_odd": {
+        "count": 2500,
+        "ratio": 0.25,
+        "diff_from_quarter": 0.0
+      }
+    },
+    {
+      "X": 100000,
+      "F2": {
+        "count": 33431,
+        "ratio": 0.33431,
+        "diff_from_theory": -0.012264
+      },
+      "F3": {
+        "count": 44334,
+        "ratio": 0.44334,
+        "diff_from_theory": -0.018758
+      },
+      "F5": {
+        "count": 52840,
+        "ratio": 0.5284,
+        "diff_from_theory": -0.026118
+      },
+      "any_odd_vp_squares": {
+        "count": 74871,
+        "ratio": 0.74871
+      },
+      "gcd_eq_1_perfect_powers": {
+        "count": 69733,
+        "ratio": 0.69733
+      },
+      "two_adic_odd": {
+        "count": 25000,
+        "ratio": 0.25,
+        "diff_from_quarter": 0.0
+      }
+    },
+    {
+      "X": 300000,
+      "F2": {
+        "count": 101132,
+        "ratio": 0.337107,
+        "diff_from_theory": -0.009467
+      },
+      "F3": {
+        "count": 134248,
+        "ratio": 0.447493,
+        "diff_from_theory": -0.014605
+      },
+      "F5": {
+        "count": 160155,
+        "ratio": 0.53385,
+        "diff_from_theory": -0.020668
+      },
+      "any_odd_vp_squares": {
+        "count": 228785,
+        "ratio": 0.762617
+      },
+      "gcd_eq_1_perfect_powers": {
+        "count": 213758,
+        "ratio": 0.712527
+      },
+      "two_adic_odd": {
+        "count": 75000,
+        "ratio": 0.25,
+        "diff_from_quarter": 0.0
+      }
+    },
+    {
+      "X": 1000000,
+      "F2": {
+        "count": 339159,
+        "ratio": 0.339159,
+        "diff_from_theory": -0.007415
+      },
+      "F3": {
+        "count": 450418,
+        "ratio": 0.450418,
+        "diff_from_theory": -0.01168
+      },
+      "F5": {
+        "count": 537612,
+        "ratio": 0.537612,
+        "diff_from_theory": -0.016906
+      },
+      "any_odd_vp_squares": {
+        "count": 774746,
+        "ratio": 0.774746
+      },
+      "gcd_eq_1_perfect_powers": {
+        "count": 726137,
+        "ratio": 0.726137
+      },
+      "two_adic_odd": {
+        "count": 250000,
+        "ratio": 0.25,
+        "diff_from_quarter": 0.0
+      }
+    },
+    {
+      "X": 3000000,
+      "F2": {
+        "count": 1020959,
+        "ratio": 0.34032,
+        "diff_from_theory": -0.006254
+      },
+      "F3": {
+        "count": 1356335,
+        "ratio": 0.452112,
+        "diff_from_theory": -0.009986
+      },
+      "F5": {
+        "count": 1619447,
+        "ratio": 0.539816,
+        "diff_from_theory": -0.014702
+      },
+      "any_odd_vp_squares": {
+        "count": 2353289,
+        "ratio": 0.78443
+      },
+      "gcd_eq_1_perfect_powers": {
+        "count": 2212036,
+        "ratio": 0.737345
+      },
+      "two_adic_odd": {
+        "count": 750000,
+        "ratio": 0.25,
+        "diff_from_quarter": 0.0
+      }
+    },
+    {
+      "X": 10000000,
+      "F2": {
+        "count": 3413518,
+        "ratio": 0.341352,
+        "diff_from_theory": -0.005222
+      },
+      "F3": {
+        "count": 4536340,
+        "ratio": 0.453634,
+        "diff_from_theory": -0.008464
+      },
+      "F5": {
+        "count": 5418763,
+        "ratio": 0.541876,
+        "diff_from_theory": -0.012641
+      },
+      "any_odd_vp_squares": {
+        "count": 7935249,
+        "ratio": 0.793525
+      },
+      "gcd_eq_1_perfect_powers": {
+        "count": 7479596,
+        "ratio": 0.74796
+      },
+      "two_adic_odd": {
+        "count": 2500000,
+        "ratio": 0.25,
+        "diff_from_quarter": 0.0
+      }
+    }
+  ]
+}

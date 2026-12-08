@@ -16,3 +16,9 @@ import Erdos1108Certs
 #print axioms Erdos1108.square_iff_mem_squares15Full
 #check Erdos1108.isPowerful_iff_sq_or_cube_of_lt_pow_five
 #print axioms Erdos1108.isPowerful_iff_sq_or_cube_of_lt_pow_five
+#check Erdos1108.not_pow_of_not_dvd_val_min
+#print axioms Erdos1108.not_pow_of_not_dvd_val_min
+#check Erdos1108.not_perfectPower_of_gcd_val_eq_one
+#print axioms Erdos1108.not_perfectPower_of_gcd_val_eq_one
+#check Erdos1108.not_pow_of_family_Fk
+#print axioms Erdos1108.not_pow_of_family_Fk
