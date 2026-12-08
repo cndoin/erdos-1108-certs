@@ -55,3 +55,43 @@ jobs:
       - name: Mini End-to-End Coverage
         shell: pwsh
         run: python -X utf8 hunt_1108_fast.py --mode full_v32 --t1-end 5 --t2-end 5 --dll-path $env:LIBRARY --out-dir repro/mini
+
+  lean-core:
+    name: Lean 4 Core Build & Axiom Audit
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: lean
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Elan & Lean toolchain
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch Mathlib prebuilt cache
+        run: lake exe cache get
+      - name: Build lightweight Erdos1108Core target
+        run: lake build Erdos1108Core
+      - name: Run AuditCoreCheck.lean and enforce standard-axioms-only policy
+        run: |
+          lake env lean AuditCoreCheck.lean | tee /tmp/audit_core.out
+          python3 - <<'PY'
+          import re
+          text = open("/tmp/audit_core.out", encoding="utf-8").read()
+          if "sorryAx" in text:
+              raise SystemExit("ERROR: sorryAx detected in AuditCoreCheck.lean output!")
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          lines = [ln for ln in text.splitlines() if "depends on axioms:" in ln]
+          if len(lines) != 12:
+              raise SystemExit(f"ERROR: expected 12 #print axioms lines, got {len(lines)}")
+          for ln in lines:
+              m = re.search(r"depends on axioms:\s*\[([^\]]*)\]", ln)
+              if not m:
+                  raise SystemExit(f"ERROR: could not parse axioms line: {ln}")
+              axioms = {a.strip() for a in m.group(1).split(",") if a.strip()}
+              extra = axioms - allowed
+              if extra:
+                  raise SystemExit(f"ERROR: non-standard axioms {extra} in line: {ln}")
+          print(f"OK: all {len(lines)} Core declarations depend only on {sorted(allowed)}.")
+          PY

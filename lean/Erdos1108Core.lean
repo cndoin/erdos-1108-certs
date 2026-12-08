@@ -2,6 +2,7 @@ import Erdos1108Certs.Core
 import Erdos1108Certs.PowerfulReduction
 import Erdos1108Certs.InfiniteFamilies
 import Erdos1108Certs.GeneralPowerLocking
+import Erdos1108Certs.TwoAdicDensity
 import Erdos1108Certs.FiniteClassification
 import Erdos1108Certs.LockedExclusions
 import Erdos1108Certs.Classification8

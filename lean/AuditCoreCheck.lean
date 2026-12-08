@@ -1,0 +1,32 @@
+import Erdos1108Core
+
+/-!
+Lightweight Core axiom audit (`Erdos1108Core` only — does NOT import the heavyweight
+closure modules `SquareClosure15Full`, `PowerfulClosure10`, or `PowerfulClosure12`).
+Suitable for fast CI execution on standard GitHub Actions runners.
+-/
+
+#check Erdos1108.not_powerful_of_min_eq_two_mul_prime_sub_one
+#print axioms Erdos1108.not_powerful_of_min_eq_two_mul_prime_sub_one
+#check Erdos1108.not_pow_of_min_eq_two_mul_prime_sub_one
+#print axioms Erdos1108.not_pow_of_min_eq_two_mul_prime_sub_one
+#check Erdos1108.locked_range_iff_family
+#print axioms Erdos1108.locked_range_iff_family
+#check Erdos1108.not_sq_of_min_eq_even_mul_prime_sub_one
+#print axioms Erdos1108.not_sq_of_min_eq_even_mul_prime_sub_one
+#check Erdos1108.powerful_iff_mem_powerfulSets8Full
+#print axioms Erdos1108.powerful_iff_mem_powerfulSets8Full
+#check Erdos1108.isPowerful_iff_sq_or_cube_of_lt_pow_five
+#print axioms Erdos1108.isPowerful_iff_sq_or_cube_of_lt_pow_five
+#check Erdos1108.not_pow_of_not_dvd_val_min
+#print axioms Erdos1108.not_pow_of_not_dvd_val_min
+#check Erdos1108.not_perfectPower_of_gcd_val_eq_one
+#print axioms Erdos1108.not_perfectPower_of_gcd_val_eq_one
+#check Erdos1108.not_pow_of_family_Fk
+#print axioms Erdos1108.not_pow_of_family_Fk
+#check Erdos1108.not_sq_of_inTwoAdicExclusion
+#print axioms Erdos1108.not_sq_of_inTwoAdicExclusion
+#check Erdos1108.card_twoAdicExclusion_four_mul
+#print axioms Erdos1108.card_twoAdicExclusion_four_mul
+#check Erdos1108.card_twoAdicExclusion_bounds
+#print axioms Erdos1108.card_twoAdicExclusion_bounds

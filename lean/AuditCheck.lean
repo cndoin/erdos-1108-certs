@@ -22,3 +22,9 @@ import Erdos1108Certs
 #print axioms Erdos1108.not_perfectPower_of_gcd_val_eq_one
 #check Erdos1108.not_pow_of_family_Fk
 #print axioms Erdos1108.not_pow_of_family_Fk
+#check Erdos1108.not_sq_of_inTwoAdicExclusion
+#print axioms Erdos1108.not_sq_of_inTwoAdicExclusion
+#check Erdos1108.card_twoAdicExclusion_four_mul
+#print axioms Erdos1108.card_twoAdicExclusion_four_mul
+#check Erdos1108.card_twoAdicExclusion_bounds
+#print axioms Erdos1108.card_twoAdicExclusion_bounds
