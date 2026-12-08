@@ -162,14 +162,17 @@ def verify_prime_certified(
                 F_part *= q ** e
 
             require((N + 1) % F_part == 0, f"F_part does not divide N + 1 for N={N}")
-            require((F_part - 1) * (F_part - 1) > N, f"Morrison bound (F - 1)^2 > N failed for N={N}")
+            require(F_part >= 2 and (F_part - 1) * (F_part - 1) > N,
+                    f"Morrison bound F > sqrt(N) + 1 failed for N={N}")
 
             for entry in factors:
                 q = int(entry["q"])
                 P_luc = int(entry["P"])
                 Q_luc = int(entry["Q"])
                 D = P_luc * P_luc - 4 * Q_luc
-                require(math.gcd(Q_luc, N) == 1, f"Morrison gcd(Q, N) != 1 for N={N}")
+                require(Q_luc != 0 and D != 0, f"Morrison requires nonzero Q and D for N={N}")
+                require(math.gcd(N, 2 * Q_luc * D) == 1,
+                        f"Morrison gcd(N, 2*Q*D) != 1 for N={N}, P={P_luc}, Q={Q_luc}")
                 require(jacobi_symbol(D, N) == -1, f"Morrison Jacobi(D/N) != -1 for N={N}, P={P_luc}, Q={Q_luc}")
                 U_full, _ = lucas_uv_mod(P_luc, Q_luc, N + 1, N)
                 require(U_full == 0, f"Morrison U_{{N+1}} != 0 mod N for N={N}, q={q}")
@@ -293,4 +296,5 @@ def verify_all_certificates(cert_path: Path = DEFAULT_CERT_JSON, verbose: bool =
 
 
 if __name__ == "__main__":
-    verify_all_certificates(DEFAULT_CERT_JSON, verbose=True)
+    target_path = Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT_CERT_JSON
+    verify_all_certificates(target_path, verbose=True)
