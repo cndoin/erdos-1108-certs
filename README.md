@@ -4,13 +4,6 @@ This repository contains partial results on [Erdős Problem #1108](https://www.e
 
 The results are infinite-family exclusions, complete Lean classifications at specified finite bounds, and deterministic computations at larger finite bounds. Both global finiteness questions remain open.
 
-The [inherited module overview](lean/Erdos1108Certs.lean#L22-L34) groups the case
-$m=q-1$ with the exclusion families. For that case the lemma establishes zero valuation at $q$
-for $(q-1)!$, and sums with that minimum have the same valuation. The two proved exclusion
-families are listed below. The `locked_range_iff_family` equivalence concerns valuation one
-under the locking condition. References to conjecture templates in source comments point to
-the research workspace.
-
 | Result | Scope | Outcome |
 | --- | --- | --- |
 | Lean, infinite-family exclusions | Minimum index $2p-1$ for prime $p$ | No powerful sums or perfect powers of exponent at least two |
@@ -66,6 +59,15 @@ respectively, including Lake artifact generation and any local dependencies.
 
 Use 64-bit Python 3.10 or newer with SymPy and a C11 compiler that supports `unsigned __int128`. The published run used Windows, Python 3.14.5 and Clang. The examples write the new binary and results under the ignored `repro/` directory.
 
+### Windows compilation with MinGW-w64
+
+From `compute/` in an MSYS2 UCRT64 shell with GCC installed, CI builds the Windows library with:
+
+```sh
+mkdir -p repro
+gcc -std=c11 -O3 -march=native -shared -static-libgcc hunt_1108_core.c -o repro/hunt_1108_core.dll
+```
+
 ### Windows PowerShell
 
 The following uses the compiler and import libraries supplied with the Lean v4.36.0 Windows toolchain. Run it from the repository root after setting up Lean.
@@ -100,25 +102,33 @@ python -X utf8 test_hunt_1108.py --dll-path repro/hunt_1108_core.so
 python -X utf8 hunt_1108_fast.py --mode full_v32 --t1-end 45 --t2-end 26 --workers 24 --time-limit 600 --dll-path repro/hunt_1108_core.so --compiler-cmd clang --out-dir repro
 ```
 
-The test suite reports 11 tests, including a small end-to-end run, malformed-input checks under `python -O`, and a Track 2 injection test at $N=29$ and $N=30$. The full command runs the $N\le19$ regression, completes both search ranges and assembles `repro/result_1108_release_v321.json`. Adjust the worker count and time limit for the host. Compare the reproduced search bounds, results and exact counts against the published JSON. Timings, system metadata and locally rebuilt binary hashes can differ.
+On Linux, GCC also supports the documented Clang build command with `gcc` as the compiler. CI compiles the source with both compilers on Ubuntu.
+
+The test suite reports 15 tests, including a small end-to-end run, malformed-input checks under `python -O`, and a Track 2 injection test at $N=29$ and $N=30$. The full command runs the $N\le19$ regression, completes both search ranges and assembles `repro/result_1108_release_v321.json`. Adjust the worker count and time limit for the host. Compare the reproduced search bounds, results and exact counts against the published JSON. Timings, system metadata and locally rebuilt binary hashes can differ.
 
 ### Sealed SHA-256 values
 
-These are the seven provenance entries recorded in [the published result](compute/result_1108_release_v321.json). The DLL hash identifies the locally rebuilt library used for the v1.0.1 run. The repository ships C source for rebuilding the shared library.
+The following hashes cover the distributed inputs and outputs of the sealed run. The JSON separately records the digest of the local shared library used at runtime. Toolchain and platform affect that digest.
 
 | File | SHA-256 |
 | --- | --- |
-| `hunt_1108_core.c` | `f11a84433f2e026c8205f6b6a062ef320776b53ba528f71eaac15c1e412e00b9` |
-| `hunt_1108_core.dll` (local run binary) | `ec429ba902a1679be3c30e697f47b02872b9596007d68b056884109b929845f5` |
-| `hunt_1108_fast.py` | `d4e2b4adf9c4dd2f0622043821db07330aba145bdb4549cfb4257d2675f5d757` |
-| `build_v32_final.py` | `440546ec506f4bdb93ba5afa7451f61f82ce9962972c5407414552b3ada608bc` |
-| `result_1108_v321_regression.json` | `e54206a3ccd394ea41bb7ef85e32f1c62f64a6256e6dcaafc10d601b56d76dfc` |
-| `result_1108_v321_track1.json` | `f5320588fd34c0b5c2f0782cea5acc3f6580aec4f7f483696f64378824d3a754` |
-| `result_1108_v321_track2.json` | `6946459160c9bbfa03af92abadced2b2adbc23e6854e469b4681010802f5d67c` |
+| `hunt_1108_core.c` | `7e2c547319169225bf6254c1054af2d91925b18659c84a1cae0d617e393ab056` |
+| `hunt_1108_fast.py` | `9f495e061740aa93a84b32b113069d60c4d796c989754aad4a92ee2b8cdaac98` |
+| `build_v32_final.py` | `40ec54b139599c38df084a55eadfebebce0c7d371453edba235d9efa14a8d95f` |
+| `result_1108_v321_regression.json` | `73058b780316fff7a42387e7abab3db6d005d67e84ac27c00a16d03da94097f7` |
+| `result_1108_v321_track1.json` | `32b60d2d402c773729154a33f7678c12823e2cf56321f5d3507b423d3f58a76e` |
+| `result_1108_v321_track2.json` | `eb2a0b1c7550f85bd104874dd8786cbcf5844fe72a1563dace2188e260b5574a` |
+| `result_1108_release_v321.json` | `0c1c560d7d1f828b930a0c832f9c2e706b4219ec63b07cd20b8d279cb7f6eb12` |
 
-The containing `result_1108_release_v321.json` has SHA-256
-`ca12bfa2453a3e6959079f4924823e41d217149c45158b27bf379f54291c7116`.
-Track 2 counts each survivor rejected by exact Python verification and aborts if this count is nonzero at $N\le29$, where the C prime sieve covers the complete fifth-root bound. The v1.0.1 run completed with zero verification failures.
+## v1.0.2 audit changes
+
+Track 1 deduplicates by index subset and stores one representative power identity. The `exp` field gives the exponent of that representative. The assembler independently recomputes every factorial sum, power identity and certified prime factorization in both the row and aggregate lists.
+
+Single-track commands require valid inclusive endpoints. Each output records `requested_range`, `completed_range`, `complete` and `stop_reason`. The time budget is checked between rows. A timeout produces a partial report and a nonzero exit code by default. Pass `--allow-partial` to accept that partial run. Sealing requires both tracks to be complete.
+
+Track 2 has full fifth-root prime coverage through $N=29$. A rejected C survivor in that range increments the unexpected-failure count and aborts the run. For $N\ge30$, exact Python verification removes any remaining false positives and reports them as `expected_python_filtered`. The `verification_failures` field reports unexpected failures only.
+
+We thank the independent reviewer who reproduced the search on Linux and identified the export macro, witness-validation and partial-run exit-status issues. CI now builds and exercises the search on both Windows and Linux.
 
 ## References and license
 

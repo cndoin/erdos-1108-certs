@@ -512,7 +512,9 @@ def run_track2_for_N(lib, N: int, workers: int = 24) -> dict:
         "survivors_sent_to_python": len(masks),
         "nodes_forced": st[5],
         "nodes_branched": st[6],
-        "verification_failures": failures,
+        "unexpected_verification_failures": failures if N <= 29 else 0,
+        "expected_python_filtered": failures if N >= 30 else 0,
+        "verification_failures": failures if N <= 29 else 0,
         "hits": hits,
     }
     assert_tree_conservation(
@@ -560,14 +562,35 @@ def run_regression(lib, out_dir: Path, workers: int) -> dict:
     return res
 
 
-def run_track1_range(lib, start_n: int, end_n: int, time_limit: float, workers: int, out_dir: Path) -> dict:
-    t0 = time.time()
+def run_track1_range(lib, start_n: int, end_n: int, time_limit: float, workers: int, out_dir: Path, *, allow_partial: bool = False) -> dict:
+    if not 1 <= start_n <= end_n <= MAX_N_TRACK1:
+        raise ValueError(f"Track 1 invalid requested range {start_n}..{end_n}")
+    t0 = time.monotonic()
     per_n, all_hits = [], []
     out_p = out_dir / "result_1108_v321_track1.json"
+
+    def save(reason: str) -> None:
+        out = {
+            "core_version": EXPECTED_CORE_VERSION,
+            "track": "track1_perfect_powers_v321",
+            "requested_range": [start_n, end_n],
+            "completed_range": [start_n, per_n[-1]["N"]] if per_n else [],
+            "complete": reason == "completed",
+            "stop_reason": reason,
+            "total_elapsed_sec": round(time.monotonic() - t0, 3),
+            "new_hits_ge_16": [h for h in all_hits if h["subset"][-1] >= 16],
+            "all_hits": all_hits,
+            "per_n": per_n,
+        }
+        out_p.write_text(json.dumps(out, indent=2), encoding="utf-8")
+
     print(f"=== TRACK 1 v3.2.1 (Single-Version Run, {workers} threads): N={start_n}..{end_n} ===", flush=True)
-    for N in range(start_n, min(end_n, MAX_N_TRACK1) + 1):
-        if time.time() - t0 > time_limit:
+    for N in range(start_n, end_n + 1):
+        if time.monotonic() - t0 > time_limit:
             print(f"[TIME LIMIT] Stopping Track 1 before N={N}", flush=True)
+            save("time_limit")
+            if not allow_partial:
+                raise RuntimeError(f"Time limit before N={N}")
             break
         r = run_track1_for_N(lib, N, workers=workers)
         per_n.append(r)
@@ -582,30 +605,43 @@ def run_track1_range(lib, start_n: int, end_n: int, time_limit: float, workers: 
         for h in r["hits"]:
             if N >= 16:
                 print(f"!!! NEW POWER SOLUTION AT N={N}: {h} !!!", flush=True)
+        save("completed" if N == end_n else "in_progress")
+    return json.loads(out_p.read_text(encoding="utf-8"))
+
+
+def run_track2_range(lib, start_n: int, end_n: int, time_limit: float, workers: int, out_dir: Path, *, allow_partial: bool = False) -> dict:
+    if not 1 <= start_n <= end_n <= MAX_N_TRACK2:
+        raise ValueError(f"Track 2 invalid requested range {start_n}..{end_n}")
+    t0 = time.monotonic()
+    per_n, all_hits = [], []
+    total_failures = 0
+    out_p = out_dir / "result_1108_v321_track2.json"
+
+    def save(reason: str) -> None:
         out = {
             "core_version": EXPECTED_CORE_VERSION,
-            "track": "track1_perfect_powers_v321",
-            "completed_range": [per_n[0]["N"], per_n[-1]["N"]],
-            "total_elapsed_sec": round(time.time() - t0, 3),
+            "track": "track2_powerful_b5_v321",
+            "requested_range": [start_n, end_n],
+            "completed_range": [start_n, per_n[-1]["N"]] if per_n else [],
+            "complete": reason == "completed",
+            "stop_reason": reason,
+            "total_elapsed_sec": round(time.monotonic() - t0, 3),
+            "verification_failures": total_failures,
+            "unexpected_verification_failures": total_failures,
+            "expected_python_filtered": sum(r["expected_python_filtered"] for r in per_n),
             "new_hits_ge_16": [h for h in all_hits if h["subset"][-1] >= 16],
             "all_hits": all_hits,
             "per_n": per_n,
         }
         out_p.write_text(json.dumps(out, indent=2), encoding="utf-8")
-    if not per_n:
-        raise RuntimeError(f"Track 1 produced 0 completed rows for range {start_n}..{end_n}")
-    return json.loads(out_p.read_text(encoding="utf-8"))
 
-
-def run_track2_range(lib, start_n: int, end_n: int, time_limit: float, workers: int, out_dir: Path) -> dict:
-    t0 = time.time()
-    per_n, all_hits = [], []
-    total_failures = 0
-    out_p = out_dir / "result_1108_v321_track2.json"
     print(f"=== TRACK 2 v3.2.1 (Deterministic B=floor(S_N^(1/5)) Engine, {workers} threads): N={start_n}..{end_n} ===", flush=True)
-    for N in range(start_n, min(end_n, MAX_N_TRACK2) + 1):
-        if time.time() - t0 > time_limit:
+    for N in range(start_n, end_n + 1):
+        if time.monotonic() - t0 > time_limit:
             print(f"[TIME LIMIT] Stopping Track 2 before N={N}", flush=True)
+            save("time_limit")
+            if not allow_partial:
+                raise RuntimeError(f"Time limit before N={N}")
             break
         r = run_track2_for_N(lib, N, workers=workers)
         per_n.append(r)
@@ -620,31 +656,19 @@ def run_track2_range(lib, start_n: int, end_n: int, time_limit: float, workers: 
         for h in r["hits"]:
             if N >= 16:
                 print(f"!!! NEW POWERFUL SOLUTION AT N={N}: {h} !!!", flush=True)
-        out = {
-            "core_version": EXPECTED_CORE_VERSION,
-            "track": "track2_powerful_b5_v321",
-            "completed_range": [per_n[0]["N"], per_n[-1]["N"]],
-            "total_elapsed_sec": round(time.time() - t0, 3),
-            "verification_failures": total_failures,
-            "new_hits_ge_16": [h for h in all_hits if h["subset"][-1] >= 16],
-            "all_hits": all_hits,
-            "per_n": per_n,
-        }
-        out_p.write_text(json.dumps(out, indent=2), encoding="utf-8")
-    if not per_n:
-        raise RuntimeError(f"Track 2 produced 0 completed rows for range {start_n}..{end_n}")
+        save("completed" if N == end_n else "in_progress")
     return json.loads(out_p.read_text(encoding="utf-8"))
 
 
 def main():
-    parser = argparse.ArgumentParser()
+    parser = argparse.ArgumentParser(description="Track 2 has complete B5 prime coverage through N=29; N>=30 uses exact Python filtering.")
     parser.add_argument(
         "--mode",
         choices=["regression", "track1", "track2", "full", "full_v32"],
         required=True,
     )
     parser.add_argument("--start-n", type=int, default=1)
-    parser.add_argument("--end-n", type=int, default=45)
+    parser.add_argument("--end-n", type=int, help="Inclusive end (default: 45 on Track 1, 33 on Track 2)")
     parser.add_argument("--t1-end", type=int, default=45)
     parser.add_argument("--t2-end", type=int, default=26)
     parser.add_argument("--time-limit", type=float, default=600.0)
@@ -653,7 +677,12 @@ def main():
     parser.add_argument("--dll-path", type=Path, default=DEFAULT_DLL_PATH)
     parser.add_argument("--release-name", type=str, default="result_1108_release_v321.json")
     parser.add_argument("--compiler-cmd", type=str, default=None)
+    parser.add_argument("--allow-partial", action="store_true", help="Allow timed-out single-track runs to exit successfully")
     args = parser.parse_args()
+    if args.end_n is None:
+        args.end_n = MAX_N_TRACK2 if args.mode == "track2" else 45
+    if args.allow_partial and args.mode not in ("track1", "track2"):
+        parser.error("--allow-partial applies only to single-track runs")
 
     out_dir = args.out_dir.resolve()
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -665,11 +694,11 @@ def main():
         return
 
     if args.mode == "track1":
-        run_track1_range(lib, args.start_n, args.end_n, args.time_limit, args.workers, out_dir)
+        run_track1_range(lib, args.start_n, args.end_n, args.time_limit, args.workers, out_dir, allow_partial=args.allow_partial)
         return
 
     if args.mode == "track2":
-        run_track2_range(lib, args.start_n, args.end_n, args.time_limit, args.workers, out_dir)
+        run_track2_range(lib, args.start_n, args.end_n, args.time_limit, args.workers, out_dir, allow_partial=args.allow_partial)
         return
 
     if args.mode in ("full", "full_v32"):

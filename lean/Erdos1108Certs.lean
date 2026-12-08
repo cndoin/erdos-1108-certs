@@ -20,7 +20,7 @@ import Erdos1108Certs.PowerfulClosure12
 # Erdős #1108 certificates
 
 Aggregate root for the `Erdos1108Certs` library: seventeen modules, four complete bidirectional
-classifications, and three infinite excluded families. Every statement here is proved outright —
+classifications, and two infinite excluded families. Every statement here is proved outright —
 there is no proof hole anywhere, no kernel-bypassing evaluation tactic, and only the three
 standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) throughout.
 
@@ -29,10 +29,11 @@ standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) throughout.
 * `Core` — `IsFull`, `IsPowerful`, `FactorialSums`, `factSum`, and the valuation-locking lemmas,
   including the pivot `pow_dvd_add_and_not_of_exact` and the exclusion
   `not_powerful_of_factorization_eq_one`;
-* `InfiniteFamilies` — three infinite excluded families:
+* `InfiniteFamilies` — two infinite excluded families:
   `m = 2p - 1` (never powerful, never a `k`-th power),
-  `m = q - 1`, and `m = 2tp - 1` (never a square, for `p > 2t`);
-* `LockedExclusions` — the criterion `v_p(m!) = 1 ↔ p ≤ m < 2p`, the theorem that locking
+  and `m = 2tp - 1` (never a square, for `p > 2t`). At minimum index `q - 1` for prime `q`,
+  the locked valuation is zero. For example, `4! + 5! = 144 = 12^2`;
+* `LockedExclusions` — the criterion `v_p(m!) = 1 ↔ p ≤ m < 2p`, the theorem that valuation-one locking
   excludes exactly the `2p - 1` family, and the bridge from `p ∣ n ∧ ¬ p ^ 2 ∣ n` to
   `v_p(n) = 1`.
 
@@ -70,9 +71,5 @@ The `10!` and `12!` closures are proved in sixteen residue shards `S.sum % 16`, 
 then discharges its own witnesses. A single lemma with a thousand-way case split does not
 elaborate.
 
-Indices follow the `∀ n ∈ S, 0 < n` convention of `problems/Priority/Erdos1108PartI.lean` and
-`PartII.lean` exactly, and `IsFull`, `IsPowerful`, `FactorialSums` are the same definitions.
-
-See `reports/REPORT_ERDOS1108.md` for the full report, the corrected bounds, and reproduction
-commands.
+Indices are positive, and the classifications cover nonempty finite subsets.
 -/

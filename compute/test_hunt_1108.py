@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Automated Anti-Regression & Adversarial Unit Tests for Erdős #1108 v3.2.1 (11 Tests).
+Automated Anti-Regression & Adversarial Unit Tests for Erdős #1108 v3.2.1 (15 Tests).
 
 Tests 1-6 (v3.2 baseline):
   1. 32-thread concurrent init_all() stress test & prime-count diagnostics.
@@ -17,7 +17,11 @@ Tests 7-10 (v3.2.1 adversarial additions):
   9. `python -O` mode tampering interception tests in build_v32_final.py (bad version 310,
      fake DFS tree counts, emptied/mismatched top-level all_hits).
  10. End-to-end `--mode full_v32 --t1-end 5 --t2-end 5` CLI execution & provenance test.
- 11. Track 2 counts a rejected survivor and aborts within complete B5 coverage.
+ 11. Track 2 counts filtered survivors separately across the B5 coverage boundary.
+ 12. Coherent witness tampering and incomplete seals are rejected.
+ 13. Both single-track CLIs reject invalid inclusive ranges.
+ 14. Timed-out runs record partial coverage and require an explicit success override.
+ 15. Exact verification rejects the N=30 singleton-exponent example.
 """
 import argparse
 import ctypes
@@ -283,6 +287,44 @@ def main():
             raise RuntimeError(f"Expected rejection for mismatched all_hits. stderr:\n{r_c.stderr}")
         (tmp_dir / "result_1108_v321_track1.json").write_text(orig_t1, encoding="utf-8")
 
+        for track, original in ((1, orig_t1), (2, orig_t2)):
+            path = tmp_dir / f"result_1108_v321_track{track}.json"
+            forged = json.loads(original)
+            for hits in (forged["all_hits"], forged["per_n"][0]["hits"]):
+                hits[0]["value"] = "2"
+            path.write_text(json.dumps(forged), encoding="utf-8")
+            result = run_opt_build(tmp_dir)
+            if result.returncode == 0 or "Factorial sum mismatch" not in result.stderr:
+                raise RuntimeError(f"Consistently forged witness accepted: {result.stderr}")
+            forged = json.loads(original)
+            forged["complete"] = False
+            path.write_text(json.dumps(forged), encoding="utf-8")
+            result = run_opt_build(tmp_dir)
+            if result.returncode == 0 or "Incomplete Track" not in result.stderr:
+                raise RuntimeError(f"Expected incomplete-run rejection: {result.stderr}")
+            path.write_text(original, encoding="utf-8")
+        print("[PASS] Test 12: both tracks reject coherent witness tampering and incomplete seals")
+
+        for track in (1, 2):
+            cmd = [sys.executable, str(SCRIPT_DIR / "hunt_1108_fast.py"), "--mode", f"track{track}",
+                   "--dll-path", str(dll_path), "--out-dir", str(tmp_dir)]
+            def invoke(*args):
+                return subprocess.run(cmd + list(args), capture_output=True, encoding="utf-8",
+                                      errors="strict", env=child_env, timeout=30)
+            for start, end in (("0", "1"), ("1", "61"), ("2", "1")):
+                result = invoke("--start-n", start, "--end-n", end)
+                if result.returncode == 0 or "invalid requested range" not in result.stderr:
+                    raise RuntimeError(f"Invalid range accepted: {result.stderr}")
+            for extra in ([], ["--allow-partial"]):
+                result = invoke("--end-n", "5", "--time-limit", "0", *extra)
+                partial = json.loads((tmp_dir / f"result_1108_v321_track{track}.json").read_bytes())
+                if ((result.returncode == 0) != bool(extra) or partial["complete"] is not False
+                        or partial["stop_reason"] != "time_limit" or partial["completed_range"] != []
+                        or partial["requested_range"] != [1, 5]):
+                    raise RuntimeError(f"Wrong timeout behavior: {partial}")
+        print("[PASS] Test 13: both single-track CLIs reject invalid ranges")
+        print("[PASS] Test 14: partial-run metadata and exit status")
+
         print("[PASS] Test 9: Under `python -O`, build_v32_final.py explicitly rejects version=310, fake DFS tree, and emptied all_hits")
 
     # Inject the singleton {N} at the C/Python boundary. Both factorials have
@@ -302,11 +344,18 @@ def main():
                     raise RuntimeError("Track 2 accepted a false positive at N=29")
             else:
                 row = h.run_track2_for_N(lib, N)
-                if row["verification_failures"] != 1 or row["hits"]:
+                if row["expected_python_filtered"] != 1 or row["unexpected_verification_failures"] != 0 or row["verification_failures"] != 0 or row["hits"]:
                     raise RuntimeError(f"Track 2 did not count the rejected survivor: {row}")
 
     print("[PASS] Test 11: Track 2 counts a rejected survivor and aborts through N=29")
-    print("\nALL 11 UNIT & ADVERSARIAL TESTS PASSED!")
+    indices = [6, 9, 10, 11, 13, 15, 20, 22, 25, 26, 30]
+    value = sum(math.factorial(i) for i in indices)
+    prime = 2337560227
+    ok, subset, checked, _ = h._verify_mask_worker((sum(1 << i for i in indices), 30))
+    if ok or subset != indices or int(checked) != value or value % prime or value % prime**2 == 0:
+        raise RuntimeError("Incorrect classification of the N=30 singleton-exponent witness")
+    print("[PASS] Test 15: exact N=30 filtering with prime factor 2337560227")
+    print("\nALL 15 UNIT & ADVERSARIAL TESTS PASSED!")
 
 
 if __name__ == "__main__":

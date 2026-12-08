@@ -1,11 +1,17 @@
 {
   "core_version": 321,
   "track": "track1_perfect_powers_v321",
+  "requested_range": [
+    1,
+    45
+  ],
   "completed_range": [
     1,
     45
   ],
-  "total_elapsed_sec": 175.197,
+  "complete": true,
+  "stop_reason": "completed",
+  "total_elapsed_sec": 224.599,
   "new_hits_ge_16": [],
   "all_hits": [
     {
@@ -418,7 +424,7 @@
       "N": 5,
       "core_version": 321,
       "num_chunks": 1,
-      "elapsed_sec": 0.0009,
+      "elapsed_sec": 0.001,
       "squares": {
         "nodes_visited": 19,
         "nodes_pruned": 5,
@@ -482,7 +488,7 @@
       "N": 6,
       "core_version": 321,
       "num_chunks": 1,
-      "elapsed_sec": 0.001,
+      "elapsed_sec": 0.0012,
       "squares": {
         "nodes_visited": 29,
         "nodes_pruned": 8,
@@ -539,7 +545,7 @@
       "N": 7,
       "core_version": 321,
       "num_chunks": 1,
-      "elapsed_sec": 0.0009,
+      "elapsed_sec": 0.001,
       "squares": {
         "nodes_visited": 43,
         "nodes_pruned": 12,
@@ -594,7 +600,7 @@
       "N": 8,
       "core_version": 321,
       "num_chunks": 1,
-      "elapsed_sec": 0.0009,
+      "elapsed_sec": 0.001,
       "squares": {
         "nodes_visited": 63,
         "nodes_pruned": 13,
@@ -714,7 +720,7 @@
       "N": 10,
       "core_version": 321,
       "num_chunks": 1,
-      "elapsed_sec": 0.001,
+      "elapsed_sec": 0.0009,
       "squares": {
         "nodes_visited": 169,
         "nodes_pruned": 34,
@@ -764,7 +770,7 @@
       "N": 11,
       "core_version": 321,
       "num_chunks": 1,
-      "elapsed_sec": 0.0009,
+      "elapsed_sec": 0.001,
       "squares": {
         "nodes_visited": 271,
         "nodes_pruned": 84,
@@ -799,7 +805,7 @@
       "N": 12,
       "core_version": 321,
       "num_chunks": 1,
-      "elapsed_sec": 0.0011,
+      "elapsed_sec": 0.001,
       "squares": {
         "nodes_visited": 375,
         "nodes_pruned": 93,
@@ -834,7 +840,7 @@
       "N": 13,
       "core_version": 321,
       "num_chunks": 1,
-      "elapsed_sec": 0.001,
+      "elapsed_sec": 0.0012,
       "squares": {
         "nodes_visited": 565,
         "nodes_pruned": 172,
@@ -869,7 +875,7 @@
       "N": 14,
       "core_version": 321,
       "num_chunks": 1,
-      "elapsed_sec": 0.001,
+      "elapsed_sec": 0.0011,
       "squares": {
         "nodes_visited": 787,
         "nodes_pruned": 205,
@@ -904,7 +910,7 @@
       "N": 15,
       "core_version": 321,
       "num_chunks": 1,
-      "elapsed_sec": 0.001,
+      "elapsed_sec": 0.0011,
       "squares": {
         "nodes_visited": 1165,
         "nodes_pruned": 241,
@@ -1064,7 +1070,7 @@
       "N": 19,
       "core_version": 321,
       "num_chunks": 1,
-      "elapsed_sec": 0.0013,
+      "elapsed_sec": 0.0014,
       "squares": {
         "nodes_visited": 7621,
         "nodes_pruned": 2248,
@@ -1099,7 +1105,7 @@
       "N": 20,
       "core_version": 321,
       "num_chunks": 64,
-      "elapsed_sec": 0.0617,
+      "elapsed_sec": 0.0736,
       "squares": {
         "nodes_visited": 11002,
         "nodes_pruned": 2360,
@@ -1134,7 +1140,7 @@
       "N": 21,
       "core_version": 321,
       "num_chunks": 64,
-      "elapsed_sec": 0.063,
+      "elapsed_sec": 0.0687,
       "squares": {
         "nodes_visited": 17114,
         "nodes_pruned": 2463,
@@ -1169,7 +1175,7 @@
       "N": 22,
       "core_version": 321,
       "num_chunks": 64,
-      "elapsed_sec": 0.0631,
+      "elapsed_sec": 0.0684,
       "squares": {
         "nodes_visited": 29132,
         "nodes_pruned": 3636,
@@ -1204,7 +1210,7 @@
       "N": 23,
       "core_version": 321,
       "num_chunks": 64,
-      "elapsed_sec": 0.0642,
+      "elapsed_sec": 0.0704,
       "squares": {
         "nodes_visited": 50822,
         "nodes_pruned": 14030,
@@ -1239,7 +1245,7 @@
       "N": 24,
       "core_version": 321,
       "num_chunks": 64,
-      "elapsed_sec": 0.0631,
+      "elapsed_sec": 0.0704,
       "squares": {
         "nodes_visited": 73414,
         "nodes_pruned": 14050,
@@ -1274,7 +1280,7 @@
       "N": 25,
       "core_version": 321,
       "num_chunks": 64,
-      "elapsed_sec": 0.0627,
+      "elapsed_sec": 0.0695,
       "squares": {
         "nodes_visited": 118558,
         "nodes_pruned": 14162,
@@ -1309,7 +1315,7 @@
       "N": 26,
       "core_version": 321,
       "num_chunks": 64,
-      "elapsed_sec": 0.0627,
+      "elapsed_sec": 0.0727,
       "squares": {
         "nodes_visited": 208622,
         "nodes_pruned": 25110,
@@ -1344,7 +1350,7 @@
       "N": 27,
       "core_version": 321,
       "num_chunks": 64,
-      "elapsed_sec": 0.0642,
+      "elapsed_sec": 0.0718,
       "squares": {
         "nodes_visited": 366854,
         "nodes_pruned": 25144,
@@ -1379,7 +1385,7 @@
       "N": 28,
       "core_version": 321,
       "num_chunks": 64,
-      "elapsed_sec": 0.0647,
+      "elapsed_sec": 0.0725,
       "squares": {
         "nodes_visited": 683250,
         "nodes_pruned": 26387,
@@ -1414,7 +1420,7 @@
       "N": 29,
       "core_version": 321,
       "num_chunks": 64,
-      "elapsed_sec": 0.0659,
+      "elapsed_sec": 0.0726,
       "squares": {
         "nodes_visited": 1313556,
         "nodes_pruned": 330272,
@@ -1449,7 +1455,7 @@
       "N": 30,
       "core_version": 321,
       "num_chunks": 64,
-      "elapsed_sec": 0.0785,
+      "elapsed_sec": 0.0931,
       "squares": {
         "nodes_visited": 1966398,
         "nodes_pruned": 330354,
@@ -1484,7 +1490,7 @@
       "N": 31,
       "core_version": 321,
       "num_chunks": 64,
-      "elapsed_sec": 0.0955,
+      "elapsed_sec": 0.1196,
       "squares": {
         "nodes_visited": 3271918,
         "nodes_pruned": 961617,
@@ -1519,7 +1525,7 @@
       "N": 32,
       "core_version": 321,
       "num_chunks": 64,
-      "elapsed_sec": 0.1188,
+      "elapsed_sec": 0.1757,
       "squares": {
         "nodes_visited": 4620432,
         "nodes_pruned": 961618,
@@ -1554,7 +1560,7 @@
       "N": 33,
       "core_version": 321,
       "num_chunks": 64,
-      "elapsed_sec": 0.1634,
+      "elapsed_sec": 0.2644,
       "squares": {
         "nodes_visited": 7317458,
         "nodes_pruned": 974450,
@@ -1589,7 +1595,7 @@
       "N": 34,
       "core_version": 321,
       "num_chunks": 64,
-      "elapsed_sec": 0.2447,
+      "elapsed_sec": 0.3954,
       "squares": {
         "nodes_visited": 12685846,
         "nodes_pruned": 1530016,
@@ -1624,7 +1630,7 @@
       "N": 35,
       "core_version": 321,
       "num_chunks": 64,
-      "elapsed_sec": 0.4594,
+      "elapsed_sec": 0.6719,
       "squares": {
         "nodes_visited": 22311490,
         "nodes_pruned": 1533386,
@@ -1659,7 +1665,7 @@
       "N": 36,
       "core_version": 321,
       "num_chunks": 64,
-      "elapsed_sec": 0.8296,
+      "elapsed_sec": 0.9814,
       "squares": {
         "nodes_visited": 41556038,
         "nodes_pruned": 1533387,
@@ -1694,7 +1700,7 @@
       "N": 37,
       "core_version": 321,
       "num_chunks": 64,
-      "elapsed_sec": 1.2664,
+      "elapsed_sec": 1.4605,
       "squares": {
         "nodes_visited": 80045132,
         "nodes_pruned": 20259686,
@@ -1729,7 +1735,7 @@
       "N": 38,
       "core_version": 321,
       "num_chunks": 64,
-      "elapsed_sec": 1.8695,
+      "elapsed_sec": 2.1335,
       "squares": {
         "nodes_visited": 119570722,
         "nodes_pruned": 23619668,
@@ -1764,7 +1770,7 @@
       "N": 39,
       "core_version": 321,
       "num_chunks": 64,
-      "elapsed_sec": 3.2168,
+      "elapsed_sec": 4.4744,
       "squares": {
         "nodes_visited": 191901938,
         "nodes_pruned": 24007242,
@@ -1799,7 +1805,7 @@
       "N": 40,
       "core_version": 321,
       "num_chunks": 64,
-      "elapsed_sec": 5.6613,
+      "elapsed_sec": 11.1231,
       "squares": {
         "nodes_visited": 335789222,
         "nodes_pruned": 24008058,
@@ -1834,7 +1840,7 @@
       "N": 41,
       "core_version": 321,
       "num_chunks": 64,
-      "elapsed_sec": 9.5638,
+      "elapsed_sec": 18.8773,
       "squares": {
         "nodes_visited": 623562158,
         "nodes_pruned": 164391223,
@@ -1869,7 +1875,7 @@
       "N": 42,
       "core_version": 321,
       "num_chunks": 64,
-      "elapsed_sec": 16.9752,
+      "elapsed_sec": 32.7225,
       "squares": {
         "nodes_visited": 918341700,
         "nodes_pruned": 164413367,
@@ -1904,7 +1910,7 @@
       "N": 43,
       "core_version": 321,
       "num_chunks": 64,
-      "elapsed_sec": 26.298,
+      "elapsed_sec": 42.7195,
       "squares": {
         "nodes_visited": 1507856496,
         "nodes_pruned": 452309612,
@@ -1939,7 +1945,7 @@
       "N": 44,
       "core_version": 321,
       "num_chunks": 64,
-      "elapsed_sec": 37.9718,
+      "elapsed_sec": 38.1477,
       "squares": {
         "nodes_visited": 2111093598,
         "nodes_pruned": 452837776,
@@ -1974,7 +1980,7 @@
       "N": 45,
       "core_version": 321,
       "num_chunks": 64,
-      "elapsed_sec": 69.7089,
+      "elapsed_sec": 69.4887,
       "squares": {
         "nodes_visited": 3316511474,
         "nodes_pruned": 452840297,

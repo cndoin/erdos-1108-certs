@@ -31,6 +31,7 @@ if str(SCRIPT_DIR) not in sys.path:
 from hunt_1108_fast import (
     DEFAULT_DLL_PATH,
     EXPECTED_CORE_VERSION,
+    MAX_N_TRACK1, MAX_N_TRACK2, is_prime_deterministic,
     assert_tree_conservation,
     exact_kth_root,
     expected_track1_prefix_len,
@@ -93,6 +94,48 @@ def _require(cond: bool, msg: str) -> None:
         raise RuntimeError(msg)
 
 
+def unique_object(pairs):
+    obj = {}
+    for key, value in pairs:
+        _require(key not in obj, f"Duplicate JSON key: {key}")
+        obj[key] = value
+    return obj
+
+
+def verify_witnesses(hits, track, end, seen, row_n=None):
+    _require(isinstance(hits, list), "Missing hit list")
+    for hit in hits:
+        _require(isinstance(hit, dict), "Invalid witness")
+        subset = hit.get("subset")
+        _require(isinstance(subset, list) and subset and
+                 all(type(i) is int and 1 <= i <= end for i in subset) and
+                 subset == sorted(set(subset)), "Invalid factorial subset")
+        _require(row_n is None or subset[-1] == row_n, "Wrong maximum index")
+        key = tuple(subset)
+        _require(key not in seen, "Duplicate factorial subset")
+        seen.add(key)
+        value = sum(math.factorial(i) for i in subset)
+        _require(hit.get("value") == str(value), "Factorial sum mismatch")
+        if track == 1:
+            base, exp = hit.get("base"), hit.get("exp")
+            _require(type(base) is int and 1 <= base <= value and type(exp) is int and exp >= 2
+                     and (base == 1 or exp <= value.bit_length())
+                     and base ** exp == value, "Invalid power witness")
+        else:
+            factors = hit.get("factors")
+            _require(isinstance(factors, dict), "Invalid factor map")
+            product = 1
+            for raw, exp in factors.items():
+                _require(raw.isascii() and raw.isdecimal() and len(raw) <= len(str(value)),
+                         "Invalid prime factor")
+                prime = int(raw)
+                _require(str(prime) == raw and 2 <= prime <= value and type(exp) is int
+                         and 2 <= exp <= value.bit_length() and is_prime_deterministic(prime),
+                         "Invalid prime or exponent")
+                product *= prime ** exp
+            _require(product == value, "Factor product mismatch")
+
+
 def assemble_release(
     out_dir: Path,
     output_name: str = "result_1108_release_v321.json",
@@ -110,9 +153,9 @@ def assemble_release(
     for p in (reg_path, t1_path, t2_path):
         _require(p.exists(), f"Required input artifact missing: {p}")
 
-    reg = json.loads(reg_path.read_text(encoding="utf-8"))
-    t1 = json.loads(t1_path.read_text(encoding="utf-8"))
-    t2 = json.loads(t2_path.read_text(encoding="utf-8"))
+    reg = json.loads(reg_path.read_text(encoding="utf-8"), object_pairs_hook=unique_object)
+    t1 = json.loads(t1_path.read_text(encoding="utf-8"), object_pairs_hook=unique_object)
+    t2 = json.loads(t2_path.read_text(encoding="utf-8"), object_pairs_hook=unique_object)
 
     # 1. Version & regression verification
     _require(reg.get("core_version") == EXPECTED_CORE_VERSION, f"Regression core_version mismatch: {reg.get('core_version')}")
@@ -138,6 +181,11 @@ def assemble_release(
         f"Track 1 completed_range mismatch: {t1.get('completed_range')} != [1, {t1_end}]",
     )
 
+    _require(1 <= t1_end <= MAX_N_TRACK1 and t1.get("complete") is True
+             and t1.get("stop_reason") == "completed" and t1.get("requested_range") == [1, t1_end],
+             "Incomplete Track 1 run")
+    seen1 = set()
+    verify_witnesses(t1.get("all_hits"), 1, t1_end, set())
     t1_checks = 0
     t1_row_hits = []
     for r in t1_rows:
@@ -158,8 +206,7 @@ def assemble_release(
             t1_checks += 1
         row_hits = r.get("hits", [])
         _require(isinstance(row_hits, list), f"Track 1 N={N} hits must be list")
-        for h in row_hits:
-            _require(h["subset"][-1] == N, f"Track 1 N={N} hit has wrong max element: {h}")
+        verify_witnesses(row_hits, 1, t1_end, seen1, N)
         t1_row_hits.extend(row_hits)
 
     _require(t1.get("all_hits") == t1_row_hits, "Track 1 top-level all_hits does not match per-row hits concatenation")
@@ -180,6 +227,11 @@ def assemble_release(
     )
     _require(t2.get("verification_failures") == 0, f"Track 2 verification_failures != 0: {t2.get('verification_failures')}")
 
+    _require(1 <= t2_end <= MAX_N_TRACK2 and t2.get("complete") is True
+             and t2.get("stop_reason") == "completed" and t2.get("requested_range") == [1, t2_end],
+             "Incomplete Track 2 run")
+    seen2 = set()
+    verify_witnesses(t2.get("all_hits"), 2, t2_end, set())
     t2_checks = 0
     t2_row_hits = []
     running_sn = 0
@@ -203,13 +255,20 @@ def assemble_release(
         t2_checks += 1
         row_hits = r.get("hits", [])
         _require(isinstance(row_hits, list), f"Track 2 N={N} hits must be list")
-        for h in row_hits:
-            _require(h["subset"][-1] == N, f"Track 2 N={N} hit has wrong max element: {h}")
+        verify_witnesses(row_hits, 2, t2_end, seen2, N)
+        filtered = r.get("expected_python_filtered")
+        _require(r.get("unexpected_verification_failures") == 0 and type(filtered) is int
+                 and filtered >= 0 and (N >= 30 or filtered == 0)
+                 and len(row_hits) + filtered == r["survivors_sent_to_python"], "Invalid Track 2 verification counters")
         t2_row_hits.extend(row_hits)
 
     _require(t2.get("all_hits") == t2_row_hits, "Track 2 top-level all_hits does not match per-row hits concatenation")
     t2_expected_ge16 = [h for h in t2_row_hits if h["subset"][-1] >= 16]
     _require(t2.get("new_hits_ge_16") == t2_expected_ge16, "Track 2 new_hits_ge_16 mismatch")
+
+    _require(t2.get("unexpected_verification_failures") == 0 and
+             t2.get("expected_python_filtered") == sum(r["expected_python_filtered"] for r in t2_rows),
+             "Invalid Track 2 aggregate counters")
 
     # 4. Compute real SHA-256 provenance
     dll_actual = Path(dll_path).resolve() if dll_path is not None else DEFAULT_DLL_PATH.resolve()
@@ -307,6 +366,9 @@ def assemble_release(
         },
         "regression_N_1_to_19": reg,
         "track1_perfect_powers": {
+            "requested_range": t1["requested_range"],
+            "complete": True,
+            "stop_reason": "completed",
             "completed_range": [1, t1_end],
             "total_subsets_covered": (1 << t1_end) - 1,
             "total_elapsed_sec": t1["total_elapsed_sec"],
@@ -316,9 +378,14 @@ def assemble_release(
             "per_n": t1_rows,
         },
         "track2_powerful": {
+            "requested_range": t2["requested_range"],
+            "complete": True,
+            "stop_reason": "completed",
             "completed_range": [1, t2_end],
             "total_subsets_covered": (1 << t2_end) - 1,
             "total_elapsed_sec": t2["total_elapsed_sec"],
+            "unexpected_verification_failures": 0,
+            "expected_python_filtered": t2["expected_python_filtered"],
             "verification_failures": 0,
             "total_hits": len(t2_row_hits),
             "new_hits_ge_16": t2_expected_ge16,

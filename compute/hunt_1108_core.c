@@ -25,6 +25,12 @@
  *      perfect square or perfect cube (verified with overflow-free isqrt_u128 / icbrt_u128).
  *    - Zero Pollard-rho, zero probabilistic Miller-Rabin, zero SymPy bottlenecks!
  */
+#ifdef _WIN32
+#define ERDOS_EXPORT __declspec(dllexport)
+#else
+#define ERDOS_EXPORT __attribute__((visibility("default")))
+#endif
+
 #include <stdint.h>
 #include <stdbool.h>
 #include <stddef.h>
@@ -165,24 +171,24 @@ static uint64_t i5rt_u128(u128 n) {
     return lo;
 }
 
-__declspec(dllexport)
+ERDOS_EXPORT
 int32_t get_core_version(void) {
     return CORE_VERSION;
 }
 
-__declspec(dllexport)
+ERDOS_EXPORT
 uint64_t test_icbrt_u128(uint64_t lo, uint64_t hi) {
     u128 n = ((u128)hi << 64) | (u128)lo;
     return icbrt_u128(n);
 }
 
-__declspec(dllexport)
+ERDOS_EXPORT
 uint64_t test_i5rt_u128(uint64_t lo, uint64_t hi) {
     u128 n = ((u128)hi << 64) | (u128)lo;
     return i5rt_u128(n);
 }
 
-__declspec(dllexport)
+ERDOS_EXPORT
 uint64_t get_init_diagnostics(int32_t which) {
     if (atomic_load_explicit(&TABLES_READY, memory_order_acquire) != 1) return 0;
     if (which == 0) return (uint64_t)NUM_ALL_PRIMES;
@@ -192,7 +198,7 @@ uint64_t get_init_diagnostics(int32_t which) {
     return 0;
 }
 
-__declspec(dllexport)
+ERDOS_EXPORT
 int32_t init_all(void) {
     if (atomic_load_explicit(&TABLES_READY, memory_order_acquire) == 1) {
         return ERR_OK;
@@ -524,7 +530,7 @@ static void dfs_sq_mm(
     }
 }
 
-__declspec(dllexport)
+ERDOS_EXPORT
 int32_t scan_squares_chunk(
     int N, int prefix_len, uint64_t prefix_mask,
     uint64_t *out_masks, uint64_t max_out, uint64_t *stats
@@ -621,7 +627,7 @@ static void dfs_cb_mm(
     }
 }
 
-__declspec(dllexport)
+ERDOS_EXPORT
 int32_t scan_cubes_chunk(
     int N, int prefix_len, uint64_t prefix_mask,
     uint64_t *out_masks, uint64_t max_out, uint64_t *stats
@@ -718,7 +724,7 @@ static void dfs_r5_mm(
     }
 }
 
-__declspec(dllexport)
+ERDOS_EXPORT
 int32_t scan_fifths_chunk(
     int N, int prefix_len, uint64_t prefix_mask,
     uint64_t *out_masks, uint64_t max_out, uint64_t *stats
@@ -874,7 +880,7 @@ static void dfs_powerful(Track2Ctx *ctx, int idx, u128 s, uint64_t mask) {
     }
 }
 
-__declspec(dllexport)
+ERDOS_EXPORT
 int32_t scan_powerful_chunk(
     int N, int prefix_len, uint64_t prefix_mask,
     uint64_t *out_masks, uint64_t max_out, uint64_t *stats
@@ -928,7 +934,7 @@ int32_t scan_powerful_chunk(
 }
 
 /* Exported test hook for Track 2 deterministic B5 leaf evaluator & chunk product inspection */
-__declspec(dllexport)
+ERDOS_EXPORT
 int32_t test_leaf_powerful_b5(uint64_t lo, uint64_t hi, int32_t N) {
     if (atomic_load_explicit(&TABLES_READY, memory_order_acquire) != 1) return ERR_NOT_INIT;
     if (N < 1 || N > MAX_N_TRACK2) return ERR_BAD_N;
@@ -945,7 +951,7 @@ int32_t test_leaf_powerful_b5(uint64_t lo, uint64_t hi, int32_t N) {
     return leaf_powerful_b5(total, b_limit, clim, full_b_covered) ? 1 : 0;
 }
 
-__declspec(dllexport)
+ERDOS_EXPORT
 uint64_t get_chunk_prod(int32_t chunk_idx) {
     if (atomic_load_explicit(&TABLES_READY, memory_order_acquire) != 1) return 0;
     if (chunk_idx < 0 || chunk_idx >= NUM_PROD_CHUNKS) return 0;
