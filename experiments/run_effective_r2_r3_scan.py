@@ -1,21 +1,23 @@
 #!/usr/bin/env python3
 """
-Driver & Exact Verifier for Erdős Problem #1108 Effective r = 2 & r = 3 Scan (2 <= n1 <= 5,000,000).
+Driver & Exact Verifier for Erdős Problem #1108 Effective r = 2 & r = 3 Scan (2 <= n1 <= 10,000,000).
 
 1. Compiles `experiments/effective_r2_r3_scan.c` into `%TEMP%` (zero binaries in Git repo).
-2. Sieves primes up to 5,100,000 and computes Kahan-summed Chebyshev theta(x) = sum_{p <= x} ln(p).
+2. Sieves primes up to 10,100,000 and computes Kahan-summed Chebyshev theta(x) = sum_{p <= x} ln(p).
 3. Cross-checks C hash-table path vs C pure nested-loop path up to n1 = 20,000 (must match bit-for-bit).
 4. Runs an independent pure-Python big-integer brute-force verifier for 2 <= n1 <= 25 (r = 2 and r = 3).
-5. Runs the full deterministic C scan up to n1 = 5,000,000 and verifies:
+5. Runs the full deterministic C scan up to n1 = 10,000,000 and verifies:
    - Exact big-integer verification of the theta one-step threshold and all near-boundary n1.
    - Exact factorization of every r = 2 candidate (and r = 3 extensions of any non-powerful no-p2 pair).
    - Exact factorization of every r = 3 stage-1 survivor / candidate.
 """
 import ctypes
+import json
 import math
 import os
 import shutil
 import subprocess
+import sys
 import tempfile
 import time
 from pathlib import Path
@@ -700,6 +702,46 @@ def main() -> None:
     print(f"    Unfactored huge cofactors (>10.1e6):    {len(r3_unfactored_non_pow_no_p2)} triples: {r3_unfactored_non_pow_no_p2}")
     print(f"  ==> r = 3 EXACT POWERFUL SOLUTIONS (valid p2 in [2, {MAX_N1:,}], excl. (2,3),(4,5)): "
           f"{sorted((a, b, c) for a, b, c, _, _ in r3_exact_solutions)}")
+
+    if "--json-out" in sys.argv:
+        idx = sys.argv.index("--json-out")
+        if idx + 1 >= len(sys.argv):
+            raise SystemExit("ERROR: --json-out requires a file path argument")
+        out_path = Path(sys.argv[idx + 1])
+        report = {
+            "max_n1": MAX_N1,
+            "sieve_limit": SIEVE_LIMIT,
+            "theta_fail_count": int(st.theta_fail_count),
+            "theta_max_fail_n1": int(exact_max_fail[0]),
+            "theta_max_fail_p0": int(exact_max_fail[1]),
+            "theta_max_fail_L": int(exact_max_fail[2]),
+            "theta_min_margin_n1": int(st.theta_min_margin_n1),
+            "theta_near_count": int(st.theta_near_count),
+            "total_n1": int(st.total_n1),
+            "total_r2_pairs": int(st.total_r2_pairs),
+            "max_L_seen": int(st.max_L_seen),
+            "total_r2_p0_div": int(st.total_r2_p0_div),
+            "total_r2_p2_gt_p0": int(st.total_r2_p2_gt_p0),
+            "r2_no_p2_candidates": [[int(a), int(b)] for a, b in r2_cands],
+            "r2_exact_powerful_solutions": [[int(a), int(b)] for a, b, _ in r2_exact_solutions],
+            "total_r3_triples_checked": int(st.total_r3_triples_checked),
+            "total_r3_p0_div": int(st.total_r3_p0_div),
+            "total_r3_p2_gt_p0_triples": int(st.total_r3_p2_gt_p0_triples),
+            "total_r3_n3_ge_2n1": int(st.total_r3_n3_ge_2n1),
+            "max_2p2_minus_n2": int(st.max_2p2_minus_n2),
+            "max_2p2_minus_n2_triple": [
+                int(st.max_2p2_minus_n2_n1),
+                int(st.max_2p2_minus_n2_n2),
+                int(st.max_2p2_minus_n2_p2),
+            ],
+            "max_n3_minus_n1": int(st.max_n3_minus_n1),
+            "win_r2_pairs": int(st.win_r2_pairs),
+            "win_r3_triples": int(st.win_r3_triples),
+            "r3_stage1_survivors": [[int(a), int(b), int(c)] for a, b, c, _, _ in r3_stage1],
+            "r3_exact_powerful_solutions": sorted([int(a), int(b), int(c)] for a, b, c, _, _ in r3_exact_solutions),
+        }
+        out_path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+        print(f"\nWrote machine-readable scan summary to {out_path}")
 
 
 if __name__ == "__main__":

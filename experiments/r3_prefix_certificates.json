@@ -6,7 +6,7 @@
     "digits": 101,
     "certificate_type": "morrison",
     "factorization_elapsed_sec": 76.81,
-    "note": "Complete factorization of P72 + 1 (89-digit cofactor) via 18-thread FLINT SIQS; all sub-primes > 10^10 recursively Pratt-certified."
+    "note": "Complete factorization of P72 + 1 (89-digit cofactor) via 18-thread FLINT SIQS; Morrison N+1 root certificate uses the 38-digit and 45-digit prime factors (83-digit F2 > sqrt(N)+1) with common Lucas parameters P=1, Q=2 (common discriminant D=-7); all sub-primes > 10^10 recursively Pratt-certified."
   },
   "statistics": {
     "prefix_6_9": {
@@ -2902,42 +2902,6 @@
       "type": "morrison",
       "digits": 101,
       "factors": [
-        {
-          "q": "2",
-          "e": 1,
-          "P": 1,
-          "Q": 2
-        },
-        {
-          "q": "3",
-          "e": 1,
-          "P": 1,
-          "Q": 1
-        },
-        {
-          "q": "17",
-          "e": 1,
-          "P": 1,
-          "Q": 2
-        },
-        {
-          "q": "4909",
-          "e": 1,
-          "P": 1,
-          "Q": 2
-        },
-        {
-          "q": "593213",
-          "e": 1,
-          "P": 1,
-          "Q": 2
-        },
-        {
-          "q": "4344773",
-          "e": 1,
-          "P": 1,
-          "Q": 2
-        },
         {
           "q": "14717156447123054485906422988512734987",
           "e": 1,

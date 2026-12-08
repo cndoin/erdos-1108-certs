@@ -18,6 +18,7 @@ Security & precision invariants:
 from __future__ import annotations
 
 import sys
+from fractions import Fraction
 from pathlib import Path
 
 import mpmath
@@ -51,14 +52,50 @@ def require_iv_lt(x, y, msg: str) -> None:
     require(res is True, f"{msg} (iv comparison returned {res!r}: x={x}, y={y})")
 
 
-def fmt_lo(x, digits: int = 12) -> str:
-    """Format the lower endpoint of an 80-digit interval cleanly without truncating internal math."""
-    return mpmath.nstr(mpmath.mp.mpf(x.a.a), digits)
+def _mpi_tuple_to_fraction(t) -> Fraction:
+    """Convert an exact binary mpmath raw mpf tuple (sign, man, exp, bc) to an exact Fraction."""
+    sign, man, exp, _bc = t
+    if man == 0:
+        return Fraction(0)
+    val = Fraction(man << exp, 1) if exp >= 0 else Fraction(man, 1 << (-exp))
+    return -val if sign else val
 
 
-def fmt_hi(x, digits: int = 12) -> str:
-    """Format the upper endpoint of an 80-digit interval cleanly without truncating internal math."""
-    return mpmath.nstr(mpmath.mp.mpf(x.b.b), digits)
+def _format_scaled_int(scaled: int, decimals: int) -> str:
+    neg = scaled < 0
+    a = -scaled if neg else scaled
+    scale = 10 ** decimals
+    q, r = divmod(a, scale)
+    s = f"{q}.{r:0{decimals}d}" if decimals > 0 else str(q)
+    return f"-{s}" if (neg and (q != 0 or r != 0)) else s
+
+
+def fmt_lo(x, digits: int = 10) -> str:
+    """
+    True directed-downward decimal formatting of the lower endpoint x.a:
+    computes exact floor(x.a * 10^digits) / 10^digits via exact Fraction integer division
+    and fail-closed verifies that the formatted decimal string satisfies decimal(s) <= x.a.
+    """
+    frac = _mpi_tuple_to_fraction(x._mpi_[0])
+    scaled = (frac.numerator * (10 ** digits)) // frac.denominator  # exact mathematical floor
+    s = _format_scaled_int(scaled, digits)
+    require((iv.mpf(s) <= x.a) is True, f"Directed rounding check failed for fmt_lo: {s} > {x.a}")
+    return s
+
+
+def fmt_hi(x, digits: int = 10) -> str:
+    """
+    True directed-upward decimal formatting of the upper endpoint x.b:
+    computes exact ceil(x.b * 10^digits) / 10^digits via exact Fraction integer division
+    and fail-closed verifies that the formatted decimal string satisfies decimal(s) >= x.b.
+    """
+    frac = _mpi_tuple_to_fraction(x._mpi_[1])
+    num = frac.numerator * (10 ** digits)
+    den = frac.denominator
+    scaled = -((-num) // den)  # exact mathematical ceil
+    s = _format_scaled_int(scaled, digits)
+    require((iv.mpf(s) >= x.b) is True, f"Directed rounding check failed for fmt_hi: {s} < {x.b}")
+    return s
 
 
 def startup_precision_self_check() -> None:

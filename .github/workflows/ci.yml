@@ -40,6 +40,7 @@ jobs:
         if: matrix.os == 'ubuntu-latest'
         shell: bash
         run: |
+          set -euo pipefail
           mkdir -p repro
           gcc -std=c11 -O3 -march=native -fPIC -shared hunt_1108_core.c -o repro/gcc-check.so
           clang -std=c11 -O3 -march=native -fPIC -shared hunt_1108_core.c -o repro/hunt_1108_core.so
@@ -67,14 +68,20 @@ jobs:
       - uses: actions/checkout@v4
       - name: Install Elan & Lean toolchain
         run: |
+          set -euo pipefail
           curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Fetch Mathlib prebuilt cache
-        run: lake exe cache get
+        run: |
+          set -euo pipefail
+          lake exe cache get
       - name: Build lightweight Erdos1108Core target
-        run: lake build Erdos1108Core
+        run: |
+          set -euo pipefail
+          lake build Erdos1108Core
       - name: Run AuditCoreCheck.lean and enforce standard-axioms-only policy
         run: |
+          set -euo pipefail
           lake env lean AuditCoreCheck.lean | tee /tmp/audit_core.out
           python3 - <<'PY'
           import re
@@ -104,32 +111,51 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Run deterministic r=2,3 scan through n1 = 10,000,000
+      - name: Run deterministic r=2,3 scan through n1 = 10,000,000 and verify JSON invariants
         shell: bash
         run: |
-          python3 -X utf8 experiments/run_effective_r2_r3_scan.py | tee /tmp/eff_scan.out
-          python3 - <<'PY'
-          text = open("/tmp/eff_scan.out", encoding="utf-8").read()
-          required = [
-              "100% BIT-FOR-BIT IDENTICAL",
-              "100% EXACT MATCH",
-              "Max failing n1: n1 = 234",
-              "Total (n1, n2) pairs:     237,181,480",
-              "All no-p2 candidates (4):",
-              "r = 2 EXACT POWERFUL SOLUTIONS in [2, 10,000,000]: [(2, 3), (4, 5)]",
-              "Total (n1, n2, n3) triples covered:       5,399,326,613",
-              "Abnormal cases (n3 >= 2*n1):              0",
-              "Stage-1 survivors (no p3 in (n3/2, n1]):  2",
-              "r = 3 EXACT POWERFUL SOLUTIONS (valid p2 in [2, 10,000,000], excl. (2,3),(4,5)): []",
+          set -euo pipefail
+          python3 -X utf8 experiments/run_effective_r2_r3_scan.py --json-out /tmp/eff_scan_ci.json
+          python3 -O - <<'PY'
+          import json
+          got = json.loads(open("/tmp/eff_scan_ci.json", encoding="utf-8").read())
+          ref = json.loads(open("experiments/effective_r2_r3_summary.json", encoding="utf-8").read())
+          checks = [
+              ("max_n1", got["max_n1"], ref["scan_bounds"]["max_n1"]),
+              ("sieve_limit", got["sieve_limit"], ref["scan_bounds"]["sieve_limit"]),
+              ("theta_fail_count", got["theta_fail_count"], ref["chebyshev_theta_one_step"]["total_failing_n1"]),
+              ("theta_max_fail_n1", got["theta_max_fail_n1"], ref["chebyshev_theta_one_step"]["max_failing_n1"]),
+              ("theta_max_fail_p0", got["theta_max_fail_p0"], ref["chebyshev_theta_one_step"]["max_failing_p0"]),
+              ("theta_max_fail_L", got["theta_max_fail_L"], ref["chebyshev_theta_one_step"]["max_failing_L"]),
+              ("theta_min_margin_n1", got["theta_min_margin_n1"], ref["chebyshev_theta_one_step"]["min_positive_margin_above_234"]["n1"]),
+              ("theta_near_count", got["theta_near_count"], ref["chebyshev_theta_one_step"]["min_positive_margin_above_234"]["near_boundary_count"]),
+              ("total_n1", got["total_n1"], ref["r2_exact_scan"]["total_n1_scanned"]),
+              ("total_r2_pairs", got["total_r2_pairs"], ref["r2_exact_scan"]["total_pairs_checked"]),
+              ("max_L_seen", got["max_L_seen"], ref["r2_exact_scan"]["max_L_2p0_minus_1_minus_n1"]),
+              ("total_r2_p0_div", got["total_r2_p0_div"], ref["r2_exact_scan"]["pairs_with_p0_dividing_A2"]),
+              ("total_r2_p2_gt_p0", got["total_r2_p2_gt_p0"], ref["r2_exact_scan"]["pairs_with_p2_gt_p0"]),
+              ("r2_no_p2_candidates", got["r2_no_p2_candidates"], [[c["n1"], c["n2"]] for c in ref["r2_exact_scan"]["no_p2_candidates"]]),
+              ("r2_exact_powerful_solutions", got["r2_exact_powerful_solutions"], ref["r2_exact_scan"]["exact_powerful_solutions"]),
+              ("total_r3_triples_checked", got["total_r3_triples_checked"], ref["r3_main_branch_valid_p2"]["total_triples_covered"]),
+              ("total_r3_p0_div", got["total_r3_p0_div"], ref["r3_main_branch_valid_p2"]["p2_eq_p0_p0_div_A3_hits"]),
+              ("total_r3_p2_gt_p0_triples", got["total_r3_p2_gt_p0_triples"], ref["r3_main_branch_valid_p2"]["p2_gt_p0_direct_triples"]),
+              ("total_r3_n3_ge_2n1", got["total_r3_n3_ge_2n1"], ref["r3_main_branch_valid_p2"]["abnormal_n3_ge_2n1_count"]),
+              ("max_2p2_minus_n2", got["max_2p2_minus_n2"], ref["r3_main_branch_valid_p2"]["overall_max_p2_minus_half_n2"]["exact_2p2_minus_n2"]),
+              ("max_n3_minus_n1", got["max_n3_minus_n1"], ref["r3_main_branch_valid_p2"]["overall_max_n3_minus_n1_bound"]["value"]),
+              ("win_r2_pairs", got["win_r2_pairs"], ref["r3_main_branch_valid_p2"]["window_8e6_to_1e7"]["r2_pairs"]),
+              ("win_r3_triples", got["win_r3_triples"], ref["r3_main_branch_valid_p2"]["window_8e6_to_1e7"]["r3_triples"]),
+              ("r3_stage1_survivors", got["r3_stage1_survivors"], [[s["n1"], s["n2"], s["n3"]] for s in ref["r3_main_branch_valid_p2"]["stage1_survivors"]]),
+              ("r3_exact_powerful_solutions", got["r3_exact_powerful_solutions"], ref["r3_main_branch_valid_p2"]["exact_powerful_solutions"]),
           ]
-          for needle in required:
-              if needle not in text:
-                  raise SystemExit(f"ERROR: missing expected scan invariant: {needle!r}")
-          print("OK: all effective r=2,3 scan invariants (n1 <= 1e7) verified.")
+          for name, actual, expected in checks:
+              if actual != expected:
+                  raise SystemExit(f"ERROR: JSON mismatch on {name}: got {actual!r}, expected {expected!r}")
+          print(f"OK: all {len(checks)}/25 machine-readable JSON scan invariants match effective_r2_r3_summary.json exactly.")
           PY
       - name: Cross-check density_scan.c against brute-force & published JSON (X <= 1e5)
         shell: bash
         run: |
+          set -euo pipefail
           gcc -std=c11 -O3 -march=native -fPIC -shared experiments/density_scan.c -o /tmp/density_scan_ci.so
           python3 - <<'PY'
           import ctypes, json, math
@@ -216,34 +242,25 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Verify all 217/217 certificates under python3 -O (stdlib only)
-        shell: bash
-        run: python3 -O -X utf8 experiments/verify_certificates.py
-      - name: Fail-closed negative tamper tests
+      - name: Verify all 217/217 certificates and 8 adversarial negative tests under python3 -O (stdlib only)
         shell: bash
         run: |
+          set -euo pipefail
+          python3 -O -X utf8 experiments/verify_certificates.py --run-negative-tests
+      - name: Verify CLI non-zero exit status on tampered JSON file
+        shell: bash
+        run: |
+          set -euo pipefail
           python3 -O - <<'PY'
           import json, subprocess, sys
           src = json.loads(open("experiments/r3_prefix_certificates.json", encoding="utf-8").read())
-
-          # Tamper 1: corrupt a witness prime p -> p + 2
           t1 = json.loads(json.dumps(src))
           t1["prefix_6_9"][0]["witness_prime_p"] = str(int(t1["prefix_6_9"][0]["witness_prime_p"]) + 2)
-          open("/tmp/tampered_1.json", "w", encoding="utf-8").write(json.dumps(t1))
-          r1 = subprocess.run([sys.executable, "-O", "-X", "utf8", "experiments/verify_certificates.py", "/tmp/tampered_1.json"], capture_output=True, text=True)
+          open("/tmp/tampered_cli.json", "w", encoding="utf-8").write(json.dumps(t1))
+          r1 = subprocess.run([sys.executable, "-O", "-X", "utf8", "experiments/verify_certificates.py", "/tmp/tampered_cli.json"], capture_output=True, text=True)
           if r1.returncode == 0:
-              raise SystemExit("ERROR: verifier failed to reject tampered witness prime!")
-
-          # Tamper 2: corrupt a Morrison certificate parameter P for P72
-          t2 = json.loads(json.dumps(src))
-          p72_key = max(t2["prime_certificates"].keys(), key=len)
-          t2["prime_certificates"][p72_key]["factors"][0]["P"] += 1
-          open("/tmp/tampered_2.json", "w", encoding="utf-8").write(json.dumps(t2))
-          r2 = subprocess.run([sys.executable, "-O", "-X", "utf8", "experiments/verify_certificates.py", "/tmp/tampered_2.json"], capture_output=True, text=True)
-          if r2.returncode == 0:
-              raise SystemExit("ERROR: verifier failed to reject tampered Morrison certificate!")
-
-          print("OK: both negative tamper tests rejected with non-zero exit status under python3 -O.")
+              raise SystemExit("ERROR: CLI verifier failed to exit non-zero on tampered JSON!")
+          print("OK: CLI verifier exited non-zero on tampered JSON under python3 -O.")
           PY
 
   analytic-bound-audit:
@@ -254,12 +271,16 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Install mpmath
+      - name: Install pinned mpmath==1.3.0
         shell: bash
-        run: python3 -m pip install --no-cache-dir mpmath
+        run: |
+          set -euo pipefail
+          python3 -m pip install --no-cache-dir mpmath==1.3.0
       - name: Run 80-digit outward-rounded interval audit under python3 -O
         shell: bash
-        run: python3 -O -X utf8 experiments/verify_paper_constants.py
+        run: |
+          set -euo pipefail
+          python3 -O -X utf8 experiments/verify_paper_constants.py
 
   paper-build:
     name: LaTeX Manuscript Build & Overflow Audit
@@ -269,6 +290,7 @@ jobs:
       - name: Install minimal TeX Live toolchain
         shell: bash
         run: |
+          set -euo pipefail
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
             lmodern \
@@ -279,6 +301,7 @@ jobs:
       - name: Compile paper/erdos1108.tex with BibTeX and audit log
         shell: bash
         run: |
+          set -euo pipefail
           mkdir -p /tmp/paper_build
           cp paper/erdos1108.tex paper/references.bib /tmp/paper_build/
           cd /tmp/paper_build
@@ -313,6 +336,7 @@ jobs:
               (r"Reference .* undefined", "Undefined reference"),
               (r"Citation .* undefined", "Undefined citation"),
               (r"Label\(s\) may have changed", "Unstabilized labels"),
+              (r"Package hyperref Warning: Token not allowed", "hyperref PDF-string warning"),
           ]:
               if re.search(pat, log):
                   raise SystemExit(f"ERROR: LaTeX log contains {desc}!")
@@ -323,10 +347,9 @@ jobs:
           print(f"Overfull \\hbox count: {len(overfull_lines)}")
           for ln in overfull_lines:
               print("  ", ln)
-          severe = [float(x) for x in overfulls if float(x) > 2.0]
-          if severe:
-              raise SystemExit(f"ERROR: Severe Overfull \\hbox detected (>2.0pt): {severe}")
-          print("OK: zero LaTeX/BibTeX errors, zero undefined refs/cites, zero severe Overfull \\hbox.")
+          if overfull_lines or any(float(x) > 0.0 for x in overfulls):
+              raise SystemExit(f"ERROR: Strict 0.0pt Overfull \\hbox gate failed: {overfulls}")
+          print("OK: zero LaTeX/BibTeX errors, zero undefined refs/cites, zero hyperref warnings, strict 0 Overfull \\hbox.")
           PY
       - name: Upload compiled PDF artifact
         uses: actions/upload-artifact@v4
