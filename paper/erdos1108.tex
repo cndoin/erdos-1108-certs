@@ -438,7 +438,7 @@ which is strictly decreasing in $L$ and $n_1$. At $n_1 = 8{,}000{,}000$, this up
 By Bertrand's postulate and Lemma~\ref{lem:effective-engine}(c), every admissible pair $(n_1, n_2)$ with $2 \le n_1 \le 10^7$ satisfies $n_1 < n_2 \le 2p_0 - 1$ and falls into one of three categories from Case~2 of Theorem~\ref{thm:r2-effective}:
 \begin{enumerate}[label=(\roman*)]
   \item \emph{Excluded prefixes:} $(2, 3)$ and $(4, 5)$.
-  \item \emph{Main branch (pairs admitting a smallest non-dividing prime $p_2 \in (n_2/2,\, n_1]$):}
+  \item \emph{Main branch ($p_2 \in (n_2/2,\, n_1]$ exists with $p_2 \nmid A_2$):}
   By Lemma~\ref{lem:effective-engine}(d), $n_3 \in [n_2 + 1,\, 2p_2 - 1]$. Our C11 scanner \texttt{effective\_r2\_r3\_scan.c} covers all $5{,}399{,}326{,}613$ admissible triples across $2 \le n_1 \le 10^7$ in $2.414\text{ s}$ (cross-checked bit-for-bit against a pure nested loop through $n_1 \le 20{,}000$ and against a pure-Python big-integer brute-force verifier through $n_1 \le 25$). Across $[2, 10^7]$, the observed maxima are $p_2 - n_2/2 = 154.5$ and $2p_2 - 1 - n_1 = 309$ (attained at $n_1 = 9{,}304{,}704$, $n_2 = 9{,}304{,}705$, $p_2 = 4{,}652{,}507$), and only two triples survive all primes $q \le n_3$:
   \begin{align*}
     (14, 17, 24) &: A_3 = 7 \cdot 11^2 \cdot 13 \cdot 283 \cdot 2{,}283{,}937 \quad (v_{283} = 1), \\
@@ -485,7 +485,7 @@ $n_3$ & Certified witness prime $p$ ($p \parallel (6! + 9! + n_3!)$) & Digits \\
 The inductive mechanism of Lemma~\ref{lem:effective-engine} extends to any fixed $r \ge 2$ on the non-exceptional branch: each step multiplies the upper bound on $n_j - n_1$ by $O(\ln n_1)$, yielding $n_2 - n_1 \ll n_1/\ln^3 n_1$, $n_3 - n_1 \ll n_1/\ln^2 n_1$, and $n_4 - n_1 \ll n_1/\ln n_1$. Consequently, at $r = 4$ the upper bound $(n_4 - n_1)\ln n_4$ is $O(n_1)$, of the same order as the lower bound $\vartheta(n_1) - \vartheta(n_4/2) \sim \frac{1}{2}n_1$. The present explicit estimates~\eqref{eq:dusart-gap}--\eqref{eq:dusart-k2} do not yield a sufficiently small coefficient to complete the corresponding argument for $r = 4$ without sharper short-interval prime bounds at much larger thresholds.
 \end{remark}
 
-\section{Numerical Density Evidence up to \texorpdfstring{$X = 10^8$}{X = 10^8}}\label{sec:num-density}
+\section{Numerical Density Evidence up to \texorpdfstring{$X = 10^8$}{X = 10\textasciicircum 8}}\label{sec:num-density}
 
 To complement Theorems~\ref{thm:general-locking}--\ref{thm:two-adic}, we implemented an exact pure-integer linear Euler smallest-prime-factor sieve (\texttt{experiments/density\_scan.c}) evaluating all starting indices $m \in [1, 10^8]$ in $11.48\text{ s}$, cross-checked $7/7$ against a brute-force pure-Python Legendre scan up to $X = 10{,}000$ (and in CI up to $X = 10^5$). Table~\ref{tab:density-1e8} reports exact proportions across nine checkpoints up to $10^8$, separating proved limits (Theorems~\ref{thm:Fk-density} and~\ref{thm:two-adic}) from heuristic/conjectured limits.
 
@@ -535,7 +535,7 @@ Our Lean~4 library \texttt{Erdos1108Certs} (Lean~v4.36.0, Mathlib \texttt{fc4f59
 All $20/20$ declarations in \texttt{AuditCoreCheck.lean} and all $21/21$ declarations in \texttt{AuditCheck.lean} depend strictly on \texttt{[propext, Classical.choice, Quot.sound]} with zero \texttt{sorryAx}, zero \texttt{admit}, and zero \texttt{native\_decide}.
 
 \subsection{Deterministic search and seven-way continuous integration}
-The sealed \texttt{v3.2.1} C11/Python computational engine (\texttt{compute/hunt\_1108\_core.c}, \texttt{hunt\_1108\_fast.py}) exhaustively verifies:
+The sealed \texttt{v3.2.1} C11 and Python computational engine (\texttt{compute/hunt\_1108\_core.c}, \texttt{hunt\_1108\_fast.py}) exhaustively verifies:
 \begin{itemize}[leftmargin=1.5em]
   \item \textbf{Track 1 (all perfect powers $k \ge 2$, $N \le 45$, $2^{45}-1$ subsets):} Multi-modulus C11 DFS ($k \in \{2,3,5\}$) + exact factorial-base inversion ($k \ge 7$) + Python integer root check, with $135/135$ tree-conservation checks. Result: exactly \textbf{19} perfect powers (\textbf{18} nontrivial), all with $\max S \le 15$.
   \item \textbf{Track 2 (all powerful numbers, $N \le 26$, $2^{26}-1$ subsets):} Exact \texttt{uint128\_t} prime-block stripping up to $B_5 = \lfloor S_N^{1/5} \rfloor$ + exact square/cube check (backed by Lean's $B_5$ theorem), with $26/26$ tree-conservation checks. Result: exactly \textbf{26} powerful numbers (\textbf{25} nontrivial), all with $\max S \le 15$.
