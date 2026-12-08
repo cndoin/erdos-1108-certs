@@ -1,4 +1,5 @@
 import Erdos1108Certs
+import Erdos1108Certs.GDensityReduction
 
 #check Erdos1108.not_powerful_of_min_eq_two_mul_prime_sub_one
 #check Erdos1108.not_pow_of_min_eq_two_mul_prime_sub_one
@@ -44,3 +45,10 @@ import Erdos1108Certs
 #print axioms Erdos1108.prefix_6_9_n3_bound
 #check Erdos1108.prefix_10_12_n3_bound
 #print axioms Erdos1108.prefix_10_12_n3_bound
+
+#check Erdos1108.prime_power_GVal_eq_one_iff
+#print axioms Erdos1108.prime_power_GVal_eq_one_iff
+#check Erdos1108.two_mul_prime_GVal_eq_one
+#print axioms Erdos1108.two_mul_prime_GVal_eq_one
+#check Erdos1108.pow2_mul_prime_GVal_reduction
+#print axioms Erdos1108.pow2_mul_prime_GVal_reduction
