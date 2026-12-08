@@ -1,0 +1,460 @@
+{
+  "generated_utc": "2026-12-08T15:39:11.299598+00:00",
+  "target": "Erdos #1108 Target 1.2b verification — small-q region, off-diagonal decay, and the S_2 = {3,5} convergence series",
+  "definitions": {
+    "N_q": "#{ m <= lim : 6|(m+1), q | (m - s_2(m)), q | (m - s_3(m)) }",
+    "N_q_diag": "(1/q) * #{ m <= lim : 6|(m+1), q | (s_3(m) - s_2(m)) }; the diagonal h1+h2 == 0 contribution to N_q",
+    "relative_error": "(N_q - N_q_diag) / N_q_diag",
+    "ratio_q": "(N_q / (lim/6)) * q^2",
+    "S": "S(h1,h2;q) = sum_{m<=lim} exp(2 pi i ((h1+h2)m - h1 s_2(m) - h2 s_3(m))/q)",
+    "max_offdiag": "max |S(h1,h2;q)| / lim over 1 <= h1,h2 <= q-1 with h1+h2 != 0 (mod q)"
+  },
+  "part1_offdiag": {
+    "lim": 10000000,
+    "q_list": [
+      3,
+      5,
+      7,
+      11,
+      13,
+      23,
+      37,
+      61
+    ],
+    "rows": [
+      {
+        "q": 3,
+        "lim": 10000000,
+        "class_count": 1666666,
+        "N_q": 185361,
+        "diag_count": 556192,
+        "N_q_diag": 185397.33333333334,
+        "relative_error": -0.0001959754904781606,
+        "ratio_q": 1.0009494,
+        "offdiagonal_contribution": -36.333333333343035,
+        "offdiagonal_share_of_N_q": -0.00019601390439921576,
+        "max_offdiag": 0.0005097239350864442,
+        "max_offdiag_argmax": [
+          1,
+          1
+        ],
+        "max_offdiag_class": 0.0010725347920997822,
+        "max_offdiag_class_argmax": [
+          1,
+          1
+        ],
+        "max_alldiag": 0.00022822727707266078,
+        "max_alldiag_argmax": [
+          2,
+          1
+        ],
+        "offdiag_pairs_scanned": 2,
+        "offdiag_pairs_expected": 2,
+        "diag_over_class_times_q": 0.3337153334861334
+      },
+      {
+        "q": 5,
+        "lim": 10000000,
+        "class_count": 1666666,
+        "N_q": 69006,
+        "diag_count": 334676,
+        "N_q_diag": 66935.2,
+        "relative_error": 0.03093738421637648,
+        "ratio_q": 1.0350899999999998,
+        "offdiagonal_contribution": 2070.800000000003,
+        "offdiagonal_share_of_N_q": 0.0300089847259659,
+        "max_offdiag": 0.0004570031086128159,
+        "max_offdiag_argmax": [
+          3,
+          3
+        ],
+        "max_offdiag_class": 0.0037640083111636956,
+        "max_offdiag_class_argmax": [
+          1,
+          3
+        ],
+        "max_alldiag": 0.0011234567196009516,
+        "max_alldiag_argmax": [
+          2,
+          3
+        ],
+        "offdiag_pairs_scanned": 12,
+        "offdiag_pairs_expected": 12,
+        "diag_over_class_times_q": 0.2008056803222721
+      },
+      {
+        "q": 7,
+        "lim": 10000000,
+        "class_count": 1666666,
+        "N_q": 32929,
+        "diag_count": 234927,
+        "N_q_diag": 33561.0,
+        "relative_error": -0.01883138166324007,
+        "ratio_q": 0.9681125999999998,
+        "offdiagonal_contribution": -632.0,
+        "offdiagonal_share_of_N_q": -0.01919280877038477,
+        "max_offdiag": 0.001114844145846239,
+        "max_offdiag_argmax": [
+          4,
+          1
+        ],
+        "max_offdiag_class": 0.002699124858888721,
+        "max_offdiag_class_argmax": [
+          1,
+          3
+        ],
+        "max_alldiag": 0.0057485562044040876,
+        "max_alldiag_argmax": [
+          6,
+          1
+        ],
+        "offdiag_pairs_scanned": 30,
+        "offdiag_pairs_expected": 30,
+        "diag_over_class_times_q": 0.14095625638250253
+      },
+      {
+        "q": 11,
+        "lim": 10000000,
+        "class_count": 1666666,
+        "N_q": 12821,
+        "diag_count": 141740,
+        "N_q_diag": 12885.454545454546,
+        "relative_error": -0.0050021165514322384,
+        "ratio_q": 0.9308046,
+        "offdiagonal_contribution": -64.45454545454595,
+        "offdiagonal_share_of_N_q": -0.005027263509441225,
+        "max_offdiag": 0.0008893622390938884,
+        "max_offdiag_argmax": [
+          9,
+          9
+        ],
+        "max_offdiag_class": 0.0011693744214894054,
+        "max_offdiag_class_argmax": [
+          5,
+          10
+        ],
+        "max_alldiag": 0.10387925614539022,
+        "max_alldiag_argmax": [
+          1,
+          10
+        ],
+        "offdiag_pairs_scanned": 90,
+        "offdiag_pairs_expected": 90,
+        "diag_over_class_times_q": 0.08504403401761361
+      },
+      {
+        "q": 13,
+        "lim": 10000000,
+        "class_count": 1666666,
+        "N_q": 9311,
+        "diag_count": 125230,
+        "N_q_diag": 9633.076923076924,
+        "relative_error": -0.03343448055577744,
+        "ratio_q": 0.9441353999999998,
+        "offdiagonal_contribution": -322.0769230769238,
+        "offdiagonal_share_of_N_q": -0.034591013111043255,
+        "max_offdiag": 0.01747013481555415,
+        "max_offdiag_argmax": [
+          1,
+          4
+        ],
+        "max_offdiag_class": 0.019427331521390003,
+        "max_offdiag_class_argmax": [
+          1,
+          4
+        ],
+        "max_alldiag": 0.19599727195917918,
+        "max_alldiag_argmax": [
+          1,
+          12
+        ],
+        "offdiag_pairs_scanned": 132,
+        "offdiag_pairs_expected": 132,
+        "diag_over_class_times_q": 0.07513803005521204
+      },
+      {
+        "q": 23,
+        "lim": 10000000,
+        "class_count": 1666666,
+        "N_q": 5229,
+        "diag_count": 117784,
+        "N_q_diag": 5121.04347826087,
+        "relative_error": 0.021080961760510688,
+        "ratio_q": 1.6596845999999998,
+        "offdiagonal_contribution": 107.95652173913004,
+        "offdiagonal_share_of_N_q": 0.02064572991759993,
+        "max_offdiag": 0.0008616454936702677,
+        "max_offdiag_argmax": [
+          9,
+          20
+        ],
+        "max_offdiag_class": 0.001864304125153377,
+        "max_offdiag_class_argmax": [
+          14,
+          18
+        ],
+        "max_alldiag": 0.5946294526545505,
+        "max_alldiag_argmax": [
+          22,
+          1
+        ],
+        "offdiag_pairs_scanned": 462,
+        "offdiag_pairs_expected": 462,
+        "diag_over_class_times_q": 0.07067042826817131
+      },
+      {
+        "q": 37,
+        "lim": 10000000,
+        "class_count": 1666666,
+        "N_q": 3248,
+        "diag_count": 117784,
+        "N_q_diag": 3183.3513513513512,
+        "relative_error": 0.020308361067717214,
+        "ratio_q": 2.6679071999999997,
+        "offdiagonal_contribution": 64.64864864864876,
+        "offdiagonal_share_of_N_q": 0.0199041405937958,
+        "max_offdiag": 0.001067504609308781,
+        "max_offdiag_argmax": [
+          31,
+          29
+        ],
+        "max_offdiag_class": 0.0019072648874278474,
+        "max_offdiag_class_argmax": [
+          13,
+          14
+        ],
+        "max_alldiag": 0.8183769500730246,
+        "max_alldiag_argmax": [
+          36,
+          1
+        ],
+        "offdiag_pairs_scanned": 1260,
+        "offdiag_pairs_expected": 1260,
+        "diag_over_class_times_q": 0.07067042826817131
+      },
+      {
+        "q": 61,
+        "lim": 10000000,
+        "class_count": 1666666,
+        "N_q": 1927,
+        "diag_count": 117784,
+        "N_q_diag": 1930.8852459016393,
+        "relative_error": -0.002012157848264616,
+        "ratio_q": 4.3022202,
+        "offdiagonal_contribution": -3.885245901639337,
+        "offdiagonal_share_of_N_q": -0.002016214790679469,
+        "max_offdiag": 0.001271906105502193,
+        "max_offdiag_argmax": [
+          6,
+          17
+        ],
+        "max_offdiag_class": 0.0036548193289480265,
+        "max_offdiag_class_argmax": [
+          38,
+          3
+        ],
+        "max_alldiag": 0.928980773638981,
+        "max_alldiag_argmax": [
+          60,
+          1
+        ],
+        "offdiag_pairs_scanned": 3540,
+        "offdiag_pairs_expected": 3540,
+        "diag_over_class_times_q": 0.0706704282681713
+      }
+    ]
+  },
+  "difference_spectrum": {
+    "lim": 10000000,
+    "class_count": 1666666,
+    "min_d": -13,
+    "max_d": 20,
+    "distinct_values": 34,
+    "count_d_zero": 117784,
+    "count_d_zero_over_class": 0.07067042826817131,
+    "predicted_linear_slope": 0.0706704,
+    "per_q": [
+      {
+        "q": 3,
+        "count_divisible": 556192,
+        "uniform_expectation": 555555.3333333334,
+        "max_cell_over_uniform": 1.0011460004584,
+        "total_variation_from_uniform": 0.00038200015280007274,
+        "q_exceeds_spread": false
+      },
+      {
+        "q": 5,
+        "count_divisible": 334676,
+        "uniform_expectation": 333333.2,
+        "max_cell_over_uniform": 1.006467402586961,
+        "total_variation_from_uniform": 0.0020991608396643394,
+        "q_exceeds_spread": false
+      },
+      {
+        "q": 7,
+        "count_divisible": 234927,
+        "uniform_expectation": 238095.14285714287,
+        "max_cell_over_uniform": 1.032041212816485,
+        "total_variation_from_uniform": 0.006104659584720973,
+        "q_exceeds_spread": false
+      },
+      {
+        "q": 11,
+        "count_divisible": 141740,
+        "uniform_expectation": 151515.0909090909,
+        "max_cell_over_uniform": 1.2777473110989244,
+        "total_variation_from_uniform": 0.0794079590359109,
+        "q_exceeds_spread": false
+      },
+      {
+        "q": 13,
+        "count_divisible": 125230,
+        "uniform_expectation": 128205.07692307692,
+        "max_cell_over_uniform": 1.4841065936426374,
+        "total_variation_from_uniform": 0.13839697843571447,
+        "q_exceeds_spread": false
+      },
+      {
+        "q": 23,
+        "count_divisible": 117784,
+        "uniform_expectation": 72463.73913043478,
+        "max_cell_over_uniform": 2.618399247359699,
+        "total_variation_from_uniform": 0.4007231255066415,
+        "q_exceeds_spread": false
+      },
+      {
+        "q": 37,
+        "count_divisible": 117784,
+        "uniform_expectation": 45045.02702702703,
+        "max_cell_over_uniform": 4.212207484882994,
+        "total_variation_from_uniform": 0.5804052375675004,
+        "q_exceeds_spread": true
+      },
+      {
+        "q": 61,
+        "count_divisible": 117784,
+        "uniform_expectation": 27322.39344262295,
+        "max_cell_over_uniform": 6.944450177780071,
+        "total_variation_from_uniform": 0.7196207829302804,
+        "q_exceeds_spread": true
+      }
+    ],
+    "explanation": "d = s_3 - s_2 is bounded, so for q beyond its spread the condition q | d reduces to d == 0 and #{q | d} is the same for every such q. Then N_q ~ F/q and ratio_q = (N_q/base)*q^2 ~ (F/base)*q, linear in q. For q inside the spread, d mod q is close to uniform, N_q ~ class/q^2 and ratio_q ~ 1."
+  },
+  "part2_series": {
+    "modulus": 15,
+    "condition": "15 | (m+1)",
+    "checkpoints": [
+      100000,
+      1000000,
+      10000000,
+      100000000,
+      1000000000
+    ],
+    "rows": [
+      {
+        "X": 100000,
+        "class_count": 6666,
+        "both_even": 1577,
+        "observed": 0.23657365736573657,
+        "target_quarter": 0.25,
+        "err": -0.013426342634263427
+      },
+      {
+        "X": 1000000,
+        "class_count": 66666,
+        "both_even": 16203,
+        "observed": 0.24304743047430474,
+        "target_quarter": 0.25,
+        "err": -0.006952569525695257
+      },
+      {
+        "X": 10000000,
+        "class_count": 666666,
+        "both_even": 165075,
+        "observed": 0.24761274761274762,
+        "target_quarter": 0.25,
+        "err": -0.0023872523872523754
+      },
+      {
+        "X": 100000000,
+        "class_count": 6666666,
+        "both_even": 1659368,
+        "observed": 0.2489052248905225,
+        "target_quarter": 0.25,
+        "err": -0.0010947751094775027
+      },
+      {
+        "X": 1000000000,
+        "class_count": 66666666,
+        "both_even": 16642130,
+        "observed": 0.24963195249631953,
+        "target_quarter": 0.25,
+        "err": -0.0003680475036804687
+      }
+    ],
+    "elapsed_sec": 0.081,
+    "absolute_errors_monotonically_decaying": true,
+    "err_times_sqrt_class": [
+      -1.0962014713393595,
+      -1.7951367566733603,
+      -1.9491824374111668,
+      -2.826697036564317,
+      -3.005095268715397
+    ],
+    "scaled_error_grows_with_X": true,
+    "fitted_decay_exponent": 0.39269281247791926,
+    "decay_reading": "err ~ X^-0.393 by least squares over these five checkpoints. A deviation that were pure sampling noise would give |err| * sqrt(N) staying flat; it instead grows, so the decay is slower than 1/sqrt(N) and the offset is systematic. The sign is negative at every checkpoint, which is consistent with a genuine one-sided bias rather than a fluctuation.",
+    "verdict": "err(X) goes -0.013426, -0.006953, -0.002387, -0.001095, -0.000368 at X = 1e+05, 1e+06, 1e+07, 1e+08, 1e+09; the magnitude shrinks monotonically, consistent with the S_2 deviation being a finite-range effect rather than a bias"
+  },
+  "cross_checks": {
+    "offdiag": {
+      "lim": 200000,
+      "q": 23,
+      "python_class_count": 33333,
+      "kernel_class_count": 33333,
+      "python_N_q": 114,
+      "kernel_N_q": 114,
+      "python_diag_count": 2961,
+      "kernel_diag_count": 2961,
+      "python_N_q_diag": 128.7391304347826,
+      "kernel_N_q_diag": 128.7391304347826,
+      "N_q_diag_agrees": true,
+      "python_max_offdiag": 0.007485020607577402,
+      "kernel_max_offdiag": 0.007485020607577527,
+      "python_argmax": [
+        10,
+        18
+      ],
+      "kernel_argmax": [
+        13,
+        5
+      ],
+      "argmax_ties_within_1e_12": 11,
+      "max_offdiag_agrees": true
+    },
+    "previous_round": {
+      "available": true,
+      "X": 10000000,
+      "previous_class": 666666,
+      "previous_all_even": 165075,
+      "previous_ratio": 0.24761274761274762,
+      "this_class": 666666,
+      "this_all_even": 165075,
+      "this_ratio": 0.24761274761274762,
+      "exact_match": true,
+      "note": "the previous round enumerated m = 15k - 1 directly; this kernel uses the recursion on k, so an exact integer match confirms the recursion"
+    }
+  },
+  "build": {
+    "compiler": "C:\\Users\\Ljj86\\AppData\\Local\\Temp\\mingw_omp\\mingw64\\bin\\gcc.exe",
+    "command": "C:\\Users\\Ljj86\\AppData\\Local\\Temp\\mingw_omp\\mingw64\\bin\\gcc.exe -std=c11 -O3 -march=native -fopenmp -shared H:\\天数计划\\erdos-1108-release\\experiments\\g_offdiag_1e9.c -o C:\\Users\\Ljj86\\AppData\\Local\\Temp\\g_offdiag.dll",
+    "artefact": "%TEMP% (never committed)"
+  },
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.5",
+    "logical_cpus": 28
+  },
+  "total_wall_sec": 56.01
+}
