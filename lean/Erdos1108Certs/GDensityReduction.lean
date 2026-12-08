@@ -109,4 +109,105 @@ theorem pow2_mul_prime_GVal_reduction {t p : ℕ} (ht : 1 ≤ t) (hp : p.Prime)
   simp only [Finset.gcd_singleton, normalize_eq, hvalp, hval2, gcd_eq_nat_gcd]
   exact Nat.gcd_comm _ _
 
+
+/-- The common valuation vanishes precisely at prime successors of positive indices. -/
+theorem GVal_eq_zero_iff_succ_prime {m : ℕ} (hm : 1 ≤ m) :
+    GVal m = 0 ↔ (m + 1).Prime := by
+  constructor
+  · intro h
+    by_contra hn
+    let p := (m + 1).minFac
+    have hp : p.Prime := Nat.minFac_prime (by omega)
+    have hpm : p ≤ m := Nat.lt_succ_iff.mp ((Nat.not_prime_iff_minFac_lt (by omega)).mp hn)
+    have hmem : p ∈ (m + 1).primeFactors :=
+      hp.mem_primeFactors (Nat.minFac_dvd _) (by omega)
+    have hzero := Finset.gcd_eq_zero_iff.mp h p hmem
+    rw [Nat.padicValNat_def, ← Nat.factorization_def _ hp] at hzero
+    have hpos : 1 ≤ m.factorial.factorization p :=
+      (hp.pow_dvd_iff_le_factorization (Nat.factorial_ne_zero m)).mp
+        (by simpa only [pow_one] using hp.dvd_factorial.mpr hpm)
+    omega
+  · intro hp
+    rw [GVal, hp.primeFactors, Finset.gcd_singleton, normalize_eq, Nat.padicValNat_def,
+      ← Nat.factorization_def _ hp]
+    exact Nat.factorization_eq_zero_of_not_dvd (fun h => (Nat.not_succ_le_self m)
+      (hp.dvd_factorial.mp h))
+
+/-- The common valuation divides the signed difference of the two digit sums. -/
+theorem GVal_dvd_digit_sum_sub {m p1 p2 : ℕ} (hp1 : p1.Prime) (hp2 : p2.Prime)
+    (hd1 : p1 ∣ m + 1) (hd2 : p2 ∣ m + 1) :
+    (GVal m : ℤ) ∣ ((Nat.digits p2 m).sum : ℤ) - ((Nat.digits p1 m).sum : ℤ) := by
+  have hdigit (p : ℕ) (hp : p.Prime) (hd : p ∣ m + 1) :
+      (GVal m : ℤ) ∣ (m : ℤ) - ((Nat.digits p m).sum : ℤ) := by
+    have hg : GVal m ∣ m.factorial.factorization p := by
+      rw [Nat.factorization_def _ hp, ← Nat.padicValNat_def]
+      exact Finset.gcd_dvd (hp.mem_primeFactors hd (by omega))
+    have hnat : GVal m ∣ m - (Nat.digits p m).sum := by
+      rw [← Nat.sub_one_mul_factorization_factorial hp]
+      exact dvd_mul_of_dvd_right hg _
+    rw [← Nat.cast_sub (Nat.digit_sum_le p m)]
+    exact Int.ofNat_dvd.mpr hnat
+  have h := dvd_sub (hdigit p1 hp1 hd1) (hdigit p2 hp2 hd2)
+  convert h using 1
+  ring
+
+private theorem sum_range_getD_eq_sum_mapIdx (l : List ℕ) (f : ℕ → ℕ → ℕ) :
+    (∑ j ∈ Finset.range l.length, f j (l.getD j 0)) = (l.mapIdx f).sum := by
+  induction l generalizing f with
+  | nil => simp
+  | cons a l ih =>
+    rw [List.length_cons, Finset.sum_range_succ', List.mapIdx_cons, List.sum_cons]
+    simp only [List.getD_cons_zero, List.getD_cons_succ]
+    rw [ih]
+    exact Nat.add_comm _ _
+
+/-- Modulo the predecessor of the prime, each digit contributes its value times its exponent. -/
+theorem padicValNat_factorial_mod_pred {p : ℕ} (hp : p.Prime) (m : ℕ) :
+    padicValNat p m.factorial ≡
+      (∑ j ∈ Finset.range (Nat.digits p m).length, j * (Nat.digits p m).getD j 0)
+        [MOD (p - 1)] := by
+  let l := Nat.digits p m
+  let geom (j : ℕ) : ℕ := ∑ i ∈ Finset.range j, p ^ i
+  have hsum : (∑ j ∈ Finset.range l.length, l.getD j 0) = l.sum := by
+    rw [sum_range_getD_eq_sum_mapIdx l (fun _ a => a)]
+    have hid : l.mapIdx (fun _ a => a) = l := by
+      apply List.mapIdx_eq_iff.mpr
+      intro i
+      simp
+    rw [hid]
+  have hvalue : (∑ j ∈ Finset.range l.length, l.getD j 0 * p ^ j) = m := by
+    rw [sum_range_getD_eq_sum_mapIdx l (fun j a => a * p ^ j)]
+    exact Nat.eq_mapIdx_digits_sum p m
+  have hexpand : (∑ j ∈ Finset.range l.length, l.getD j 0 * p ^ j) =
+      ∑ j ∈ Finset.range l.length, (l.getD j 0 + (p - 1) * (geom j * l.getD j 0)) := by
+    apply Finset.sum_congr rfl
+    intro j _
+    have hgeom : geom j * (p - 1) = p ^ j - 1 := geom_sum_mul_of_one_le hp.one_lt.le j
+    have hpow : p ^ j = geom j * (p - 1) + 1 := by
+      rw [hgeom, Nat.sub_add_cancel (pow_pos hp.pos j)]
+    rw [hpow]
+    ring
+  rw [hvalue, Finset.sum_add_distrib, ← Finset.mul_sum, hsum] at hexpand
+  have hval : padicValNat p m.factorial =
+      ∑ j ∈ Finset.range l.length, geom j * l.getD j 0 := by
+    rw [Nat.padicValNat_def, ← Nat.factorization_def _ hp]
+    apply Nat.eq_of_mul_eq_mul_left hp.pred_pos
+    have hleg := Nat.sub_one_mul_factorization_factorial (n := m) hp
+    exact hleg.trans ((congrArg (fun n : ℕ => n - l.sum) hexpand).trans
+      (Nat.add_sub_cancel_left _ _))
+  rw [hval]
+  apply Nat.ModEq.sum
+  intro j _
+  have hgeom : geom j ≡ j [MOD (p - 1)] := by
+    have hpmod : p ≡ 1 [MOD (p - 1)] := Nat.modEq_sub hp.one_lt.le
+    simpa [geom] using
+      (Nat.ModEq.sum (s := Finset.range j) (fun i _ => hpmod.pow i))
+  exact hgeom.mul_right _
+
+/-- The weighted digit congruence also holds modulo every divisor of the predecessor. -/
+theorem padicValNat_factorial_mod_dvd {p q : ℕ} (hp : p.Prime) (hq : q ∣ p - 1) (m : ℕ) :
+    padicValNat p m.factorial ≡
+      (∑ j ∈ Finset.range (Nat.digits p m).length, j * (Nat.digits p m).getD j 0) [MOD q] :=
+  (padicValNat_factorial_mod_pred hp m).of_dvd hq
+
 end Erdos1108

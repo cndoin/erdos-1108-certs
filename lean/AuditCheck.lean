@@ -52,3 +52,10 @@ import Erdos1108Certs.GDensityReduction
 #print axioms Erdos1108.two_mul_prime_GVal_eq_one
 #check Erdos1108.pow2_mul_prime_GVal_reduction
 #print axioms Erdos1108.pow2_mul_prime_GVal_reduction
+
+#check Erdos1108.GVal_eq_zero_iff_succ_prime
+#print axioms Erdos1108.GVal_eq_zero_iff_succ_prime
+#check Erdos1108.GVal_dvd_digit_sum_sub
+#print axioms Erdos1108.GVal_dvd_digit_sum_sub
+#check Erdos1108.padicValNat_factorial_mod_pred
+#print axioms Erdos1108.padicValNat_factorial_mod_pred
