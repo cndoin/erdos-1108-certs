@@ -95,3 +95,40 @@ Suitable for fast CI execution on standard GitHub Actions runners.
 #print axioms Erdos1108.two_mul_abs_cos_le_two_sub_four_div_sq
 #check Erdos1108.jensen_contraction_iter
 #print axioms Erdos1108.jensen_contraction_iter
+
+#check Erdos1108.not_powerful_of_prefix_not_powerful
+#print axioms Erdos1108.not_powerful_of_prefix_not_powerful
+#check Erdos1108.not_pow_of_prefix_not_pow
+#print axioms Erdos1108.not_pow_of_prefix_not_pow
+#check Erdos1108.pow_exponent_dvd_prefixGcd
+#print axioms Erdos1108.pow_exponent_dvd_prefixGcd
+#check Erdos1108.not_perfectPower_of_prefixGcd_eq_one
+#print axioms Erdos1108.not_perfectPower_of_prefixGcd_eq_one
+#check Erdos1108.prefix_one_two_not_powerful_of_ge_six
+#print axioms Erdos1108.prefix_one_two_not_powerful_of_ge_six
+#check Erdos1108.prefix_one_two_three_not_pow_of_ge_three
+#print axioms Erdos1108.prefix_one_two_three_not_pow_of_ge_three
+
+#check Erdos1108.cyclotomic_prime_dvd_pred
+#print axioms Erdos1108.cyclotomic_prime_dvd_pred
+#check Erdos1108.not_dvd_quad_of_mod_six_eq_five
+#print axioms Erdos1108.not_dvd_quad_of_mod_six_eq_five
+#check Erdos1108.cube_tail_two_pow_dvd
+#print axioms Erdos1108.cube_tail_two_pow_dvd
+#check Erdos1108.cube_tail_three_pow_dvd
+#print axioms Erdos1108.cube_tail_three_pow_dvd
+#check Erdos1108.cube_tail_divisor_le
+#print axioms Erdos1108.cube_tail_divisor_le
+#check Erdos1108.sum_floor_div_log_eq_sum_chebyshevThetaMod32
+#print axioms Erdos1108.sum_floor_div_log_eq_sum_chebyshevThetaMod32
+#check Erdos1108.cube_tail_log_bound
+#print axioms Erdos1108.cube_tail_log_bound
+
+#check Erdos1108.general_r_next_term_bound
+#print axioms Erdos1108.general_r_next_term_bound
+#check Erdos1108.general_r_prime_dvd_final_cofactor
+#print axioms Erdos1108.general_r_prime_dvd_final_cofactor
+#check Erdos1108.general_r_log_cofactor_le
+#print axioms Erdos1108.general_r_log_cofactor_le
+#check Erdos1108.general_r_not_powerful_of_theta_gt
+#print axioms Erdos1108.general_r_not_powerful_of_theta_gt

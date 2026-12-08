@@ -1,0 +1,29 @@
+{
+  "schema": "erdos1108.boundary_constants_audit.v1",
+  "precision_digits": 80,
+  "cube_tail_8_add_fact": {
+    "N0": 20000,
+    "bmor_large_x_slope_lower": "0.49996198978384",
+    "universal_alpha": "0.4999",
+    "universal_beta": "2.072",
+    "cutoff_C": 18,
+    "min_summand_at_18_lower": "0.20744849628884",
+    "lhs_over_n_at_20000_lower": "3.01721375511513",
+    "rhs_over_n_at_20000_upper": "2.96802757647123",
+    "strict_gap_margin_at_20000_lower": "0.04918617864390",
+    "sieve_overlap_factor": 50
+  },
+  "explicit_r4_dusart_k4": {
+    "r4_log_x_threshold": 3000,
+    "r4_n1_threshold": "exp(3001)",
+    "dusart_k": 4,
+    "dusart_eta4": "151.3",
+    "d2_upper": "0.00000000000375",
+    "d3_upper": "0.00000002254338",
+    "d4_upper": "0.00013531445119",
+    "lhs_over_n1_lower": "0.49993234277066",
+    "rhs_over_n1_upper": "0.40603807370528",
+    "safety_ratio_lower": "1.23124498697511",
+    "bhp_exponent_40_over_19": "2.10526315789473"
+  }
+}
