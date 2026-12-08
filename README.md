@@ -4,6 +4,10 @@ This repository contains partial results on [Erdős Problem #1108](https://www.e
 
 The results are infinite-family exclusions, complete Lean classifications at specified finite bounds, and deterministic computations at larger finite bounds. Both global finiteness questions remain open.
 
+**Literature context (Brindza–Erdős 1991):** The $v_p(F(S)) = 1$ valuation-locking argument shares the same core arithmetic idea as Theorem 1 of [Brindza and Erdős (1991)](https://doi.org/10.1017/S1446788700033255). This repository does not claim a new theoretical mechanism; its incremental contributions are the explicit infinite-family formulations valid for arbitrary finite suffixes (with no upper bound on the number of terms $r$, including the exact boundary characterization `locked_range_iff_family`), machine-checked Lean 4 certificates, and deterministic computational verification to higher finite bounds.
+
+**Trivial solution `{1}` and `IsPowerful` boundary convention:** All reported solution counts include the trivial singleton $\{1\} \mapsto 1! = 1$. Specifically, the 19 perfect powers ($N \le 45$) and 26 powerful numbers ($N \le 26$) correspond to **18 nontrivial perfect powers** and **25 nontrivial powerful numbers** once $\{1\}$ is excluded (and similarly 19, 22, 23 nontrivial powerful subsets at $N = 8, 10, 12$ and 14 nontrivial square subsets at $N = 15$). In Lean (`Erdos1108Certs.Core`), `IsPowerful n` is defined as `∀ p ∈ n.primeFactors, p ^ 2 ∣ n`, which holds **vacuously** for both `0` and `1` (while `0` is excluded from the finite classifications and searches by the nonempty-subset condition).
+
 | Result | Scope | Outcome |
 | --- | --- | --- |
 | Lean, infinite-family exclusions | Minimum index $2p-1$ for prime $p$ | No powerful sums or perfect powers of exponent at least two |
@@ -40,7 +44,17 @@ lake build Erdos1108Certs
 lake env lean AuditCheck.lean
 ```
 
-The full entry point includes all 17 certificate modules. `AuditCheck.lean` reports types and transitive axioms for seven declarations. The expected reports contain `propext`, `Classical.choice` and `Quot.sound`.
+The full entry point includes all 17 certificate modules. `AuditCheck.lean` `#check`-s two additional exclusion theorems (`Erdos1108.not_powerful_of_min_eq_two_mul_prime_sub_one` and `Erdos1108.not_pow_of_min_eq_two_mul_prime_sub_one`) and runs `#print axioms` on the following seven declarations:
+
+- `Erdos1108.locked_range_iff_family`
+- `Erdos1108.not_sq_of_min_eq_even_mul_prime_sub_one`
+- `Erdos1108.powerful_iff_mem_powerfulSets8Full`
+- `Erdos1108.powerful_iff_mem_powerfulSets10Full`
+- `Erdos1108.powerful_iff_mem_powerfulSets12Full`
+- `Erdos1108.square_iff_mem_squares15Full`
+- `Erdos1108.isPowerful_iff_sq_or_cube_of_lt_pow_five`
+
+Against the prebuilt `.olean` artifacts on the 32 GiB Windows acceptance host, `lake env lean AuditCheck.lean` exits with status `0` (~14.7 s) and reports only `[propext, Classical.choice, Quot.sound]` for all seven `#print axioms` declarations, including `Erdos1108.square_iff_mem_squares15Full`. Note that the header comment in `lean/Erdos1108Certs/SquareClosure15Full.lean` mentioning that walking the full proof term under `#print axioms` exhausted memory is a historical note retained from an earlier lower-memory environment (left unmodified in the sealed source file to avoid invalidating or rebuilding the heavyweight `.olean`); hosts with tighter memory limits may still hit memory pressure when running `#print axioms` on `SquareClosure15Full`.
 
 [PowerfulReduction.lean](lean/Erdos1108Certs/PowerfulReduction.lean) proves the remainder criterion used by Track 2. If $R>0$ and $R<p^5$ for every prime divisor $p$ of $R$, then $R$ is powerful exactly when it is a square or a cube. A remainder $R\le S$ after stripping all prime factors at most $\lfloor S^{1/5}\rfloor$ satisfies this fifth-power condition.
 
@@ -129,6 +143,10 @@ Single-track commands require valid inclusive endpoints. Each output records `re
 Track 2 has full fifth-root prime coverage through $N=29$. A rejected C survivor in that range increments the unexpected-failure count and aborts the run. For $N\ge30$, exact Python verification removes any remaining false positives and reports them as `expected_python_filtered`. The `verification_failures` field reports unexpected failures only.
 
 We thank the independent reviewer who reproduced the search on Linux and identified the export macro, witness-validation and partial-run exit-status issues. CI now builds and exercises the search on both Windows and Linux.
+
+## v1.0.3 documentation update
+
+`v1.0.3` is a **docs-only** clarification release updating `README.md` to explicitly state the Brindza–Erdős (1991) literature context, the inclusion of the trivial `{1}` solution and vacuous `IsPowerful` cases (`0` and `1`), and the exact seven-declaration `#print axioms` scope of `AuditCheck.lean` (clarifying the historical memory note in `SquareClosure15Full.lean`). No code files, Lean proofs, or computational artifacts were modified; all seven `v1.0.2` sealed SHA-256 digests and dual-platform CI verification results remain unchanged and valid.
 
 ## References and license
 
