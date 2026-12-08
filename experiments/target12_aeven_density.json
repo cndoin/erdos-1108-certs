@@ -1,0 +1,422 @@
+{
+  "generated_utc": "2026-12-08T14:29:40.341465+00:00",
+  "target": "Erdos #1108 Target 1.2 (revised) — density contribution of A_even to G(m) = 1",
+  "definitions": {
+    "A_even": "{ m : m + 1 = a * p, a even, 2 <= a < p, p prime }",
+    "G(m)": "gcd over distinct primes q | (m+1) of v_q(m!)",
+    "v_q(m!)": "(m - s_q(m)) / (q - 1), exact integer Legendre identity",
+    "dual_prime_lock": "gcd(a - 1, v_2(m!)) == 1 using only the primes {2, p}",
+    "why_dual_is_sufficient": "v_p(m!) = a - 1 exactly, so gcd(a-1, v_2(m!)) = 1 already makes the whole gcd 1; further prime valuations can only lower a gcd"
+  },
+  "parameters": {
+    "checkpoints": [
+      100000,
+      1000000,
+      10000000,
+      100000000
+    ],
+    "x_max": 100000000,
+    "half_ln2": 0.34657359027997264,
+    "primes_used": 3001134,
+    "elapsed_sec": 21.733
+  },
+  "density_table": [
+    {
+      "X": 100000,
+      "A_even_count": 33431,
+      "A_even_ratio_of_X": 0.33431,
+      "half_ln2": 0.34657359027997264,
+      "dual_prime_lock": {
+        "count": 27645,
+        "ratio_of_X": 0.27645,
+        "ratio_within_A_even": 0.8269271035864916
+      },
+      "full_G_eq_1": {
+        "count": 30910,
+        "ratio_of_X": 0.3091,
+        "ratio_within_A_even": 0.924590948520834
+      },
+      "needs_odd_factors": {
+        "count": 3265,
+        "ratio_of_X": 0.03265,
+        "ratio_within_A_even": 0.09766384493434238
+      },
+      "dual_is_sufficient_check": {
+        "statement": "gcd(a-1, v_2(m!)) == 1 implies G(m) == 1, so dual <= full",
+        "holds": true
+      }
+    },
+    {
+      "X": 1000000,
+      "A_even_count": 339159,
+      "A_even_ratio_of_X": 0.339159,
+      "half_ln2": 0.34657359027997264,
+      "dual_prime_lock": {
+        "count": 279359,
+        "ratio_of_X": 0.279359,
+        "ratio_within_A_even": 0.823681518108026
+      },
+      "full_G_eq_1": {
+        "count": 315768,
+        "ratio_of_X": 0.315768,
+        "ratio_within_A_even": 0.9310323476599471
+      },
+      "needs_odd_factors": {
+        "count": 36409,
+        "ratio_of_X": 0.036409,
+        "ratio_within_A_even": 0.10735082955192107
+      },
+      "dual_is_sufficient_check": {
+        "statement": "gcd(a-1, v_2(m!)) == 1 implies G(m) == 1, so dual <= full",
+        "holds": true
+      }
+    },
+    {
+      "X": 10000000,
+      "A_even_count": 3413518,
+      "A_even_ratio_of_X": 0.3413518,
+      "half_ln2": 0.34657359027997264,
+      "dual_prime_lock": {
+        "count": 2806203,
+        "ratio_of_X": 0.2806203,
+        "ratio_within_A_even": 0.8220853090565218
+      },
+      "full_G_eq_1": {
+        "count": 3200585,
+        "ratio_of_X": 0.3200585,
+        "ratio_within_A_even": 0.9376206599760131
+      },
+      "needs_odd_factors": {
+        "count": 394382,
+        "ratio_of_X": 0.0394382,
+        "ratio_within_A_even": 0.11553535091949127
+      },
+      "dual_is_sufficient_check": {
+        "statement": "gcd(a-1, v_2(m!)) == 1 implies G(m) == 1, so dual <= full",
+        "holds": true
+      }
+    },
+    {
+      "X": 100000000,
+      "A_even_count": 34264315,
+      "A_even_ratio_of_X": 0.34264315,
+      "half_ln2": 0.34657359027997264,
+      "dual_prime_lock": {
+        "count": 28120224,
+        "ratio_of_X": 0.28120224,
+        "ratio_within_A_even": 0.8206854273899828
+      },
+      "full_G_eq_1": {
+        "count": 32318554,
+        "ratio_of_X": 0.32318554,
+        "ratio_within_A_even": 0.9432131942518039
+      },
+      "needs_odd_factors": {
+        "count": 4198330,
+        "ratio_of_X": 0.0419833,
+        "ratio_within_A_even": 0.12252776686182111
+      },
+      "dual_is_sufficient_check": {
+        "statement": "gcd(a-1, v_2(m!)) == 1 implies G(m) == 1, so dual <= full",
+        "holds": true
+      }
+    }
+  ],
+  "convergence_diagnostics": {
+    "note": "|A_even|/X approaches (1/2) ln 2 from below; the deficit divided by 1/ln X is reported as a scale check only, not as a proved rate",
+    "rows": [
+      {
+        "X": 100000,
+        "ratio_of_X": 0.33431,
+        "half_ln2": 0.34657359027997264,
+        "deficit": 0.012263590279972647,
+        "deficit_over_inv_ln_X": 0.14118980082625845,
+        "within_A_dual_fraction": 0.8269271035864916,
+        "within_A_full_fraction": 0.924590948520834,
+        "full_over_X": 0.3091
+      },
+      {
+        "X": 1000000,
+        "ratio_of_X": 0.339159,
+        "half_ln2": 0.34657359027997264,
+        "deficit": 0.007414590279972655,
+        "deficit_over_inv_ln_X": 0.10243635029594149,
+        "within_A_dual_fraction": 0.823681518108026,
+        "within_A_full_fraction": 0.9310323476599471,
+        "full_over_X": 0.315768
+      },
+      {
+        "X": 10000000,
+        "ratio_of_X": 0.3413518,
+        "half_ln2": 0.34657359027997264,
+        "deficit": 0.00522179027997266,
+        "deficit_over_inv_ln_X": 0.08416531520184375,
+        "within_A_dual_fraction": 0.8220853090565218,
+        "within_A_full_fraction": 0.9376206599760131,
+        "full_over_X": 0.3200585
+      },
+      {
+        "X": 100000000,
+        "ratio_of_X": 0.34264315,
+        "half_ln2": 0.34657359027997264,
+        "deficit": 0.003930440279972636,
+        "deficit_over_inv_ln_X": 0.07240138558054668,
+        "within_A_dual_fraction": 0.8206854273899828,
+        "within_A_full_fraction": 0.9432131942518039,
+        "full_over_X": 0.32318554
+      }
+    ],
+    "dual_fraction_trend": [
+      0.8269271035864916,
+      0.823681518108026,
+      0.8220853090565218,
+      0.8206854273899828
+    ],
+    "full_fraction_trend": [
+      0.924590948520834,
+      0.9310323476599471,
+      0.9376206599760131,
+      0.9432131942518039
+    ],
+    "reading": "inside A_even the share certified by the two primes {2, p} alone is slowly falling, while the share that actually reaches G = 1 is rising: larger a makes gcd(a-1, v_2(m!)) > 1 more likely, but also supplies more odd prime factors r | a that can break the common factor"
+  },
+  "power_of_two_subfamily": [
+    {
+      "t": 1,
+      "a": 2,
+      "pairs": 3001133,
+      "gcd_eq_1": 3001133,
+      "ratio_within_subfamily": 1.0,
+      "ratio_of_X": 0.03001133,
+      "identity_violations": 0,
+      "a_minus_1": 1,
+      "a_minus_1_factorisation": {},
+      "note": "a = 2^t has no odd prime factor, so G = gcd(2^t - 1, v_2(m!)) exactly; the two primes {2, p} decide it"
+    },
+    {
+      "t": 2,
+      "a": 4,
+      "pairs": 1565925,
+      "gcd_eq_1": 1043658,
+      "ratio_within_subfamily": 0.6664801954116576,
+      "ratio_of_X": 0.01043658,
+      "identity_violations": 0,
+      "a_minus_1": 3,
+      "a_minus_1_factorisation": {
+        "3": 1
+      },
+      "note": "a = 2^t has no odd prime factor, so G = gcd(2^t - 1, v_2(m!)) exactly; the two primes {2, p} decide it"
+    },
+    {
+      "t": 3,
+      "a": 8,
+      "pairs": 818699,
+      "gcd_eq_1": 704824,
+      "ratio_within_subfamily": 0.8609073664435891,
+      "ratio_of_X": 0.00704824,
+      "identity_violations": 0,
+      "a_minus_1": 7,
+      "a_minus_1_factorisation": {
+        "7": 1
+      },
+      "note": "a = 2^t has no odd prime factor, so G = gcd(2^t - 1, v_2(m!)) exactly; the two primes {2, p} decide it"
+    },
+    {
+      "t": 4,
+      "a": 16,
+      "pairs": 428810,
+      "gcd_eq_1": 237515,
+      "ratio_within_subfamily": 0.5538933327114572,
+      "ratio_of_X": 0.00237515,
+      "identity_violations": 0,
+      "a_minus_1": 15,
+      "a_minus_1_factorisation": {
+        "3": 1,
+        "5": 1
+      },
+      "note": "a = 2^t has no odd prime factor, so G = gcd(2^t - 1, v_2(m!)) exactly; the two primes {2, p} decide it"
+    },
+    {
+      "t": 5,
+      "a": 32,
+      "pairs": 225164,
+      "gcd_eq_1": 217383,
+      "ratio_within_subfamily": 0.9654429660158818,
+      "ratio_of_X": 0.00217383,
+      "identity_violations": 0,
+      "a_minus_1": 31,
+      "a_minus_1_factorisation": {
+        "31": 1
+      },
+      "note": "a = 2^t has no odd prime factor, so G = gcd(2^t - 1, v_2(m!)) exactly; the two primes {2, p} decide it"
+    },
+    {
+      "t": 6,
+      "a": 64,
+      "pairs": 118521,
+      "gcd_eq_1": 66882,
+      "ratio_within_subfamily": 0.5643050598628091,
+      "ratio_of_X": 0.00066882,
+      "identity_violations": 0,
+      "a_minus_1": 63,
+      "a_minus_1_factorisation": {
+        "3": 2,
+        "7": 1
+      },
+      "note": "a = 2^t has no odd prime factor, so G = gcd(2^t - 1, v_2(m!)) exactly; the two primes {2, p} decide it"
+    },
+    {
+      "t": 7,
+      "a": 128,
+      "pairs": 62528,
+      "gcd_eq_1": 62078,
+      "ratio_within_subfamily": 0.9928032241555783,
+      "ratio_of_X": 0.00062078,
+      "identity_violations": 0,
+      "a_minus_1": 127,
+      "a_minus_1_factorisation": {
+        "127": 1
+      },
+      "note": "a = 2^t has no odd prime factor, so G = gcd(2^t - 1, v_2(m!)) exactly; the two primes {2, p} decide it"
+    },
+    {
+      "t": 8,
+      "a": 256,
+      "pairs": 33064,
+      "gcd_eq_1": 16922,
+      "ratio_within_subfamily": 0.5117953060730704,
+      "ratio_of_X": 0.00016922,
+      "identity_violations": 0,
+      "a_minus_1": 255,
+      "a_minus_1_factorisation": {
+        "3": 1,
+        "5": 1,
+        "17": 1
+      },
+      "note": "a = 2^t has no odd prime factor, so G = gcd(2^t - 1, v_2(m!)) exactly; the two primes {2, p} decide it"
+    },
+    {
+      "t": 9,
+      "a": 512,
+      "pairs": 17504,
+      "gcd_eq_1": 14705,
+      "ratio_within_subfamily": 0.8400936928702011,
+      "ratio_of_X": 0.00014705,
+      "identity_violations": 0,
+      "a_minus_1": 511,
+      "a_minus_1_factorisation": {
+        "7": 1,
+        "73": 1
+      },
+      "note": "a = 2^t has no odd prime factor, so G = gcd(2^t - 1, v_2(m!)) exactly; the two primes {2, p} decide it"
+    },
+    {
+      "t": 10,
+      "a": 1024,
+      "pairs": 9219,
+      "gcd_eq_1": 5486,
+      "ratio_within_subfamily": 0.5950753877860939,
+      "ratio_of_X": 5.486e-05,
+      "identity_violations": 0,
+      "a_minus_1": 1023,
+      "a_minus_1_factorisation": {
+        "3": 1,
+        "11": 1,
+        "31": 1
+      },
+      "note": "a = 2^t has no odd prime factor, so G = gcd(2^t - 1, v_2(m!)) exactly; the two primes {2, p} decide it"
+    },
+    {
+      "t": 11,
+      "a": 2048,
+      "pairs": 4713,
+      "gcd_eq_1": 4456,
+      "ratio_within_subfamily": 0.9454699766603013,
+      "ratio_of_X": 4.456e-05,
+      "identity_violations": 0,
+      "a_minus_1": 2047,
+      "a_minus_1_factorisation": {
+        "23": 1,
+        "89": 1
+      },
+      "note": "a = 2^t has no odd prime factor, so G = gcd(2^t - 1, v_2(m!)) exactly; the two primes {2, p} decide it"
+    },
+    {
+      "t": 12,
+      "a": 4096,
+      "pairs": 2146,
+      "gcd_eq_1": 842,
+      "ratio_within_subfamily": 0.3923578751164958,
+      "ratio_of_X": 8.42e-06,
+      "identity_violations": 0,
+      "a_minus_1": 4095,
+      "a_minus_1_factorisation": {
+        "3": 2,
+        "5": 1,
+        "7": 1,
+        "13": 1
+      },
+      "note": "a = 2^t has no odd prime factor, so G = gcd(2^t - 1, v_2(m!)) exactly; the two primes {2, p} decide it"
+    }
+  ],
+  "verification": {
+    "reference_table_cross_check": {
+      "available": true,
+      "note": "the F_2 metric of density_table_1e8.json is the same set as A_even: 2 does not divide (a-1) is a even, and a = 1 is excluded by that test",
+      "all_match": true,
+      "checks": [
+        {
+          "X": 100000,
+          "json_F2_count": 33431,
+          "computed_A_even": 33431,
+          "exact_match": true
+        },
+        {
+          "X": 100000000,
+          "json_F2_count": 34264315,
+          "computed_A_even": 34264315,
+          "exact_match": true
+        }
+      ]
+    },
+    "independent_recomputation": {
+      "method": "random m drawn from [1, X]; keep those whose largest prime factor p satisfies m+1 = a*p with a even and 2 <= a < p; recompute G by trial-division factorisation and floor-sum valuations",
+      "sample_requested": 40000,
+      "sample_checked": 40000,
+      "mismatches": 0,
+      "examples": [],
+      "cases_where_dual_differs_from_full": 4867,
+      "passed": true
+    },
+    "algebraic_identities": {
+      "s2_shift_identity": {
+        "statement": "s_2(2^t p - 1) = s_2(p - 1) + t for odd prime p, t >= 1",
+        "checked": 158792,
+        "violations": 0,
+        "passed": true
+      },
+      "v2_formula": {
+        "statement": "v_2((2^t p - 1)!) = 2^t p - 1 - t - s_2(p-1)",
+        "checked": 158792,
+        "violations": 0,
+        "passed": true
+      },
+      "vp_skeleton_identity": {
+        "statement": "v_p((a p - 1)!) = a - 1 for prime p > a",
+        "checked": 184500,
+        "violations": 0,
+        "passed": true
+      },
+      "digit_vs_floor_legendre": {
+        "statement": "(m - s_p(m))/(p-1) == sum_j floor(m/p^j)",
+        "checked": 14000,
+        "passed": true
+      }
+    }
+  },
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.5",
+    "logical_cpus": 28
+  }
+}
