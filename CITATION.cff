@@ -6,7 +6,20 @@ version: 3.0.0
 date-released: "2026-12-09"
 license: MIT
 repository-code: "https://github.com/cndoin/erdos-1108-certs"
-# doi: "10.5281/zenodo.XXXXXXX"  # Reserved for Zenodo release (v1.0.0 DOI: 10.5281/zenodo.24953013)
+doi: "10.5281/zenodo.24953012"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24953012"
+    description: "Zenodo Concept DOI (all versions)"
+  - type: doi
+    value: "10.5281/zenodo.24982447"
+    description: "Zenodo archive for release v3.0.0 (Paper 2)"
+  - type: doi
+    value: "10.5281/zenodo.24982309"
+    description: "Zenodo archive for release v2.0.0 (Paper 1)"
+  - type: doi
+    value: "10.5281/zenodo.24953013"
+    description: "Zenodo archive for release v1.0.0"
 authors:
   - family-names: Lin
     given-names: Dezhao
