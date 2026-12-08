@@ -12,3 +12,6 @@ import Erdos1108Certs.PositiveCases8
 import Erdos1108Certs.ValuationObstructions8
 import Erdos1108Certs.Closure8
 import Erdos1108Certs.Closure8Full
+import Erdos1108Certs.ShiftedTails
+import Erdos1108Certs.ABCBoundary
+import Erdos1108Certs.AnalyticBridge
