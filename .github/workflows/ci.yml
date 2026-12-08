@@ -271,6 +271,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
+            lmodern \
             texlive-latex-base \
             texlive-latex-recommended \
             texlive-latex-extra \
@@ -293,6 +294,19 @@ jobs:
           if not m_pages:
               raise SystemExit("ERROR: PDF output confirmation not found in log!")
           print(f"PDF compiled cleanly: {m_pages.group(1)} pages.")
+          aux = open("/tmp/paper_build/erdos1108.aux", encoding="utf-8", errors="replace").read()
+          expected_thms = [
+              ("thm:general-locking", "1"),
+              ("thm:Fk-density", "2"),
+              ("thm:two-adic", "3"),
+              ("thm:r2-effective", "4"),
+              ("thm:r3-effective", "5"),
+          ]
+          for lbl, num in expected_thms:
+              m_lbl = re.search(r"\\newlabel\{" + re.escape(lbl) + r"\}\{\{([^}]+)\}", aux)
+              if not m_lbl or m_lbl.group(1) != num:
+                  raise SystemExit(f"ERROR: Expected {lbl} -> Theorem {num}, got {m_lbl.group(1) if m_lbl else None}")
+          print("Theorem numbering verified in .aux: Theorems 1..5 match global numbering.")
           for pat, desc in [
               (r"Undefined control sequence", "Undefined control sequence"),
               (r"There were undefined references", "Undefined references"),
