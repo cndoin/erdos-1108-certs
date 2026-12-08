@@ -37,15 +37,15 @@
   Effective Classifications, Positive-Density Exclusions,\\
   and Lean 4 Certificates for Sums of Distinct Factorials}
 
-\author{Jin Li}
+\author{Dezhao Lin}
 \address{Independent Researcher}
-\email{[contact-email-placeholder@example.org]}
-% \thanks{ORCID: [0000-0000-0000-0000 placeholder]}
+\email{lindz8866@gmail.com}
+\thanks{ORCID: \href{https://orcid.org/0009-0000-5056-1082}{0009-0000-5056-1082}}
 
 \subjclass[2020]{Primary 11D61, 11A41; Secondary 11Y50, 68V20}
 \keywords{Erd\H{o}s Problem \#1108, factorial sums, powerful numbers, perfect powers, $p$-adic valuation, Lean 4 formalization, Chebyshev $\vartheta$-function}
 
-\date{Manuscript draft (v2.0-dev), December 2026}
+\date{December 2026}
 
 \begin{document}
 
@@ -90,11 +90,11 @@ We therefore position the present work accurately and conservatively relative to
 \begin{enumerate}[label=(\arabic*)]
   \item \emph{Effective realization of Brindza--Erd\H{o}s for $r = 2, 3$ (Theorems~\ref{thm:r2-effective} and~\ref{thm:r3-effective}):} We replace the asymptotic/ineffective prime-gap and Chebyshev steps of~\cite{BrindzaErdos1991} with explicit inequalities of Dusart~\cite{Dusart2018} (giving explicit thresholds $n_1 \ge 200{,}000$ for $r = 2$ and $n_1 \ge 8{,}000{,}000$ for $r = 3$, audited in 80-digit interval arithmetic), pair them with Lean-formalized $p$-adic reductions and a deterministic scan through $n_1 \le 10^7$, and close all $217$ exceptional-prefix cases via deterministic Pratt~\cite{Pratt1975} and Morrison~\cite{Morrison1975} primality certificates. This turns the ineffective minimal-index bound ($n_1 \ll_r 1$) of~\cite{BrindzaErdos1991} into a complete unconditional classification for two-term powerful sums ($r = 2$, $n_1 \ge 2$) and a complete admissible-prefix restriction for three-term powerful sums ($r = 3$, $n_1 \ge 2$, forcing $(n_1, n_2) \in \{(2,3),(4,5)\}$).
   \item \emph{Arbitrary-length positive-density exclusions (Theorems~\ref{thm:general-locking}--\ref{thm:two-adic}):} Whereas valuation-$1$ locking ($v_p(m!) = 1$ with $p \mid (m+1)$) is restricted to the zero-density set $m = 2p - 1$, locking arbitrary $k$-th powers and multi-prime GCDs excludes explicit positive-density sets of starting indices $m = \min S$ uniformly over \emph{all} finite subset lengths $r \ge 1$.
-  \item \emph{Machine-checked formalizations and reproducible finite closures:} Core reductions, Theorems~\ref{thm:general-locking} and~\ref{thm:two-adic}, and complete finite classifications ($N \le 12$ powerful, $N \le 15$ squares) are formally verified in Lean~4~\cite{Li2026Erdos1108Repo}.
+  \item \emph{Machine-checked formalizations and reproducible finite closures:} Core reductions, Theorems~\ref{thm:general-locking} and~\ref{thm:two-adic}, and complete finite classifications ($N \le 12$ powerful, $N \le 15$ squares) are formally verified in Lean~4~\cite{Lin2026Erdos1108Repo}.
 \end{enumerate}
 
 \subsection{Three-tier evidence discipline}
-Throughout this paper we separate three tiers of evidence (detailed theorem-by-theorem with full formal preconditions in \texttt{docs/STATEMENT\_AUDIT.md} of~\cite{Li2026Erdos1108Repo}):
+Throughout this paper we separate three tiers of evidence (detailed theorem-by-theorem with full formal preconditions in \texttt{docs/STATEMENT\_AUDIT.md} of~\cite{Lin2026Erdos1108Repo}):
 \begin{itemize}[leftmargin=1.5em]
   \item \textbf{Tier 1 (Machine-checked Lean~4 proofs):} Verified under Lean~v4.36.0 and Mathlib commit \texttt{fc4f59e}, with zero \texttt{sorry}, zero \texttt{admit}, zero \texttt{native\_decide}, and only the three standard axioms \texttt{[propext, Classical.choice, Quot.sound]} across \texttt{AuditCoreCheck.lean} (20~core declarations, checked in CI) and \texttt{AuditCheck.lean} (21~full declarations).
   \item \textbf{Tier 2 (Analytic paper proofs):} Elementary analytic number theory arguments (quantitative Prime Number Theorem and Abel partial summation for Theorem~\ref{thm:Fk-density}; explicit bounds of Dusart~\cite{Dusart2018} for Theorems~\ref{thm:r2-effective} and~\ref{thm:r3-effective}), with every explicit numerical inequality cross-checked in 80-digit outward-rounded interval arithmetic (\texttt{mpmath.iv}, \texttt{mp.dps = iv.dps = 80}).
