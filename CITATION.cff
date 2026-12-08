@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use these Lean 4 formalizations, proofs, or deterministic search artifacts, please cite this repository."
+type: software
+title: "Erdős Problem #1108: Valuation Locking, Positive-Density Exclusions, Lean 4 Certificates, and Deterministic Bounds"
+version: 2.0.0
+date-released: "2026-12-08"
+license: MIT
+repository-code: "https://github.com/cndoin/erdos-1108-certs"
+# doi: "10.5281/zenodo.XXXXXXX"  # Reserved for v2.0.0 Zenodo release (v1.0.0 DOI: 10.5281/zenodo.24953013)
+authors:
+  - family-names: Lin
+    given-names: Dezhao
+    email: lindz8866@gmail.com
+    affiliation: Independent Researcher
+    orcid: "https://orcid.org/0009-0000-5056-1082"
+keywords:
+  - "Erdos Problem 1108"
+  - "Lean 4"
+  - "Mathlib"
+  - "factorial sums"
+  - "powerful numbers"
+  - "perfect powers"
+  - "p-adic valuation"
+  - "formal verification"

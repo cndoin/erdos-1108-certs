@@ -1,0 +1,597 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\DeclareRobustCommand{\texttt}[1]{{\small\ttfamily\def\_{\textunderscore\allowbreak}#1}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\newtheorem{conjecture}[lemma]{Conjecture}
+
+\theoremstyle{definition}
+\newtheorem{definition}[lemma]{Definition}
+\newtheorem{remark}[lemma]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Fk}{\mathcal{F}_k}
+\newcommand{\Etwo}{\mathcal{E}_2}
+\newcommand{\dens}{\operatorname{dens}}
+\newcommand{\vp}{v_p}
+
+\title[Effective Classifications and Lean 4 Certificates for Erd\H{o}s \#1108]{%
+  Effective Classifications, Positive-Density Exclusions,\\
+  and Lean 4 Certificates for Sums of Distinct Factorials}
+
+\author{Dezhao Lin}
+\address{Independent Researcher}
+\email{lindz8866@gmail.com}
+\thanks{ORCID: \href{https://orcid.org/0009-0000-5056-1082}{0009-0000-5056-1082}}
+
+\subjclass[2020]{Primary 11D61, 11A41; Secondary 11Y50, 68V20}
+\keywords{Erd\H{o}s Problem \#1108, factorial sums, powerful numbers, perfect powers, $p$-adic valuation, Lean 4 formalization, Chebyshev $\vartheta$-function}
+
+\date{December 2026}
+
+\begin{document}
+
+\begin{abstract}
+Let $A$ be the set of all finite sums of distinct positive factorials,
+\[
+  F(S) = \sum_{n \in S} n!, \qquad \varnothing \neq S \subset \N_{\ge 1} \text{ finite}.
+\]
+Erd\H{o}s Problem \#1108 asks whether $A$ contains only finitely many $k$-th powers for each $k \ge 2$, and more generally only finitely many powerful (squarefull) numbers. Both global finiteness questions remain open; indeed, the case $S = \{1, n\}$ recovers Brocard's problem $1 + n! = y^2$.
+
+In this paper we present five partial results organized across three strictly separated evidence tiers: machine-checked Lean~4 proofs (20~core / 21~full audited declarations using only the three standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}), elementary analytic proofs cross-checked in 80-digit outward-rounded interval arithmetic, and deterministic integer computations backed by self-contained primality certificates.
+First, we generalize minimal-index valuation locking from $v_p(m!) = 1$ to arbitrary $k$-th powers and multi-prime greatest common divisors $G(m) = \gcd_{p \mid (m+1)} v_p(m!)$ (Theorem~\ref{thm:general-locking}, formalized in Lean~4).
+Second, we prove that for every fixed $k \ge 2$, the explicit exclusion family $\Fk$ of starting indices $m = \min S$ has exact natural density $\frac{k-1}{k}\ln 2$ with an error term $O(X/\ln X)$ uniform in $k$ (Theorem~\ref{thm:Fk-density}), and that the $2$-adic odd-valuation family $\Etwo$ excluding squares satisfies the exact non-asymptotic count $\#(\Etwo \cap [1,4Q]) = Q$, hence natural density $1/4$ (Theorem~\ref{thm:two-adic}, formalized in Lean~4).
+Third, building on Brindza and Erd\H{o}s~(1991), we combine Lean-formalized $p$-adic reduction lemmas with explicit Chebyshev estimates of Dusart~(2018), a deterministic scan through $n_1 \le 10^7$, and zero-dependency Pratt/Morrison primality certificates for all $217$ exceptional-prefix cases to obtain a complete effective classification for $r = 2$ ($n_1 \ge 2$) and a complete admissible-prefix restriction for $r = 3$ ($n_1 \ge 2$): for $r = 2$ with $n_1 \ge 2$, the unique powerful sums are $2!+3!=8$ and $4!+5!=144$ (Theorem~\ref{thm:r2-effective}); for $r = 3$ with $n_1 \ge 2$, every powerful sum must have prefix $(n_1,n_2) \in \{(2,3),(4,5)\}$ (Theorem~\ref{thm:r3-effective}).
+We also report exact density measurements up to $X = 10^8$, machine-checked finite classifications up to $N \le 15$ (squares) and $N \le 12$ (powerful numbers), and deterministic searches through $N \le 45$ (perfect powers) and $N \le 26$ (powerful numbers).
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{Erd\H{o}s Problem \#1108 and conventions}
+A positive integer $n$ is called \emph{powerful} (or \emph{$2$-full}, \emph{squarefull}) if $p^2 \mid n$ for every prime divisor $p$ of $n$; equivalently, $n = a^2 b^3$ for positive integers $a, b$. It is a \emph{perfect power} if $n = x^k$ for some integers $k \ge 2$ and $x \ge 1$. (In our Lean~4 library, \texttt{IsPerfectPower n} is defined as $\exists k \ge 2,\, \exists x \in \N,\, x^k = n$, and \texttt{isPerfectPower\_iff\_exists\_pos\_base} proves formally that for every $n \ge 1$ this is equivalent to requiring $x \ge 1$.) Every perfect power is powerful, while the converse fails (for instance, $72 = 2^3 \cdot 3^2$).
+
+Let $\N_{\ge 1} = \{1, 2, 3, \dots\}$ denote the set of positive integers, and consider the set of finite sums of distinct positive factorials:
+\[
+  A = \left\{ F(S) \coloneqq \sum_{n \in S} n! : S \subset \N_{\ge 1} \text{ finite and nonempty} \right\}.
+\]
+Throughout this paper we restrict to finite nonempty sums of distinct positive-integer factorials ($S \subset \N_{\ge 1}$), following Brindza and Erd\H{o}s~\cite{BrindzaErdos1991} and the positive-index setup in~\cite{BloomErdos1108,FormalConjectures1108}. Configurations that allow $0$ as an additional index alongside $1$ (such as $0! + 1! + 2! = 4 = 2^2$) lie outside the scope of this paper. Under this convention, the singleton $S = \{1\}$ produces the trivial solution $F(\{1\}) = 1! = 1$, which is a $k$-th power for every $k \ge 2$ and vacuously powerful (every prime factor satisfies $p^2 \mid 1$). Whenever finite counts are reported in Section~\ref{sec:finite}, we state both totals including $\{1\}$ and nontrivial counts excluding $\{1\}$.
+
+\textbf{Erd\H{o}s Problem \#1108} asks two global finiteness questions:
+\begin{enumerate}[label=(\roman*)]
+  \item For each integer $k \ge 2$, does $A$ contain only finitely many $k$-th powers?
+  \item Does $A$ contain only finitely many powerful numbers?
+\end{enumerate}
+\textbf{Both global finiteness questions remain completely open.} Choosing $S = \{1, n\}$ reduces $F(S) = y^2$ to Brocard's problem $1! + n! = y^2$, whose only known solutions are $n \in \{4, 5, 7\}$ and whose finiteness is known only conditionally under the weak $abc$-conjecture~\cite{Overholt1993}. Likewise, prefixes whose sum is already powerful---such as $2! + 3! = 8 = 2^3$ and $4! + 5! = 144 = 12^2$---give rise to shifted-factorial Diophantine equations $8 + n_3! = y$ and $144 + n_3! = y$ that are not resolved by the present valuation-one locking method.
+
+\subsection{Relationship to Brindza--Erd\H{o}s (1991) and scope of this paper}
+In Theorem~1 of~\cite{BrindzaErdos1991}, Brindza and Erd\H{o}s proved an ineffective upper bound on the smallest index $n_1$: for every fixed integer $r \ge 1$ there exists an (uncomputed) threshold $n_0(r)$ such that no sum $n_1! + \dots + n_r!$ with $n_0(r) < n_1 < \dots < n_r$ is powerful (that is, any powerful $r$-term sum satisfies $n_1 \ll_r 1$, without ruling out shifted-factorial solutions with small $n_1$). Moreover, their proof already contains the core arithmetic mechanism used here: selecting valuation-$1$ primes $p \in (n_1/2, n_1)$ to bound successive indices, forcing surviving primes to divide the normalized factorial cofactor, and deriving a contradiction from prime-gap and Chebyshev estimates.
+
+We therefore position the present work accurately and conservatively relative to~\cite{BrindzaErdos1991}:
+\begin{enumerate}[label=(\arabic*)]
+  \item \emph{Effective realization of Brindza--Erd\H{o}s for $r = 2, 3$ (Theorems~\ref{thm:r2-effective} and~\ref{thm:r3-effective}):} We replace the asymptotic/ineffective prime-gap and Chebyshev steps of~\cite{BrindzaErdos1991} with explicit inequalities of Dusart~\cite{Dusart2018} (giving explicit thresholds $n_1 \ge 200{,}000$ for $r = 2$ and $n_1 \ge 8{,}000{,}000$ for $r = 3$, audited in 80-digit interval arithmetic), pair them with Lean-formalized $p$-adic reductions and a deterministic scan through $n_1 \le 10^7$, and close all $217$ exceptional-prefix cases via deterministic Pratt~\cite{Pratt1975} and Morrison~\cite{Morrison1975} primality certificates. This turns the ineffective minimal-index bound ($n_1 \ll_r 1$) of~\cite{BrindzaErdos1991} into a complete unconditional classification for two-term powerful sums ($r = 2$, $n_1 \ge 2$) and a complete admissible-prefix restriction for three-term powerful sums ($r = 3$, $n_1 \ge 2$, forcing $(n_1, n_2) \in \{(2,3),(4,5)\}$).
+  \item \emph{Arbitrary-length positive-density exclusions (Theorems~\ref{thm:general-locking}--\ref{thm:two-adic}):} Whereas valuation-$1$ locking ($v_p(m!) = 1$ with $p \mid (m+1)$) is restricted to the zero-density set $m = 2p - 1$, locking arbitrary $k$-th powers and multi-prime GCDs excludes explicit positive-density sets of starting indices $m = \min S$ uniformly over \emph{all} finite subset lengths $r \ge 1$.
+  \item \emph{Machine-checked formalizations and reproducible finite closures:} Core reductions, Theorems~\ref{thm:general-locking} and~\ref{thm:two-adic}, and complete finite classifications ($N \le 12$ powerful, $N \le 15$ squares) are formally verified in Lean~4~\cite{Lin2026Erdos1108Repo}.
+\end{enumerate}
+
+\subsection{Three-tier evidence discipline}
+Throughout this paper we separate three tiers of evidence (detailed theorem-by-theorem with full formal preconditions in \texttt{docs/STATEMENT\_AUDIT.md} of~\cite{Lin2026Erdos1108Repo}):
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Tier 1 (Machine-checked Lean~4 proofs):} Verified under Lean~v4.36.0 and Mathlib commit \texttt{fc4f59e}, with zero \texttt{sorry}, zero \texttt{admit}, zero \texttt{native\_decide}, and only the three standard axioms \texttt{[propext, Classical.choice, Quot.sound]} across \texttt{AuditCoreCheck.lean} (20~core declarations, checked in CI) and \texttt{AuditCheck.lean} (21~full declarations).
+  \item \textbf{Tier 2 (Analytic paper proofs):} Elementary analytic number theory arguments (quantitative Prime Number Theorem and Abel partial summation for Theorem~\ref{thm:Fk-density}; explicit bounds of Dusart~\cite{Dusart2018} for Theorems~\ref{thm:r2-effective} and~\ref{thm:r3-effective}), with every explicit numerical inequality cross-checked in 80-digit outward-rounded interval arithmetic (\texttt{mpmath.iv}, \texttt{mp.dps = iv.dps = 80}).
+  \item \textbf{Tier 3 (Deterministic computational verification):} Exact-integer C11/Python searches, zero-dependency recursive Pratt/Morrison primality verification (zero probabilistic primality tests), tree-conservation invariants, and SHA-256 provenance digests.
+\end{itemize}
+
+\subsection{Main theorems}
+For a nonempty finite set $S \subset \N_{\ge 1}$, let $m = \min S$, and for a prime $p$ let $\vp(n)$ denote the $p$-adic valuation of $n$.
+
+\begin{theorem}[General $k$-th power and GCD locking; Tier~1, Lean~4]\label{thm:general-locking}
+Let $S \subset \N_{\ge 1}$ be finite and nonempty with $m = \min S$.
+\begin{enumerate}[label=(\alph*)]
+  \item \emph{(Single-prime $k$-th power lock.)} If $p$ is prime, $p \mid (m+1)$, $k \ge 2$, and $k \nmid \vp(m!)$, then $F(S)$ is not a $k$-th power.
+  \item \emph{(Multi-prime GCD lock.)} Define
+  \[
+    G(m) \coloneqq \gcd\{\vp(m!) : p \text{ prime},\; p \mid (m+1)\}.
+  \]
+  If $G(m) = 1$, then $F(S)$ is not a $k$-th power for any $k \ge 2$.
+  \item \emph{(Explicit families $\Fk$.)} For $k \ge 2$, define
+  \[
+    \Fk \coloneqq \{m \in \N_{\ge 1} : m + 1 = ap,\; p \text{ prime},\; 1 \le a < p,\; k \nmid (a - 1)\}.
+  \]
+  If $m \in \Fk$ with $m + 1 = ap$, then $\vp(m!) = a - 1$ and $F(S)$ is not a $k$-th power.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Exact natural density of $\Fk$; Tier~2]\label{thm:Fk-density}
+For every integer $k \ge 2$ and every real $X \ge 4$,
+\[
+  \#(\Fk \cap [1, X]) = \frac{k - 1}{k}\, (\ln 2)\, X + O\!\left(\frac{X}{\ln X}\right),
+\]
+where the implied constant is absolute (independent of $k$). In particular, $\Fk$ has exact natural density $\dens(\Fk) = \frac{k-1}{k}\ln 2$.
+\end{theorem}
+
+\begin{theorem}[Non-asymptotic $2$-adic exclusion density; Tier~1, Lean~4]\label{thm:two-adic}
+Define the $2$-adic exclusion set
+\[
+  \Etwo \coloneqq \{m \in \N_{\ge 1} : 2 \mid (m + 1) \text{ and } v_2(m!) \text{ is odd}\}.
+\]
+\begin{enumerate}[label=(\alph*)]
+  \item If $S \subset \N_{\ge 1}$ is finite and nonempty with $\min S \in \Etwo$, then $F(S)$ is not a square.
+  \item For every integer $Q \ge 0$, $\#(\Etwo \cap [1, 4Q]) = Q$.
+  \item Consequently, for every integer $X \ge 0$,
+  \[
+    \left\lfloor \frac{X}{4} \right\rfloor \le \#(\Etwo \cap [1, X]) \le \left\lfloor \frac{X}{4} \right\rfloor + 1,
+  \]
+  and $\Etwo$ has exact natural density $\dens(\Etwo) = 1/4$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Complete effective classification for $r = 2$; Tiers~1+2+3]\label{thm:r2-effective}
+The only integers $2 \le n_1 < n_2$ such that $n_1! + n_2!$ is powerful are
+\[
+  (n_1, n_2) = (2, 3) \quad (2! + 3! = 8 = 2^3) \qquad\text{and}\qquad (n_1, n_2) = (4, 5) \quad (4! + 5! = 144 = 12^2).
+\]
+In particular, no powerful sum $n_1! + n_2!$ exists with $n_1 \ge 5$, and no $k$-th power ($k \ge 2$) of the form $n_1! + n_2!$ exists with $n_1 \ge 2$ except $(2,3)$ and $(4,5)$.
+\end{theorem}
+
+\begin{theorem}[Admissible-prefix restriction for three-term powerful sums; Tiers~1+2+3]\label{thm:r3-effective}
+If $2 \le n_1 < n_2 < n_3$ and $n_1! + n_2! + n_3!$ is powerful, then necessarily
+\[
+  (n_1, n_2) \in \{(2, 3),\; (4, 5)\}.
+\]
+Equivalently, every powerful sum of three distinct positive factorials $n_1! + n_2! + n_3!$ with $1 \le n_1 < n_2 < n_3$ has either $n_1 = 1$, $(n_1, n_2) = (2, 3)$, or $(n_1, n_2) = (4, 5)$.
+\end{theorem}
+
+\begin{remark}[Behavior on the three excluded prefixes]\label{rem:excluded-prefixes}
+The three prefixes $n_1 = 1$, $(n_1, n_2) = (2, 3)$, and $(n_1, n_2) = (4, 5)$ are precisely the shifted-factorial Diophantine equations $1 + n_2! + n_3! = y$, $8 + n_3! = y$, and $144 + n_3! = y$ not resolved by the present valuation-one locking method, because the initial sum ($1$, $8 = 2^3$, or $144 = 12^2$) carries no prime factor of valuation~$1$. For $(2, 3, n_3)$, known powerful solutions include $n_3 = 4$ ($32 = 2^5$) and $n_3 = 5$ ($128 = 2^7$), and for $(4, 5, n_3)$ one has $n_3 = 6$ ($864 = 2^5 \cdot 3^3$). Note that for $(2, 3, n_3)$ with $n_3 \ge 6$, we have $16 \mid n_3!$ and thus $2! + 3! + n_3! = 8 + n_3! \equiv 8 \pmod{16}$ (while $32$ and $128$ are non-squares), so the \emph{square} case on $(2, 3, n_3)$ is elementarily excluded; however, the general \emph{powerful} case remains open because $v_2(8 + n_3!) = 3 \ge 2$ does not obstruct powerfulness.
+\end{remark}
+
+\section{Valuation Locking and Positive-Density Exclusions}\label{sec:density}
+
+\subsection{Minimal-index valuation locking and proof of Theorem~\ref{thm:general-locking}}
+
+\begin{lemma}[Minimal-index valuation locking]\label{lem:val-lock}
+Let $S \subset \N_{\ge 1}$ be finite and nonempty with $m = \min S$. If $p$ is a prime dividing $m + 1$, then
+\[
+  \vp(F(S)) = \vp(m!).
+\]
+\end{lemma}
+
+\begin{proof}
+Write $a = \vp(m!)$ and split $F(S) = m! + \sum_{n \in S \setminus \{m\}} n!$. For every $n \in S \setminus \{m\}$ we have $n \ge m + 1$, so $(m+1)! \mid n!$. Since $(m+1)! = (m+1) \cdot m!$ and $p \mid (m+1)$, it follows that $p^{a+1} \mid (m+1)! \mid n!$. Thus $p^{a+1}$ divides $\sum_{n \in S \setminus \{m\}} n!$, while $p^a \parallel m!$. Hence $p^a \parallel F(S)$, i.e., $\vp(F(S)) = a$.
+\end{proof}
+
+Lemma~\ref{lem:val-lock} is formalized as \texttt{Erdos1108.factorization\_factSum\_eq\_min} in \texttt{Core.lean}. As proved in \texttt{LockedExclusions.lean} (\texttt{locked\_range\_iff\_family}), the sharp powerful-exclusion case $\vp(m!) = 1$ with $p \mid (m+1)$ occurs if and only if $m = 2p - 1$ for a prime $p$ (a zero-density set $\sim \frac{X}{2\ln X}$). Moving to general $k$-th powers unlocks positive-density sets of starting indices.
+
+\begin{proof}[Proof of Theorem~\ref{thm:general-locking}]
+\textbf{(a)} By Lemma~\ref{lem:val-lock}, $\vp(F(S)) = \vp(m!)$. If $F(S) = x^k$ for some $x \ge 1$, then $\vp(F(S)) = k \cdot \vp(x)$, contradicting $k \nmid \vp(m!)$.
+
+\textbf{(b)} Suppose $F(S) = x^k$ with $k \ge 2$. By part~(a), $k \mid \vp(m!)$ for every prime $p \mid (m+1)$. Hence $k \mid G(m) = 1$, contradicting $k \ge 2$.
+
+\textbf{(c)} Suppose $m + 1 = ap$ with $p$ prime and $1 \le a < p$. Then $m = ap - 1 \le (p-1)p - 1 < p^2$, so Legendre's formula has at most one nonzero term:
+\[
+  \vp(m!) = \left\lfloor \frac{ap - 1}{p} \right\rfloor = a - 1.
+\]
+Since $p \mid (m+1)$ and $k \nmid (a - 1)$, part~(a) implies that $F(S)$ is not a $k$-th power.
+\end{proof}
+
+All three parts of Theorem~\ref{thm:general-locking} are formalized in \texttt{GeneralPowerLocking.lean} (\texttt{not\_pow\_of\_not\_dvd\_val\_min}, \texttt{not\_perfectPower\_of\_gcd\_val\_eq\_one}, and \texttt{not\_pow\_of\_family\_Fk}).
+
+\subsection{Proof of Theorem~\ref{thm:Fk-density}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:Fk-density}]
+Fix an integer $k \ge 2$ and a real number $X \ge 8$ (for $4 \le X < 8$ the estimate is absorbed into the absolute $O(X/\ln X)$ constant).
+
+\emph{Step 1: Uniqueness and exact summation range.}
+Any integer $M \ge 2$ has at most one factorization $M = ap$ with $p$ prime and $1 \le a < p$: if $a_1 p_1 = a_2 p_2$ with $p_1 \neq p_2$, then $p_1 \mid a_2$ gives $p_1 \le a_2 < p_2$, and symmetrically $p_2 \le a_1 < p_1$, a contradiction.
+
+For any representation $m + 1 = ap$ with $p$ prime and $1 \le a < p$, we have $p \ge a + 1$, whence
+\[
+  m = ap - 1 \ge a(a + 1) - 1 = a^2 + a - 1 \ge a^2.
+\]
+Therefore $m \le X$ implies $a^2 \le X$, i.e., $1 \le a \le Y \coloneqq \lfloor \sqrt{X} \rfloor$. Conversely, for any integer $a \in [1, Y]$ and any prime $p$ with $a < p \le (X+1)/a$, we have $1 \le a < p$ and $2 \le ap \le X + 1$, so $m = ap - 1 \in [1, X]$. Setting $I_k \coloneqq \{a \in \Z \cap [1, Y] : a \not\equiv 1 \pmod k\}$, we obtain the exact identity
+\begin{equation}\label{eq:Fk-exact}
+  \#(\Fk \cap [1, X]) = \sum_{a \in I_k} \left( \pi\!\left(\frac{X+1}{a}\right) - \pi(a) \right).
+\end{equation}
+
+\emph{Step 2: Quantitative Prime Number Theorem.}
+The subtracted sum satisfies
+\[
+  0 \le \sum_{a \in I_k} \pi(a) \le Y \pi(Y) \ll \frac{Y^2}{\ln Y} \ll \frac{X}{\ln X},
+\]
+uniformly in $k \ge 2$. For every $a \in [1, Y]$, the argument $t = (X+1)/a$ satisfies $t \ge \sqrt{X} \ge 2\sqrt{2}$, so $\ln t \ge \frac{1}{2}\ln X$. By the quantitative Prime Number Theorem in the elementary form $\pi(t) = \frac{t}{\ln t} + O(t/\ln^2 t)$ for $t \ge 2$ with an absolute implied constant (see, e.g., Montgomery and Vaughan~\cite[Ch.~6]{MontgomeryVaughan2007} or the explicit bounds in Dusart~\cite{Dusart2018}),
+\begin{align*}
+  \sum_{a \in I_k} \pi\!\left(\frac{X+1}{a}\right)
+  &= (X+1) \sum_{a \in I_k} \frac{1}{a(\ln(X+1) - \ln a)} + O\!\left(\sum_{a=1}^{Y} \frac{X}{a (\ln X)^2}\right) \\
+  &= (X+1) \sum_{a \in I_k} \frac{1}{a(\ln(X+1) - \ln a)} + O\!\left(\frac{X}{\ln X}\right),
+\end{align*}
+since $\sum_{a=1}^{Y} 1/a \ll \ln Y \ll \ln X$, with an absolute implied constant.
+
+\emph{Step 3: Uniform Abel partial summation.}
+Let $A_k(t) \coloneqq \#\{a \in \Z \cap [1, t] : a \not\equiv 1 \pmod k\}$ for $t \ge 1$. Writing $\lfloor t \rfloor = qk + r$ with $0 \le r < k$, each complete block of $k$ integers contributes $k - 1$ elements and the remainder contributes $0$ (if $r=0$) or $r-1$ (if $r \ge 1$), so
+\[
+  A_k(t) = \frac{k-1}{k}\, t + R_k(t), \qquad |R_k(t)| \le 2 \quad \text{for all } t \ge 1 \text{ and all } k \ge 2.
+\]
+Define $f(t) \coloneqq \bigl(t(\ln(X+1) - \ln t)\bigr)^{-1}$ on $[1, Y]$. For $X \ge 8$ and $t \in [1, Y]$,
+\[
+  \frac{d}{dt}\bigl(t(\ln(X+1) - \ln t)\bigr) = \ln(X+1) - \ln t - 1 \ge \frac{1}{2}\ln 8 - 1 > 0,
+\]
+so $f$ is strictly positive and strictly decreasing on $[1, Y]$ with $f'(t) < 0$. By Riemann--Stieltjes integration by parts,
+\[
+  \sum_{a \in I_k} f(a) = \int_{1^-}^{Y} f(t)\, dA_k(t)
+  = \frac{k-1}{k} \int_1^Y f(t)\, dt + \Bigl[R_k(t) f(t)\Bigr]_{1^-}^{Y} - \int_1^Y R_k(t) f'(t)\, dt.
+\]
+Substituting $u = \ln(X+1) - \ln t$ ($du = -dt/t$) yields
+\[
+  \int_1^Y f(t)\, dt = \ln\!\left(\frac{\ln(X+1)}{\ln(X+1) - \ln Y}\right) = \ln 2 + O\!\left(\frac{1}{\sqrt{X}\ln X}\right),
+\]
+since $\ln Y = \frac{1}{2}\ln(X+1) + O(X^{-1/2})$. For the remainder, $|R_k(t)| \le 2$ and $f'(t) < 0$ give
+\[
+  \left|\Bigl[R_k(t) f(t)\Bigr]_{1^-}^{Y} - \int_1^Y R_k(t) f'(t)\, dt\right|
+  \le 2 f(Y) + 2 f(1) + 2\int_1^Y (-f'(t))\, dt = 4 f(1) = \frac{4}{\ln(X+1)}.
+\]
+Multiplying by $X + 1$ and combining with~\eqref{eq:Fk-exact} yields
+\[
+  \#(\Fk \cap [1, X]) = \frac{k-1}{k}\, (\ln 2)\, X + O\!\left(\frac{X}{\ln X}\right)
+\]
+with an absolute implied constant independent of $k$.
+\end{proof}
+
+\subsection{The \texorpdfstring{$2$}{2}-adic block-parity argument and Theorem~\ref{thm:two-adic}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:two-adic}]
+\textbf{(a)} If $m = \min S \in \Etwo$, then $2 \mid (m+1)$ and $v_2(m!)$ is odd, so $2 \nmid v_2(m!)$. Theorem~\ref{thm:general-locking}(a) with $p = 2, k = 2$ gives $F(S) \neq x^2$.
+
+\textbf{(b)} Partition $[1, 4Q]$ into $Q$ disjoint $4$-blocks $B_q = \{4q+1, 4q+2, 4q+3, 4q+4\}$ ($0 \le q < Q$). The even elements $4q+2, 4q+4$ fail $2 \mid (m+1)$. For the odd elements,
+\[
+  (4q+3)! = (4q+3) \cdot 2(2q+1) \cdot (4q+1)! \implies v_2\bigl((4q+3)!\bigr) = v_2\bigl((4q+1)!\bigr) + 1,
+\]
+so $v_2((4q+1)!)$ and $v_2((4q+3)!)$ have opposite parity. Hence each $4$-block contains exactly one element of $\Etwo$, giving $\#(\Etwo \cap [1, 4Q]) = Q$.
+
+\textbf{(c)} Writing $X = 4Q + r$ with $Q = \lfloor X/4 \rfloor$ and $0 \le r \le 3$, monotonicity of cardinality and part~(b) yield $Q \le \#(\Etwo \cap [1, X]) \le Q + 1$.
+\end{proof}
+
+Theorem~\ref{thm:two-adic} is formalized without \texttt{sorry} in \texttt{TwoAdicDensity.lean} (\texttt{not\_sq\_of\_inTwoAdicExclusion}, \texttt{card\_twoAdicExclusion\_four\_mul}, and \texttt{card\_twoAdicExclusion\_bounds}). By Legendre's identity $v_2(m!) = m - s_2(m)$, $\Etwo$ consists of all odd integers $m \ge 1$ with even binary digit sum $s_2(m)$.
+
+\section{Effective Classification for Two and Three Factorials}\label{sec:effective}
+
+\subsection{Lean-formalized \texorpdfstring{$p$}{p}-adic reduction lemmas}
+For $2 \le n_1 < n_2$ (and $n_2 < n_3$), define the normalized cofactors
+\[
+  A_2 \coloneqq 1 + \frac{n_2!}{n_1!} = 1 + \prod_{j=n_1+1}^{n_2} j,
+  \qquad
+  A_3 \coloneqq 1 + \frac{n_2!}{n_1!} + \frac{n_3!}{n_1!} = 1 + \prod_{j=n_1+1}^{n_2} j + \prod_{j=n_1+1}^{n_3} j.
+\]
+All seven lemmas below are formally verified in \texttt{lean/\allowbreak Erdos1108Certs/\allowbreak EffectiveTwoThree.lean} (audited in both \texttt{AuditCoreCheck.lean} and \texttt{AuditCheck.lean}):
+
+\begin{lemma}[Effective $r=2,3$ reduction engine; Tier~1, Lean~4]\label{lem:effective-engine}
+Let $2 \le n_1 < n_2$ (and $n_2 < n_3$ where $n_3$ appears).
+\begin{enumerate}[label=(\alph*)]
+  \item \emph{(\texttt{two\_term\_upper\_bound\_of\_prime})} If $p$ is prime with $p \le n_1 < 2p$ and $n_1! + n_2!$ is powerful, then $n_2 < 2p$.
+  \item \emph{(\texttt{two\_term\_prime\_dvd\_cofactor})} If $q$ is prime with $q \le n_1$, $n_2 < 2q$, and $n_1! + n_2!$ is powerful, then $q \mid A_2$.
+  \item \emph{(\texttt{three\_term\_n2\_upper\_bound})} If $p$ is prime with $p \le n_1 < 2p$ and $n_1! + n_2! + n_3!$ is powerful, then $n_2 < 2p$.
+  \item \emph{(\texttt{three\_term\_n3\_upper\_bound})} If $p_2$ is prime with $p_2 \le n_1$, $n_2 < 2p_2$, $p_2 \nmid A_2$, and $n_1! + n_2! + n_3!$ is powerful, then $n_3 < 2p_2$.
+  \item \emph{(\texttt{three\_term\_prime\_dvd\_cofactor})} If $q$ is prime with $q \le n_1$, $n_3 < 2q$, and $n_1! + n_2! + n_3!$ is powerful, then $q \mid A_3$.
+  \item \emph{(\texttt{prefix\_6\_9\_n3\_bound}, \texttt{prefix\_10\_12\_n3\_bound})} If $n_3 > 9$ and $6! + 9! + n_3!$ is powerful, then $n_3 \le 201$ (locked by $p = 101 \parallel 6!+9!$). If $n_3 > 12$ and $10! + 12! + n_3!$ is powerful, then $n_3 \le 37$ (locked by $p = 19 \parallel 10!+12!$).
+\end{enumerate}
+\end{lemma}
+
+\subsection{Explicit Chebyshev bounds and non-dividing prime existence}
+Let $\vartheta(t) = \sum_{p \le t} \ln p$. We use two explicit estimates of Dusart~\cite{Dusart2018}:
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Proposition~5.4 of~\cite{Dusart2018}:} For every real $x \ge 89{,}693$, there exists a prime $p$ with
+  \begin{equation}\label{eq:dusart-gap}
+    x < p \le x\left(1 + \frac{1}{\ln^3 x}\right).
+  \end{equation}
+  \item \textbf{Theorem~4.2 of~\cite{Dusart2018}:}
+  \begin{align}
+    |\vartheta(t) - t| &\le \frac{151.3\, t}{\ln^4 t} \qquad\text{for all } t \ge 2 \quad (k = 4,\; \eta_4 = 151.3), \label{eq:dusart-k4}\\
+    |\vartheta(t) - t| &\le \frac{0.2\, t}{\ln^2 t} \qquad\text{for all } t \ge 3{,}594{,}641 \quad (k = 2,\; \eta_2 = 0.2). \label{eq:dusart-k2}
+  \end{align}
+\end{itemize}
+
+To avoid any circularity between Theorems~\ref{thm:r2-effective} and~\ref{thm:r3-effective}, we isolate the non-dividing prime existence lemma used by both proofs.
+
+\begin{lemma}[{Existence of a non-dividing prime $p_2 \in (n_2/2,\, n_1]$}]\label{lem:cofactor-nondiv}
+Let $n_1 \ge 200{,}000$, set $x \coloneqq n_1/2 \ge 100{,}000$ and $L \coloneqq \ln x$, and let $n_2$ be any integer satisfying $n_1 < n_2 \le n_1(1 + L^{-3})$. Then
+\begin{equation}\label{eq:r2-strict}
+  \vartheta(n_1) - \vartheta(n_2/2) > (n_2 - n_1)\ln n_2 + \ln 2 \ge \ln A_2.
+\end{equation}
+In particular, there exists at least one prime $p_2 \in (n_2/2,\, n_1]$ such that $p_2 \nmid A_2$.
+\end{lemma}
+
+\begin{proof}
+Since $n_2 - n_1 \ge 1$, we have $A_2 = 1 + \prod_{j=n_1+1}^{n_2} j \le 2 n_2^{n_2 - n_1}$, giving $\ln A_2 \le (n_2 - n_1)\ln n_2 + \ln 2$.
+For the left-hand side of~\eqref{eq:r2-strict}, observe that $L \ge \ln(10^5) > 11.5129$, $\ln n_1 = L + \ln 2 > L$, and $n_2/2 > x$ (so $\ln(n_2/2) > L$). Applying~\eqref{eq:dusart-k4} to both $n_1$ and $n_2/2 \le \frac{n_1}{2}(1 + L^{-3})$ gives
+\[
+  \frac{\vartheta(n_1) - \vartheta(n_2/2)}{n_1}
+  \ge \left(1 - \frac{151.3}{L^4}\right) - \frac{1}{2}\left(1 + \frac{1}{L^3}\right)\left(1 + \frac{151.3}{L^4}\right).
+\]
+Every subtracted term is positive and strictly decreasing in $L$. Since $L > 11.5129$, we have $L^3 > 1525.9$, $L^4 > 17568$, $151.3/L^4 < 0.008613$, and $1/L^3 < 0.000656$, whence
+\[
+  \frac{\vartheta(n_1) - \vartheta(n_2/2)}{n_1}
+  > (1 - 0.008613) - \frac{1}{2}(1.000656)(1.008613) > 0.4867 > 0.486
+\]
+(and retaining $(L + \ln 2)^4$ in the first term gives $\ge 0.488$; our 80-digit interval audit \texttt{verify\_paper\_constants.py} certifies $\ge 0.4885475$).
+For the right-hand side of~\eqref{eq:r2-strict}, using $n_2 - n_1 \le n_1/L^3$ and $\ln n_2 \le L + \ln 2 + L^{-3}$,
+\[
+  \frac{(n_2 - n_1)\ln n_2 + \ln 2}{n_1}
+  \le \frac{L + \ln 2 + L^{-3}}{L^3} + \frac{\ln 2}{n_1},
+\]
+which is strictly decreasing in $L$ and $n_1$. At $n_1 = 200{,}000$, this upper bound is at most
+\[
+  \frac{11.513 + 0.694 + 0.001}{1525.9} + \frac{0.694}{200{,}000} < 0.00801 < 0.009
+\]
+(80-digit audit: $\le 0.0080026$). Thus $\text{LHS}/n_1 \ge 0.488 > 0.009 \ge \text{RHS}/n_1$ (a clean rational ratio $> 54\times$, exact ratio $> 61.04\times$), proving~\eqref{eq:r2-strict}. If every prime $q \in (n_2/2, n_1]$ divided $A_2$, then $\prod_{n_2/2 < q \le n_1} q \mid A_2$ and hence $\vartheta(n_1) - \vartheta(n_2/2) \le \ln A_2$, contradicting~\eqref{eq:r2-strict}.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:r2-effective} (\texorpdfstring{$r = 2$}{r = 2})}
+
+\begin{proof}[Proof of Theorem~\ref{thm:r2-effective}]
+Suppose $2 \le n_1 < n_2$ and $n_1! + n_2!$ is powerful.
+
+\emph{Case 1: Analytic tail $n_1 \ge 200{,}000$.}
+Set $x \coloneqq n_1/2 \ge 100{,}000 > 89{,}693$ and $L \coloneqq \ln x$. By~\eqref{eq:dusart-gap}, the smallest prime $p_0 > x$ satisfies $p_0 \le x(1 + L^{-3}) < 2x = n_1$. By Lemma~\ref{lem:effective-engine}(a), $n_2 < 2p_0 \le n_1(1 + L^{-3})$. By Lemma~\ref{lem:cofactor-nondiv}, there exists a prime $p_2 \in (n_2/2,\, n_1]$ with $p_2 \nmid A_2$, directly contradicting Lemma~\ref{lem:effective-engine}(b).
+
+\emph{Case 2: Finite range $2 \le n_1 < 200{,}000$ (verified through $10^7$).}
+For $n_1 \in \{2, 3\}$, the prime $p_0 = 2$ satisfies $n_1/2 < p_0 \le n_1$ directly; for every $n_1 \ge 4$, setting $k = \lfloor n_1/2 \rfloor \ge 2$, Bertrand's postulate guarantees a prime $p$ with $k < p < 2k$, hence $p \in (n_1/2,\, n_1]$. Thus for every $n_1 \ge 2$, the smallest prime $p_0 > n_1/2$ always satisfies $p_0 \le n_1 < 2p_0$. By Lemma~\ref{lem:effective-engine}(a), any powerful sum $n_1! + n_2!$ must satisfy $n_2 \in [n_1 + 1,\, 2p_0 - 1]$. Our exact modular C11 scanner \texttt{effective\_r2\_r3\_scan.c} checks every such pair across $2 \le n_1 \le 10^7$ ($237{,}181{,}480$ pairs, runtime $2.414\text{ s}$ together with $r=3$) for the smallest prime $p_2 \in (n_2/2,\, n_1]$ with $p_2 \nmid A_2$ using exact integer modular arithmetic. By Lemma~\ref{lem:effective-engine}(b), only pairs lacking such a prime $p_2$ can be powerful. Across all $2 \le n_1 \le 10^7$, exactly four such pairs exist:
+\begin{itemize}[leftmargin=1.5em]
+  \item $(2, 3)$: $A_2 = 4 = 2^2 \implies 2! + 3! = 8 = 2^3$ (powerful);
+  \item $(4, 5)$: $A_2 = 6 = 2 \cdot 3 \implies 4! + 5! = 144 = 12^2$ (powerful);
+  \item $(6, 9)$: $A_2 = 505 = 5 \cdot 101 \implies v_{101}(6! + 9!) = 1$ (not powerful);
+  \item $(10, 12)$: $A_2 = 133 = 7 \cdot 19 \implies v_{19}(10! + 12!) = 1$ (not powerful).
+\end{itemize}
+(Independently, the direct inequality $\vartheta(n_1) - \vartheta(p_0) > (2p_0 - 1 - n_1)\ln(2p_0) + \ln 2$ fails at exactly $51$ indices $n_1 \in [2, 10^7]$, with maximum failure $n_1 = 234$ and minimum positive margin $+3.353$ at $n_1 = 235$, verified in exact integer arithmetic.) Combining Cases~1 and~2 proves Theorem~\ref{thm:r2-effective}.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:r3-effective} (\texorpdfstring{$r = 3$}{r = 3})}
+
+\begin{proof}[Proof of Theorem~\ref{thm:r3-effective}]
+Suppose $2 \le n_1 < n_2 < n_3$, $(n_1, n_2) \notin \{(2,3),(4,5)\}$, and $n_1! + n_2! + n_3!$ is powerful.
+
+\emph{Case 1: Analytic tail $n_1 \ge 8{,}000{,}000$.}
+Set $x \coloneqq n_1/2 \ge 4{,}000{,}000 > 3{,}594{,}641 > 89{,}693$ and $L \coloneqq \ln x \ge \ln(4\times 10^6) > 15.2018$. By~\eqref{eq:dusart-gap} and Lemma~\ref{lem:effective-engine}(c), the smallest prime $p_0 > x$ satisfies $n_2 < 2p_0 \le n_1(1 + L^{-3})$, so $n_2 - n_1 < n_1/L^3$ and $x < n_2/2 < x(1 + L^{-3})$. In particular, since $L > 15.2018$ and $L^2/n_1 \le 231.1/(8\times 10^6) < 3 \times 10^{-5}$,
+\begin{align}
+  \ln A_2 \le (n_2 - n_1)\ln n_2 + \ln 2
+  &\le \frac{n_1}{L^2}\left(1 + \frac{\ln 2 + L^{-3}}{L} + \frac{L^2 \ln 2}{n_1}\right)
+  < 1.046\, \frac{n_1}{L^2}. \label{eq:lnA2-bound}
+\end{align}
+By Lemma~\ref{lem:cofactor-nondiv} (since $n_1 \ge 8{,}000{,}000 \ge 200{,}000$), there exists a prime in $(n_2/2, n_1]$ not dividing $A_2$; let $p_2$ be the \emph{smallest} such prime.
+
+\emph{Step 1: Hand-verifiable explicit bounds on $p_2 - n_2/2$ and $n_3 - n_1$.}
+Every prime $q$ with $n_2/2 < q \le p_2 - 1$ divides $A_2$, so $\vartheta(p_2 - 1) - \vartheta(n_2/2) \le \ln A_2$. Consider the two cases for $p_2 - 1$:
+\begin{itemize}[leftmargin=1.5em]
+  \item \emph{Subcase 1A ($p_2 - 1 < n_2/2$):} Since $n_2 < 2p_2$ and $2p_2 - 2 < n_2$, the integer $n_2$ must equal $2p_2 - 1$, so $p_2 - n_2/2 = 1/2 \ll 1.3\, n_1/L^2$.
+  \item \emph{Subcase 1B ($p_2 - 1 \ge n_2/2$):} Then both $p_2 - 1$ and $n_2/2$ strictly exceed $x \ge 4{,}000{,}000 > 3{,}594{,}641$, so~\eqref{eq:dusart-k2} applies to both with $\ln(p_2 - 1) \ge \ln(n_2/2) > L$:
+  \[
+    (p_2 - 1)\left(1 - \frac{0.2}{L^2}\right) - \frac{n_2}{2}\left(1 + \frac{0.2}{L^2}\right)
+    \le \vartheta(p_2 - 1) - \vartheta(n_2/2) \le \ln A_2.
+  \]
+  Applying the exact algebraic identity
+  \[
+    (p_2 - 1)\left(1 - \frac{0.2}{L^2}\right) - \frac{n_2}{2}\left(1 + \frac{0.2}{L^2}\right)
+    = \left(p_2 - \frac{n_2}{2} - 1\right)\left(1 - \frac{0.2}{L^2}\right) - \frac{0.4}{L^2}\cdot \frac{n_2}{2}
+  \]
+  and $\frac{0.4}{L^2}\cdot \frac{n_2}{2} \le 0.2(1 + L^{-3})\frac{n_1}{L^2} < 0.2001\,\frac{n_1}{L^2}$ together with~\eqref{eq:lnA2-bound}, we obtain
+  \[
+    p_2 - \frac{n_2}{2} \le 1 + \frac{1.046 + 0.2001}{1 - 0.2/15.2018^2}\cdot \frac{n_1}{L^2}
+    < \left(0.00003 + \frac{1.2461}{0.99913}\right)\frac{n_1}{L^2} < 1.3\, \frac{n_1}{L^2}.
+  \]
+\end{itemize}
+Hence in both subcases $p_2 - n_2/2 \le C_1 n_1 / L^2$ with the clean rational constant $C_1 = 1.3$ (our 80-digit interval audit \texttt{verify\_paper\_constants.py} certifies the tighter bound $C_1 \le 1.246800$). By Lemma~\ref{lem:effective-engine}(d), $n_3 < 2p_2$, whence
+\[
+  n_3 - n_1 < 2\left(p_2 - \frac{n_2}{2}\right) + (n_2 - n_1)
+  \le \left(2 \cdot 1.3 + \frac{1}{15.2018}\right)\frac{n_1}{L^2}
+  < 2.7\, \frac{n_1}{L^2}
+\]
+(tight 80-digit bound: $C_2 \le 2.559382$). With $C_2 = 2.7$ and $L^2 > 231.09$, we have
+\[
+  1 < \frac{n_3}{n_1} \le 1 + \frac{2.7}{L^2} < 1.0117 < 2,
+\]
+confirming the threshold monotonicity $3{,}594{,}641 < 4{,}000{,}000 \le n_1/2 < n_3/2 < n_1$.
+
+\emph{Step 2: Contradicting the three-term cofactor bound.}
+By Lemma~\ref{lem:effective-engine}(e), every prime $q \in (n_3/2,\, n_1]$ divides $A_3 = 1 + n_2!/n_1! + n_3!/n_1! \le 3 n_3^{n_3 - n_1}$, so
+\begin{equation}\label{eq:r3-nec}
+  \vartheta(n_1) - \vartheta(n_3/2) \le \ln A_3 \le (n_3 - n_1)\ln n_3 + \ln 3.
+\end{equation}
+Applying~\eqref{eq:dusart-k2} to both $n_1 > 3{,}594{,}641$ and $n_3/2 > 3{,}594{,}641$ (with $\ln n_1 > \ln(n_3/2) > L$),
+\[
+  \frac{\vartheta(n_1) - \vartheta(n_3/2)}{n_1}
+  \ge \left(1 - \frac{0.2}{L^2}\right) - \frac{1}{2}\left(1 + \frac{2.7}{L^2}\right)\left(1 + \frac{0.2}{L^2}\right),
+\]
+which is strictly increasing in $L$. Since $0.2/L^2 < 0.000866$ and $2.7/L^2 < 0.011684$, this lower bound exceeds
+\[
+  (1 - 0.000866) - \frac{1}{2}(1.011684)(1.000866) > 0.4928 > 0.492
+\]
+(tight 80-digit bound: $\ge 0.4932333$). Meanwhile, using $\ln n_3 \le L + \ln 2 + 2.7/L^2$,
+\[
+  \frac{(n_3 - n_1)\ln n_3 + \ln 3}{n_1}
+  \le \frac{2.7}{L^2}\left(L + \ln 2 + \frac{2.7}{L^2}\right) + \frac{\ln 3}{n_1},
+\]
+which is strictly decreasing in $L$ and $n_1$. At $n_1 = 8{,}000{,}000$, this upper bound is at most
+\[
+  \frac{2.7}{231.09}(15.202 + 0.694 + 0.012) + \frac{1.1}{8\times 10^6} < 0.1859 < 0.186
+\]
+(tight 80-digit bound: $\le 0.1761592$). Thus $\text{LHS}/n_1 \ge 0.492 > 0.186 \ge \text{RHS}/n_1$ (a clean rational ratio $> 2.64\times$, exact ratio $> 2.7999\times$, certified in 80-digit interval arithmetic by \texttt{verify\_paper\_constants.py}), contradicting~\eqref{eq:r3-nec}. Hence no powerful $r = 3$ sum exists with $n_1 \ge 8{,}000{,}000$.
+
+\emph{Case 2: Finite range $2 \le n_1 \le 10{,}000{,}000$ ($2{,}000{,}000$ overlap with Case~1).}
+By Bertrand's postulate and Lemma~\ref{lem:effective-engine}(c), every admissible pair $(n_1, n_2)$ with $2 \le n_1 \le 10^7$ satisfies $n_1 < n_2 \le 2p_0 - 1$ and falls into one of three categories from Case~2 of Theorem~\ref{thm:r2-effective}:
+\begin{enumerate}[label=(\roman*)]
+  \item \emph{Excluded prefixes:} $(2, 3)$ and $(4, 5)$.
+  \item \emph{Main branch ($p_2 \in (n_2/2,\, n_1]$ exists with $p_2 \nmid A_2$):}
+  By Lemma~\ref{lem:effective-engine}(d), $n_3 \in [n_2 + 1,\, 2p_2 - 1]$. Our C11 scanner \texttt{effective\_r2\_r3\_scan.c} covers all $5{,}399{,}326{,}613$ admissible triples across $2 \le n_1 \le 10^7$ in $2.414\text{ s}$ (cross-checked bit-for-bit against a pure nested loop through $n_1 \le 20{,}000$ and against a pure-Python big-integer brute-force verifier through $n_1 \le 25$). Across $[2, 10^7]$, the observed maxima are $p_2 - n_2/2 = 154.5$ and $2p_2 - 1 - n_1 = 309$ (attained at $n_1 = 9{,}304{,}704$, $n_2 = 9{,}304{,}705$, $p_2 = 4{,}652{,}507$), and only two triples survive all primes $q \le n_3$:
+  \begin{align*}
+    (14, 17, 24) &: A_3 = 7 \cdot 11^2 \cdot 13 \cdot 283 \cdot 2{,}283{,}937 \quad (v_{283} = 1), \\
+    (16, 20, 22) &: A_3 = 11 \cdot 13 \cdot 23 \cdot 16{,}369 \quad (v_{23} = 1),
+  \end{align*}
+  neither of which is powerful.
+  \item \emph{Non-powerful exceptional prefixes $(10, 12)$ and $(6, 9)$ ($217$ total cases):}
+  By Lemma~\ref{lem:effective-engine}(f), $(10, 12, n_3)$ requires $13 \le n_3 \le 37$ ($25$ cases) and $(6, 9, n_3)$ requires $10 \le n_3 \le 201$ ($192$ cases). Every one of these $217$ triples is disproved by an explicit single-prime witness $p \parallel F(n_3) = n_1! + n_2! + n_3!$, archived in \texttt{experiments/r3\_prefix\_certificates.json} across three exact categories:
+  \begin{itemize}[leftmargin=1.5em]
+    \item \emph{Prefix $(6, 9, n_3)$ ($192$ cases):} $161$ cases are eliminated by a small prime factor ($2$--$7$ digits, including $p = 101$ which alone eliminates all $100$ cases in $[101, 201] \setminus \{146\}$); $12$ cases ($n_3 \in \{10, 12, 13, 14, 24, 25, 28, 29, 35, 46, 48, 72\}$) have a \emph{prime cofactor} ($4$--$101$ digits, the largest being the $101$-digit prime $P_{72} = (6! + 9! + 72!)/3600$, certified by a Morrison $N+1$ certificate~\cite{Morrison1975} with common discriminant $D = -7$; see Appendix~\ref{app:morrison}); and $19$ cases ($n_3 \in \{34, 52, 53, 56, 76, 97, 100\}$ plus the $12$ hardest composite cofactors in Table~\ref{tab:6-9-witnesses}) yield a single-prime witness ($7$--$42$ digits) by factoring the composite cofactor.
+    \item \emph{Prefix $(10, 12, n_3)$ ($25$ cases):} $21$ cases are eliminated by a small prime factor ($1$--$4$ digits, including $p = 7$ at $n_3 = 13$ and $p = 19$ for $19 \le n_3 \le 37$, except $n_3 = 22$ and $n_3 = 24$ which are excluded by $122573988379$ and $1291$, respectively), $4$ cases ($n_3 \in \{15, 17, 18, 22\}$) have a prime cofactor ($4$--$12$ digits), and $0$ cases require factoring a composite cofactor.
+  \end{itemize}
+  All $217$ cases are independently verified in $\approx 0.02\text{ s}$ under \texttt{python -O} by the zero-dependency, fail-closed, two-layer standard-library script \texttt{experiments/verify\_certificates.py}, which checks all $167$ leaf primes $\le 10^{10}$ by exact trial division to $\lfloor\sqrt{q}\rfloor$, recursively validates all $48$ Pratt~\cite{Pratt1975} ($N - 1$) and common-discriminant Morrison~\cite{Morrison1975} ($N + 1$) primality certificate trees for primes $> 10^{10}$ (zero probabilistic primality tests), directly recomputes $F \bmod p = 0$ and $F \bmod p^2 \neq 0$, audits category metadata, and passes an $8$-case adversarial negative regression suite (including a $16$-digit mixed-discriminant composite counterexample).
+\end{enumerate}
+Combining Cases~1 and~2 establishes Theorem~\ref{thm:r3-effective}.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\caption{Pratt-certified single-prime witnesses $p \parallel (6! + 9! + n_3!)$ for the $12$ hardest composite cofactors of prefix $(6, 9, n_3)$. Cofactor bit-lengths ($159$--$819$ bits), discovery methods, and the $101$-digit Morrison-certified prime cofactor $P_{72}$ are recorded with full recursive certificate trees in \texttt{experiments/r3\_prefix\_certificates.json}.}
+\label{tab:6-9-witnesses}
+\small
+\begin{tabular}{@{}rlr@{}}
+\toprule
+$n_3$ & Certified witness prime $p$ ($p \parallel (6! + 9! + n_3!)$) & Digits \\
+\midrule
+42  & \texttt{224851164719}                                 & 12 \\
+43  & \texttt{1007007933395127259127309}                    & 25 \\
+50  & \texttt{17095322507171}                               & 14 \\
+58  & \texttt{357934045341816211688951263}                  & 27 \\
+63  & \texttt{729303641147}                                 & 12 \\
+71  & \texttt{2356201495035811693}                          & 19 \\
+74  & \texttt{3938671678062424666016013686883455959}        & 37 \\
+82  & \texttt{812277762882511438889}                        & 21 \\
+84  & \texttt{317427536306878481047336248587186207063531}   & 42 \\
+96  & \texttt{259320579857}                                 & 12 \\
+99  & \texttt{176770861836519815589743}                     & 24 \\
+146 & \texttt{273427611778462710604630921}                  & 27 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Recursive structure for general fixed $r$ and the $r = 4$ obstruction]
+The inductive mechanism of Lemma~\ref{lem:effective-engine} extends to any fixed $r \ge 2$ on the non-exceptional branch: each step multiplies the upper bound on $n_j - n_1$ by $O(\ln n_1)$, yielding $n_2 - n_1 \ll n_1/\ln^3 n_1$, $n_3 - n_1 \ll n_1/\ln^2 n_1$, and $n_4 - n_1 \ll n_1/\ln n_1$. Consequently, at $r = 4$ the upper bound $(n_4 - n_1)\ln n_4$ is $O(n_1)$, of the same order as the lower bound $\vartheta(n_1) - \vartheta(n_4/2) \sim \frac{1}{2}n_1$. The present explicit estimates~\eqref{eq:dusart-gap}--\eqref{eq:dusart-k2} do not yield a sufficiently small coefficient to complete the corresponding argument for $r = 4$ without sharper short-interval prime bounds at much larger thresholds.
+\end{remark}
+
+\section{Numerical Density Evidence up to \texorpdfstring{$X = 10^8$}{X = 10\textasciicircum 8}}\label{sec:num-density}
+
+To complement Theorems~\ref{thm:general-locking}--\ref{thm:two-adic}, we implemented an exact pure-integer linear Euler smallest-prime-factor sieve (\texttt{experiments/density\_scan.c}) evaluating all starting indices $m \in [1, 10^8]$ in $11.48\text{ s}$, cross-checked $7/7$ against a brute-force pure-Python Legendre scan up to $X = 10{,}000$ (and in CI up to $X = 10^5$). Table~\ref{tab:density-1e8} reports exact proportions across nine checkpoints up to $10^8$, separating proved limits (Theorems~\ref{thm:Fk-density} and~\ref{thm:two-adic}) from heuristic/conjectured limits.
+
+\begin{table}[htbp]
+\centering
+\caption{Exact proportions $\#(\mathcal{S} \cap [1, X]) / X$ across starting indices $m \in [1, X]$ up to $X = 10^8$ (\texttt{experiments/density\_table\_1e8.json}). Here \emph{Sq-lock} counts $m \le X$ with some prime $p \mid (m+1)$ having $v_p(m!)$ odd, and $G(m)=1$ counts $m \le X$ excluded from all $k$-th powers ($k \ge 2$) by Theorem~\ref{thm:general-locking}(b).}
+\label{tab:density-1e8}
+\footnotesize
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+$X$ & $\mathcal{F}_2$ & $\mathcal{F}_3$ & $\mathcal{F}_5$ & $\Etwo$ & $\mathcal{F}_2 \cup \Etwo$ & Sq-lock & $G(m)=1$ \\
+\midrule
+$10^3$           & $0.303000$ & $0.400000$ & $0.471000$ & $0.250000$ & $0.404000$ & $0.640000$ & $0.583000$ \\
+$10^4$           & $0.325100$ & $0.430100$ & $0.511000$ & $0.250000$ & $0.416200$ & $0.709500$ & $0.656000$ \\
+$10^5$           & $0.334310$ & $0.443340$ & $0.528400$ & $0.250000$ & $0.418760$ & $0.748710$ & $0.697330$ \\
+$3\times 10^5$   & $0.337107$ & $0.447493$ & $0.533850$ & $0.250000$ & $0.418907$ & $0.762617$ & $0.712527$ \\
+$10^6$           & $0.339159$ & $0.450418$ & $0.537612$ & $0.250000$ & $0.419794$ & $0.774746$ & $0.726137$ \\
+$3\times 10^6$   & $0.340320$ & $0.452112$ & $0.539816$ & $0.250000$ & $0.420437$ & $0.784430$ & $0.737345$ \\
+$10^7$           & $0.341352$ & $0.453634$ & $0.541876$ & $0.250000$ & $0.420999$ & $0.793525$ & $0.747960$ \\
+$3\times 10^7$   & $0.342086$ & $0.454704$ & $0.543332$ & $0.250000$ & $0.421322$ & $0.800986$ & $0.756818$ \\
+$10^8$           & $0.342643$ & $0.455550$ & $0.544506$ & $0.250000$ & $0.421499$ & $0.808076$ & $0.765224$ \\
+\midrule
+Proved limit     & $0.346574$ & $0.462098$ & $0.554518$ & $0.250000$ & ---        & ---        & ---        \\
+Heuristic / conj.& ---        & ---        & ---        & ---        & $0.423287$ & $1$        & $1$        \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At $X = 10^8$, the discrepancies for $\mathcal{F}_2, \mathcal{F}_3, \mathcal{F}_5$ relative to $\frac{k-1}{k}\ln 2$ are $-0.003930$, $-0.006548$, and $-0.010012$, consistent with $O(1/\ln X)$ convergence, while $\#\Etwo/X = 0.250000$ holds identically at every multiple of~$4$. Under heuristic asymptotic independence of $s_2(m) \bmod 2$ on $\mathcal{F}_2$ (every $m \in \mathcal{F}_2$ is odd), $\dens(\mathcal{F}_2 \cup \Etwo)$ should approach $\frac{1}{4} + \frac{1}{4}\ln 2 \approx 0.423287$ (observed $0.421499$ at $10^8$). Both Sq-lock ($80.81\%$) and $G(m)=1$ ($76.52\%$) rise steadily with $X$, motivating the following unproved conjecture:
+
+\begin{conjecture}\label{conj:gcd-one}
+The set $\{m \in \N_{\ge 1} : G(m) = 1\}$ has natural density $1$. In particular, by Theorem~\ref{thm:general-locking}(b), this would imply that almost all starting indices $m \in \N_{\ge 1}$ are excluded from initiating any finite factorial sum $F(S)$ that is a $k$-th power for any $k \ge 2$.
+\end{conjecture}
+
+\section{Machine-Checked Finite Classifications and Deterministic Search}\label{sec:finite}
+
+\subsection{Lean 4 formalizations and axiom audits}
+Our Lean~4 library \texttt{Erdos1108Certs} (Lean~v4.36.0, Mathlib \texttt{fc4f59e}) is split into a lightweight CI target \texttt{Erdos1108Core} (built and audited on every pull request via \texttt{AuditCoreCheck.lean}, covering $20$ core declarations) and the full library \texttt{Erdos1108Certs} (which adds the heavyweight $N = 10, 12, 15$ finite closures and is audited across all $21$ declarations via \texttt{AuditCheck.lean}). Beyond Theorems~\ref{thm:general-locking}, \ref{thm:two-adic}, and Lemma~\ref{lem:effective-engine}, it machine-checks:
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Complete bidirectional powerful classifications} over all nonempty $S \subseteq \{1, \dots, N\}$ at $N = 8$ ($20$ sets; $19$ nontrivial), $N = 10$ ($23$ sets; $22$ nontrivial), and $N = 12$ ($24$ sets; $23$ nontrivial), via $16$-way residue sharding (\texttt{Closure8Full}, \texttt{PowerfulClosure10}, \texttt{PowerfulClosure12}).
+  \item \textbf{Complete bidirectional square classification} at $N = 15$ (\texttt{SquareClosure15Full}): exactly $15$ nonempty subsets of $\{1, \dots, 15\}$ yield squares ($14$ nontrivial), including the largest known square factorial sum
+  \[
+    \sum_{n \in \{1,2,3,7,8,9,10,11,12,13,14,15\}} n! = 1{,}401{,}602{,}635{,}449 = 1{,}183{,}893^2.
+  \]
+  \item \textbf{The $B_5$ remainder criterion} (\texttt{PowerfulReduction.lean}, \texttt{isPowerful\_iff\_sq\_or\_cube\_of\_lt\_pow\_five}): if $R > 0$ and $R < p^5$ for every prime $p \mid R$, then $R$ is powerful if and only if $R$ is a square or a cube.
+\end{itemize}
+All $20/20$ declarations in \texttt{AuditCoreCheck.lean} and all $21/21$ declarations in \texttt{AuditCheck.lean} depend strictly on \texttt{[propext, Classical.choice, Quot.sound]} with zero \texttt{sorryAx}, zero \texttt{admit}, and zero \texttt{native\_decide}.
+
+\subsection{Deterministic search and seven-way continuous integration}
+The sealed \texttt{v3.2.1} C11 and Python computational engine (\texttt{compute/hunt\_1108\_core.c}, \texttt{hunt\_1108\_fast.py}) exhaustively verifies:
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Track 1 (all perfect powers $k \ge 2$, $N \le 45$, $2^{45}-1$ subsets):} Multi-modulus C11 DFS ($k \in \{2,3,5\}$) + exact factorial-base inversion ($k \ge 7$) + Python integer root check, with $135/135$ tree-conservation checks. Result: exactly \textbf{19} perfect powers (\textbf{18} nontrivial), all with $\max S \le 15$.
+  \item \textbf{Track 2 (all powerful numbers, $N \le 26$, $2^{26}-1$ subsets):} Exact \texttt{uint128\_t} prime-block stripping up to $B_5 = \lfloor S_N^{1/5} \rfloor$ + exact square/cube check (backed by Lean's $B_5$ theorem), with $26/26$ tree-conservation checks. Result: exactly \textbf{26} powerful numbers (\textbf{25} nontrivial), all with $\max S \le 15$.
+\end{itemize}
+All seven sealed input/output files carry published SHA-256 digests in \texttt{README.md}. Following an independent Linux reproduction by an external reviewer (resolved in \texttt{v1.0.2}), GitHub Actions CI (\texttt{.github/\allowbreak workflows/\allowbreak ci.yml}) continuously executes seven independent verification jobs on every pull request:
+\begin{enumerate}[label=(\arabic*)]
+  \item Ubuntu GCC/Clang \texttt{compute/} regression, witness, and tamper suite;
+  \item Windows MinGW-w64 \texttt{compute/} regression, witness, and tamper suite;
+  \item Ubuntu Lean~4 \texttt{Erdos1108Core} build + 20-declaration standard-axioms-only audit;
+  \item Ubuntu full $2 \le n_1 \le 10^7$ C11 effective $r=2,3$ scan + density cross-check;
+  \item Ubuntu zero-dependency \texttt{python3 -O} verification of all $217$ Pratt/Morrison certificates + $8$-case adversarial negative regression suite;
+  \item Ubuntu 80-digit \texttt{mpmath.iv} analytic-bound audit under \texttt{python3 -O};
+  \item Ubuntu TeX Live full \texttt{pdflatex}/\texttt{bibtex} manuscript build enforcing zero errors, zero undefined references/citations, and zero overfull boxes.
+\end{enumerate}
+
+\section{Limitations, AI Transparency, and Open Problems}\label{sec:open}
+
+\subsection{AI-assisted development statement}
+AI-assisted tools were used in the development of the software, formal proofs, and manuscript. The author takes full responsibility for the mathematical arguments and computational results. The scope and limitations of each verification procedure are explicitly documented across the repository and in \texttt{docs/STATEMENT\_AUDIT.md}.
+
+\subsection{Structural limitations and open problems}
+\begin{enumerate}[label=(\arabic*)]
+  \item \textbf{The prime-$m+1$ barrier:} When $m + 1 = q$ is prime, $v_q(m!) = 0$, so Lemma~\ref{lem:val-lock} locks $v_q(F(S)) = 0$ and gives no obstruction to $F(S)$ being a $k$-th power or powerful (e.g., $4! + 5! = 144 = 12^2$).
+  \item \textbf{Shifted-factorial prefixes:} The prefixes $n_1 = 1$, $(2,3)$, and $(4,5)$ in Theorem~\ref{thm:r3-effective} are not amenable to valuation-one locking because the prefix sum is already powerful (Remark~\ref{rem:excluded-prefixes}).
+  \item \textbf{Open directions:} Prove Conjecture~\ref{conj:gcd-one} (or sharpen proved square-exclusion densities beyond $\mathcal{F}_2 \cup \Etwo$); obtain an effective prefix restriction for $r = 4$; and extend the Track~2 powerful search beyond $N = 26$ and the Lean~4 closures beyond $N = 12$ (powerful) and $N = 15$ (squares).
+\end{enumerate}
+
+\section*{Acknowledgments}
+The author thanks the independent reviewer who reproduced the \texttt{v1.0.1} computation on Linux and reported portability and audit-script improvements incorporated into \texttt{v1.0.2}, and the Lean~4 / Mathlib community for maintaining the verification infrastructure.
+
+\appendix
+\section{Morrison's \texorpdfstring{$N+1$}{N+1} Primality Criterion}\label{app:morrison}
+
+To make the deterministic primality verification of the $101$-digit prime cofactor $P_{72} = (6! + 9! + 72!)/3600$ completely self-contained, we record the exact common-discriminant form of Morrison's $N+1$ test~\cite[Theorem~5]{Morrison1975} enforced by \texttt{experiments/verify\_certificates.py}.
+
+\begin{proposition}[Common-discriminant Morrison $N+1$ criterion]\label{prop:morrison}
+Let $N > 1$ be an odd integer, and let $F_2 = \prod_{i=1}^{t} q_i^{e_i}$ be a factored divisor of $N + 1$ (with distinct primes $q_i$ and $e_i \ge 1$) satisfying $F_2 > \sqrt{N} + 1$. Suppose there exists a \emph{single} nonzero integer discriminant $D$ with $\bigl(\frac{D}{N}\bigr) = -1$ and, for each prime $q_i \mid F_2$, integers $(P_i, Q_i)$ sharing the common discriminant $D = P_i^2 - 4Q_i$ with $\gcd(N, 2 Q_i D) = 1$ such that the Lucas sequence $U_m(P_i, Q_i)$ satisfies
+\[
+  U_{N+1}(P_i, Q_i) \equiv 0 \pmod{N}
+  \qquad\text{and}\qquad
+  \gcd\!\bigl(U_{(N+1)/q_i}(P_i, Q_i),\, N\bigr) = 1.
+\]
+Then $N$ is prime.
+\end{proposition}
+
+\begin{proof}
+Let $r$ be any prime divisor of $N$; since $\gcd(N, 2 Q_i D) = 1$, we have $r \nmid 2 Q_i D$, and the Legendre symbol $\varepsilon_r \coloneqq \bigl(\frac{D}{r}\bigr) \in \{+1, -1\}$ depends only on $r$ and the common discriminant $D$.
+For each $i$, let $\alpha_i, \beta_i \in \mathbb{F}_{r^2}^\times$ be the distinct roots of $X^2 - P_i X + Q_i = 0$; whether $\varepsilon_r = +1$ (roots in $\mathbb{F}_r^\times$) or $\varepsilon_r = -1$ (Frobenius conjugates $\alpha_i^r = \beta_i$), the multiplicative order $\omega_i = \operatorname{ord}(\alpha_i/\beta_i)$ divides $r - \varepsilon_r$.
+Because $U_m(P_i, Q_i) \equiv 0 \pmod{r} \iff \omega_i \mid m$, the hypotheses give $\omega_i \mid (N+1)$ and $\omega_i \nmid (N+1)/q_i$, forcing $q_i^{e_i} \mid q_i^{v_{q_i}(N+1)} \mid \omega_i \mid (r - \varepsilon_r)$.
+Since $\varepsilon_r$ is identical for all $i = 1, \dots, t$, taking the product over distinct prime powers yields $F_2 \mid (r - \varepsilon_r)$, and because $r - \varepsilon_r \ge 1$ we obtain $r \ge F_2 + \varepsilon_r \ge F_2 - 1 > \sqrt{N}$.
+As every prime factor $r \mid N$ exceeds $\sqrt{N}$, $N$ must be prime.
+\end{proof}
+
+For $P_{72}$, \texttt{experiments/r3\_prefix\_certificates.json} certifies $P_{72}$ using the two prime factors $q_1$ ($38$ digits) and $q_2$ ($45$ digits) of $P_{72} + 1$ with identical Lucas parameters $(P_1, Q_1) = (P_2, Q_2) = (1, 2)$ (common discriminant $D = -7$), giving an $83$-digit divisor $F_2 = q_1 q_2 > \sqrt{P_{72}} + 1$; both $q_1$ and $q_2$ are recursively certified by complete Pratt ($q - 1$) trees down to leaves $\le 10^{10}$. Note that the common-discriminant requirement is essential: without it, the $16$-digit composite $N = 1250102502650021 = 100003 \cdot 12500650007$ passes per-factor Lucas checks for $q \in \{3, 7, 23, 1087, 2381\}$ using distinct discriminants, and is included as Test~1 of our verifier's $8$-case negative regression suite.
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+
+\end{document}

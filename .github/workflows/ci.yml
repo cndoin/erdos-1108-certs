@@ -40,6 +40,7 @@ jobs:
         if: matrix.os == 'ubuntu-latest'
         shell: bash
         run: |
+          set -euo pipefail
           mkdir -p repro
           gcc -std=c11 -O3 -march=native -fPIC -shared hunt_1108_core.c -o repro/gcc-check.so
           clang -std=c11 -O3 -march=native -fPIC -shared hunt_1108_core.c -o repro/hunt_1108_core.so
@@ -55,3 +56,304 @@ jobs:
       - name: Mini End-to-End Coverage
         shell: pwsh
         run: python -X utf8 hunt_1108_fast.py --mode full_v32 --t1-end 5 --t2-end 5 --dll-path $env:LIBRARY --out-dir repro/mini
+
+  lean-core:
+    name: Lean 4 Core Build & Axiom Audit
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: lean
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Elan & Lean toolchain
+        run: |
+          set -euo pipefail
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch Mathlib prebuilt cache
+        run: |
+          set -euo pipefail
+          lake exe cache get
+      - name: Build lightweight Erdos1108Core target
+        run: |
+          set -euo pipefail
+          lake build Erdos1108Core
+      - name: Run AuditCoreCheck.lean and enforce standard-axioms-only policy
+        run: |
+          set -euo pipefail
+          lake env lean AuditCoreCheck.lean | tee /tmp/audit_core.out
+          python3 - <<'PY'
+          import re
+          text = open("/tmp/audit_core.out", encoding="utf-8").read()
+          if "sorryAx" in text:
+              raise SystemExit("ERROR: sorryAx detected in AuditCoreCheck.lean output!")
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          lines = [ln for ln in text.splitlines() if "depends on axioms:" in ln]
+          if len(lines) != 20:
+              raise SystemExit(f"ERROR: expected 20 #print axioms lines, got {len(lines)}")
+          for ln in lines:
+              m = re.search(r"depends on axioms:\s*\[([^\]]*)\]", ln)
+              if not m:
+                  raise SystemExit(f"ERROR: could not parse axioms line: {ln}")
+              axioms = {a.strip() for a in m.group(1).split(",") if a.strip()}
+              extra = axioms - allowed
+              if extra:
+                  raise SystemExit(f"ERROR: non-standard axioms {extra} in line: {ln}")
+          print(f"OK: all {len(lines)} Core declarations depend only on {sorted(allowed)}.")
+          PY
+
+  effective-classification:
+    name: Effective r=2,3 Scan (1e7) & Density Cross-Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run deterministic r=2,3 scan through n1 = 10,000,000 and verify JSON invariants
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -X utf8 experiments/run_effective_r2_r3_scan.py --json-out /tmp/eff_scan_ci.json
+          python3 -O - <<'PY'
+          import json
+          got = json.loads(open("/tmp/eff_scan_ci.json", encoding="utf-8").read())
+          ref = json.loads(open("experiments/effective_r2_r3_summary.json", encoding="utf-8").read())
+          checks = [
+              ("max_n1", got["max_n1"], ref["scan_bounds"]["max_n1"]),
+              ("sieve_limit", got["sieve_limit"], ref["scan_bounds"]["sieve_limit"]),
+              ("theta_fail_count", got["theta_fail_count"], ref["chebyshev_theta_one_step"]["total_failing_n1"]),
+              ("theta_max_fail_n1", got["theta_max_fail_n1"], ref["chebyshev_theta_one_step"]["max_failing_n1"]),
+              ("theta_max_fail_p0", got["theta_max_fail_p0"], ref["chebyshev_theta_one_step"]["max_failing_p0"]),
+              ("theta_max_fail_L", got["theta_max_fail_L"], ref["chebyshev_theta_one_step"]["max_failing_L"]),
+              ("theta_min_margin_n1", got["theta_min_margin_n1"], ref["chebyshev_theta_one_step"]["min_positive_margin_above_234"]["n1"]),
+              ("theta_near_count", got["theta_near_count"], ref["chebyshev_theta_one_step"]["min_positive_margin_above_234"]["near_boundary_count"]),
+              ("total_n1", got["total_n1"], ref["r2_exact_scan"]["total_n1_scanned"]),
+              ("total_r2_pairs", got["total_r2_pairs"], ref["r2_exact_scan"]["total_pairs_checked"]),
+              ("max_L_seen", got["max_L_seen"], ref["r2_exact_scan"]["max_L_2p0_minus_1_minus_n1"]),
+              ("total_r2_p0_div", got["total_r2_p0_div"], ref["r2_exact_scan"]["pairs_with_p0_dividing_A2"]),
+              ("total_r2_p2_gt_p0", got["total_r2_p2_gt_p0"], ref["r2_exact_scan"]["pairs_with_p2_gt_p0"]),
+              ("r2_no_p2_candidates", got["r2_no_p2_candidates"], [[c["n1"], c["n2"]] for c in ref["r2_exact_scan"]["no_p2_candidates"]]),
+              ("r2_exact_powerful_solutions", got["r2_exact_powerful_solutions"], ref["r2_exact_scan"]["exact_powerful_solutions"]),
+              ("total_r3_triples_checked", got["total_r3_triples_checked"], ref["r3_main_branch_valid_p2"]["total_triples_covered"]),
+              ("total_r3_p0_div", got["total_r3_p0_div"], ref["r3_main_branch_valid_p2"]["p2_eq_p0_p0_div_A3_hits"]),
+              ("total_r3_p2_gt_p0_triples", got["total_r3_p2_gt_p0_triples"], ref["r3_main_branch_valid_p2"]["p2_gt_p0_direct_triples"]),
+              ("total_r3_n3_ge_2n1", got["total_r3_n3_ge_2n1"], ref["r3_main_branch_valid_p2"]["abnormal_n3_ge_2n1_count"]),
+              ("max_2p2_minus_n2", got["max_2p2_minus_n2"], ref["r3_main_branch_valid_p2"]["overall_max_p2_minus_half_n2"]["exact_2p2_minus_n2"]),
+              ("max_n3_minus_n1", got["max_n3_minus_n1"], ref["r3_main_branch_valid_p2"]["overall_max_n3_minus_n1_bound"]["value"]),
+              ("win_r2_pairs", got["win_r2_pairs"], ref["r3_main_branch_valid_p2"]["window_8e6_to_1e7"]["r2_pairs"]),
+              ("win_r3_triples", got["win_r3_triples"], ref["r3_main_branch_valid_p2"]["window_8e6_to_1e7"]["r3_triples"]),
+              ("r3_stage1_survivors", got["r3_stage1_survivors"], [[s["n1"], s["n2"], s["n3"]] for s in ref["r3_main_branch_valid_p2"]["stage1_survivors"]]),
+              ("r3_exact_powerful_solutions", got["r3_exact_powerful_solutions"], ref["r3_main_branch_valid_p2"]["exact_powerful_solutions"]),
+          ]
+          for name, actual, expected in checks:
+              if actual != expected:
+                  raise SystemExit(f"ERROR: JSON mismatch on {name}: got {actual!r}, expected {expected!r}")
+          print(f"OK: all {len(checks)}/25 machine-readable JSON scan invariants match effective_r2_r3_summary.json exactly.")
+          PY
+      - name: Cross-check density_scan.c against brute-force & published JSON (X <= 1e5)
+        shell: bash
+        run: |
+          set -euo pipefail
+          gcc -std=c11 -O3 -march=native -fPIC -shared experiments/density_scan.c -o /tmp/density_scan_ci.so
+          python3 - <<'PY'
+          import ctypes, json, math
+          lib = ctypes.CDLL("/tmp/density_scan_ci.so")
+          lib.run_density_scan.argtypes = [
+              ctypes.c_uint32,
+              ctypes.POINTER(ctypes.c_uint32),
+              ctypes.POINTER(ctypes.c_uint32),
+              ctypes.POINTER(ctypes.c_uint32),
+              ctypes.c_int32,
+              ctypes.POINTER(ctypes.c_uint64),
+          ]
+          lib.run_density_scan.restype = ctypes.c_int32
+          cps = [1000, 10000, 100000]
+          max_x = cps[-1]
+          spf = (ctypes.c_uint32 * (max_x + 2))()
+          primes = (ctypes.c_uint32 * 20000)()
+          cp_arr = (ctypes.c_uint32 * len(cps))(*cps)
+          out = (ctypes.c_uint64 * (len(cps) * 7))()
+          rc = lib.run_density_scan(max_x, spf, primes, cp_arr, len(cps), out)
+          if rc != 0:
+              raise SystemExit(f"density_scan.c returned {rc}")
+          ref = json.loads(open("experiments/density_table_1e8.json", encoding="utf-8").read())
+          ref_by_x = {row["X"]: row for row in ref["rows"]}
+          keys = ["F2", "F3", "F5", "any_odd_vp_squares", "gcd_eq_1_perfect_powers", "two_adic_odd", "F2_union_E2"]
+          for i, X in enumerate(cps):
+              row = ref_by_x[X]
+              for j, k in enumerate(keys):
+                  got = int(out[i * 7 + j])
+                  exp = int(row[k]["count"])
+                  if got != exp:
+                      raise SystemExit(f"Mismatch at X={X} {k}: got {got}, expected {exp}")
+          # Independent pure-Python brute-force Legendre check at X = 10,000
+          def vp_fact(m, p):
+              s = 0
+              q = m // p
+              while q:
+                  s += q
+                  q //= p
+              return s
+          bf = [0] * 7
+          for m in range(1, 10001):
+              M = m + 1
+              t = M
+              pfs = []
+              d = 2
+              while d * d <= t:
+                  if t % d == 0:
+                      pfs.append(d)
+                      while t % d == 0:
+                          t //= d
+                  d += 1 if d == 2 else 2
+              if t > 1:
+                  pfs.append(t)
+              max_p = pfs[-1]
+              a = M // max_p
+              in_f2 = (1 <= a < max_p) and ((a - 1) % 2 != 0)
+              in_f3 = (1 <= a < max_p) and ((a - 1) % 3 != 0)
+              in_f5 = (1 <= a < max_p) and ((a - 1) % 5 != 0)
+              vals = [vp_fact(m, p) for p in pfs]
+              any_odd = any(v % 2 == 1 for v in vals)
+              g = 0
+              for v in vals:
+                  g = math.gcd(g, v)
+              in_e2 = (M % 2 == 0) and (vp_fact(m, 2) % 2 == 1)
+              bf[0] += int(in_f2)
+              bf[1] += int(in_f3)
+              bf[2] += int(in_f5)
+              bf[3] += int(any_odd)
+              bf[4] += int(g == 1)
+              bf[5] += int(in_e2)
+              bf[6] += int(in_f2 or in_e2)
+          for j, k in enumerate(keys):
+              if bf[j] != int(out[1 * 7 + j]):
+                  raise SystemExit(f"Brute-force mismatch at X=10000 {k}: bf={bf[j]} vs c={out[7+j]}")
+          print("OK: density_scan.c matches published JSON (X <= 1e5) and brute-force Legendre (X = 1e4) 7/7.")
+          PY
+
+  prime-certificate-audit:
+    name: Zero-Dependency Pratt/Morrison Certificate Audit (217/217)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify all 217/217 certificates and 8 adversarial negative tests under python3 -O (stdlib only)
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -O -X utf8 experiments/verify_certificates.py --run-negative-tests
+      - name: Verify CLI non-zero exit status on tampered JSON file
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -O - <<'PY'
+          import json, subprocess, sys
+          src = json.loads(open("experiments/r3_prefix_certificates.json", encoding="utf-8").read())
+          t1 = json.loads(json.dumps(src))
+          t1["prefix_6_9"][0]["witness_prime_p"] = str(int(t1["prefix_6_9"][0]["witness_prime_p"]) + 2)
+          open("/tmp/tampered_cli.json", "w", encoding="utf-8").write(json.dumps(t1))
+          r1 = subprocess.run([sys.executable, "-O", "-X", "utf8", "experiments/verify_certificates.py", "/tmp/tampered_cli.json"], capture_output=True, text=True)
+          if r1.returncode == 0:
+              raise SystemExit("ERROR: CLI verifier failed to exit non-zero on tampered JSON!")
+          print("OK: CLI verifier exited non-zero on tampered JSON under python3 -O.")
+          PY
+
+  analytic-bound-audit:
+    name: 80-Digit Interval Arithmetic Analytic Bound Audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned mpmath==1.3.0
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m pip install --no-cache-dir mpmath==1.3.0
+      - name: Run 80-digit outward-rounded interval audit under python3 -O
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -O -X utf8 experiments/verify_paper_constants.py
+
+  paper-build:
+    name: LaTeX Manuscript Build & Overflow Audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install minimal TeX Live toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            lmodern \
+            texlive-latex-base \
+            texlive-latex-recommended \
+            texlive-latex-extra \
+            texlive-fonts-recommended
+      - name: Compile paper/erdos1108.tex with BibTeX and audit log
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/paper_build
+          cp paper/erdos1108.tex paper/references.bib /tmp/paper_build/
+          cd /tmp/paper_build
+          pdflatex -interaction=nonstopmode -halt-on-error erdos1108.tex
+          bibtex erdos1108
+          pdflatex -interaction=nonstopmode -halt-on-error erdos1108.tex
+          pdflatex -interaction=nonstopmode -halt-on-error erdos1108.tex
+          python3 - <<'PY'
+          import re
+          log = open("/tmp/paper_build/erdos1108.log", encoding="utf-8", errors="replace").read()
+          blg = open("/tmp/paper_build/erdos1108.blg", encoding="utf-8", errors="replace").read()
+          m_pages = re.search(r"Output written on erdos1108\.pdf \((\d+) pages", log)
+          if not m_pages:
+              raise SystemExit("ERROR: PDF output confirmation not found in log!")
+          print(f"PDF compiled cleanly: {m_pages.group(1)} pages.")
+          aux = open("/tmp/paper_build/erdos1108.aux", encoding="utf-8", errors="replace").read()
+          expected_thms = [
+              ("thm:general-locking", "1"),
+              ("thm:Fk-density", "2"),
+              ("thm:two-adic", "3"),
+              ("thm:r2-effective", "4"),
+              ("thm:r3-effective", "5"),
+          ]
+          for lbl, num in expected_thms:
+              m_lbl = re.search(r"\\newlabel\{" + re.escape(lbl) + r"\}\{\{([^}]+)\}", aux)
+              if not m_lbl or m_lbl.group(1) != num:
+                  raise SystemExit(f"ERROR: Expected {lbl} -> Theorem {num}, got {m_lbl.group(1) if m_lbl else None}")
+          print("Theorem numbering verified in .aux: Theorems 1..5 match global numbering.")
+          for pat, desc in [
+              (r"Undefined control sequence", "Undefined control sequence"),
+              (r"There were undefined references", "Undefined references"),
+              (r"Reference .* undefined", "Undefined reference"),
+              (r"Citation .* undefined", "Undefined citation"),
+              (r"Label\(s\) may have changed", "Unstabilized labels"),
+              (r"Package hyperref Warning: Token not allowed", "hyperref PDF-string warning"),
+          ]:
+              if re.search(pat, log):
+                  raise SystemExit(f"ERROR: LaTeX log contains {desc}!")
+          if re.search(r"error message", blg, re.IGNORECASE):
+              raise SystemExit(f"ERROR: BibTeX reported errors:\n{blg}")
+          overfulls = re.findall(r"Overfull \\hbox \(([0-9.]+)pt too wide\).*", log)
+          overfull_lines = [ln for ln in log.splitlines() if r"Overfull \hbox" in ln]
+          print(f"Overfull \\hbox count: {len(overfull_lines)}")
+          for ln in overfull_lines:
+              print("  ", ln)
+          if overfull_lines or any(float(x) > 0.0 for x in overfulls):
+              raise SystemExit(f"ERROR: Strict 0.0pt Overfull \\hbox gate failed: {overfulls}")
+          print("OK: zero LaTeX/BibTeX errors, zero undefined refs/cites, zero hyperref warnings, strict 0 Overfull \\hbox.")
+          PY
+      - name: Upload compiled PDF artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: erdos1108-manuscript-pdf
+          path: /tmp/paper_build/erdos1108.pdf
+          retention-days: 14
