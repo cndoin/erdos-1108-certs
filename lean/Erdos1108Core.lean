@@ -1,6 +1,7 @@
 import Erdos1108Certs.Core
 import Erdos1108Certs.PowerfulReduction
 import Erdos1108Certs.InfiniteFamilies
+import Erdos1108Certs.GDensityReduction
 import Erdos1108Certs.GeneralPowerLocking
 import Erdos1108Certs.TwoAdicDensity
 import Erdos1108Certs.EffectiveTwoThree

@@ -1,7 +1,7 @@
 name: Cross-platform verification
 on:
   push:
-    branches: [main]
+    branches: [main, feat/v3-g-density]
   pull_request:
 permissions:
   contents: read
@@ -90,8 +90,8 @@ jobs:
               raise SystemExit("ERROR: sorryAx detected in AuditCoreCheck.lean output!")
           allowed = {"propext", "Classical.choice", "Quot.sound"}
           lines = [ln for ln in text.splitlines() if "depends on axioms:" in ln]
-          if len(lines) != 20:
-              raise SystemExit(f"ERROR: expected 20 #print axioms lines, got {len(lines)}")
+          if len(lines) != 26:
+              raise SystemExit(f"ERROR: expected 26 #print axioms lines, got {len(lines)}")
           for ln in lines:
               m = re.search(r"depends on axioms:\s*\[([^\]]*)\]", ln)
               if not m:
@@ -356,4 +356,78 @@ jobs:
         with:
           name: erdos1108-manuscript-pdf
           path: /tmp/paper_build/erdos1108.pdf
+          retention-days: 14
+
+  paper-v3-build:
+    name: LaTeX Manuscript v3 Build & Overflow Audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install minimal TeX Live toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            lmodern \
+            texlive-latex-base \
+            texlive-latex-recommended \
+            texlive-latex-extra \
+            texlive-fonts-recommended
+      - name: Compile paper_v3/erdos1108_v3.tex with BibTeX and audit log
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/paper_v3_build
+          cp paper_v3/erdos1108_v3.tex paper_v3/references_v3.bib /tmp/paper_v3_build/
+          cd /tmp/paper_v3_build
+          pdflatex -interaction=nonstopmode -halt-on-error erdos1108_v3.tex
+          bibtex erdos1108_v3
+          pdflatex -interaction=nonstopmode -halt-on-error erdos1108_v3.tex
+          pdflatex -interaction=nonstopmode -halt-on-error erdos1108_v3.tex
+          python3 - <<'PY'
+          import re
+          log = open("/tmp/paper_v3_build/erdos1108_v3.log", encoding="utf-8", errors="replace").read()
+          blg = open("/tmp/paper_v3_build/erdos1108_v3.blg", encoding="utf-8", errors="replace").read()
+          m_pages = re.search(r"Output written on erdos1108_v3\.pdf \((\d+) pages", log)
+          if not m_pages:
+              raise SystemExit("ERROR: PDF output confirmation not found in log!")
+          print(f"PDF compiled cleanly: {m_pages.group(1)} pages.")
+          aux = open("/tmp/paper_v3_build/erdos1108_v3.aux", encoding="utf-8", errors="replace").read()
+          expected_thms = [
+              ("thm:quant-cancel", "1"),
+              ("thm:growing-density", "2"),
+              ("thm:tail-reduction", "3"),
+          ]
+          for lbl, num in expected_thms:
+              m_lbl = re.search(r"\\newlabel\{" + re.escape(lbl) + r"\}\{\{([^}]+)\}", aux)
+              if not m_lbl or m_lbl.group(1) != num:
+                  raise SystemExit(f"ERROR: Expected {lbl} -> Theorem {num}, got {m_lbl.group(1) if m_lbl else None}")
+          print("Theorem numbering verified in .aux: Theorems 1..3 match global numbering.")
+          for pat, desc in [
+              (r"Undefined control sequence", "Undefined control sequence"),
+              (r"There were undefined references", "Undefined references"),
+              (r"Reference .* undefined", "Undefined reference"),
+              (r"Citation .* undefined", "Undefined citation"),
+              (r"Label\(s\) may have changed", "Unstabilized labels"),
+              (r"Package hyperref Warning: Token not allowed", "hyperref PDF-string warning"),
+          ]:
+              if re.search(pat, log):
+                  raise SystemExit(f"ERROR: LaTeX log contains {desc}!")
+          if re.search(r"error message", blg, re.IGNORECASE):
+              raise SystemExit(f"ERROR: BibTeX reported errors:\n{blg}")
+          overfulls = re.findall(r"Overfull \\hbox \(([0-9.]+)pt too wide\).*", log)
+          overfull_lines = [ln for ln in log.splitlines() if r"Overfull \hbox" in ln]
+          print(f"Overfull \\hbox count: {len(overfull_lines)}")
+          for ln in overfull_lines:
+              print("  ", ln)
+          if overfull_lines or any(float(x) > 0.0 for x in overfulls):
+              raise SystemExit(f"ERROR: Strict 0.0pt Overfull \\hbox gate failed: {overfulls}")
+          print("OK: zero LaTeX/BibTeX errors, zero undefined refs/cites, zero hyperref warnings, strict 0 Overfull \\hbox.")
+          PY
+      - name: Upload compiled v3 PDF artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: erdos1108-v3-manuscript-pdf
+          path: /tmp/paper_v3_build/erdos1108_v3.pdf
           retention-days: 14

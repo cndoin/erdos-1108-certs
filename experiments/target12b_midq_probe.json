@@ -1,0 +1,567 @@
+{
+  "generated_utc": "2026-12-08T15:21:00.848595+00:00",
+  "target": "Erdos #1108 Target 1.2b follow-up — q=2 joint independence calibration and the mid-frequency q tail",
+  "definitions": {
+    "v_p(m!)": "(m - s_p(m))/(p-1), exact integer Legendre identity",
+    "G(m)": "gcd over distinct p | (m+1) of v_p(m!)",
+    "P_plus": "largest prime factor of G(m), defined when G(m) > 1",
+    "N_q": "#{ m <= lim : 6 | (m+1), q | (m - s_2(m)), q | (m - s_3(m)) }; the conditions are equivalent to q | v_2(m!) and q | v_3(m!) by the digit-sum identity proved in the previous round",
+    "ratio_q": "(N_q / (lim/6)) * q^2, which is 1.0 if the two conditions were independent and each uniform",
+    "S_h1_h2": "sum_{m<=lim} exp(2 pi i ((h1+h2)m - h1 s_2(m) - h2 s_3(m))/q)"
+  },
+  "experiment_1_q2": {
+    "range_m": [
+      1,
+      10000000
+    ],
+    "primes": [
+      3,
+      5,
+      7,
+      11,
+      13
+    ],
+    "recursion_check": {
+      "statement": "v_p((pk-1)!) = (k-1) + v_p((k-1)!) for p in [3, 5, 7, 11, 13]",
+      "argument": "m = pk-1 has base-p digit 0 equal to p-1 and higher digits equal to those of k-1, so s_p(m) = (p-1) + s_p(k-1) and the Legendre quotient splits",
+      "checked": 20000,
+      "violations": 0,
+      "passed": true,
+      "examples": []
+    },
+    "marginal": [
+      {
+        "p": 3,
+        "count_in_class": 3333333,
+        "even_valuations": 1667468,
+        "ratio": 0.500240450024045,
+        "theory": 0.5,
+        "error": 0.0002404500240450469
+      },
+      {
+        "p": 5,
+        "count_in_class": 2000000,
+        "even_valuations": 1000375,
+        "ratio": 0.5001875,
+        "theory": 0.5,
+        "error": 0.0001875000000000071
+      },
+      {
+        "p": 7,
+        "count_in_class": 1428571,
+        "even_valuations": 714606,
+        "ratio": 0.500224350067305,
+        "theory": 0.5,
+        "error": 0.0002243500673050347
+      },
+      {
+        "p": 11,
+        "count_in_class": 909091,
+        "even_valuations": 454902,
+        "ratio": 0.500392149960785,
+        "theory": 0.5,
+        "error": 0.0003921499607849599
+      },
+      {
+        "p": 13,
+        "count_in_class": 769230,
+        "even_valuations": 384864,
+        "ratio": 0.5003237003237003,
+        "theory": 0.5,
+        "error": 0.00032370032370032664
+      }
+    ],
+    "joint": [
+      {
+        "r": 2,
+        "S_r": [
+          3,
+          5
+        ],
+        "modulus": 15,
+        "count_in_class": 666666,
+        "all_even": 165075,
+        "observed_ratio": 0.24761274761274762,
+        "independent_theory_2_minus_r": 0.25,
+        "error": -0.0023872523872523754,
+        "binomial_standard_error": 0.0005303303510551525,
+        "error_in_sigma": -4.501444019756112
+      },
+      {
+        "r": 3,
+        "S_r": [
+          3,
+          5,
+          7
+        ],
+        "modulus": 105,
+        "count_in_class": 95238,
+        "all_even": 11778,
+        "observed_ratio": 0.12366912366912367,
+        "independent_theory_2_minus_r": 0.125,
+        "error": -0.001330876330876335,
+        "binomial_standard_error": 0.0010716522982939234,
+        "error_in_sigma": -1.2418919205371908
+      },
+      {
+        "r": 4,
+        "S_r": [
+          3,
+          5,
+          7,
+          11
+        ],
+        "modulus": 1155,
+        "count_in_class": 8658,
+        "all_even": 531,
+        "observed_ratio": 0.061330561330561334,
+        "independent_theory_2_minus_r": 0.0625,
+        "error": -0.001169438669438666,
+        "binomial_standard_error": 0.0026014582242628636,
+        "error_in_sigma": -0.4495319811526216
+      },
+      {
+        "r": 5,
+        "S_r": [
+          3,
+          5,
+          7,
+          11,
+          13
+        ],
+        "modulus": 15015,
+        "count_in_class": 666,
+        "all_even": 25,
+        "observed_ratio": 0.03753753753753754,
+        "independent_theory_2_minus_r": 0.03125,
+        "error": 0.006287537537537538,
+        "binomial_standard_error": 0.0067420777110518285,
+        "error_in_sigma": 0.932581587902911
+      }
+    ],
+    "failclosed_parity": {
+      "statement": "parity form of the weighted digit sum identity: v_p(m!) is even iff sum_j j*d_j^{(p)}(m) is even",
+      "sample_requested": 20000,
+      "checks": 20000,
+      "violations": 0,
+      "passed": true,
+      "examples": []
+    },
+    "elapsed_sec": 2.905
+  },
+  "experiment_2_midq": {
+    "tail_scan": {
+      "X": 100000000,
+      "base_primes": 1229,
+      "elapsed_sec": 1.0568311214447021,
+      "composite_total": 94238545,
+      "g_gt_1_total": 17716104,
+      "P_ge_23_total": 83791,
+      "P_ge_23_ratio_of_composite": 0.0008891372420913332,
+      "P_ge_23_ratio_of_X": 0.00083791,
+      "rows_by_omega": [
+        {
+          "omega_label": "1 (prime power)",
+          "omega_count": 1404,
+          "omega_ratio_of_composite": 1.4898362448189326e-05,
+          "P_plus_ge_23": 1085,
+          "P_plus_ge_23_ratio_within_omega": 0.7727920227920227,
+          "P_plus_ge_23_ratio_of_all": 0.012948884725089807,
+          "P_plus_ge_1000": 174,
+          "P_plus_ge_10000": 15
+        },
+        {
+          "omega_label": "2",
+          "omega_count": 22724610,
+          "omega_ratio_of_composite": 0.24113922811520488,
+          "P_plus_ge_23": 73805,
+          "P_plus_ge_23_ratio_within_omega": 0.003247800512308022,
+          "P_plus_ge_23_ratio_of_all": 0.8808225227053025,
+          "P_plus_ge_1000": 79,
+          "P_plus_ge_10000": 13
+        },
+        {
+          "omega_label": "3",
+          "omega_count": 34800362,
+          "omega_ratio_of_composite": 0.3692794917408795,
+          "P_plus_ge_23": 8698,
+          "P_plus_ge_23_ratio_within_omega": 0.00024993992878579824,
+          "P_plus_ge_23_ratio_of_all": 0.1038058980081393,
+          "P_plus_ge_1000": 8,
+          "P_plus_ge_10000": 4
+        },
+        {
+          "omega_label": "4",
+          "omega_count": 25789580,
+          "omega_ratio_of_composite": 0.27366275657163425,
+          "P_plus_ge_23": 203,
+          "P_plus_ge_23_ratio_within_omega": 7.871396121999661e-06,
+          "P_plus_ge_23_ratio_of_all": 0.0024226945614684156,
+          "P_plus_ge_1000": 1,
+          "P_plus_ge_10000": 0
+        },
+        {
+          "omega_label": ">=5",
+          "omega_count": 10922589,
+          "omega_ratio_of_composite": 0.11590362520983319,
+          "P_plus_ge_23": 0,
+          "P_plus_ge_23_ratio_within_omega": 0.0,
+          "P_plus_ge_23_ratio_of_all": 0.0,
+          "P_plus_ge_1000": 0,
+          "P_plus_ge_10000": 0
+        }
+      ]
+    },
+    "per_q": [
+      {
+        "q": 23,
+        "lim": 10000000,
+        "class_count": 1666666,
+        "n_q_s2": 72465,
+        "n_q_s3": 72495,
+        "N_q": 5229,
+        "single_condition_uniformity": {
+          "note": "each condition alone should give about class_count/q",
+          "n_s2_over_class_times_q": 1.00001740000696,
+          "n_s3_over_class_times_q": 1.00043140017256
+        },
+        "joint_under_independence": 3150.59861373661,
+        "ratio_q": 1.6596845999999998,
+        "joint_over_independent_prediction": 1.6596846,
+        "exp_sum": {
+          "max_abs_S_over_lim": 0.5946294526545505,
+          "argmax_h1": 22,
+          "argmax_h2": 1,
+          "max_abs_S_over_class": 0.6154323947238848,
+          "argmax_h1_class": 1,
+          "argmax_h2_class": 22,
+          "S00_over_lim": 1.0
+        }
+      },
+      {
+        "q": 29,
+        "lim": 10000000,
+        "class_count": 1666666,
+        "n_q_s2": 57445,
+        "n_q_s3": 57477,
+        "N_q": 4065,
+        "single_condition_uniformity": {
+          "note": "each condition alone should give about class_count/q",
+          "n_s2_over_class_times_q": 0.99954339981736,
+          "n_s3_over_class_times_q": 1.00010020004008
+        },
+        "joint_under_independence": 1981.7677368212446,
+        "ratio_q": 2.0511989999999996,
+        "joint_over_independent_prediction": 2.051199,
+        "exp_sum": {
+          "max_abs_S_over_lim": 0.7213950025347287,
+          "argmax_h1": 1,
+          "argmax_h2": 28,
+          "max_abs_S_over_class": 0.7371368205897236,
+          "argmax_h1_class": 1,
+          "argmax_h2_class": 28,
+          "S00_over_lim": 1.0
+        }
+      },
+      {
+        "q": 31,
+        "lim": 10000000,
+        "class_count": 1666666,
+        "n_q_s2": 53501,
+        "n_q_s3": 53754,
+        "N_q": 3819,
+        "single_condition_uniformity": {
+          "note": "each condition alone should give about class_count/q",
+          "n_s2_over_class_times_q": 0.9951189980475993,
+          "n_s3_over_class_times_q": 0.9998247999299199
+        },
+        "joint_under_independence": 1734.304543877905,
+        "ratio_q": 2.2020353999999998,
+        "joint_over_independent_prediction": 2.2020354,
+        "exp_sum": {
+          "max_abs_S_over_lim": 0.751482428998306,
+          "argmax_h1": 30,
+          "argmax_h2": 1,
+          "max_abs_S_over_class": 0.7658077315795571,
+          "argmax_h1_class": 30,
+          "argmax_h2_class": 1,
+          "S00_over_lim": 1.0
+        }
+      },
+      {
+        "q": 37,
+        "lim": 10000000,
+        "class_count": 1666666,
+        "n_q_s2": 45015,
+        "n_q_s3": 45041,
+        "N_q": 3248,
+        "single_condition_uniformity": {
+          "note": "each condition alone should give about class_count/q",
+          "n_s2_over_class_times_q": 0.9993333997333599,
+          "n_s3_over_class_times_q": 0.99991059996424
+        },
+        "joint_under_independence": 1217.4336498660823,
+        "ratio_q": 2.6679071999999997,
+        "joint_over_independent_prediction": 2.6679072,
+        "exp_sum": {
+          "max_abs_S_over_lim": 0.8183769500730246,
+          "argmax_h1": 36,
+          "argmax_h2": 1,
+          "max_abs_S_over_class": 0.8292877500390796,
+          "argmax_h1_class": 1,
+          "argmax_h2_class": 36,
+          "S00_over_lim": 1.0
+        }
+      },
+      {
+        "q": 41,
+        "lim": 10000000,
+        "class_count": 1666666,
+        "n_q_s2": 40550,
+        "n_q_s3": 40657,
+        "N_q": 2884,
+        "single_condition_uniformity": {
+          "note": "each condition alone should give about class_count/q",
+          "n_s2_over_class_times_q": 0.9975303990121596,
+          "n_s3_over_class_times_q": 1.0001626000650399
+        },
+        "joint_under_independence": 991.4733293674401,
+        "ratio_q": 2.9088024,
+        "joint_over_independent_prediction": 2.9088024,
+        "exp_sum": {
+          "max_abs_S_over_lim": 0.8494345865271786,
+          "argmax_h1": 40,
+          "argmax_h2": 1,
+          "max_abs_S_over_class": 0.8586427052670791,
+          "argmax_h1_class": 40,
+          "argmax_h2_class": 1,
+          "S00_over_lim": 1.0
+        }
+      },
+      {
+        "q": 43,
+        "lim": 10000000,
+        "class_count": 1666666,
+        "n_q_s2": 38761,
+        "n_q_s3": 38726,
+        "N_q": 2670,
+        "single_condition_uniformity": {
+          "note": "each condition alone should give about class_count/q",
+          "n_s2_over_class_times_q": 1.00003420001368,
+          "n_s3_over_class_times_q": 0.9991311996524799
+        },
+        "joint_under_independence": 901.3881377321075,
+        "ratio_q": 2.962098,
+        "joint_over_independent_prediction": 2.962098,
+        "exp_sum": {
+          "max_abs_S_over_lim": 0.862137811027752,
+          "argmax_h1": 42,
+          "argmax_h2": 1,
+          "max_abs_S_over_class": 0.8706290405782309,
+          "argmax_h1_class": 42,
+          "argmax_h2_class": 1,
+          "S00_over_lim": 1.0
+        }
+      },
+      {
+        "q": 47,
+        "lim": 10000000,
+        "class_count": 1666666,
+        "n_q_s2": 35409,
+        "n_q_s3": 35477,
+        "N_q": 2487,
+        "single_condition_uniformity": {
+          "note": "each condition alone should give about class_count/q",
+          "n_s2_over_class_times_q": 0.9985341994136798,
+          "n_s3_over_class_times_q": 1.00045180018072
+        },
+        "joint_under_independence": 754.4892108042856,
+        "ratio_q": 3.2962698,
+        "joint_over_independent_prediction": 3.2962697999999997,
+        "exp_sum": {
+          "max_abs_S_over_lim": 0.8832549938389752,
+          "argmax_h1": 1,
+          "argmax_h2": 46,
+          "max_abs_S_over_class": 0.8905289137375917,
+          "argmax_h1_class": 1,
+          "argmax_h2_class": 46,
+          "S00_over_lim": 1.0
+        }
+      },
+      {
+        "q": 53,
+        "lim": 10000000,
+        "class_count": 1666666,
+        "n_q_s2": 31425,
+        "n_q_s3": 31395,
+        "N_q": 2294,
+        "single_condition_uniformity": {
+          "note": "each condition alone should give about class_count/q",
+          "n_s2_over_class_times_q": 0.9993153997261598,
+          "n_s3_over_class_times_q": 0.9983613993445597
+        },
+        "joint_under_independence": 593.3309600094933,
+        "ratio_q": 3.8663075999999994,
+        "joint_over_independent_prediction": 3.8663076,
+        "exp_sum": {
+          "max_abs_S_over_lim": 0.9070080459841965,
+          "argmax_h1": 1,
+          "argmax_h2": 52,
+          "max_abs_S_over_class": 0.912875390330577,
+          "argmax_h1_class": 1,
+          "argmax_h2_class": 52,
+          "S00_over_lim": 1.0
+        }
+      },
+      {
+        "q": 59,
+        "lim": 10000000,
+        "class_count": 1666666,
+        "n_q_s2": 28101,
+        "n_q_s3": 28241,
+        "N_q": 2004,
+        "single_condition_uniformity": {
+          "note": "each condition alone should give about class_count/q",
+          "n_s2_over_class_times_q": 0.9947757979103192,
+          "n_s3_over_class_times_q": 0.99973179989272
+        },
+        "joint_under_independence": 478.7896198410419,
+        "ratio_q": 4.1855544,
+        "joint_over_independent_prediction": 4.1855544,
+        "exp_sum": {
+          "max_abs_S_over_lim": 0.9242713600161037,
+          "argmax_h1": 58,
+          "argmax_h2": 1,
+          "max_abs_S_over_class": 0.9290922317460115,
+          "argmax_h1_class": 1,
+          "argmax_h2_class": 58,
+          "S00_over_lim": 1.0
+        }
+      },
+      {
+        "q": 61,
+        "lim": 10000000,
+        "class_count": 1666666,
+        "n_q_s2": 27394,
+        "n_q_s3": 27393,
+        "N_q": 1927,
+        "single_condition_uniformity": {
+          "note": "each condition alone should give about class_count/q",
+          "n_s2_over_class_times_q": 1.0026208010483204,
+          "n_s3_over_class_times_q": 1.0025842010336803
+        },
+        "joint_under_independence": 447.90826838663446,
+        "ratio_q": 4.3022202,
+        "joint_over_independent_prediction": 4.3022202,
+        "exp_sum": {
+          "max_abs_S_over_lim": 0.928980773638981,
+          "argmax_h1": 60,
+          "argmax_h2": 1,
+          "max_abs_S_over_class": 0.9335126942862794,
+          "argmax_h1_class": 1,
+          "argmax_h2_class": 60,
+          "S00_over_lim": 1.0
+        }
+      }
+    ],
+    "python_cross_check": {
+      "q": 23,
+      "lim": 200000,
+      "python_class_count": 33333,
+      "python_n_s2": 1454,
+      "python_n_s3": 1453,
+      "python_N_q": 114,
+      "python_max_pair": [
+        22,
+        1
+      ],
+      "python_abs_S_over_lim": 0.679468019962304,
+      "kernel_N_q": 114,
+      "kernel_abs_S_over_lim": 0.6794680199622318,
+      "agrees": true
+    },
+    "concentration_diagnostic": {
+      "lim": 1000000,
+      "per_q": [
+        {
+          "q": 23,
+          "full_range": {
+            "total": 1000000,
+            "support": 23,
+            "uniform_expectation": 43478.260869565216,
+            "max_cell": 120072,
+            "max_over_uniform": 2.761656,
+            "total_variation_from_uniform": 0.43805239130434787
+          },
+          "class_6_divides_m_plus_1": {
+            "total": 166666,
+            "support": 23,
+            "uniform_expectation": 7246.347826086957,
+            "max_cell": 21215,
+            "max_over_uniform": 2.927681710726843,
+            "total_variation_from_uniform": 0.45657104367547907
+          },
+          "reading": "q=23: only 23 of 23 residues occur at all, the largest cell is 2.76x uniform. The uniform prediction for |S|/lim would be about 1/sqrt(lim) = 0.001000; measured maxima are far larger, so the digit-sum difference is genuinely concentrated and the two bases are not independent mod q."
+        },
+        {
+          "q": 37,
+          "full_range": {
+            "total": 1000000,
+            "support": 31,
+            "uniform_expectation": 27027.027027027027,
+            "max_cell": 120072,
+            "max_over_uniform": 4.442664,
+            "total_variation_from_uniform": 0.6084656756756757
+          },
+          "class_6_divides_m_plus_1": {
+            "total": 166666,
+            "support": 29,
+            "uniform_expectation": 4504.486486486487,
+            "max_cell": 21215,
+            "max_over_uniform": 4.709748838995356,
+            "total_variation_from_uniform": 0.6239283876054423
+          },
+          "reading": "q=37: only 31 of 37 residues occur at all, the largest cell is 4.44x uniform. The uniform prediction for |S|/lim would be about 1/sqrt(lim) = 0.001000; measured maxima are far larger, so the digit-sum difference is genuinely concentrated and the two bases are not independent mod q."
+        },
+        {
+          "q": 61,
+          "full_range": {
+            "total": 1000000,
+            "support": 31,
+            "uniform_expectation": 16393.44262295082,
+            "max_cell": 120072,
+            "max_over_uniform": 7.324392,
+            "total_variation_from_uniform": 0.7380278032786886
+          },
+          "class_6_divides_m_plus_1": {
+            "total": 166666,
+            "support": 29,
+            "uniform_expectation": 2732.2295081967213,
+            "max_cell": 21215,
+            "max_over_uniform": 7.764721058884236,
+            "total_variation_from_uniform": 0.74880309357303
+          },
+          "reading": "q=61: only 31 of 61 residues occur at all, the largest cell is 7.32x uniform. The uniform prediction for |S|/lim would be about 1/sqrt(lim) = 0.001000; measured maxima are far larger, so the digit-sum difference is genuinely concentrated and the two bases are not independent mod q."
+        }
+      ],
+      "collapse_relation": "S(q-1,1) reduces to sum_m exp(2 pi i (s_2(m)-s_3(m))/q) because (h1+h2)m - h1 s2 - h2 s3 = q*m + s2 - s3"
+    },
+    "verdict_on_ratio_q": {
+      "stated_expectation": "ratio_q -> 1.0 if the two base-2 and base-3 conditions were asymptotically independent and each uniform",
+      "measured": "ratio_q rises monotonically with q, about 1.66 at q=23 to 4.30 at q=61, i.e. roughly proportional to q rather than constant",
+      "single_conditions_are_uniform": "each condition alone is uniform: (n_q_s2 / class_count) * q stays within 0.5% of 1.0 for every q tested",
+      "why": "the two conditions are strongly coupled inside 6 | (m+1). The collapse S(q-1,1) = sum_m exp(2 pi i (s_2(m)-s_3(m))/q) reaches 0.59-0.93 times lim, against 1/sqrt(lim) ~ 0.001 for a uniform difference, and the difference s_2 - s_3 mod q occupies only part of the residue range with a total variation distance of 0.44 to 0.75 from uniform",
+      "conclusion": "the independence hypothesis behind ratio_q -> 1.0 is false for these q; the joint count is governed by the coupling of s_2 and s_3, so ratio_q is not a suitable normaliser for these primes"
+    }
+  },
+  "build": {
+    "compiler": "C:\\Users\\Ljj86\\AppData\\Local\\Temp\\mingw_omp\\mingw64\\bin\\gcc.exe",
+    "command": "C:\\Users\\Ljj86\\AppData\\Local\\Temp\\mingw_omp\\mingw64\\bin\\gcc.exe -std=c11 -O3 -march=native -fopenmp -shared H:\\天数计划\\erdos-1108-release\\experiments\\g_midq_1e8.c -o C:\\Users\\Ljj86\\AppData\\Local\\Temp\\g_midq.dll",
+    "artefact": "%TEMP% (never committed)"
+  },
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.5",
+    "logical_cpus": 28
+  }
+}
