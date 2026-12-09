@@ -1,13 +1,11 @@
 #!/usr/bin/env python3
 """
-Milestone 2 Deterministic Sieve & Cross-Checker for the two remaining r = 3 shifted tails:
-  - 8 + n! = y^3   (4 <= n <= 1,000,000)
-  - 144 + n! = y^2 (6 <= n <= 1,000,000)
+Deterministic sieve for 8 + n! = y^3 (n >= 4) and 144 + n! = y^2 (n >= 6).
 
 Compiles `experiments/shifted_tails_sieve.c` into `%TEMP%` (zero binaries in Git),
 verifies every witness prime deterministically by exact trial division, cross-checks
-exact big-integer cube/square roots for n <= 200 in pure Python, and writes
-`experiments/shifted_tails_1e6_summary.json`.
+exact big-integer cube/square roots up to n = 200 in pure Python, and writes a JSON
+summary. The default upper cutoff is 1,000,000.
 """
 from __future__ import annotations
 
@@ -89,8 +87,15 @@ def compile_temp_lib() -> Path:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Milestone 2 deterministic shifted-tails sieve")
-    parser.add_argument("--json-out", type=Path, default=OUT_JSON, help="Output JSON summary path")
+    parser.add_argument("--max-n", type=int, default=MAX_N, help="Inclusive upper cutoff")
+    parser.add_argument("--json-out", type=Path, help="Output JSON summary path")
     args = parser.parse_args()
+    max_n = args.max_n
+    if not 10 <= max_n < 2**32 - 1:
+        parser.error("--max-n must be at least 10 and below the uint32_t sentinel")
+    if args.json_out is None and max_n != MAX_N:
+        parser.error("--json-out is required when changing the default cutoff")
+    out_json = args.json_out if args.json_out is not None else OUT_JSON
     t0 = time.perf_counter()
     lib_path = compile_temp_lib()
     lib = ctypes.CDLL(str(lib_path))
@@ -106,8 +111,8 @@ def main() -> None:
     ]
     lib.run_shifted_tails_sieve.restype = ctypes.c_int
 
-    w_cube = (ctypes.c_uint32 * (MAX_N + 1))()
-    w_sq = (ctypes.c_uint32 * (MAX_N + 1))()
+    w_cube = (ctypes.c_uint32 * (max_n + 1))()
+    w_sq = (ctypes.c_uint32 * (max_n + 1))()
     primes_arr = (ctypes.c_uint64 * MAX_PRIMES)()
     used_cnt = ctypes.c_int(0)
     surv_cube = ctypes.c_uint32(0)
@@ -115,7 +120,7 @@ def main() -> None:
 
     t_sieve0 = time.perf_counter()
     rc = lib.run_shifted_tails_sieve(
-        MAX_N, MAX_PRIMES, w_cube, w_sq, primes_arr,
+        max_n, MAX_PRIMES, w_cube, w_sq, primes_arr,
         ctypes.byref(used_cnt), ctypes.byref(surv_cube), ctypes.byref(surv_sq),
     )
     t_sieve = time.perf_counter() - t_sieve0
@@ -123,10 +128,10 @@ def main() -> None:
 
     primes_used = [int(primes_arr[i]) for i in range(used_cnt.value)]
     for p in primes_used:
-        require(p > MAX_N and p % 6 == 1 and is_prime_trial(p), f"Invalid witness prime p={p}")
+        require(p > max_n and p % 6 == 1 and is_prime_trial(p), f"Invalid witness prime p={p}")
 
-    cube_survivors = [n for n in range(4, MAX_N + 1) if w_cube[n] == 0]
-    sq_survivors = [n for n in range(6, MAX_N + 1) if w_sq[n] == 0]
+    cube_survivors = [n for n in range(4, max_n + 1) if w_cube[n] == 0]
+    sq_survivors = [n for n in range(6, max_n + 1) if w_sq[n] == 0]
     require(len(cube_survivors) == surv_cube.value and len(sq_survivors) == surv_sq.value, "Survivor count mismatch")
     require(cube_survivors == [], f"Unexpected cube survivors: {cube_survivors}")
     require(sq_survivors == [7], f"Unexpected square survivors: {sq_survivors}")
@@ -134,7 +139,8 @@ def main() -> None:
 
     # Independent pure-Python exact big-integer & witness verification for n <= 200
     fact = 1
-    for n in range(1, 201):
+    crosscheck_max = min(200, max_n)
+    for n in range(1, crosscheck_max + 1):
         fact *= n
         if n >= 4:
             require(not is_exact_cube(8 + fact), f"Big-int cube found at n={n}")
@@ -152,28 +158,28 @@ def main() -> None:
 
     summary = {
         "schema": "erdos1108.shifted_tails_sieve.v1",
-        "max_n": MAX_N,
+        "max_n": max_n,
         "primes_used_count": len(primes_used),
         "witness_primes": primes_used,
         "sieve_elapsed_sec": round(t_sieve, 4),
         "total_elapsed_sec": round(time.perf_counter() - t0, 4),
         "eight_add_fact_cubes": {
-            "range": [4, MAX_N],
+            "range": [4, max_n],
             "solutions": cube_survivors,
             "verified_by_exact_mod_witness": True,
         },
         "oneFourFour_add_fact_squares": {
-            "range": [6, MAX_N],
+            "range": [6, max_n],
             "solutions": sq_survivors,
             "solution_values": {"7": "5184 = 72^2"},
             "verified_by_exact_mod_witness": True,
         },
-        "python_bigint_crosscheck_n_le_200": "PASS (0 mismatches)",
+        f"python_bigint_crosscheck_n_le_{crosscheck_max}": "PASS (0 mismatches)",
     }
-    args.json_out.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
-    print(f"OK: Milestone 2 sieve to n={MAX_N:,} passed in {t_sieve:.3f}s using {len(primes_used)} primes.")
-    print(f"    8 + n! = y^3 solutions in [4, {MAX_N:,}]:   {cube_survivors}")
-    print(f"    144 + n! = y^2 solutions in [6, {MAX_N:,}]: {sq_survivors} (5184 = 72^2)")
+    out_json.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
+    print(f"OK: Milestone 2 sieve to n={max_n:,} passed in {t_sieve:.3f}s using {len(primes_used)} primes.")
+    print(f"    8 + n! = y^3 solutions in [4, {max_n:,}]:   {cube_survivors}")
+    print(f"    144 + n! = y^2 solutions in [6, {max_n:,}]: {sq_survivors} (5184 = 72^2)")
 
 
 if __name__ == "__main__":
