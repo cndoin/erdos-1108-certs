@@ -109,3 +109,5 @@ $$
 y = 12(2a + 1), \qquad a(a + 1) = \frac{n!}{576},
 $$
 just as Brocard's equation $1 + n! = y^2$ ($n \ge 4$) is equivalent to $a(a + 1) = n! / 4$. This formally explains why the sole surviving $r = 3, n_1 \ge 2$ square tail sits at the exact Brocard–Ramanujan difficulty barrier.
+
+For further analytic structure on scaled Brocard–Ramanujan equations $n! = C a(a+1)$ (polylogarithmic solution counts, Pell indices, Rédéi rank bounds, and deterministic sieving through $2 \times 10^8$), see [`docs/BROCARD_PELL_STRUCTURE.md`](BROCARD_PELL_STRUCTURE.md).

@@ -32,6 +32,8 @@ $$
 \lim_{X \to \infty} \frac{1}{X} \#\Bigl\{1 \le m \le X : \forall S \subset \mathbb{N}_{\ge 1} \text{ finite nonempty with } \min S = m,\; \sum_{n \in S} n! \text{ is not a perfect power}\Bigr\} = 1.
 $$
 
+An independent [proof using nearby prime multiples](COMPLETE_BOUNDARY_THEOREMS.md#density-one-exclusion-by-nearby-prime-multiples) gives this corollary with at most $O(X/(\ln X)^{1/250})$ exceptional minima. It allows several offsets after $m$ and leaves the statement about $G(m)$ above subject to its own proof.
+
 > **Honest Scope Boundary:** Even once independently verified, this theorem does **not** resolve the global finiteness questions of Erdős Problem #1108. Density-$0$ families of starting indices still contain the irreducible open frontiers: (i) Brocard-type equations ($1 + n! = y^2$ and $144 + n! = y^2$), (ii) multi-term sums with $n_1 = 1$ and $r \ge 3$, and (iii) high-cardinality top-clustered subsets ($r \to \infty$).
 
 ---

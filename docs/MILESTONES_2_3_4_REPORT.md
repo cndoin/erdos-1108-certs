@@ -104,31 +104,29 @@ Set $g := \gcd(A, B)$ and consider the primitive triple $(a, b, c) = (A/g, B/g, 
   $$
   \left(\delta - \varepsilon\left(1 - \delta\right)\right) n_r \log n_r \le O(n_r),
   $$
-  which bounds $n_r \ll_{\delta, \kappa} 1$ unconditionally on $r$. $\square$
+   which bounds $n_r \ll_{\delta, \kappa} 1$ with a constant independent of $r$, under $abc$. $\square$
 
-### 2.2 Sharp Clustering Barriers (Why 3-Term ABC Alone Cannot Close Full Erdős #1108)
+**Extension to an internal gap.** The same conditional finiteness conclusion holds if **any** gap $n_{j+1}-n_j$ is at least $(1/\kappa+\delta)N$, where $N=n_r$. Split the sum at that gap into $A=\sum_{i\le j}n_i!$ and $B=\sum_{i>j}n_i!$. With $u=n_j$ and $v=n_{j+1}$, we have $A<2u!$ and $B=v!Q$ with $Q\le2N!/v!$. Hence
+$$
+\operatorname{rad}(B/g)\le\operatorname{rad}(B)
+\le e^{\vartheta(v)}Q\le 2e^{O(N)}N!/v!.
+$$
+The same $abc$ inequality and $g\operatorname{rad}(A/g)\le A$ give
+$$
+N!\ll_\varepsilon\left(e^{O(N)}N!\frac{u!}{v!}(N!)^{1/\kappa}\right)^{1+\varepsilon}.
+$$
+The logarithmic saving from the gap is $\ln(v!/u!)\ge(v-u)\ln N-N$, because $\sum_{t=1}^{N}\ln(N/t)\le N$. Thus the logarithm of the quantity inside parentheses is at most $(1-\delta)N\ln N+O(N)$ once $v-u\ge(1/\kappa+\delta)N$. Taking $\varepsilon$ sufficiently small gives a contradiction for large $N$.
 
-The top-gap threshold $n_r - n_{r-1} \ge (1/\kappa + \delta) n_r$ is **not merely an artifact of the proof** — two explicit infinite families show that standard 3-term ABC splits hit a structural barrier when indices cluster:
+In particular, for fixed $r\ge2$ and $k\ge r$, $abc$ implies that only finitely many $r$-term factorial sums are $k$-th powers. The Brindza–Erdős bound on $n_1$ for fixed $r$ applies because a $k$-th power is powerful. Therefore the largest gap is at least $(N-O_r(1))/(r-1)$, which exceeds $(1/k+\delta)N$ for some fixed $\delta>0$ and all sufficiently large $N$. The argument applies regardless of which gap is largest. [Brindza–Erdős, Theorem 1](https://doi.org/10.1017/S1446788700033255)
 
-1. **Canonical Top-Split Barrier $S_N = \{1, N-1, N\}$ ($N \ge 6$ composite):**
-   - In [`lean/Erdos1108Certs/ABCBoundary.lean`](../lean/Erdos1108Certs/ABCBoundary.lean), we machine-check:
-     - `dvd_pred_factorial_of_composite`: every composite $N \ge 6$ satisfies $N \mid (N - 1)!$;
-     - `coprime_one_add_pred_factorial_factorial`: for every composite $N \ge 6$, $\gcd(1 + (N - 1)!, N!) = 1$.
-   - Hence the canonical top split $A = 1 + (N-1)!$, $B = N!$, $C = 1 + (N-1)! + N!$ is **already primitive** ($g = 1$). Whenever $A = 1 + (N-1)!$ is squarefree (or nearly squarefree), $\log \operatorname{rad}(A) \approx \log((N-1)!) \sim \log C$, so **even before including $\operatorname{rad}(C)$**,
-     $$
-     \frac{\log\operatorname{rad}(AB)}{\log C} = 1 + \frac{\vartheta(N) - \log N}{\log(N!)} > 1,
-     $$
-     driving the ABC quality $q(A, B, C) < 1$ even for $k \to \infty$!
-   - Verified computationally across all 15 composite $N \in [6, 26]$ in [`experiments/abc_clustering_audit.py`](../experiments/abc_clustering_audit.py) / [`experiments/abc_clustering_summary.json`](../experiments/abc_clustering_summary.json): $\gcd(A,B) = 1$ in 15/15 cases, $1 + (N-1)!$ is squarefree for 12/15 cases (e.g., $N = 9, 10, 12, 14, 15, 16, 18, 20, 21, 22, 25, 26$), and for all $N \ge 9$, even $q_{k \to \infty}^{\text{upper}} \le 0.838 < 1$.
+### 2.2 Radical estimates for clustered indices
 
-2. **All-Bipartitions Simultaneous Barrier $S_N = \{1, \lfloor N/2 \rfloor, N\}$ (for $k = 2$ and powerful numbers):**
-   - On $S_N = \{1, M, N\}$ with $N = 2M$, there are exactly **three** nontrivial bipartitions into a 3-term sum $A + B = C$:
-     1. $\{1, M\} + \{N\}$: $\operatorname{rad}(A) \approx M! \sim (N!)^{1/2}$;
-     2. $\{1, N\} + \{M\}$: $\operatorname{rad}(A) \approx 1 + N! \sim N!$;
-     3. $\{1\} + \{M, N\}$: $B = M!(1 + N!/M!)$, whose second factor $1 + N!/M! \sim (N!)^{1/2}$ is generically squarefree and coprime to $M!$.
-   - Thus on **every** bipartition simultaneously, $\log\operatorname{rad}(ab) \gtrsim \frac{1}{2}\log C$. Since a powerful number or square only saves $\log\operatorname{rad}(c) \le \frac{1}{2}\log C$, **all three bipartitions simultaneously satisfy $q_{k=2} \lesssim 1$**.
-   - Exact factorization audit across all 9 even $N \in [6, 22]$ in [`experiments/abc_clustering_summary.json`](../experiments/abc_clustering_summary.json) confirms **strictly $q_{k=2}^{\text{upper}} < 1$ on all 3 bipartitions simultaneously** for every $N \in \{6, 8, 10, 12, 14, 16, 18, 20, 22\}$ (e.g., at $N = 22, M = 11$: `split_1 = 0.8382`, `split_2 = 0.6025`, `split_3 = 0.7700`).
-   - **Takeaway:** Overcoming the clustering regime $n_r - n_{r-1} \ll n_r$ conditionally requires higher-order Diophantine tools (such as the Subspace Theorem / multi-term $S$-unit ABC variants) rather than a single 3-term ABC application.
+The gap proof in §2.1 needs a fixed positive saving in the exponent of the radical bound. For clustered indices, the bounds used there can lose that saving. The two examples below illustrate the estimates.
+
+- For the top split of $\{1,N-1,N\}$ with composite $N\ge6$, $N\mid(N-1)!$ and $\gcd(1+(N-1)!,N!)=1$. Both facts are formalized in [ABCBoundary.lean](../lean/Erdos1108Certs/ABCBoundary.lean). With $A=1+(N-1)!$, $B=N!$, and $C=A+B$, the bound $\operatorname{rad}(AB)\le A e^{\vartheta(N)}$ has logarithm $(1+o(1))\ln C$. If $A$ happens to be squarefree, the exact value is $\ln\operatorname{rad}(AB)=\ln A+\vartheta(N)$, so $\ln\operatorname{rad}(AB)-\ln C=\vartheta(N)-\ln(1+B/A)$. This identity is conditional on squarefreeness at the given $N$.
+- For $S=\{1,M,2M\}$, the split $\{1\}+\{M,2M\}$ gives $B=M!(1+(2M)!/M!)$. The bound $\operatorname{rad}(B)\le e^{\vartheta(M)}(1+(2M)!/M!)$ has logarithm $\tfrac12\ln C+O(M)$ by Stirling's formula. Using only $\operatorname{rad}(C)\le \sqrt C$ for a powerful or square value yields a bound on $\ln\operatorname{rad}(BC)$ of $\ln C+O(M)$. This estimate gives no fixed exponent saving. The cofactor $1+(2M)!/M!$ is coprime to $M!$, since every prime $p\le M$ has a multiple in $(M,2M]$.
+
+The [finite factorization audit](../experiments/abc_clustering_summary.json) gives the exact radicals of the two summands after dividing by their gcd. Its historical fields named `hypothetical_q_k2_upper` insert an upper bound of $\tfrac12\ln C$ for the log radical of the result before dividing by the total log radical bound. For a primitive split, the unrounded value is a lower bound on quality when that radical bound applies. For a split with gcd $g>1$, multiply that value by $\ln(C/g)/\ln C$ to obtain the corresponding bound for the primitive triple. The audit establishes only finite radical values and estimates. The finite audit and the conditional gap theorem establish different claims.
 
 ---
 
