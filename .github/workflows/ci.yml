@@ -348,6 +348,92 @@ jobs:
           python3 -O -X utf8 experiments/verify_g1_positive_density.py
           python3 -O -X utf8 experiments/verify_conjecture41_proof.py --json-out /tmp/conjecture41_audit_ci.json
 
+      - name: Cross-check four-term constants and sieves under python3 -O
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -O -X utf8 experiments/verify_four_term_constants.py --json-out /tmp/four_term_constants_ci.json
+          cmp experiments/four_term_constants_audit.json /tmp/four_term_constants_ci.json
+          python3 -O -X utf8 experiments/four_term_prefix_sieve.py --normalized --min-start 1001 --max-start 1043 > /tmp/four_prefix_ci.txt
+          python3 -O -X utf8 experiments/four_term_prefix_sieve.py --min-start 1001 --max-start 1043 > /tmp/four_prefix_exact_ci.txt
+          cc -std=c11 -O2 -Wall -Wextra -Werror -pedantic experiments/four_term_prefix_sieve.c -o /tmp/four_prefix_ci
+          /tmp/four_prefix_ci 1001 1043 > /tmp/four_prefix_ci.json
+          /tmp/four_prefix_ci --min-start 1001 --max-start 1043 --threads 2 > /tmp/four_prefix_serial_ci.json
+          cmp /tmp/four_prefix_ci.json /tmp/four_prefix_serial_ci.json
+          cc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -fopenmp experiments/four_term_prefix_sieve.c -o /tmp/four_prefix_omp_ci
+          /tmp/four_prefix_omp_ci --min-start 1001 --max-start 1043 --threads 2 --json-out /tmp/four_prefix_omp_ci.json
+          cmp /tmp/four_prefix_ci.json /tmp/four_prefix_omp_ci.json
+          # Two work blocks, so the multi-worker comparison also exercises scheduling.
+          /tmp/four_prefix_ci 1001 5200 > /tmp/four_prefix_blocks_ci.json
+          /tmp/four_prefix_omp_ci --min-start 1001 --max-start 5200 --threads 2 > /tmp/four_prefix_omp_blocks_ci.json
+          cmp /tmp/four_prefix_blocks_ci.json /tmp/four_prefix_omp_blocks_ci.json
+          if /tmp/four_prefix_omp_ci --min-start 6 --max-start 6 --threads 2 > /tmp/four_prefix_unresolved_ci.json; then
+            echo "An unresolved prefix returned success" >&2
+            exit 1
+          fi
+          test ! -s /tmp/four_prefix_unresolved_ci.json
+          python3 -O -X utf8 experiments/four_term_cube_sieve.py --max-index 100 > /tmp/four_cube_ci.txt
+          python3 -O -X utf8 experiments/four_term_cube_sieve.py --square --max-index 100 > /tmp/four_square_ci.txt
+          python3 -O -X utf8 - <<'PY'
+          import json
+          import sys
+          from math import factorial
+          from pathlib import Path
+
+          sys.path.insert(0, "experiments")
+          from verify_four_term_constants import is_power, primes_through, require
+
+          def output(name):
+              return Path("/tmp", name).read_text(encoding="utf-8")
+
+          require(output("four_prefix_ci.txt").splitlines()[0] ==
+                  "Excluded every powerful 4-term sum with minimum in [1001, 1043].",
+                  "Normalized prefix sieve disagrees")
+          require(output("four_prefix_exact_ci.txt").splitlines()[:3] ==
+                  ["[]", "Certified residual triples: 0", "Exact power checks: 0; powers: []"],
+                  "Exact modular prefix sieve disagrees")
+          require(json.loads(output("four_prefix_ci.json")) ==
+                  {"min_start": 1001, "max_start": 1043, "max_terms": 4,
+                   "minima_checked": 43, "prefixes_checked": 14495, "unresolved": 0},
+                  "C11 prefix sieve disagrees")
+
+          primes = primes_through(1600)
+          for degree, shift, start, name in ((3, 8, 7, "four_cube_ci.txt"),
+                                              (2, 144, 9, "four_square_ci.txt")):
+              finite_pairs = 0
+              for a in range(start, 101):
+                  head = shift + factorial(a)
+                  cutoff = next((p for p in primes if a < p <= a + 1500 and
+                                 p % degree == 1 and
+                                 pow(head, (p - 1) // degree, p) not in (0, 1)), None)
+                  require(cutoff is not None, f"No independent cutoff for index {a}")
+                  for b in range(a + 1, cutoff):
+                      finite_pairs += 1
+                      require(not is_power(head + factorial(b), degree),
+                              f"Unexpected degree {degree} power for {(a, b)}")
+              require(output(name).strip() ==
+                      f"Excluded all b > a for {101 - start} indices; checked {finite_pairs} finite pairs.",
+                      f"Modular degree {degree} sieve disagrees with exact reference")
+          audit = json.loads(Path("experiments/four_term_openmp_audit.json").read_text(encoding="utf-8"))
+          constants = json.loads(output("four_term_constants_ci.json"))
+          start = 2000001
+          prefixes = 0
+          for shard in audit["shards"]:
+              require(shard["min_start"] == start and shard["unresolved"] == 0 and
+                      shard["minima_checked"] == shard["max_start"] - start + 1,
+                      "Scan shards are incomplete or noncontiguous")
+              start = shard["max_start"] + 1
+              prefixes += shard["prefixes_checked"]
+          require(start == constants["buthe_gap_segments"]["segments"][0]["m_min"],
+                  "Computational and analytic ranges do not meet")
+          one_shot = audit["one_shot"]
+          require((one_shot["min_start"], one_shot["max_start"], one_shot["minima_checked"],
+                   one_shot["prefixes_checked"], one_shot["unresolved"]) ==
+                  (2000001, start - 1, start - 2000001, prefixes, 0),
+                  "Single scan and shard summaries disagree")
+          print("Four-term smoke cross-checks passed.")
+          PY
+
   paper-build:
     name: LaTeX Manuscript Build & Overflow Audit
     runs-on: ubuntu-latest
