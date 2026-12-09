@@ -26,6 +26,7 @@ import Erdos1108Certs.CubeTailClosure
 import Erdos1108Certs.GeneralREffective
 import Erdos1108Certs.TwoLargePrimeDensity
 import Erdos1108Certs.TwoScaleDensityOne
+import Erdos1108Certs.CongruenceObstructions
 
 /-!
 # Erdős #1108 certificates

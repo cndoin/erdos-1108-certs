@@ -155,3 +155,16 @@ import Erdos1108Certs.GDensityReduction
 #print axioms Erdos1108.dvd_val_shift_p2_iff_mod_qp2
 #check Erdos1108.carry_hit_mod_cube_band
 #print axioms Erdos1108.carry_hit_mod_cube_band
+
+#check Erdos1108.factSum_mod_prime_of_min_eq_pred
+#print axioms Erdos1108.factSum_mod_prime_of_min_eq_pred
+#check Erdos1108.wilson_obstruction_pow
+#print axioms Erdos1108.wilson_obstruction_pow
+#check Erdos1108.wilson_not_even_pow_of_mod_four_eq_three
+#print axioms Erdos1108.wilson_not_even_pow_of_mod_four_eq_three
+#check Erdos1108.factSum_div_pow_mod_prime_of_min_eq_mul_sub_one
+#print axioms Erdos1108.factSum_div_pow_mod_prime_of_min_eq_mul_sub_one
+#check Erdos1108.quotient_obstruction_pow
+#print axioms Erdos1108.quotient_obstruction_pow
+#check Erdos1108.quotient_not_sq_three_mul_prime
+#print axioms Erdos1108.quotient_not_sq_three_mul_prime

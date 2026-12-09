@@ -5,8 +5,8 @@ import Erdos1108Certs.TwoLargePrimeDensity
 
 `Erdos1108Certs.TwoScaleDensityOne`
 
-Formalizes the five exact integer identities and modular reductions underlying the unconditional
-density-$1$ proof of Conjecture 4.1 ($\lim_{X \to \infty} \frac{1}{X}\#\{m \le X : G(m) = 1\} = 1$):
+Formalizes the five exact integer identities and modular reductions used in the
+proposed two-scale analytic proof of Conjecture 4.1 ($\lim_{X \to \infty} \frac{1}{X}\#\{m \le X : G(m) = 1\} = 1$):
 
 1. `val_shift_p1_block_exact`: Inside any $p_1^2$-block, shifting $m_0$ by $t p_1 p_2$ shifts
    $v_{p_1}(m!)$ linearly by $t p_2$ over $\mathbb{N}$ (zero carries, no $q \mid (p_1 - 1)$ restriction).

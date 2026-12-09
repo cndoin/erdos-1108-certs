@@ -90,8 +90,8 @@ jobs:
               raise SystemExit("ERROR: sorryAx detected in AuditCoreCheck.lean output!")
           allowed = {"propext", "Classical.choice", "Quot.sound"}
           lines = [ln for ln in text.splitlines() if "depends on axioms:" in ln]
-          if len(lines) != 70:
-              raise SystemExit(f"ERROR: expected 70 #print axioms lines, got {len(lines)}")
+          if len(lines) != 76:
+              raise SystemExit(f"ERROR: expected 76 #print axioms lines, got {len(lines)}")
           for ln in lines:
               m = re.search(r"depends on axioms:\s*\[([^\]]*)\]", ln)
               if not m:
@@ -240,6 +240,7 @@ jobs:
           python3 -m pip install --no-cache-dir sympy==1.14.0
           python3 -O -X utf8 experiments/run_shifted_tails_sieve.py --json-out /tmp/shifted_tails_ci.json
           python3 -O -X utf8 experiments/abc_clustering_audit.py --json-out /tmp/abc_clustering_ci.json
+          python3 -O -X utf8 experiments/run_congruence_strip_scan.py --max-x 100000 --json-out /tmp/congruence_strip_ci.json
           python3 -O - <<'PY'
           import json
           m2 = json.loads(open("/tmp/shifted_tails_ci.json", encoding="utf-8").read())
