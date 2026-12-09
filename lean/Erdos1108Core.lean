@@ -18,3 +18,4 @@ import Erdos1108Certs.AnalyticBridge
 import Erdos1108Certs.PrefixLocking
 import Erdos1108Certs.CubeTailClosure
 import Erdos1108Certs.GeneralREffective
+import Erdos1108Certs.TwoLargePrimeDensity

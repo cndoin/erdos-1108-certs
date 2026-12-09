@@ -131,3 +131,16 @@ import Erdos1108Certs.GDensityReduction
 #print axioms Erdos1108.general_r_log_cofactor_le
 #check Erdos1108.general_r_not_powerful_of_theta_gt
 #print axioms Erdos1108.general_r_not_powerful_of_theta_gt
+
+#check Erdos1108.val_large_prime_regionA
+#print axioms Erdos1108.val_large_prime_regionA
+#check Erdos1108.val_large_prime_regionB
+#print axioms Erdos1108.val_large_prime_regionB
+#check Erdos1108.val_second_prime_exact
+#print axioms Erdos1108.val_second_prime_exact
+#check Erdos1108.regionA_coprime_of_dvd_val
+#print axioms Erdos1108.regionA_coprime_of_dvd_val
+#check Erdos1108.two_large_prime_unique
+#print axioms Erdos1108.two_large_prime_unique
+#check Erdos1108.shifted_brocard_reduction_144
+#print axioms Erdos1108.shifted_brocard_reduction_144

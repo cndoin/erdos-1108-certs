@@ -90,8 +90,8 @@ jobs:
               raise SystemExit("ERROR: sorryAx detected in AuditCoreCheck.lean output!")
           allowed = {"propext", "Classical.choice", "Quot.sound"}
           lines = [ln for ln in text.splitlines() if "depends on axioms:" in ln]
-          if len(lines) != 59:
-              raise SystemExit(f"ERROR: expected 59 #print axioms lines, got {len(lines)}")
+          if len(lines) != 65:
+              raise SystemExit(f"ERROR: expected 65 #print axioms lines, got {len(lines)}")
           for ln in lines:
               m = re.search(r"depends on axioms:\s*\[([^\]]*)\]", ln)
               if not m:
@@ -305,6 +305,7 @@ jobs:
           set -euo pipefail
           python3 -O -X utf8 experiments/verify_paper_constants.py
           python3 -O -X utf8 experiments/verify_boundary_constants.py
+          python3 -O -X utf8 experiments/verify_g1_positive_density.py
 
   paper-build:
     name: LaTeX Manuscript Build & Overflow Audit
