@@ -1,0 +1,174 @@
+{
+  "status": "pass",
+  "environment": {
+    "processor": "Intel Xeon Platinum 8573C",
+    "compiler": "GCC 14.2.0",
+    "flags": "-std=c11 -O3 -march=native -fopenmp"
+  },
+  "baseline": {
+    "git_revision": "0dd3abff756b5cafd66deb5a845fdff76bb4f79a",
+    "flags": "-std=c11 -O3 -march=native",
+    "min_start": 1001,
+    "max_start": 2000000,
+    "max_terms": 4,
+    "minima_checked": 1999000,
+    "prefixes_checked": 16140643006,
+    "unresolved": 0,
+    "threads": 1,
+    "wall_seconds": 61.8,
+    "prefixes_per_second": 261175453.17
+  },
+  "baseline_cross_checks": [
+    {
+      "min_start": 1001,
+      "max_start": 2000000,
+      "max_terms": 4,
+      "minima_checked": 1999000,
+      "prefixes_checked": 16140643006,
+      "unresolved": 0,
+      "threads": 1,
+      "wall_seconds": 11.903076,
+      "prefixes_per_second": 1356006049.33,
+      "minima_per_second": 167939.78,
+      "workers": "OpenMP workers: 1"
+    },
+    {
+      "min_start": 1001,
+      "max_start": 2000000,
+      "max_terms": 4,
+      "minima_checked": 1999000,
+      "prefixes_checked": 16140643006,
+      "unresolved": 0,
+      "threads": 4,
+      "wall_seconds": 3.456237,
+      "prefixes_per_second": 4670004168.9,
+      "minima_per_second": 578374.62,
+      "workers": "OpenMP workers: 4"
+    },
+    {
+      "min_start": 1001,
+      "max_start": 2000000,
+      "max_terms": 4,
+      "minima_checked": 1999000,
+      "prefixes_checked": 16140643006,
+      "unresolved": 0,
+      "threads": 8,
+      "wall_seconds": 1.878947,
+      "prefixes_per_second": 8590259583.38,
+      "minima_per_second": 1063893.73,
+      "workers": "OpenMP workers: 8"
+    }
+  ],
+  "speedup_at_8_workers": 32.8908,
+  "shards": [
+    {
+      "min_start": 2000001,
+      "max_start": 5000000,
+      "max_terms": 4,
+      "minima_checked": 3000000,
+      "prefixes_checked": 37384699244,
+      "unresolved": 0,
+      "threads": 8,
+      "wall_seconds": 3.890236,
+      "prefixes_per_second": 9609880110.1,
+      "minima_per_second": 771161.49,
+      "workers": "OpenMP workers: 8"
+    },
+    {
+      "min_start": 5000001,
+      "max_start": 10000000,
+      "max_terms": 4,
+      "minima_checked": 5000000,
+      "prefixes_checked": 72528736166,
+      "unresolved": 0,
+      "threads": 8,
+      "wall_seconds": 7.319506,
+      "prefixes_per_second": 9908965647.46,
+      "minima_per_second": 683106.18
+    },
+    {
+      "min_start": 10000001,
+      "max_start": 15000000,
+      "max_terms": 4,
+      "minima_checked": 5000000,
+      "prefixes_checked": 81964714498,
+      "unresolved": 0,
+      "threads": 8,
+      "wall_seconds": 8.017435,
+      "prefixes_per_second": 10223308864.21,
+      "minima_per_second": 623640.85
+    },
+    {
+      "min_start": 15000001,
+      "max_start": 20000000,
+      "max_terms": 4,
+      "minima_checked": 5000000,
+      "prefixes_checked": 88128174724,
+      "unresolved": 0,
+      "threads": 8,
+      "wall_seconds": 9.060039,
+      "prefixes_per_second": 9727129557.41,
+      "minima_per_second": 551873.99
+    },
+    {
+      "min_start": 20000001,
+      "max_start": 25000000,
+      "max_terms": 4,
+      "minima_checked": 5000000,
+      "prefixes_checked": 93276740366,
+      "unresolved": 0,
+      "threads": 8,
+      "wall_seconds": 8.908631,
+      "prefixes_per_second": 10470378598.11,
+      "minima_per_second": 561253.46
+    },
+    {
+      "min_start": 25000001,
+      "max_start": 30000000,
+      "max_terms": 4,
+      "minima_checked": 5000000,
+      "prefixes_checked": 96218542090,
+      "unresolved": 0,
+      "threads": 8,
+      "wall_seconds": 9.531419,
+      "prefixes_per_second": 10094881689.44,
+      "minima_per_second": 524580.89
+    },
+    {
+      "min_start": 30000001,
+      "max_start": 35000000,
+      "max_terms": 4,
+      "minima_checked": 5000000,
+      "prefixes_checked": 100543578598,
+      "unresolved": 0,
+      "threads": 8,
+      "wall_seconds": 9.657646,
+      "prefixes_per_second": 10410775020.41,
+      "minima_per_second": 517724.51
+    },
+    {
+      "min_start": 35000001,
+      "max_start": 36499999,
+      "max_terms": 4,
+      "minima_checked": 1499999,
+      "prefixes_checked": 31520847378,
+      "unresolved": 0,
+      "threads": 8,
+      "wall_seconds": 3.23017,
+      "prefixes_per_second": 9758263195.79,
+      "minima_per_second": 464371.56
+    }
+  ],
+  "one_shot": {
+    "min_start": 2000001,
+    "max_start": 36499999,
+    "max_terms": 4,
+    "minima_checked": 34499999,
+    "prefixes_checked": 601566033064,
+    "unresolved": 0,
+    "threads": 8,
+    "wall_seconds": 61.180189,
+    "prefixes_per_second": 9832693329.84
+  },
+  "count_definition": "Original search-tree prefixes, including leaves certified in batches"
+}

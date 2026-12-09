@@ -168,6 +168,176 @@
       }
     }
   ],
+  "buthe_gap_segments": {
+    "theta_deficit_lower": {
+      "lower_numerator": 187607203973,
+      "upper_numerator": 187607203974,
+      "denominator": 1000000000000
+    },
+    "theta_deficit_upper": {
+      "lower_numerator": 1922577538876,
+      "upper_numerator": 1922577538877,
+      "denominator": 1000000000000
+    },
+    "segments": [
+      {
+        "m_min": 36500000,
+        "m_stop": 41662000,
+        "gap": 180,
+        "next_record_start": 20831323,
+        "D3_over_m_upper": {
+          "lower_numerator": 761883219,
+          "upper_numerator": 761883220,
+          "denominator": 1000000000000
+        },
+        "D4_over_m_upper": {
+          "lower_numerator": 27754791184,
+          "upper_numerator": 27754791185,
+          "denominator": 1000000000000
+        },
+        "weight_upper": {
+          "lower_numerator": 484109697632,
+          "upper_numerator": 484109697633,
+          "denominator": 1000000000000
+        },
+        "prime_weight_lower": {
+          "lower_numerator": 484702430821,
+          "upper_numerator": 484702430822,
+          "denominator": 1000000000000
+        }
+      },
+      {
+        "m_min": 41662000,
+        "m_stop": 94652000,
+        "gap": 210,
+        "next_record_start": 47326693,
+        "D3_over_m_upper": {
+          "lower_numerator": 746219732,
+          "upper_numerator": 746219733,
+          "denominator": 1000000000000
+        },
+        "D4_over_m_upper": {
+          "lower_numerator": 27363576499,
+          "upper_numerator": 27363576500,
+          "denominator": 1000000000000
+        },
+        "weight_upper": {
+          "lower_numerator": 480905553862,
+          "upper_numerator": 480905553863,
+          "denominator": 1000000000000
+        },
+        "prime_weight_lower": {
+          "lower_numerator": 484721474911,
+          "upper_numerator": 484721474912,
+          "denominator": 1000000000000
+        }
+      },
+      {
+        "m_min": 94652000,
+        "m_stop": 244329000,
+        "gap": 220,
+        "next_record_start": 122164747,
+        "D3_over_m_upper": {
+          "lower_numerator": 429077769,
+          "upper_numerator": 429077770,
+          "denominator": 1000000000000
+        },
+        "D4_over_m_upper": {
+          "lower_numerator": 16472651904,
+          "upper_numerator": 16472651905,
+          "denominator": 1000000000000
+        },
+        "weight_upper": {
+          "lower_numerator": 303018998947,
+          "upper_numerator": 303018998948,
+          "denominator": 1000000000000
+        },
+        "prime_weight_lower": {
+          "lower_numerator": 484815213822,
+          "upper_numerator": 484815213823,
+          "denominator": 1000000000000
+        }
+      },
+      {
+        "m_min": 244329000,
+        "m_stop": 379390000,
+        "gap": 222,
+        "next_record_start": 189695659,
+        "D3_over_m_upper": {
+          "lower_numerator": 229897952,
+          "upper_numerator": 229897953,
+          "denominator": 1000000000000
+        },
+        "D4_over_m_upper": {
+          "lower_numerator": 9284305545,
+          "upper_numerator": 9284305546,
+          "denominator": 1000000000000
+        },
+        "weight_upper": {
+          "lower_numerator": 179591759515,
+          "upper_numerator": 179591759516,
+          "denominator": 1000000000000
+        },
+        "prime_weight_lower": {
+          "lower_numerator": 484884987016,
+          "upper_numerator": 484884987017,
+          "denominator": 1000000000000
+        }
+      },
+      {
+        "m_min": 379390000,
+        "m_stop": 383824000,
+        "gap": 234,
+        "next_record_start": 191912783,
+        "D3_over_m_upper": {
+          "lower_numerator": 176669967,
+          "upper_numerator": 176669968,
+          "denominator": 1000000000000
+        },
+        "D4_over_m_upper": {
+          "lower_numerator": 7295662277,
+          "upper_numerator": 7295662278,
+          "denominator": 1000000000000
+        },
+        "weight_upper": {
+          "lower_numerator": 144334716377,
+          "upper_numerator": 144334716378,
+          "denominator": 1000000000000
+        },
+        "prime_weight_lower": {
+          "lower_numerator": 484907702181,
+          "upper_numerator": 484907702182,
+          "denominator": 1000000000000
+        }
+      },
+      {
+        "m_min": 383824000,
+        "m_stop": 500000000,
+        "gap": 248,
+        "next_record_start": 387096133,
+        "D3_over_m_upper": {
+          "lower_numerator": 178344101,
+          "upper_numerator": 178344102,
+          "denominator": 1000000000000
+        },
+        "D4_over_m_upper": {
+          "lower_numerator": 7366976553,
+          "upper_numerator": 7366976554,
+          "denominator": 1000000000000
+        },
+        "weight_upper": {
+          "lower_numerator": 145831171831,
+          "upper_numerator": 145831171832,
+          "denominator": 1000000000000
+        },
+        "prime_weight_lower": {
+          "lower_numerator": 484908236849,
+          "upper_numerator": 484908236850,
+          "denominator": 1000000000000
+        }
+      }
+    ]
+  },
   "small_minima": {
     "tails": [
       {

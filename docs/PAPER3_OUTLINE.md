@@ -30,7 +30,7 @@ State $\operatorname{dens}\{m:G(m)=1\}=1$ as a Tier 2 paper draft. Give the two 
 
 ## 5. Explicit bounds by term count and four-term classifications
 
-Prove the explicit general-$r$ cutoff for powerful sums by weighting successive intervals of primes. For $r=4$, present the three error and gap regimes and the hybrid bound $m<5\cdot10^8$. State the deterministic lower-end sieve range, including the Python/Numba baseline through $10^6$ and the C11 extension through $2\cdot10^6$. Document the still-open interval for powerful sums with $m\ge1001$, the distinction between powerful and perfect-power exclusions at low minima, and the statuses of the exponent-specific tails from $m\in\{1,2,3,4\}$. Put the sourced segment tables, 80-digit audit rationale, and unbounded-last-index certificates in the reproducibility appendix. [Four-term draft](FOUR_TERM_AND_EXPLICIT_R_FRONTIER.md)
+Prove the explicit general-$r$ cutoff for powerful sums by weighting successive intervals of primes. For $r=4$, present the error and gap regimes and the final hybrid bound $m<36{,}500{,}000$. State the Python/Numba baseline through $10^6$, the C11 cross-check through $2\cdot10^6$, and the OpenMP extension through $36{,}499{,}999$. Combine the Tier 3 computation and Tier 2 bound to exclude the $m\ge1001$ four-term powerful regime. Distinguish powerful and perfect-power exclusions at low minima, and the statuses of the exponent-specific tails from $m\in\{1,2,3,4\}$. Put the sourced segment tables, 80-digit audit rationale, and unbounded-last-index certificates in the reproducibility appendix. [Four-term draft](FOUR_TERM_AND_EXPLICIT_R_FRONTIER.md)
 
 ## 6. Scaled Brocard–Pell equations and sparse solutions
 

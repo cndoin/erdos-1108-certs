@@ -26,7 +26,7 @@ Write $D_j=n_j-m$, and induct on $D_j\le Em(8L)^{j-1}$. For any $j<r$, from $n_j
 
 ---
 
-## 2. Progressive Four-Term Explicit Cutoffs ($e^{2501} \to 2e^{35} \to 2.4 \times 10^{10} \to 5\times10^8$)
+## 2. Progressive Four-Term Explicit Cutoffs ($e^{2501} \to 2e^{35} \to 2.4 \times 10^{10} \to 5\times10^8 \to 36{,}500{,}000$)
 
 ### 2.1 Four-term cutoff at $e^{2501}$
 
@@ -85,9 +85,48 @@ Each row can be checked at its included lower endpoint. The positive terms of $\
 
 ---
 
+### 2.5 Büthe and six record-gap segments: $m<36{,}500{,}000$
+
+It suffices by the preceding sections to exclude $36{,}500{,}000\le m<500{,}000{,}000$. For $18{,}250{,}000\le x\le500{,}000{,}000$ we use
+$$
+0.187\sqrt{x}<x-\vartheta(x)<1.93\sqrt{x}.
+$$
+Büthe (2018), (6.2), bounds $(x-\psi(x))/\sqrt{x}$ between $-0.80$ and $0.81$ for $100\le x\le5\cdot10^{10}$. Substituting these constants into Lemma 1, (6.4)–(6.5), gives the displayed envelope. The lemma applies on $[100^2,5\cdot10^{10}]$. In (6.4) the normalized corrections are positive multiples of $x^{-1/4}$, $x^{-1/6}$, $x^{-3/10}$, and $\ln(x)x^{-11/26}$, all decreasing on our range. The lower envelope in (6.5) increases. Büthe (2016) gives a symmetric logarithmic-error bound; here the two-sided deficit from the 2018 paper supplies the tighter interval bound. [Büthe (2018), (6.2) and Lemma 1](https://arxiv.org/pdf/1511.02032) · [Büthe (2016)](https://doi.org/10.1090/MCOM/3060)
+
+| Range for $m$ | Maximal gap bound $G$ for the first lock | First left prime of a gap above $G$ |
+|---|---:|---:|
+| $[36{,}500{,}000,41{,}662{,}000)$ | 180 | 20,831,323 |
+| $[41{,}662{,}000,94{,}652{,}000)$ | 210 | 47,326,693 |
+| $[94{,}652{,}000,244{,}329{,}000)$ | 220 | 122,164,747 |
+| $[244{,}329{,}000,379{,}390{,}000)$ | 222 | 189,695,659 |
+| $[379{,}390{,}000,383{,}824{,}000)$ | 234 | 191,912,783 |
+| $[383{,}824{,}000,500{,}000{,}000)$ | 248 | 387,096,133 |
+
+Each row places $m/2+G$ strictly below the next record's left prime. The first prime strictly above $m/2$ is at most $m/2+G$ and witnesses the one-term prefix, so $D_2\le2G$. [Oliveira e Silva–Herzog–Pardi, Table 8](https://www.ams.org/mcom/2014-83-288/S0025-5718-2013-02787-1/S0025-5718-2013-02787-1.pdf#page=18)
+
+Set $C_2=0.501$, $C_3=0.515$, $W_j=\ln(2C_jm)$, and $B(C)=1.93\sqrt C-0.187/\sqrt2$. For $m/2\le u<v\le Cm$ the displayed envelope gives
+$$
+\vartheta(v)-\vartheta(u)>(v-u)-B(C)\sqrt m.
+$$
+Define $U_2=2G$ and
+$$
+U_{j+1}=(1+2W_j)U_j+2\ln j+2B(C_j)\sqrt m\qquad(j=2,3).
+$$
+On each row, $U_{j+1}/m<2C_j-1$. If $D_j\le U_j$, the proposed interval begins at $n_j/2$ and has length $U_jW_j+\ln j+B(C_j)\sqrt m$. Its upper endpoint is at most $(m+U_{j+1})/2<C_jm$. Also $U_j<U_{j+1}$, so $n_j<2C_jm$ and $\ln A_j\le U_jW_j+\ln j$. The interval therefore contains a usable prime, giving $D_{j+1}\le U_{j+1}$. This completes both locks without assuming an endpoint bound on an unproved $D_{j+1}$.
+
+Finally $n_4<2C_3m$ and
+$$
+\frac{\ln A_4}{m}\le\frac{U_4W_3+\ln4}{m}<0.4842,
+\qquad
+\frac{\vartheta(m)-\vartheta(n_4/2)}{m}>1-C_3-\frac{B(1)}{\sqrt m}>0.4847.
+$$
+For each row, the bounds on $U_3/m$, $U_4/m$, and $(U_4W_3+\ln4)/m$ can be checked at its included lower endpoint. Upon expansion, their positive terms are products of at most three factors linear in $\ln m$, divided by $m$, or at most two such factors divided by $\sqrt m$. The factors have nonnegative constant terms in $\ln m$, and the terms decrease since $\ln m>6$. The prime-weight lower bound increases. The outward-rounded audit certifies the interval and weight inequalities in all six rows. This yields the unconditional cutoff $m<36{,}500{,}000$, with the paper proof at Tier 2 pending independent peer review.
+
+---
+
 ## 3. Deterministic Four-, Five-, and Six-Term Sieves
 
-### 3.1 Four-term minima from 5 through $2\cdot 10^6$
+### 3.1 Four-term minima and the computational closure
 
 If a powerful sum of four distinct factorials has $5\le n_1\le1000$, then $n_1\in\{6,10,12,14,17\}$ from the initial sieve, and after refinement (`--refine-powerful`), $n_1\in\{6,10,14\}$. The [exact prefix sieve](../experiments/four_term_prefix_sieve.py) uses primes up to 2000, verified by trial division. At each prefix, if its sum has valuation one at a tested prime $p$, every completion must choose its next index below $2p$, because all later factorials from $2p$ onward are divisible by $p^2$. The sieve enumerates that full range. If no witness is found, the prefix is counted as unresolved. The sieve leaves 10,705 full quadruples and 54 triples without small-prime witnesses. The existing three-term certificates provide a verified valuation-one prime for each of those 54 triples, giving a fourth-index bound below $4\times10^{100}$ on every residual branch.
 
@@ -110,7 +149,15 @@ cc -std=c11 -O3 -Wall -Wextra -Werror -pedantic experiments/four_term_prefix_sie
 /tmp/four_term_prefix_sieve 1001 2000000
 ```
 
-Together with the direct power checks for $5\le n_1\le1000$, this excludes every four-term perfect power with $5\le n_1\le2\cdot10^6$. The remaining range for four-term powerful sums with $m\ge1001$ is $2\cdot10^6<m<5\cdot10^8$. The upper endpoint uses the Tier 2 proof in §2.4. The lower endpoint is a Tier 3 exhaustive computation.
+The OpenMP engine reproduces all 16,140,643,006 prefixes in the earlier audit at 1, 4, and 8 workers. It retains increasing witness-prime order for every choice of a cutoff. Each worker builds cached Wilson residues with a batch inverse. At a third prefix, it counts every eligible fourth index once and searches for further witnesses only at indices whose normalized residue cancels that prefix modulo its witness prime. Those indices are retrieved by an exact residue lookup. Thus batched counts include individually witnessed leaves and the original prefix count is preserved. A missing witness prints the prefix, stops the work, and exits nonzero.
+
+Eight cloud workers exhausted every $2{,}000{,}001\le m\le36{,}499{,}999$ with zero unresolved prefixes. The independent executions by eight contiguous ranges and by one invocation of the same engine agree on 34,499,999 minima and 601,566,033,064 prefixes. Their boundaries and benchmark results are in the [OpenMP audit JSON](../experiments/four_term_openmp_audit.json). Combining this Tier 3 scan, the earlier scan through $2\cdot10^6$, and the Tier 2 cutoff in §2.5 excludes every four-term powerful sum with $m\ge1001$. The direct power checks also exclude perfect powers for $5\le m\le1000$. The residual powerful cases at small minima are described above and in §5.
+
+To replay the entire finite interval in Windows PowerShell with GCC and OpenMP, use the following command. The executable and result go to the system temporary directory. A machine without OpenMP can compile without the -fopenmp flag and use the same arguments for a one-worker run. The per-million progress reports count completed minima across dynamically scheduled blocks.
+
+```powershell
+Set-Location -LiteralPath 'H:\天数计划\erdos-1108-release'; $exe = Join-Path ([IO.Path]::GetTempPath()) ('erdos1108-four-term-' + $PID + '.exe'); $out = Join-Path ([IO.Path]::GetTempPath()) ('erdos1108-four-term-' + $PID + '.json'); gcc -std=c11 -O3 -march=native -fopenmp experiments/four_term_prefix_sieve.c -o $exe; if ($LASTEXITCODE -ne 0) { throw 'Compilation failed' }; & $exe --min-start 2000001 --max-start 36499999 --threads 24 --json-out $out; if ($LASTEXITCODE -ne 0) { throw 'Scan failed' }; Write-Output $out
+```
 
 ### 3.2 Five- and six-term exclusions
 

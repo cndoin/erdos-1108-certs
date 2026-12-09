@@ -358,6 +358,20 @@ jobs:
           python3 -O -X utf8 experiments/four_term_prefix_sieve.py --min-start 1001 --max-start 1043 > /tmp/four_prefix_exact_ci.txt
           cc -std=c11 -O2 -Wall -Wextra -Werror -pedantic experiments/four_term_prefix_sieve.c -o /tmp/four_prefix_ci
           /tmp/four_prefix_ci 1001 1043 > /tmp/four_prefix_ci.json
+          /tmp/four_prefix_ci --min-start 1001 --max-start 1043 --threads 2 > /tmp/four_prefix_serial_ci.json
+          cmp /tmp/four_prefix_ci.json /tmp/four_prefix_serial_ci.json
+          cc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -fopenmp experiments/four_term_prefix_sieve.c -o /tmp/four_prefix_omp_ci
+          /tmp/four_prefix_omp_ci --min-start 1001 --max-start 1043 --threads 2 --json-out /tmp/four_prefix_omp_ci.json
+          cmp /tmp/four_prefix_ci.json /tmp/four_prefix_omp_ci.json
+          # Two work blocks, so the multi-worker comparison also exercises scheduling.
+          /tmp/four_prefix_ci 1001 5200 > /tmp/four_prefix_blocks_ci.json
+          /tmp/four_prefix_omp_ci --min-start 1001 --max-start 5200 --threads 2 > /tmp/four_prefix_omp_blocks_ci.json
+          cmp /tmp/four_prefix_blocks_ci.json /tmp/four_prefix_omp_blocks_ci.json
+          if /tmp/four_prefix_omp_ci --min-start 6 --max-start 6 --threads 2 > /tmp/four_prefix_unresolved_ci.json; then
+            echo "An unresolved prefix returned success" >&2
+            exit 1
+          fi
+          test ! -s /tmp/four_prefix_unresolved_ci.json
           python3 -O -X utf8 experiments/four_term_cube_sieve.py --max-index 100 > /tmp/four_cube_ci.txt
           python3 -O -X utf8 experiments/four_term_cube_sieve.py --square --max-index 100 > /tmp/four_square_ci.txt
           python3 -O -X utf8 - <<'PY'
@@ -400,6 +414,23 @@ jobs:
               require(output(name).strip() ==
                       f"Excluded all b > a for {101 - start} indices; checked {finite_pairs} finite pairs.",
                       f"Modular degree {degree} sieve disagrees with exact reference")
+          audit = json.loads(Path("experiments/four_term_openmp_audit.json").read_text(encoding="utf-8"))
+          constants = json.loads(output("four_term_constants_ci.json"))
+          start = 2000001
+          prefixes = 0
+          for shard in audit["shards"]:
+              require(shard["min_start"] == start and shard["unresolved"] == 0 and
+                      shard["minima_checked"] == shard["max_start"] - start + 1,
+                      "Scan shards are incomplete or noncontiguous")
+              start = shard["max_start"] + 1
+              prefixes += shard["prefixes_checked"]
+          require(start == constants["buthe_gap_segments"]["segments"][0]["m_min"],
+                  "Computational and analytic ranges do not meet")
+          one_shot = audit["one_shot"]
+          require((one_shot["min_start"], one_shot["max_start"], one_shot["minima_checked"],
+                   one_shot["prefixes_checked"], one_shot["unresolved"]) ==
+                  (2000001, start - 1, start - 2000001, prefixes, 0),
+                  "Single scan and shard summaries disagree")
           print("Four-term smoke cross-checks passed.")
           PY
 

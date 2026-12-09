@@ -184,6 +184,62 @@ def audit_hybrid_gaps():
     return rows
 
 
+# Oliveira e Silva–Herzog–Pardi, Table 8. The published records are inputs.
+BUTHE_GAPS = (
+    (36_500_000, 41_662_000, 180, 20_831_323, 210),
+    (41_662_000, 94_652_000, 210, 47_326_693, 220),
+    (94_652_000, 244_329_000, 220, 122_164_747, 222),
+    (244_329_000, 379_390_000, 222, 189_695_659, 234),
+    (379_390_000, 383_824_000, 234, 191_912_783, 248),
+    (383_824_000, 500_000_000, 248, 387_096_133, 250),
+)
+
+
+def audit_buthe_gaps():
+    # Büthe (2018), (6.2) and Lemma 1 (6.4)–(6.5), x in [100^2, 5*10^10].
+    x = Q(BUTHE_GAPS[0][0]) / 2
+    require(100**2 <= BUTHE_GAPS[0][0] // 2, "Büthe lemma lower endpoint")
+    require(BUTHE_GAPS[-1][1] <= 5 * 10**10, "Büthe lemma upper endpoint")
+    less(26 / Q(11), log(x), "Büthe logarithmic error term decreases")
+    c, capital_c = Q("-0.80"), Q("0.81")
+    coefficient_hi = capital_c + 1 - c * x**(-Q(1) / 4) + Q("1.03883") * (
+        x**(-Q(1) / 6) + x**(-Q(3) / 10) + 2 * log(x) * x**(-Q(11) / 26)
+    )
+    coefficient_lo = c + 1 - capital_c * x**(-Q(1) / 4)
+    h, l = Q("1.93"), Q("0.187")
+    less(coefficient_hi, h, "Büthe uniform upper deficit")
+    less(l, coefficient_lo, "Büthe uniform lower deficit")
+    cap_2, cap_3 = Q("0.501"), Q("0.515")
+    less(l / sqrt(2), h * sqrt(cap_2), "positive interval allowance")
+    less(6, log(2 * x), "normalized polynomials of degree <= 3 decrease")
+    rows = []
+    boundary = BUTHE_GAPS[0][0]
+    for lower, upper, gap, first_start, first_gap in BUTHE_GAPS:
+        require(lower == boundary and lower < upper, "Büthe ranges must meet")
+        require(first_gap > gap and Fraction(upper, 2) + gap < first_start,
+                "first-prime interval exceeds Table 8 input")
+        d2 = Q(2 * gap)
+        w2, w3 = log(2 * cap_2 * lower), log(2 * cap_3 * lower)
+        d3 = (1 + 2 * w2) * d2 + 2 * log(2) + 2 * (h * sqrt(cap_2) - l / sqrt(2)) * sqrt(lower)
+        less(d3 / lower, 2 * cap_2 - 1, "Büthe second endpoint")
+        d4 = (1 + 2 * w3) * d3 + 2 * log(3) + 2 * (h * sqrt(cap_3) - l / sqrt(2)) * sqrt(lower)
+        less(d4 / lower, 2 * cap_3 - 1, "Büthe third endpoint")
+        weight = (d4 * w3 + log(4)) / lower
+        prime_weight = 1 - cap_3 - (h - l / sqrt(2)) / sqrt(lower)
+        less(weight, Q("0.4842"), "Büthe final prefix weight")
+        less(Q("0.4847"), prime_weight, "Büthe final prime weight")
+        rows.append({"m_min": lower, "m_stop": upper, "gap": gap,
+                     "next_record_start": first_start,
+                     "D3_over_m_upper": enclosure(d3 / lower),
+                     "D4_over_m_upper": enclosure(d4 / lower),
+                     "weight_upper": enclosure(weight),
+                     "prime_weight_lower": enclosure(prime_weight)})
+        boundary = upper
+    require(boundary == HYBRID_GAPS[0][0], "Büthe and hybrid ranges must meet")
+    return {"theta_deficit_lower": enclosure(coefficient_lo),
+            "theta_deficit_upper": enclosure(coefficient_hi), "segments": rows}
+
+
 def primes_through(limit):
     return [p for p in range(2, limit + 1)
             if all(p % divisor for divisor in range(2, isqrt(p) + 1))]
@@ -273,6 +329,7 @@ def main():
         "theta_cutoffs": audit_theta_cutoffs(),
         "legacy_gap_segments": audit_legacy_gaps(),
         "hybrid_gap_segments": audit_hybrid_gaps(),
+        "buthe_gap_segments": audit_buthe_gaps(),
         "small_minima": audit_small_minima(),
         "span_and_density": audit_span_and_density(),
     }
