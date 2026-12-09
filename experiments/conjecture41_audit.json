@@ -1,0 +1,45 @@
+{
+  "theorem": "Conjecture 4.1 (Unconditional Density-1 All-Exponent Exclusion: lim_{X->inf} #{m<=X : G(m)=1}/X = 1)",
+  "interval_audit": {
+    "precision_digits": 80,
+    "probe_width_lt_1e_75": true,
+    "c0_band_product_lo": "0.0228199390766",
+    "c0_band_product_hi": "0.0228199390766",
+    "chebyshev_exact_ratio_hi": "57.29571386",
+    "chebyshev_conservative_ratio_hi": "82.6446281",
+    "erdos_turan_vaaler_const_hi": "2.636619772",
+    "exponents": {
+      "L0_lnX_power": 50,
+      "min_p1_over_p2_power": 15,
+      "min_p2sq_over_p1_power": 15,
+      "remainder_summed_decay_power": 7,
+      "carry_hit_summed_decay_power": 5,
+      "erdos_turan_gap_power": 0.5,
+      "well_spaced_filter_decay_power": 1.5
+    }
+  },
+  "exact_identity_audit": {
+    "triples_tested": 14,
+    "triples_with_q_dividing_p_minus_1": 12,
+    "id1_checks": 6099,
+    "unique_mod_checks": 595,
+    "id2_checks": 922,
+    "equiv_checks": 922,
+    "carry_band_checks": 480,
+    "erdos_turan_chunk_checks": 62
+  },
+  "finite_scale_comparison": {
+    "X_max": 200000,
+    "g_eq_1_count": 141374,
+    "g_eq_1_fraction": 0.70687,
+    "prime_m_plus_1_count": 17984,
+    "composite_g_gt_1_count": 40642,
+    "region_AB_count": 112523,
+    "region_AB_fraction": 0.562615,
+    "region_AB_g1_count": 83563,
+    "region_AB_g1_rate": 0.74263,
+    "outside_AB_g1_count": 57811,
+    "outside_AB_g1_fraction": 0.289055
+  },
+  "status": "PASS"
+}

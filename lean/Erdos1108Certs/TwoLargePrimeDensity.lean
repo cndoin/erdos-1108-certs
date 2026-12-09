@@ -28,7 +28,7 @@ theorem legendreTail_eq_add_div {p k : ℕ} (hp : 2 ≤ p) :
     conv_lhs => rw [legendreTail]
     simp [hp]
 
-private theorem factorization_factorial_eq_div_add_tail {p : ℕ} (hp : p.Prime) :
+theorem factorization_factorial_eq_div_add_tail {p : ℕ} (hp : p.Prime) :
     ∀ m : ℕ, m.factorial.factorization p = legendreTail p (m / p) := by
   intro m
   induction m using Nat.strongRecOn with
