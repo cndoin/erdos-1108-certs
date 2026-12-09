@@ -1,7 +1,6 @@
-# Structural Analysis of Scaled Brocard–Ramanujan Tails (144 + n! = y^2 and 
-! = C a(a + 1))
+# Structural Analysis of Scaled Brocard–Ramanujan Tails ($144 + n! = y^2$ and $n! = C a(a + 1)$)
 
-> **Review & Evidence Tier Status:** The Lean 4 algebraic equivalence Erdos1108.shifted_brocard_reduction_144 (Tier 1) and the deterministic sieve through  \le 2 \times 10^8$ / pell_partition_sieve.py (Tier 3) are machine-verified. The analytic propositions below (polylogarithmic solution count ((\ln 2X)^3)$, weighted factorial valuation distribution via Vaughan's identity, Pell index restriction  \in \{1, 2\}$, small norm obstructions via Thorner–Zaman, and quadratic-reciprocity Rédéi rank bounds) are **Tier 2 paper drafts, pending independent peer review**.
+> **Review & Evidence Tier Status:** The Lean 4 algebraic equivalence `Erdos1108.shifted_brocard_reduction_144` (Tier 1) and the deterministic sieve through $n \le 2 \times 10^8$ / `pell_partition_sieve.py` (Tier 3) are machine-verified. The analytic propositions below (polylogarithmic solution count $O_C((\ln 2X)^3)$, weighted factorial valuation distribution via Vaughan's identity, Pell index restriction $j \in \{1, 2\}$, small norm obstructions via Thorner–Zaman, and quadratic-reciprocity Rédéi rank bounds) are **Tier 2 paper drafts, pending independent peer review**.
 
 **Author:** Dezhao Lin (`lindz8866@gmail.com`, ORCID: [0009-0000-5056-1082](https://orcid.org/0009-0000-5056-1082))  
 **Repository:** [cndoin/erdos-1108-certs](https://github.com/cndoin/erdos-1108-certs)  
@@ -12,7 +11,7 @@
 
 In the same Lean 4 module (`Erdos1108.shifted_brocard_reduction_144`), we machine-check that for every $n \ge 9$, the sole remaining $r = 3, n_1 \ge 2$ perfect-power tail $4! + 5! + n! = 144 + n! = y^2$ is **algebraically equivalent** to the scaled Brocard–Ramanujan consecutive-product equation
 $$
-y = 12(2a + 1), \qquad a(a + 1) = \frac{n!}{576},
+|y| = 12(2a + 1), \qquad a(a + 1) = \frac{n!}{576},
 $$
 Brocard's equation $1+n!=y^2$ for $n\ge4$ has the analogous form $a(a+1)=n!/4$.
 
@@ -220,7 +219,7 @@ To prove this, write $\chi$ for the nontrivial real character of the discriminan
 $$
 \sum_{\substack{n/2<p\le n\\\chi(p)=-1}}\ln p\ \ge\ n/16.
 $$
-Apply Thorner and Zaman's Theorem 1.1 with $x=n$ and $h=n/2$. When an exceptional character $\chi_1$ exists modulo $q$, use only reduced classes $r$ with $\chi(r)=\chi_1(r)=-1$. There are at least $\varphi(q)/4$ such classes, since two distinct nontrivial quadratic characters have a surjective joint map to $\{1,-1\}^2$. If there is no exceptional character, the classes with $\chi(r)=-1$ form half the reduced classes. In all selected classes the theorem's main-term multiplier $\lambda$ is at least one. Fix its error parameter at $1/100$ and take $\kappa_0$ small enough that $h/\varphi(q)\ge n^{32/37+1/100}$ and that the relative error has absolute value at most $1/2$ for large $n$. The latter is possible because at $h=n/2$ the denominator in the theorem's error exponent is $\ln q+o(\ln n)$. Thus each selected class contributes at least $h/(2\varphi(q))$, giving the bound upon summation. Choose $\kappa$ with $0<\kappa<\kappa_0$ to absorb the factor four in $q\le4|A|$. [Thorner–Zaman, *Refinements to the prime number theorem for arithmetic progressions*, Theorem 1.1](https://arxiv.org/abs/2108.10878)
+Apply Thorner and Zaman's Theorem 1.1 with $x=n$ and $h=n/2$. When an exceptional character $\chi_1$ exists modulo $q$, use only reduced classes $r$ with $\chi(r)=\chi_1(r)=-1$. If $\chi_1 = \chi$, these are all $\varphi(q)/2$ classes with $\chi(r)=-1$; if $\chi_1 \ne \chi$, the two distinct nontrivial quadratic characters have a surjective joint map to $\{1,-1\}^2$, yielding $\varphi(q)/4$ such classes. Thus in all cases (including when no exceptional character exists, which gives $\varphi(q)/2$ classes) there are at least $\varphi(q)/4$ selected classes, and in every selected class the theorem's main-term multiplier $\lambda$ is at least one. Fix its error parameter at $1/100$ and take $\kappa_0$ small enough that $h/\varphi(q)\ge n^{32/37+1/100}$ and that the relative error has absolute value at most $1/4$ for large $n$. The latter is possible because at $h=n/2$ the denominator in the theorem's error exponent is $\ln q+o(\ln n)$. Thus each selected class contributes at least $3h/(4\varphi(q))$, giving $\psi$-weight at least $\frac{3}{32}n$ upon summation; subtracting proper prime powers $O(\sqrt{n})$ yields $\sum_{n/2<p\le n,\, \chi(p)=-1}\ln p \ge n/16$ for large $n$ with strict margin. Choose $\kappa$ with $0<\kappa<\kappa_0$ to absorb the factor four in $q\le4|A|$. [Thorner–Zaman, *Refinements to the prime number theorem for arithmetic progressions*, Theorem 1.1](https://arxiv.org/abs/2108.10878)
 
 The bound on missing primes ensures that one prime counted above divides $d$. For that prime $\left(\frac{A}{p}\right)=-1$. Reduction of the norm equation modulo $p$ forces $p\mid t$ and $p\mid U$. As $p^2\mid U^2-At^2=dV^2$ and $d$ is squarefree, $p\mid V$ as well. Dividing $U,V,t$ by $p$ gives the same equation with a smaller positive $t$, contrary to the existence of a solution with minimal $t$.
 

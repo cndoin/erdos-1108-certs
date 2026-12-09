@@ -20,7 +20,7 @@ Because $1!+n!=1+n!\in A$ for $n\ge2$, a positive answer to the square question 
 | $r = 1$ ($n!$) | **Completely Solved** | Only $\{1\} \mapsto 1$ is powerful / $k$-th power. | Classical (Bertrand) |
 | $r=2$, $n_1=1$, $k\ge3$ | **No solutions** | $1+n!$ is never a $k$-th power for $n\ge2$ and $k\ge3$. | Erdős–Obláth (1937) and Pollack–Shapiro (1973) |
 | $r = 2$, $n_1 \ge 2$ ($n_1! + n_2!$) | **Completely Solved** | Only $(2,3) \mapsto 8 = 2^3$ and $(4,5) \mapsto 144 = 12^2$ (all powerful & all $k \ge 2$). | Paper 1 Thm 4 + Lean 4 + 80-digit `iv` |
-| **$r = 3$, $n_1 \ge 2$, ALL $k \ge 3$** | **Completely Solved (NEW)** | **Only $(2,3,4) \mapsto 32 = 2^5$ and $(2,3,5) \mapsto 128 = 2^7$.** In particular **$8 + n! = y^3$ has 0 solutions for all $n \ge 4$** and **$144 + n! = y^k$ has 0 solutions for all $k \ge 3$**. | **Theorem 1 below** (`CubeTailClosure.lean` + `ShiftedTails.lean` + BMOR 2018 + 80-digit `iv` + $10^6$ sieve) |
+| **$r = 3$, $n_1 \ge 2$, ALL $k \ge 3$** | **Restricted classification; the Brocard-type square tail remains open** | **Only $(2,3,4) \mapsto 32 = 2^5$ and $(2,3,5) \mapsto 128 = 2^7$.** In particular **$8 + n! = y^3$ has 0 solutions for all $n \ge 4$** and **$144 + n! = y^k$ has 0 solutions for all $k \ge 3$**. | **Theorem 1 below** (`CubeTailClosure.lean` + `ShiftedTails.lean` + BMOR 2018 + 80-digit `iv` + $10^6$ sieve) |
 | $r = 3$, $n_1 \ge 2$, $k = 2$ (squares) | **Reduced to 1 Equation** | Unconditionally reduced to the single Brocard-type tail **$144+n_3!=y^2$** ($n_3\ge6$). The only solution through $n_3\le2\times10^8$ is $n_3=7$ ($72^2$). | Paper 1 Thm 5 + `ShiftedTails.lean` + [C11 sieve](../experiments/shifted_tails_2e8_summary.json) |
 | $r = 3$, $n_1 \ge 2$, non-power powerful | **Reduced to 2 Tails** | Unconditionally reduced to $8 + n_3!$ and $144 + n_3!$ (the two known powers $32,128$ are excluded from this non-power case). | Paper 1 Thm 5 + Theorem 1 below |
 | **Arbitrary fixed prefix $P$, arbitrary suffix $T$** | **Necessary condition** | **Hereditary Prefix-Locking Theorem:** $P$ can generate infinitely many powerful (resp. $k$-th power) sums $F(P \sqcup T)$ with $\min T \to \infty$ **only if $F(P)$ itself is powerful (resp. a $k$-th power)**; every tail exponent must divide $G_{\text{pref}}(P) = \gcd_{p \mid F(P)} v_p(F(P))$. | **Theorem 2 below** (`PrefixLocking.lean`, 100% Lean 4) |
@@ -673,7 +673,7 @@ To see this, use primes $X/\ln X<p\le X/2$ and all $1\le d\le\lfloor\ln X/\ln\ln
 
 The minima at which **every** factorial sum fails to be powerful have lower natural density at least
 $$
-\frac{2}{4\ln2+3.454}>0.32.
+\frac{1}{2\ln2+3.454}>0.206 \qquad (\approx 0.2066).
 $$
 There is also a uniform support bound. For every large $m$, among the $2^m$ subsets of $[m,2m]$ containing $m$, at most
 $$
@@ -681,11 +681,11 @@ $$
 $$
 can extend to a powerful sum, with arbitrary indices above $2m$.
 
-**Prime-pair input.** Let $\mathfrak S(h)$ denote the singular series for prime pairs of difference $2h$, in the normalization of Bazzanella, Languasco and Zaccagnini. For primes $p,p+2h\le Y$ with $p>Y/(\ln Y)^4$, the pair count is at most $(B+o(1))\mathfrak S(h)Y/(\ln Y)^2$ uniformly for $1\le h=O(\ln Y)$, where $B=3.454$. This uses the Fouvry–Grupp bound for polylogarithmic shifts cited in their Lemma 2 and the fact that $\ln p=(1+o(1))\ln Y$ in this range. Their Lemma 3 gives $\sum_{h\le T}\mathfrak S(h)\sim T$. In particular, as $D\to\infty$, partial summation gives
+**Prime-pair input.** Let $\mathfrak S_{\mathrm{HL}}(2h) = 2 C_2 \prod_{p\mid h,\, p>2}\frac{p-1}{p-2}$ (with $C_2 = \prod_{p>2}(1-(p-1)^{-2})$) denote the Hardy–Littlewood singular series for prime pairs of even difference $2h$. For primes $p,p+2h\le Y$ with $p>Y/(\ln Y)^4$, the Fouvry–Grupp upper-bound sieve (cited in Bazzanella–Languasco–Zaccagnini, Lemma 2) gives a pair count of at most $(B+o(1))\mathfrak S_{\mathrm{HL}}(2h)Y/(\ln Y)^2$ uniformly for $1\le h=O(\ln Y)$, where $B=3.454$; applied directly on the dyadic interval $p \in (Y/2, Y]$ of length $Y/2$, the same sieve yields at most $(B+o(1))\mathfrak S_{\mathrm{HL}}(2h)\frac{Y/2}{(\ln Y)^2}$ pairs. In Bazzanella–Languasco–Zaccagnini, Lemma 3 gives $\sum_{n\le T}\mathfrak S(n)\sim T$ summing over all integers $n\le T$ (with $\mathfrak S(n)=0$ for odd $n$), so summing over even shifts $n=2h$ gives $\sum_{1\le h\le T}\mathfrak S_{\mathrm{HL}}(2h)=\sum_{n\le 2T}\mathfrak S(n)\sim 2T$. By partial summation, as $D\to\infty$,
 $$
-\sum_{h\ge1}(D-4h)_+\mathfrak S(h)\sim D^2/8,
+\sum_{h\ge1}(D-4h)_+\mathfrak S_{\mathrm{HL}}(2h)\sim \frac{D^2}{4},
 $$
-where $(u)_+=\max(u,0)$. The factor $4$ is the distance between the cutoffs $2p$ and $2(p+2h)$. [Bazzanella, Languasco and Zaccagnini, *Prime numbers in logarithmic intervals*, Lemmas 2 and 3](https://www.ams.org/tran/2010-362-05/S0002-9947-09-05009-0/S0002-9947-09-05009-0.pdf)
+where $(u)_+=\max(u,0)$ and the factor $4$ is the distance between the cutoffs $2p$ and $2(p+2h)$. [Bazzanella, Languasco and Zaccagnini, *Prime numbers in logarithmic intervals*, Lemmas 2 and 3](https://www.ams.org/tran/2010-362-05/S0002-9947-09-05009-0/S0002-9947-09-05009-0.pdf)
 
 **Exclusion at logarithmic offsets.** Fix $0<a<1/\ln2$, put $D=\lfloor a\ln X\rfloor$, and take $X/(2(\ln(X/2))^4)<p\le X/2$. For $m=2p-d$ with $1\le d\le D$ and $d\ne2$, the proof of the local exclusion above uses nonzero signed sums of the factorial weights. As integers, these sums depend only on $d$ and the selected offsets, and have magnitude at most $2(d-1)!$. There are at most $2^{d-1}$ sums for each $d$, since $m$ is selected. A nonzero integer of this size has $O(D\ln(2D)/\ln X)$ prime divisors in the given prime range. Thus all offsets $1\le d\le D$, $d\ne2$, work simultaneously except for
 $$
@@ -693,19 +693,19 @@ O\left(2^D D\ln(2D)/\ln X\right)=o(X/\ln X)
 $$
 primes. For every retained prime, the same signed sum is nonzero modulo $p$ by the removal of these divisors. Hence every factorial sum starting at any such $m$ has $p$-adic valuation one.
 
-Let $Z_m$ count the retained primes covering $m$, that is, those with $1\le 2p-m\le D$ and $2p-m\ne2$. The prime number theorem gives $\sum_{m\le X}Z_m=(a/2+o(1))X$. The intersection associated with a pair of primes of difference $2h$ has at most $(D-4h)_+$ indices. By the prime-pair input with $Y=X/2$,
+Let $Z_m$ count the retained primes covering $m$, that is, those with $1\le 2p-m\le D$ and $2p-m\ne2$. The prime number theorem gives $\sum_{m\le X}Z_m=(a/2+o(1))X$. The intersection associated with a pair of primes of difference $2h$ has at most $(D-4h)_+$ indices. Counting ordered pairs $(p,q)$ ($p\ne q$) via the prime-pair input with $Y=X/2$ and $\sum_{h\ge1}(D-4h)_+\mathfrak S_{\mathrm{HL}}(2h)\sim D^2/4$ yields
 $$
-\sum_{m\le X}Z_m^2\le (a/2+Ba^2/8+o(1))X.
+\sum_{m\le X}Z_m^2\le \left(\frac{a}{2} + 2\cdot\frac{B}{2}\cdot\frac{a^2}{4} + o(1)\right)X = \left(\frac{a}{2}+\frac{Ba^2}{4}+o(1)\right)X.
 $$
-Cauchy–Schwarz gives lower density at least $a/(2+Ba/2)$ for the set with $Z_m>0$. Letting $a$ increase to $1/\ln2$ proves the stated constant.
+Cauchy–Schwarz gives lower density at least $\frac{(a/2)^2}{a/2+Ba^2/4} = \frac{a}{2+Ba}$ for the set with $Z_m>0$. Letting $a$ increase to $1/\ln2$ proves the stated constant $\frac{1}{2\ln2+3.454}>0.206$.
 
 **Exponential bound on the number of supports.** Fix $0<b<1/\ln3$ and take $\ell=\lfloor b\ln m\rfloor$. Use primes $p\in(m/2,m]$ with $2p-\ell>m$. Consider the signed weights for the block $[2p-\ell,2p-2]$ above. Differences of subset sums are nonzero integers for distinct subsets, by the growth of the absolute weights. There are at most $3^{\ell-1}$ possible differences and their magnitudes are at most $2(\ell-1)!$. The same divisor count shows that, except for $o(m/\ln m)$ primes, these differences are all nonzero modulo $p$. Thus the reconstruction argument applies at each retained prime, and also applies to every subset of its block.
 
-Let $U$ be the union of the intervals $[2p-\ell,2p-1]$ for these primes. The sum of the lengths is $(b/2+o(1))m$. The sum of all pairwise intersection sizes, with pairs counted once, is at most $(Bb^2/8+o(1))m$ by the prime-pair input with $Y=m$. Cauchy–Schwarz gives
+Let $U$ be the union of the intervals $[2p-\ell,2p-1]$ for these primes. The sum of the lengths is $(b/2+o(1))m$. Applying the dyadic Fouvry–Grupp prime-pair input directly on $p\in(m/2,m]$ (interval length $m/2$) together with $\sum_{h\ge1}(\ell-4h)_+\mathfrak S_{\mathrm{HL}}(2h)\sim \ell^2/4$, the sum of all pairwise intersection sizes (unordered pairs $p<q$) is at most $\frac{B(m/2)}{(\ln m)^2}\cdot\frac{\ell^2}{4} = (Bb^2/8+o(1))m$, so the second moment of the covering multiplicity is at most $(b/2+Bb^2/4+o(1))m$. Cauchy–Schwarz gives
 $$
 |U|\ \ge\ \left(\frac{b}{2+Bb}+o(1)\right)m.
 $$
-To reconstruct on this union, order the cutoffs $t_i=2p_i$ increasingly. Truncate the block ending at $t_i-2$ by discarding indices less than the previous cutoff $t_{i-1}$, when there is one. The truncated blocks are disjoint, and their union is $U$ with just the positions $t_i-1$ removed. Each block is determined uniquely by the congruence for its own cutoff once the outside positions and previous blocks are fixed. Consequently at least $(b/(2+Bb)+o(1))m$ positions are determined, since there are only $O(m/\ln m)$ cutoffs. Taking $b$ arbitrarily close to $1/\ln3$ gives the claimed exponent $\sigma$.
+To reconstruct on this union, order the cutoffs $t_i=2p_i$ increasingly. Truncate the block ending at $t_i-2$ by discarding indices less than the previous cutoff $t_{i-1}$, when there is one. The truncated blocks are disjoint, and their union is $U$ with just the positions $t_i-1$ removed. Each block is determined uniquely by the congruence for its own cutoff once the outside positions and previous blocks are fixed. Consequently at least $(b/(2+Bb)+o(1))m$ positions are determined, since there are only $O(m/\ln m)$ cutoffs. Taking $b$ arbitrarily close to $1/\ln3$ gives the claimed exponent $\sigma = \frac{1}{2\ln3+3.454} > 0.176$.
 
 ### Density-one exclusion by nearby prime multiples
 
@@ -721,7 +721,7 @@ Work first on $X\le m\le2X$, and set $H=\lfloor\ln X/(4\ln\ln X)\rfloor$, $Y=X^{
 
 The indicator of integers all of whose prime factors are at most $Y$ is multiplicative. Its mean on $[Z,2Z]$ is at most $1-3/8$ for all sufficiently large $X$, uniformly in these $q$. Indeed primes in $(Y,X^{9/10}]$ give distinct sets of multiples in $[Z,2Z]$ because $Y^2>2Z$. There are $Z/p+O(1)$ such multiples for each prime $p$, and their total, divided by $Z$, is $\ln(3/2)+o(1)>3/8$ by Mertens' theorem. The $O(1)$ errors contribute $o(1)$ uniformly since $Z\gg X/Q$.
 
-Apply Matomäki–Radziwiłł's uniform short-interval estimate with tolerance $1/4$ to this indicator. Its extra error $O(\ln\ln h/\ln h)$ is at most $1/16$ for sufficiently large $X$, uniformly in $q\le Q$. Thus there are $\gg h$ integers $n\in[x,x+h]$ with a prime factor exceeding $Y$, outside at most
+Apply Matomäki–Radziwiłł's uniform short-interval estimate with tolerance $1/4$ to this indicator. Its extra error $O(\ln\ln h/\ln h)$ is at most $1/16$ for sufficiently large $X$, uniformly in $q\le Q$, and $\ln Z=(1-o(1))\ln X$ uniformly in $q\le Q$. Thus there are $\gg h$ integers $n\in[x,x+h]$ with a prime factor exceeding $Y$, outside at most
 $$
 O\!\left(q+X\left(\frac{(\ln h)^{1/3}}{h^{1/100}}+\frac1{(\ln X)^{1/50}}\right)\right)
 $$
@@ -731,7 +731,7 @@ For $q\ge2$ the resulting $t=qn$ has a large prime factor $p>Y>q$, so $q\mid t/p
 
 **Simultaneous bound for the remaining divisors.** Fix an integer $q>Q$. If all the positive locked valuations in one of the remaining windows are divisible by $q$, that window contains $\gg H^2$ pairs $t,t+b$ with $1\le b\le H$, $t=ap$, $t+b=er$, $p,r$ prime and $2\le a,e\le V$, $a,e\equiv1\bmod q$. Each such pair occurs in at most $H$ windows. We bound their total in $[X,3X]$.
 
-For $g=\gcd(a,e)$ and $l=\operatorname{lcm}(a,e)$ the pair requires $g\mid b$. If this holds, write $t=t_0+ls$ as in the separated-cutoff count. The two linear forms for $p,r$ have determinant $b/g$ and leading coefficients $l/a,l/e$. Since $l\le V^2\ll X^{4/5}$, the parameter interval may be taken of length $\asymp X/l$ and its logarithm is $\gg\ln X$. The same uniform two-form sieve gives at most
+For $g=\gcd(a,e)$ and $l=\operatorname{lcm}(a,e)$ the pair requires $g\mid b$. If this holds, write $t=t_0+ls$ as in the separated-cutoff count. The two linear forms for $p,r$ have determinant $b/g$ and leading coefficients $l/a,l/e$. Since $l\le V^2\ll X^{4/5}$, the parameter interval may be taken of length $\asymp X/l\gg X^{1/5}\to\infty$ (absorbing the $+1$ error term in Lemma 2.2), and its logarithm is $\gg\ln X$. The same uniform two-form sieve gives at most
 $$
 \ll \frac{X}{l(\ln X)^2}W(a)W(e)W(b),
 \qquad W(u)=\prod_{p\mid u}\left(1+\frac{C}{p}\right)
@@ -750,7 +750,7 @@ $$
 $$
 Only $d$ coprime to $q$ can occur, and for those $d$ the count comes from a single class modulo $qd$. For $d>\sqrt T$ the divisor weights on one $a$ sum to $O(T^{-1/4})$, using $C_1^{\omega(d)}\ll_\epsilon d^\epsilon$ and the divisor bound. This part contributes $O(T/q)$ since $T\ge q$. Dividing by $T$ and summing over the dyadic intervals starting at $q$ gives $O((\ln X+(\ln(2q))^{C_1})/q)$, as needed. For $q>\ln X$ use instead $W(a)^2\ll(\ln\ln X)^{C_1}$ uniformly for $a\le V$. This follows by splitting prime divisors at $\ln X$ and applying Mertens' bound to the smaller primes. Summing $1/(1+qj)$ over integers $j\ge1$ then bounds the sum by $O((\ln\ln X)^{C_1}(\ln X)/q)$.
 
-Divide the pair count by a constant times $H$ to bound the number of windows at a given $q$, and sum over all integers $q>Q$. The contribution is
+Divide the pair count by a constant times $H$ to bound the number of windows at a given $q$, and sum over all integers $Q<q<V$ (extending the tail sum to $\infty$ as an upper bound). The contribution is
 $$
 \ll X\left(\sum_{q>Q}\frac1{q^2}
 +(\ln\ln X)^{2C_1}\sum_{q>\ln X}\frac1{q^2}\right)
