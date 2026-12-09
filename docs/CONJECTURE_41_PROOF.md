@@ -18,7 +18,7 @@ with the convention $G(m) = 0$ if and only if $m + 1$ is prime (since then $v_{m
 
 By the machine-checked theorem `Erdos1108.not_perfectPower_of_gcd_val_eq_one` ([`GeneralPowerLocking.lean`](../lean/Erdos1108Certs/GeneralPowerLocking.lean)), whenever $G(m) = 1$, **no** nonempty finite subset $S \subset \mathbb{N}_{\ge 1}$ with $\min S = m$ (regardless of cardinality $|S|$ or choice of larger indices) has factorial sum $F(S) = \sum_{n \in S} n!$ equal to a $k$-th power $y^k$ for **any** exponent $k \ge 2$ simultaneously.
 
-In Paper 1 (`v2.0.0`, Conjecture 4.1), we conjectured that $\{m \ge 1 : G(m) = 1\}$ has natural density $1$. In Paper 2 (`v3.0.0`, Theorem 2), small-prime coprime-base exponential sums established density $1$ across growing exponents $2 \le k \le o(\sqrt{\ln X/\ln\ln X})$ while hitting the spectral-gap barrier $1 - c/q^2$ on the narrow window $q \in (\sqrt{\ln X/\ln\ln X},\, \psi(X)\ln X]$. In `v4.1` ([`docs/G1_POSITIVE_DENSITY_PROOF.md`](G1_POSITIVE_DENSITY_PROOF.md)), switching to the top two prime factors of $m+1$ yielded a lower density $> 61.4\%$.
+In Paper 1 (`v2.0.0`, Conjecture 4.1), we conjectured that $\{m \ge 1 : G(m) = 1\}$ has natural density $1$. In Paper 2 (`v3.0.0`, Theorem 2), small-prime coprime-base exponential sums established density $1$ for simultaneous exclusion over $2 \le k \le K(X)$ whenever $K(X)=o(\sqrt{\ln X/\ln\ln X})$. In `v4.1` ([`docs/G1_POSITIVE_DENSITY_PROOF.md`](G1_POSITIVE_DENSITY_PROOF.md)), switching to the top two prime factors of $m+1$ yielded a lower density $> 61.4\%$.
 
 Here we present a self-contained two-scale analytic proof closing the remaining $61.4\% \to 100\%$ gap (using zero sieve theorems and requiring no restriction on $q \mid (p_i - 1)$):
 
@@ -38,12 +38,12 @@ $$
 
 ## 2. Conceptual Idea: Two Polylogarithmic Prime Bands
 
-The $1 - c/q^2$ spectral-gap barrier in small-prime exponential sums arises only because the prime base $p$ is fixed ($p \ll q$), requiring $\gg q^2$ base-$p$ digits to mix modulo $q$. Conversely, using a single large prime $p_1 \gg q$ yields probability $1/q + O(q/p_1)$ per prime $q$, whose sum over primes $q \in (Q_0, (\ln X)^2]$ diverges like $\ln\ln\ln X + O_{Q_0}(1)$ by Mertens' second theorem.
+The fixed-base estimate in Paper 2 gives a bound of order $\exp(-c\ln X/q^2)$ for the normalized exponential sums. Summing that bound over $q$ controls a window at the scale $\sqrt{\ln X/\ln\ln X}$, with a suitably small constant. A single large prime can give a leading proportion $1/q$ in a block count. The sum of these leading proportions over primes $Q_0 < q \le (\ln X)^2$ is $\ln\ln\ln X + O_{Q_0}(1)$ by Mertens' second theorem.
 
 Using **two separated polylogarithmic prime bands** $p_2 \in I_j = [L_j, L_j^{1.2}]$ and $p_1 \in J_j = [L_j^{1.5}, L_j^{1.7}]$ (with $L_j = (\ln X)^{50 \cdot 4^j}$) resolves both issues at once:
-1. Inside each block $B_M$ of width $p_1^2$ starting at $m_0(M)$, Legendre's formula makes $v_{p_1}(m(t)!)$ an **exact linear function** $v_{p_1}(m_0(M)!) + t p_2$ (no carries, no $m \bmod q$ coupling, no $q \mid (p_1 - 1)$ restriction), pinning $t$ to a unique residue class $t = t_0(M) + q s$ modulo $q$ (reducing the count inside each block to $1/q + O(p_2/p_1)$ of its elements).
+1. Each block $B_M$ starts at $Mp_1^2$. Among its $T(M)$ candidates satisfying $p_1p_2\mid m+1$, the first is $m_0(M)$. Legendre's formula gives the exact value $v_{p_1}(m(t)!)=v_{p_1}(m_0(M)!)+tp_2$. The hits lie in one residue class $t\equiv t_0(M)\pmod q$, so their proportion among the $T(M)$ candidates is $1/q+O(1/T(M))=1/q+O(p_2/p_1)$.
 2. Partitioning $s$ into chunks $C_{M,u}$ of length $S_0 = \lfloor (\ln X)^6 \rfloor$ with chunk start $m_{M, u} = m_0(M) + (t_0(M) + q u S_0) p_1 p_2$ and $c_0 = \lfloor m_{M,u}/p_2 \rfloor \bmod p_2$, on every chunk without a carry past $p_2^3$, Legendre's formula gives an **exact affine-floor identity** $v_{p_2}(m'(s')!) = v_{p_2}(m_{M, u}!) + q p_1 s' + \lfloor (c_0 + q p_1 s')/p_2 \rfloor$ over $\mathbb{N}$. The linear term $q p_1 s'$ vanishes identically modulo $q$, reducing $q \mid v_{p_2}(m'(s')!)$ to the **exact rational rotation** $\{c_0/(q p_2) + (p_1/p_2) s'\} \in [r_0/q, (r_0+1)/q)$, where **$q$ cancels from the slope $p_1/p_2$**.
-3. For any *well-spaced* pair $(p_2, p_1)$, Erdős–Turán discrepancy gives $\le 2 S_0 / q$ hits per carry-free chunk, producing a main term $2 X / (p_1 p_2 q^2)$ plus an error term $O(X / (p_1 p_2 (\ln X)^7)) + O(S_0 q p_1)$; summing the main term over primes $q > Q_0$ converges like $1/Q_0$, while summing the error terms over all $q \le (\ln X)^2$ decays like $(\ln X)^{-5}$.
+3. For a *well-spaced* pair, Erdős–Turán gives at most $2S_0/q$ hits per carry-free chunk. After adding the other chunks, the leading upper-bound term is $2X/(p_1p_2q^2)$ and the error is $O(X/[p_1p_2(\ln X)^7])+O(S_0qp_1)$. Summing over $Q_0<q\le(\ln X)^2$ gives $O(X/[p_1p_2Q_0])$ from the leading term and errors $O(X/[p_1p_2(\ln X)^5])+O(p_1(\ln X)^{10})$. The second error sums to $o_K(X)$ over the prime pairs, as shown in Step 5.
 4. Every element of any *carry-hit* chunk automatically lies in a narrow band $[0, \Delta) \cup [p_2^3 - \Delta, p_2^3) \pmod{p_2^3}$ ($\Delta = S_0 q p_1 p_2$), bounded directly by CRT with **zero correlation assumptions** between $t_0(M)$, $u$, and $M \bmod p_2^3$.
 
 ---
@@ -55,12 +55,12 @@ The five exact integer identities and modular reductions used in Steps 3–4 are
 | Lean 4 Declaration | Exact Statement | Role in Proof |
 | :--- | :--- | :--- |
 | `val_shift_p1_block_exact` | $m_0 \bmod p_1^2 + t p_1 p_2 < p_1^2 \implies v_{p_1}((m_0 + t p_1 p_2)!) = v_{p_1}(m_0!) + t p_2$ | Step 3 Exact Identity 1 |
-| `unique_mod_of_val_shift_p1` | For primes $q < p_2$, $q \mid v_{p_1}((m_0 + t_i p_1 p_2)!)$ inside a $p_1^2$-block $\implies t_1 \equiv t_2 \pmod q$ | Step 3 exact $1/q$ pinning |
+| `unique_mod_of_val_shift_p1` | For primes $q < p_2$, $q \mid v_{p_1}((m_0 + t_i p_1 p_2)!)$ inside a $p_1^2$-block $\implies t_1 \equiv t_2 \pmod q$ | Step 3 uniqueness modulo $q$ |
 | `val_shift_p2_block_exact` | $((m_0/p_2) \bmod p_2^2) + q p_1 s < p_2^2 \implies v_{p_2}((m_0 + s q p_1 p_2)!) = v_{p_2}(m_0!) + q p_1 s + \lfloor (c_0 + q p_1 s)/p_2 \rfloor$ | Step 3 Exact Identity 2 |
 | `dvd_val_shift_p2_iff_mod_qp2` | On any carry-free chunk, $q \mid v_{p_2}((m_0 + s q p_1 p_2)!) \iff r_0 p_2 \le (c_0 + q p_1 s) \bmod (q p_2) < (r_0+1) p_2$ | Step 4 rotation equivalence |
 | `carry_hit_mod_cube_band` | For $2\Delta < p_2^3$, every element $m + s' q p_1 p_2$ ($s' < S_0$) of a carry-hit chunk lies in $[0, \Delta) \cup [p_2^3 - \Delta, p_2^3) \pmod{p_2^3}$ | Step 3 zero-correlation CRT bound |
 
-The analytic steps (Steps 1, 2, 4, 5, 6 and Appendix A) are paper proofs (Tier 2), not formalized in Lean 4.
+The analytic arguments in Steps 1–6 and Appendices A and B are paper proofs (Tier 2).
 
 ---
 
@@ -163,7 +163,7 @@ Inside each block $B_M$, let $m_0(M) \in [M p_1^2, M p_1^2 + p_1 p_2)$ be the sm
 $$
 m(t) = m_0(M) + t p_1 p_2, \qquad 0 \le t < T(M) \le \frac{p_1}{p_2} + 1,
 $$
-and satisfies $m_0(M) \bmod p_1^2 + t p_1 p_2 < p_1^2$. Since $T(M) \ge \lfloor p_1 / p_2 \rfloor \ge (\ln X)^{15} > (\ln X)^2 \ge q$, every residue class modulo $q$ occurs in $[0, T(M))$. By **Exact Identity 1** (`val_shift_p1_block_exact`) and **Unique Residue Pinning** (`unique_mod_of_val_shift_p1`), the shifts $t \in [0, T(M))$ satisfying $q \mid v_{p_1}(m(t)!)$ form a single nonempty sub-progression
+and satisfies $m_0(M) \bmod p_1^2 + t p_1 p_2 < p_1^2$. By `val_shift_p1_block_exact`, the divisibility condition is $tp_2\equiv -v_{p_1}(m_0(M)!)\pmod q$. Since $q<p_2$ and both are prime, $p_2$ is invertible modulo $q$, giving exactly one residue class. Also $T(M)\ge\lfloor p_1/p_2\rfloor\ge(\ln X)^{15}-1>(\ln X)^2\ge q$ for sufficiently large $X$, so that class occurs in $[0,T(M))$. The shifts satisfying the condition form the nonempty sub-progression
 $$
 t = t_0(M) + q s, \qquad 0 \le t_0(M) < q, \qquad 0 \le s < S(M) \le \frac{T(M)}{q} + 1 \le \frac{p_1}{q p_2} + 2.
 $$
@@ -249,7 +249,7 @@ Suppose $1 \le m \le X$ satisfies $G(m) \neq 1$.
 - If $m \in \mathcal{B}_1(X)$ (no band-pair divides $m+1$; this automatically includes all $m$ with $m+1$ prime, since then $m+1$ has no two prime divisors): contributes $\le \varepsilon X$ by Step 1.
 - If $m \in \mathcal{B}_{\mathrm{ws}}(X)$ (some non-well-spaced pair divides $m+1$): contributes $o_K(X)$ by Step 2.
 - Otherwise, $m+1$ is divisible by at least one well-spaced pair $(p_2, p_1) \in I_j \times J_j$. Since $p_1 < p_1 p_2 - 1 \le m$, we have $v_{p_1}(m!) \ge 1$ and $G(m) \ge 1$, so $G(m) \neq 1$ forces the existence of a prime $q \mid G(m)$ in one of three ranges:
-  1. **$q \le Q_0$ (fixed small primes):** By **Corollary A.4** (proved self-containedly in **Appendix A** below, matching Paper 2 (`v3.0.0`), Theorem 2 — specifically **Step 2 of its proof** — and Berend–Kolesnik 2007, Theorem 2.4), for each fixed prime $q$, $\#\{1 \le m \le X : q \mid G(m)\} = o_q(X)$. Summing over the finitely many primes $q \le Q_0$ contributes $o_\varepsilon(X)$.
+  1. **$q \le Q_0$ (fixed small primes):** By **Corollary A.4**, for each fixed prime $q$, $\#\{1 \le m \le X : q \mid G(m)\} = o_q(X)$. Summing over the finitely many primes $q \le Q_0$ contributes $o_\varepsilon(X)$.
   2. **$Q_0 < q \le (\ln X)^2$ (intermediate-to-large window):** Since $q \mid G(m)$ implies $q \mid v_{p_1}(m!)$ and $q \mid v_{p_2}(m!)$, Step 5 bounds the total count by $\varepsilon X + o_\varepsilon(X)$.
   3. **$q > (\ln X)^2$ (super-logarithmic tail):** Let $\mathcal{E}_z \coloneqq \{1 \le m \le X : \#\{p \le z \text{ prime} : p \mid (m + 1)\} \le 1\}$. By our choice of $z(\varepsilon)$, $\#\mathcal{E}_z \le \varepsilon X$ for all sufficiently large $X$. For every $m \in [1, X] \setminus \mathcal{E}_z$, choose two distinct primes $r_1 < r_2 \le z$ dividing $m + 1$. By Legendre's identity (`GVal_dvd_digit_sum_sub` in `GDensityReduction.lean`), $q \mid G(m)$ implies $q \mid (s_{r_2}(m) - s_{r_1}(m))$. Since $|s_{r_2}(m) - s_{r_1}(m)| \le z(\log_2 X + 1) < (\ln X)^2 < q$ for large $X$, this forces $s_{r_1}(m) = s_{r_2}(m)$. Summing **Lemma B.1** (proved self-containedly in **Appendix B** below, also matching Paper 2 (`v3.0.0`), Theorem 3(1) with $\psi(X) = \ln X$) over all $\binom{\pi(z)}{2}$ pairs $r_1 < r_2 \le z$ bounds this set by $O_z(X / \ln X) = o_\varepsilon(X)$.
 
@@ -263,16 +263,13 @@ Since $\varepsilon > 0$ was arbitrary, $\lim_{X \to \infty} \frac{1}{X}\#\{1 \le
 
 ## 5. Computational Companion & Empirical Tests
 
-Run via `python3 -X utf8 experiments/verify_conjecture41_proof.py` (archived in [`experiments/conjecture41_audit.json`](../experiments/conjecture41_audit.json); note that the script uses **zero bare `assert` statements** — every check invokes `require()` raising `RuntimeError`, so running with or without `-O` executes the exact same checks):
+Run `python3 -X utf8 experiments/verify_conjecture41_proof.py` to reproduce the [archived results](../experiments/conjecture41_audit.json). The script uses explicit checks that raise `RuntimeError` on failure in both standard and `-O` mode.
 1. **Constant arithmetic consistency** (internal arithmetic check of stated constants/exponents only — *not* a proof check):
    - Outward-rounded 12-digit decimal enclosure $c_0 = \ln(1.2)\ln(17/15) \in [0.022819939076,\, 0.022819939077]$ (computed at 80-digit `mpmath.iv` precision), Chebyshev ratio $\le 57.29571387$ (conservative $< 82.64462810 < 100$); explicit Erdős–Turán constant $2(1 + 1/\pi) \le 2.63661978 < 3$.
 2. **Direct numerical checks of the five Lean-formalized local identities** (including 12 triples with $q \mid (p_i - 1)$):
    - `6,099` Identity 1 checks, `595` unique-mod checks, `922` Identity 2 checks, `922` rational-rotation equivalence checks, `480` carry-hit band checks, `62` explicit Erdős–Turán chunk checks — 0 mismatches.
-3. **Direct empirical test of Steps 3–5 joint count $N(X; p_2, p_1, q)$ vs $2X/(p_1 p_2 q^2)$:**
-   - Across 8 prime triples $(q, p_2, p_1)$ with $q < p_2 \ll p_1$ (both $q \mid (p_i - 1)$ and $q \nmid (p_i - 1)$), enumerating $40{,}000$ consecutive $m$ with $p_1 p_2 \mid (m+1)$ per triple:
-     - Every triple tracks $1/q^2$ closely (`ratio_to_1_over_q2` in `[0.9380, 1.0106]`; e.g., $q = 5$: `0.04013` and `0.04007` vs `0.04000`; $q = 3$: `0.11132` and `0.11102` vs `0.11111`), and all 8 strictly satisfy the Step 5 main-term bound $2 N / q^2$ with roughly a $2\times$ margin.
-4. **Descriptive finite-scale diagnostic at $X = 200{,}000$** (neither proves nor refutes asymptotic density $1$):
-   - Exact $\{m \le 200{,}000 : G(m) = 1\}$ fraction: `70.6870%` (`141,374 / 200,000`), vs `56.2615%` covered by `v4.1` Region A+B (`112,523 / 200,000`).
+3. **Joint divisibility on eight finite samples.** For each prime triple the script counts hits over the first $40{,}000$ candidates with $p_1p_2\mid m+1$. The observed rates range from $0.9380$ to $1.0106$ times $1/q^2$, so all eight are below twice that benchmark. Every triple has $p_2<q^{25}$, whereas the simultaneous hypotheses $p_2\ge(\ln X)^{50}$ and $q\le(\ln X)^2$ in Steps 3–5 imply $p_2\ge q^{25}$. These are finite comparisons with the $1/q^2$ benchmark.
+4. **Descriptive counts at $X=200{,}000$.** There are $141{,}374$ indices with $G(m)=1$ ($70.6870\%$). There are $112{,}523$ indices ($56.2615\%$) with two distinct largest prime factors $p_1>p_2$ of $m+1$ and cofactor $b=(m+1)/(p_1p_2)<p_2$. The analytic regions $\mathcal U_A(X;\delta)$ and $\mathcal U_B(X;\delta)$ of v4.1 impose additional size conditions on the primes.
 
 ---
 
@@ -356,6 +353,8 @@ Letting $L \to \infty$ yields $\lim_{X \to \infty} \frac{1}{X}\sum_{n=0}^{X-1} F
 
 ### Corollary A.4 (Density Zero of $\{m : q \mid G(m)\}$ for Each Fixed Prime $q$)
 For every fixed prime $q$, $\lim_{X \to \infty} \frac{1}{X}\#\{1 \le m \le X : q \mid G(m)\} = 0$.
+
+The fixed-modulus joint distribution on arithmetic progressions used here is available in Berend–Kolesnik, [*Regularity of patterns in the factorization of* $n!$](https://cris.bgu.ac.il/en/publications/regularity-of-patterns-in-the-factorization-of-n-2/), Theorem 2.4. The proof below obtains the same distribution input from Lemma A.3.
 
 **Proof.** Fix any $z \ge 3$, let $\mathcal{P}_z$ be the primes $\le z$, and let $P(z) \coloneqq \prod_{p \in \mathcal{P}_z} p$. Partition $[1, X]$ into $\mathcal{E}_z \coloneqq \{m : \#\{p \in \mathcal{P}_z : p \mid (m+1)\} \le 1\}$ and the disjoint sets $\mathcal{A}_T(X) \coloneqq \{1 \le m \le X : \{p \in \mathcal{P}_z : p \mid (m+1)\} = T\}$ over all $T \subseteq \mathcal{P}_z$ with $|T| \ge 2$. Each $\mathcal{A}_T$ is a union of arithmetic progressions modulo $P(z)$ of natural density $\delta_T = \prod_{p \in T} p^{-1} \prod_{p \in \mathcal{P}_z \setminus T}(1 - p^{-1})$.
 

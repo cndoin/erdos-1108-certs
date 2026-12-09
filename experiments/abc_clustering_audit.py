@@ -1,18 +1,10 @@
 #!/usr/bin/env python3
-"""
-Milestone 3 Numerical Audit: Sharp 3-Term ABC Clustering Barriers for Factorial Sums.
+"""Audit the summand radicals for two finite families of factorial sums.
 
-Verifies two explicit infinite families:
-  1. Canonical top-split barrier S_N = {1, N - 1, N} (composite N in [6, 26]):
-     A = 1 + (N-1)!, B = N!, C = 1 + (N-1)! + N!, gcd(A, B) = 1,
-     confirming q_k2 <= 0.74 < 1 (and q_kinf <= 0.84 < 1 for all squarefree A, N >= 9).
-  2. Balanced all-bipartitions barrier S_N = {1, N/2, N} (even N in [6, 24]):
-     Checks ALL THREE nontrivial 2-part splits:
-       - Split 1: {1, M} + {N}
-       - Split 2: {1, N} + {M}
-       - Split 3: {1} + {M, N}
-     confirming that every single 3-term ABC split simultaneously has radical ratio
-     log(rad(A' * B')) / log(C) approaching >= 1/2 (hence hypothetical k=2 quality <= 1 + o(1)).
+Check the top split for composite N in [6, 26], and all three splits for
+even N in [6, 22]. The historical JSON quality fields retain their names
+for compatibility. They use the original sum in the numerator. For a
+primitive split they estimate a lower bound on quality.
 """
 from __future__ import annotations
 
@@ -137,7 +129,7 @@ def main() -> None:
         s1 = r["splits"]["split_1_{1,M}+{N}"]["hypothetical_q_k2_upper"]
         s2 = r["splits"]["split_2_{1,N}+{M}"]["hypothetical_q_k2_upper"]
         s3 = r["splits"]["split_3_{1}+{M,N}"]["hypothetical_q_k2_upper"]
-        print(f"      N={r['N']:2d}, M={r['M']:2d}: q_k2 <= (split1={s1:.4f}, split2={s2:.4f}, split3={s3:.4f})")
+        print(f"      N={r['N']:2d}, M={r['M']:2d}: q_k2 estimates using original sum (split1={s1:.4f}, split2={s2:.4f}, split3={s3:.4f})")
 
 
 if __name__ == "__main__":

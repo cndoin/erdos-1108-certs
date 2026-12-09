@@ -32,7 +32,8 @@
   "empirical_joint_counts": {
     "samples_per_triple": 40000,
     "triples_tested": 8,
-    "all_within_2X_over_p1p2q2": true,
+    "note": "Descriptive 1/q^2 benchmark. Steps 3\u20135 require p2 >= q^25, which these triples fail.",
+    "all_below_twice_benchmark": true,
     "rows": [
       {
         "q": 3,
@@ -47,8 +48,9 @@
         "observed_joint_rate": 0.111325,
         "expected_1_over_q2": 0.111111,
         "ratio_to_1_over_q2": 1.0019,
-        "step5_main_bound_2N_over_q2": 8888.89,
-        "within_step5_main_bound": true
+        "twice_benchmark_hit_count": 8888.89,
+        "below_twice_benchmark": true,
+        "meets_necessary_scale_condition_p2_ge_q25": false
       },
       {
         "q": 3,
@@ -63,8 +65,9 @@
         "observed_joint_rate": 0.111025,
         "expected_1_over_q2": 0.111111,
         "ratio_to_1_over_q2": 0.9992,
-        "step5_main_bound_2N_over_q2": 8888.89,
-        "within_step5_main_bound": true
+        "twice_benchmark_hit_count": 8888.89,
+        "below_twice_benchmark": true,
+        "meets_necessary_scale_condition_p2_ge_q25": false
       },
       {
         "q": 5,
@@ -79,8 +82,9 @@
         "observed_joint_rate": 0.040125,
         "expected_1_over_q2": 0.04,
         "ratio_to_1_over_q2": 1.0031,
-        "step5_main_bound_2N_over_q2": 3200.0,
-        "within_step5_main_bound": true
+        "twice_benchmark_hit_count": 3200.0,
+        "below_twice_benchmark": true,
+        "meets_necessary_scale_condition_p2_ge_q25": false
       },
       {
         "q": 5,
@@ -95,8 +99,9 @@
         "observed_joint_rate": 0.040075,
         "expected_1_over_q2": 0.04,
         "ratio_to_1_over_q2": 1.0019,
-        "step5_main_bound_2N_over_q2": 3200.0,
-        "within_step5_main_bound": true
+        "twice_benchmark_hit_count": 3200.0,
+        "below_twice_benchmark": true,
+        "meets_necessary_scale_condition_p2_ge_q25": false
       },
       {
         "q": 7,
@@ -111,8 +116,9 @@
         "observed_joint_rate": 0.020625,
         "expected_1_over_q2": 0.020408,
         "ratio_to_1_over_q2": 1.0106,
-        "step5_main_bound_2N_over_q2": 1632.65,
-        "within_step5_main_bound": true
+        "twice_benchmark_hit_count": 1632.65,
+        "below_twice_benchmark": true,
+        "meets_necessary_scale_condition_p2_ge_q25": false
       },
       {
         "q": 11,
@@ -127,8 +133,9 @@
         "observed_joint_rate": 0.008275,
         "expected_1_over_q2": 0.008264,
         "ratio_to_1_over_q2": 1.0013,
-        "step5_main_bound_2N_over_q2": 661.16,
-        "within_step5_main_bound": true
+        "twice_benchmark_hit_count": 661.16,
+        "below_twice_benchmark": true,
+        "meets_necessary_scale_condition_p2_ge_q25": false
       },
       {
         "q": 13,
@@ -143,8 +150,9 @@
         "observed_joint_rate": 0.00555,
         "expected_1_over_q2": 0.005917,
         "ratio_to_1_over_q2": 0.938,
-        "step5_main_bound_2N_over_q2": 473.37,
-        "within_step5_main_bound": true
+        "twice_benchmark_hit_count": 473.37,
+        "below_twice_benchmark": true,
+        "meets_necessary_scale_condition_p2_ge_q25": false
       },
       {
         "q": 17,
@@ -159,24 +167,25 @@
         "observed_joint_rate": 0.00335,
         "expected_1_over_q2": 0.00346,
         "ratio_to_1_over_q2": 0.9681,
-        "step5_main_bound_2N_over_q2": 276.82,
-        "within_step5_main_bound": true
+        "twice_benchmark_hit_count": 276.82,
+        "below_twice_benchmark": true,
+        "meets_necessary_scale_condition_p2_ge_q25": false
       }
     ]
   },
   "finite_scale_comparison": {
-    "note": "Descriptive finite-scale diagnostic only; finite density at X=2e5 neither proves nor refutes asymptotic density 1.",
+    "note": "Finite counts. The cofactor condition uses the two largest distinct prime factors and omits the additional prime size conditions of v4.1.",
     "X_max": 200000,
     "g_eq_1_count": 141374,
     "g_eq_1_fraction": 0.70687,
     "prime_m_plus_1_count": 17984,
     "composite_g_gt_1_count": 40642,
-    "region_AB_count": 112523,
-    "region_AB_fraction": 0.562615,
-    "region_AB_g1_count": 83563,
-    "region_AB_g1_rate": 0.74263,
-    "outside_AB_g1_count": 57811,
-    "outside_AB_g1_fraction": 0.289055
+    "cofactor_lt_p2_count": 112523,
+    "cofactor_lt_p2_fraction": 0.562615,
+    "cofactor_lt_p2_g1_count": 83563,
+    "cofactor_lt_p2_g1_rate": 0.74263,
+    "outside_cofactor_lt_p2_g1_count": 57811,
+    "outside_cofactor_lt_p2_g1_fraction": 0.289055
   },
   "status": "PASS"
 }

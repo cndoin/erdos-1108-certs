@@ -12,12 +12,11 @@ Strict scope separation:
   2. `exact_identity_audit`: Direct numerical checks of the five local algebraic
      identities (formalized in `TwoScaleDensityOne.lean`) against Legendre's
      formula, including cases with q | (p_i - 1).
-  3. `empirical_joint_counts`: Direct finite-scale count of N(X; p2, p1, q) on
-     8 prime triples (q, p2, p1) with q < p2 << p1, counting 40,000 consecutive
-     m with p1*p2 | (m+1) per triple, comparing observed joint divisibility
-     frequency against 1/q^2 and testing the Step 5 upper bound 2*X/(p1*p2*q^2).
-  4. `finite_scale_comparison`: Exact G(m) = 1 vs Region A+B comparison up to
-     X = 200,000 (descriptive finite-scale diagnostic only).
+  3. `empirical_joint_counts`: Joint divisibility counts on 40,000 candidates
+     per triple for eight prime triples, compared with the benchmark 1/q^2.
+     The triples are outside the scale assumptions of Steps 3–5.
+  4. `finite_scale_comparison`: Exact G(m) = 1 counts and counts of m+1 =
+     b*p1*p2 with b < p2 < p1 for the two largest distinct prime factors.
 
 Designed to be 100% fail-closed (no bare `assert`, safe under `python -O`).
 """
@@ -287,16 +286,7 @@ def audit_exact_identities() -> dict:
 
 
 def audit_empirical_joint_counts(num_samples: int = 40_000) -> dict:
-    """
-    Direct finite-scale test of Steps 3-5 core count N(X; p2, p1, q):
-    For 8 prime triples (q, p2, p1) with q < p2 << p1 (covering both q | (p_i - 1)
-    and q ∤ (p_i - 1)), enumerate the first `num_samples` positive integers m with
-    p1 * p2 | (m + 1), i.e., m = k * p1 * p2 - 1 (1 <= k <= num_samples, so
-    X = num_samples * p1 * p2), and count exact simultaneous hits
-    q | v_{p1}(m!) and q | v_{p2}(m!).
-    Verify that the observed hit rate tracks 1/q^2 and strictly obeys the
-    Step 5 main-term bound 2 * X / (p1 * p2 * q^2) = 2 * num_samples / q^2.
-    """
+    """Count joint hits on the first num_samples candidates per prime triple."""
     triples = [
         (3, 101, 2003),    # q ∤ (p_i - 1)
         (3, 103, 2017),    # 3 | 102 and 3 | 2016
@@ -329,17 +319,6 @@ def audit_empirical_joint_counts(num_samples: int = 40_000) -> dict:
 
         observed_rate = joint_hits / num_samples
         expected_inv_q2 = 1.0 / (q * q)
-        step5_main_bound = 2.0 * num_samples / (q * q)
-        require(
-            joint_hits <= step5_main_bound,
-            f"Empirical joint count exceeded Step 5 main bound 2N/q^2 for {(q, p2, p1)}: "
-            f"{joint_hits} > {step5_main_bound}",
-        )
-        # Also verify observed rate is reasonably close to 1/q^2 (within factor [0.6, 1.4] for 40k samples)
-        require(
-            0.6 * expected_inv_q2 <= observed_rate <= 1.4 * expected_inv_q2,
-            f"Observed rate {observed_rate:.6f} far from 1/q^2={expected_inv_q2:.6f} for {(q, p2, p1)}",
-        )
         rows.append({
             "q": q,
             "p2": p2,
@@ -353,20 +332,22 @@ def audit_empirical_joint_counts(num_samples: int = 40_000) -> dict:
             "observed_joint_rate": round(observed_rate, 6),
             "expected_1_over_q2": round(expected_inv_q2, 6),
             "ratio_to_1_over_q2": round(observed_rate / expected_inv_q2, 4),
-            "step5_main_bound_2N_over_q2": round(step5_main_bound, 2),
-            "within_step5_main_bound": True,
+            "twice_benchmark_hit_count": round(2 * num_samples / (q * q), 2),
+            "below_twice_benchmark": joint_hits * q * q < 2 * num_samples,
+            "meets_necessary_scale_condition_p2_ge_q25": p2 >= q**25,
         })
 
     return {
         "samples_per_triple": num_samples,
         "triples_tested": len(rows),
-        "all_within_2X_over_p1p2q2": True,
+        "note": "Descriptive 1/q^2 benchmark. Steps 3–5 require p2 >= q^25, which these triples fail.",
+        "all_below_twice_benchmark": all(row["below_twice_benchmark"] for row in rows),
         "rows": rows,
     }
 
 
 def audit_finite_density_comparison(X_max: int = 200_000) -> dict:
-    """Descriptive finite-scale comparison: G(m) = 1 vs Region A+B up to X_max."""
+    """Count G(m) = 1 and cofactors b < p2 for the two largest prime factors."""
     n_lim = X_max + 1
     spf = list(range(n_lim + 1))
     for i in range(2, int(math.isqrt(n_lim)) + 1):
@@ -376,9 +357,9 @@ def audit_finite_density_comparison(X_max: int = 200_000) -> dict:
                     spf[j] = i
 
     g1_count = 0
-    reg_ab_count = 0
-    reg_ab_g1 = 0
-    non_ab_g1 = 0
+    cofactor_lt_p2_count = 0
+    cofactor_lt_p2_g1 = 0
+    outside_cofactor_lt_p2_g1 = 0
     prime_succ = 0
     composite_g_gt1 = 0
 
@@ -405,36 +386,33 @@ def audit_finite_density_comparison(X_max: int = 200_000) -> dict:
         else:
             composite_g_gt1 += 1
 
-        in_ab = False
+        cofactor_lt_p2 = False
         if len(pfs) >= 2:
             p1 = pfs[-1]
             p2 = pfs[-2]
-            if M % (p1 * p1) != 0 and M % (p2 * p2) != 0:
-                b = M // (p1 * p2)
-                if b < p2:
-                    in_ab = True
-        if in_ab:
-            reg_ab_count += 1
+            cofactor_lt_p2 = M // (p1 * p2) < p2
+        if cofactor_lt_p2:
+            cofactor_lt_p2_count += 1
             if is_g1:
-                reg_ab_g1 += 1
+                cofactor_lt_p2_g1 += 1
         elif is_g1:
-            non_ab_g1 += 1
+            outside_cofactor_lt_p2_g1 += 1
 
-    require(g1_count == reg_ab_g1 + non_ab_g1, "Count partition mismatch")
+    require(g1_count == cofactor_lt_p2_g1 + outside_cofactor_lt_p2_g1, "Count partition mismatch")
     require(g1_count + prime_succ + composite_g_gt1 == X_max, "Total count mismatch")
     return {
-        "note": "Descriptive finite-scale diagnostic only; finite density at X=2e5 neither proves nor refutes asymptotic density 1.",
+        "note": "Finite counts. The cofactor condition uses the two largest distinct prime factors and omits the additional prime size conditions of v4.1.",
         "X_max": X_max,
         "g_eq_1_count": g1_count,
         "g_eq_1_fraction": round(g1_count / X_max, 6),
         "prime_m_plus_1_count": prime_succ,
         "composite_g_gt_1_count": composite_g_gt1,
-        "region_AB_count": reg_ab_count,
-        "region_AB_fraction": round(reg_ab_count / X_max, 6),
-        "region_AB_g1_count": reg_ab_g1,
-        "region_AB_g1_rate": round(reg_ab_g1 / reg_ab_count, 6),
-        "outside_AB_g1_count": non_ab_g1,
-        "outside_AB_g1_fraction": round(non_ab_g1 / X_max, 6),
+        "cofactor_lt_p2_count": cofactor_lt_p2_count,
+        "cofactor_lt_p2_fraction": round(cofactor_lt_p2_count / X_max, 6),
+        "cofactor_lt_p2_g1_count": cofactor_lt_p2_g1,
+        "cofactor_lt_p2_g1_rate": round(cofactor_lt_p2_g1 / cofactor_lt_p2_count, 6),
+        "outside_cofactor_lt_p2_g1_count": outside_cofactor_lt_p2_g1,
+        "outside_cofactor_lt_p2_g1_fraction": round(outside_cofactor_lt_p2_g1 / X_max, 6),
     }
 
 
@@ -471,12 +449,12 @@ def main() -> int:
     print(f"    Exact identity checks: id1={id_res['id1_checks']}, unique_mod={id_res['unique_mod_checks']}, "
           f"id2={id_res['id2_checks']}, equiv={id_res['equiv_checks']}, "
           f"carry_band={id_res['carry_band_checks']}, et_chunks={id_res['erdos_turan_chunk_checks']}")
-    print(f"    Empirical N(X; p2, p1, q) on {emp_res['triples_tested']} triples x {emp_res['samples_per_triple']} samples:")
+    print(f"    Joint divisibility benchmark on {emp_res['triples_tested']} triples x {emp_res['samples_per_triple']} samples:")
     for r in emp_res["rows"]:
         print(f"      (q={r['q']:2d}, p2={r['p2']:3d}, p1={r['p1']:4d}): "
               f"hits={r['joint_hits']:4d} (rate={r['observed_joint_rate']:.5f}, "
               f"1/q^2={r['expected_1_over_q2']:.5f}, ratio={r['ratio_to_1_over_q2']:.4f}, "
-              f"<= 2N/q^2={r['step5_main_bound_2N_over_q2']:.1f})")
+              f"twice benchmark={r['twice_benchmark_hit_count']:.1f})")
     return 0
 
 
