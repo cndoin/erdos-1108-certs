@@ -258,6 +258,45 @@ jobs:
           print("OK: Milestone 2 sieve (n <= 1e6) and Milestone 3 ABC audit verified identically.")
           PY
 
+  v5-tier3-sieve:
+    name: Tier 3 Pell and shifted-tail sieves
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run Pell partition sieve and check counts
+        run: |
+          set -euo pipefail
+          python3 -O -X utf8 experiments/pell_partition_sieve.py --min-n 9 --max-n 2000 --divisor 576 | tee /tmp/pell_partition_ci.txt
+          grep -Fx 'Nonintegral quotients: 0. Skipped by dimension cap: 0.' /tmp/pell_partition_ci.txt
+          grep -Fx 'Odd Pell index excluded after size bounds: 1986.' /tmp/pell_partition_ci.txt
+          grep -Fx 'All solutions excluded after size bounds: 1976.' /tmp/pell_partition_ci.txt
+      - name: Reproduce the 100-million and 200-million scans
+        run: |
+          set -euo pipefail
+          for spec in 1e8:100000000 2e8:200000000; do
+            label=${spec%:*}
+            limit=${spec#*:}
+            python3 -O -X utf8 experiments/run_shifted_tails_sieve.py --max-n "$limit" --json-out "/tmp/shifted_tails_${label}_ci.json"
+            python3 - "$label" <<'PYTHON'
+          import json
+          import sys
+          from pathlib import Path
+
+          label = sys.argv[1]
+          got = json.loads(Path(f"/tmp/shifted_tails_{label}_ci.json").read_text())
+          expected = json.loads(Path(f"experiments/shifted_tails_{label}_summary.json").read_text())
+          for key in ("sieve_elapsed_sec", "total_elapsed_sec"):
+              del got[key]
+              del expected[key]
+          if got != expected:
+              raise SystemExit(f"Deterministic fields differ for {label}")
+          print(f"OK: all deterministic summary fields match for {label}.")
+          PYTHON
+          done
+
   prime-certificate-audit:
     name: Zero-Dependency Pratt/Morrison Certificate Audit (217/217)
     runs-on: ubuntu-latest

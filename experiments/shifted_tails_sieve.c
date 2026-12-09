@@ -8,7 +8,8 @@
 #endif
 
 static inline uint64_t mulmod_u64(uint64_t a, uint64_t b, uint64_t m) {
-    return (uint64_t)(((__uint128_t)a * b) % m);
+    /* All callers use reduced operands and a modulus at most UINT32_MAX. */
+    return (a * b) % m;
 }
 
 static uint64_t powmod_u64(uint64_t a, uint64_t e, uint64_t m) {
@@ -53,7 +54,7 @@ EXPORT int run_shifted_tails_sieve(
     uint32_t *out_cube_survivors,
     uint32_t *out_sq_survivors
 ) {
-    if (max_n < 10 || max_primes < 1) return -1;
+    if (max_n < 10 || max_n == UINT32_MAX || max_primes < 1) return -1;
     for (uint32_t i = 0; i <= max_n; i++) {
         out_cube_witness[i] = 0;
         out_sq_witness[i] = 0;
@@ -67,6 +68,7 @@ EXPORT int run_shifted_tails_sieve(
 
     int used = 0;
     for (; used < max_primes && (rem_cube > 0 || rem_sq > 1); p += 6) {
+        if (p > UINT32_MAX) return -2;
         if (!is_prime_exact(p)) continue;
         out_primes_used_arr[used++] = p;
         uint64_t e3 = (p - 1) / 3;
