@@ -1,0 +1,19 @@
+{
+  "schema": "erdos1108.g1_positive_density_audit.v1",
+  "certified_density_bounds": {
+    "region_A_lower": "0.48045301391820",
+    "region_A_upper": "0.48045301391820",
+    "region_B_certified_lower": "0.13376855248894",
+    "region_B_certified_upper": "0.13388407701903",
+    "region_B_quad_ref": "0.1338263195413663",
+    "total_certified_lower": "0.61422156640714",
+    "total_certified_upper": "0.61433709093723",
+    "total_quad_ref": "0.6142793334595677"
+  },
+  "exact_formula_crosscheck": {
+    "X": 200000,
+    "region_A_exact_matches": 90984,
+    "region_B_exact_matches": 21539,
+    "mismatches": 0
+  }
+}
