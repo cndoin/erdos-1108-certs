@@ -54,6 +54,28 @@ def frac_dist(num: int, den: int) -> float:
     return min(r, den - r) / den
 
 
+def fmt_lo(x_iv, places: int = 12) -> str:
+    """Strict downward-rounded decimal string: Decimal(out) <= x_iv.a."""
+    scale = mp.mpf(10) ** places
+    k = int(mp.floor(mp.mpf(x_iv.a) * scale))
+    while mp.mpf(k) / scale > mp.mpf(x_iv.a):
+        k -= 1
+    out = f"{k / (10 ** places):.{places}f}"
+    require(mp.mpf(out) <= mp.mpf(x_iv.a), f"fmt_lo failed downward guarantee: {out} > {x_iv.a}")
+    return out
+
+
+def fmt_hi(x_iv, places: int = 12) -> str:
+    """Strict upward-rounded decimal string: Decimal(out) >= x_iv.b."""
+    scale = mp.mpf(10) ** places
+    k = int(mp.ceil(mp.mpf(x_iv.b) * scale))
+    while mp.mpf(k) / scale < mp.mpf(x_iv.b):
+        k += 1
+    out = f"{k / (10 ** places):.{places}f}"
+    require(mp.mpf(out) >= mp.mpf(x_iv.b), f"fmt_hi failed upward guarantee: {out} < {x_iv.b}")
+    return out
+
+
 def check_constant_arithmetic_consistency() -> dict:
     """Internal arithmetic consistency check of stated constants/exponents (not a proof check)."""
     probe = iv.log(iv.mpf(4000000))
@@ -108,15 +130,19 @@ def check_constant_arithmetic_consistency() -> dict:
     require(et_gap_exp == Fraction(1, 2), f"Erdős-Turán gap exponent mismatch: {et_gap_exp}")
     require(ws_filter_decay == Fraction(3, 2), f"Well-spaced filter exponent mismatch: {ws_filter_decay}")
 
+    c0_lo_str = fmt_lo(c0, 12)
+    c0_hi_str = fmt_hi(c0, 12)
+    require(mp.mpf(c0_lo_str) < mp.mpf(c0_hi_str), "Outward-rounded c0 display endpoints collapsed")
+
     return {
         "note": "Internal arithmetic consistency of stated constants/exponents only; does not verify the analytic proof.",
         "precision_digits": 80,
         "probe_width_lt_1e_75": True,
-        "c0_band_product_lo": str(mp.nstr(mp.mpf(c0.a), 12)),
-        "c0_band_product_hi": str(mp.nstr(mp.mpf(c0.b), 12)),
-        "chebyshev_exact_ratio_hi": str(mp.nstr(mp.mpf(cheb_const.b), 10)),
-        "chebyshev_conservative_ratio_hi": str(mp.nstr(mp.mpf(cons_cheb.b), 10)),
-        "erdos_turan_vaaler_const_hi": str(mp.nstr(mp.mpf(et_const.b), 10)),
+        "c0_band_product_lo": c0_lo_str,
+        "c0_band_product_hi": c0_hi_str,
+        "chebyshev_exact_ratio_hi": fmt_hi(cheb_const, 8),
+        "chebyshev_conservative_ratio_hi": fmt_hi(cons_cheb, 8),
+        "erdos_turan_vaaler_const_hi": fmt_hi(et_const, 8),
         "stated_exponents": {
             "L0_lnX_power": 50,
             "min_p1_over_p2_power": 15,

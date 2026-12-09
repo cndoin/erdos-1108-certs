@@ -1,6 +1,6 @@
 # Proposed Analytic Proof of Conjecture 4.1: Natural Density $1$ for Simultaneous All-Exponent Exclusion $G(m) = 1$ in Erdős Problem #1108
 
-> **Review & Evidence Tier Status:** This document presents a **proposed analytic proof (Tier 2, pending independent peer review)** of Conjecture 4.1. Its five local exact integer identities and modular reductions are machine-checked in Lean 4 ([`TwoScaleDensityOne.lean`](../lean/Erdos1108Certs/TwoScaleDensityOne.lean), Tier 1), while the analytic steps (second-moment Chebyshev, well-spaced pair filter, Erdős–Turán discrepancy, block summation, and fixed-$q$ joint equidistribution in Appendix A) are paper proofs that have **not** been formalized in Lean 4 and await independent mathematical refereeing.
+> **Review & Evidence Tier Status:** This document presents a **proposed, self-contained analytic proof (Tier 2, pending independent peer review)** of Conjecture 4.1. Its five local exact integer identities and modular reductions are machine-checked in Lean 4 ([`TwoScaleDensityOne.lean`](../lean/Erdos1108Certs/TwoScaleDensityOne.lean), Tier 1), while the analytic steps (second-moment Chebyshev, well-spaced pair filter, Erdős–Turán discrepancy, block summation, fixed-$q$ joint equidistribution in Appendix A, and base-digit-sum equality bound in Appendix B) are paper proofs that have **not** been formalized in Lean 4 and await independent mathematical refereeing.
 
 **Author:** Dezhao Lin (`lindz8866@gmail.com`, ORCID: [0009-0000-5056-1082](https://orcid.org/0009-0000-5056-1082))  
 **Repository:** [cndoin/erdos-1108-certs](https://github.com/cndoin/erdos-1108-certs)  
@@ -38,13 +38,13 @@ $$
 
 ## 2. Conceptual Idea: Two Polylogarithmic Prime Bands
 
-The $1 - c/q^2$ spectral-gap barrier in small-prime exponential sums arises only because the prime base $p$ is fixed ($p \ll q$), requiring $\gg q^2$ base-$p$ digits to mix modulo $q$. Conversely, using a single large prime $p_1 \gg q$ yields probability $1/q + O(q/p_1)$ per $q$, whose sum over $Q_0 < q \le (\ln X)^2$ diverges like $\ln\ln X$.
+The $1 - c/q^2$ spectral-gap barrier in small-prime exponential sums arises only because the prime base $p$ is fixed ($p \ll q$), requiring $\gg q^2$ base-$p$ digits to mix modulo $q$. Conversely, using a single large prime $p_1 \gg q$ yields probability $1/q + O(q/p_1)$ per prime $q$, whose sum over primes $q \in (Q_0, (\ln X)^2]$ diverges like $\ln\ln\ln X + O_{Q_0}(1)$ by Mertens' second theorem.
 
 Using **two separated polylogarithmic prime bands** $p_2 \in I_j = [L_j, L_j^{1.2}]$ and $p_1 \in J_j = [L_j^{1.5}, L_j^{1.7}]$ (with $L_j = (\ln X)^{50 \cdot 4^j}$) resolves both issues at once:
-1. Inside each block of width $p_1^2$, Legendre's formula makes $v_{p_1}(m(t)!)$ an **exact linear function** $v_{p_1}(m_0!) + t p_2$ (no carries, no $m \bmod q$ coupling, no $q \mid (p_1 - 1)$ restriction), pinning $t$ to a unique sub-progression $t = t_0 + q s$ (exact factor $1/q$).
-2. Along that sub-progression $m'(s) = m(t_0) + s q p_1 p_2$, on every chunk of length $S_0 = \lfloor (\ln X)^6 \rfloor$ without a carry past $p_2^3$, Legendre's formula gives an **exact affine-floor identity** $v_{p_2}(m'(s)!) = v_{p_2}(m(t_0)!) + q p_1 s + \lfloor (c_0 + q p_1 s)/p_2 \rfloor$ over $\mathbb{N}$. The linear term $q p_1 s$ vanishes identically modulo $q$, reducing $q \mid v_{p_2}(m'(s)!)$ to the **exact rational rotation** $\{c_0/(q p_2) + (p_1/p_2) s\} \in [r_0/q, (r_0+1)/q)$, where **$q$ cancels from the slope $p_1/p_2$**.
-3. For any *well-spaced* pair $(p_2, p_1)$, Erdős–Turán discrepancy gives $\le 2 S_0 / q$ hits per carry-free chunk, producing a total bound of $O(X / (p_1 p_2 q^2))$, whose sum over $q > Q_0$ converges like $1/Q_0$.
-4. Every element of any *carry-hit* chunk automatically lies in a narrow band $[0, \Delta) \cup [p_2^3 - \Delta, p_2^3) \pmod{p_2^3}$ ($\Delta = S_0 q p_1 p_2$), bounded directly by CRT with **zero correlation assumptions** between $t_0(M)$ and $M \bmod p_2^3$.
+1. Inside each block $B_M$ of width $p_1^2$ starting at $m_0(M)$, Legendre's formula makes $v_{p_1}(m(t)!)$ an **exact linear function** $v_{p_1}(m_0(M)!) + t p_2$ (no carries, no $m \bmod q$ coupling, no $q \mid (p_1 - 1)$ restriction), pinning $t$ to a unique residue class $t = t_0(M) + q s$ modulo $q$ (reducing the count inside each block to $1/q + O(p_2/p_1)$ of its elements).
+2. Partitioning $s$ into chunks $C_{M,u}$ of length $S_0 = \lfloor (\ln X)^6 \rfloor$ with chunk start $m_{M, u} = m_0(M) + (t_0(M) + q u S_0) p_1 p_2$ and $c_0 = \lfloor m_{M,u}/p_2 \rfloor \bmod p_2$, on every chunk without a carry past $p_2^3$, Legendre's formula gives an **exact affine-floor identity** $v_{p_2}(m'(s')!) = v_{p_2}(m_{M, u}!) + q p_1 s' + \lfloor (c_0 + q p_1 s')/p_2 \rfloor$ over $\mathbb{N}$. The linear term $q p_1 s'$ vanishes identically modulo $q$, reducing $q \mid v_{p_2}(m'(s')!)$ to the **exact rational rotation** $\{c_0/(q p_2) + (p_1/p_2) s'\} \in [r_0/q, (r_0+1)/q)$, where **$q$ cancels from the slope $p_1/p_2$**.
+3. For any *well-spaced* pair $(p_2, p_1)$, Erdős–Turán discrepancy gives $\le 2 S_0 / q$ hits per carry-free chunk, producing a main term $2 X / (p_1 p_2 q^2)$ plus an error term $O(X / (p_1 p_2 (\ln X)^7)) + O(S_0 q p_1)$; summing the main term over primes $q > Q_0$ converges like $1/Q_0$, while summing the error terms over all $q \le (\ln X)^2$ decays like $(\ln X)^{-5}$.
+4. Every element of any *carry-hit* chunk automatically lies in a narrow band $[0, \Delta) \cup [p_2^3 - \Delta, p_2^3) \pmod{p_2^3}$ ($\Delta = S_0 q p_1 p_2$), bounded directly by CRT with **zero correlation assumptions** between $t_0(M)$, $u$, and $M \bmod p_2^3$.
 
 ---
 
@@ -66,11 +66,11 @@ The analytic steps (Steps 1, 2, 4, 5, 6 and Appendix A) are paper proofs (Tier 2
 
 ## 4. Complete 6-Step Analytic Proof
 
-Fix an arbitrary $\varepsilon > 0$. We prove
+Fix an arbitrary $\varepsilon \in (0, 1)$. We prove
 $$
 \limsup_{X \to \infty} \frac{\#\{1 \le m \le X : G(m) \neq 1\}}{X} \le 3\varepsilon.
 $$
-Set
+Without loss of generality we take $X \in \mathbb{N}_{\ge 1}$ (replacing a real cutoff $X$ by $\lfloor X \rfloor$ alters ratios by $O(1/X) \to 0$). Set
 $$
 K \coloneqq \left\lceil \frac{100}{\varepsilon} \right\rceil, \qquad Q_0 \coloneqq \left\lceil \frac{0.06\, K}{\varepsilon} \right\rceil,
 $$
@@ -89,7 +89,7 @@ $$
 
 ### Step 1: Almost Every $m \le X$ Hits a Band Pair (Second-Moment Chebyshev)
 
-Let $\mathbb{P}_X$ and $\mathbb{E}_X$ denote uniform probability and expectation over $m \in \{1, \dots, \lfloor X \rfloor\}$. Define
+Let $\mathbb{P}_X$ and $\mathbb{E}_X$ denote uniform probability and expectation over $m \in \{1, \dots, X\}$. Define
 $$
 Z_j(m) \coloneqq \sum_{\substack{p_2 \in I_j,\; p_1 \in J_j \\ p_1, p_2 \text{ prime}}} \mathbf{1}_{p_1 p_2 \mid (m+1)}, \qquad Z(m) \coloneqq \sum_{j=0}^{K-1} Z_j(m).
 $$
@@ -114,11 +114,11 @@ For the second moment, expand $Z^2 = \sum_j Z_j^2 + \sum_{j \neq j'} Z_j Z_{j'}$
   $$
 Subtracting $(\mathbb{E}_X[Z])^2$, all cross-terms $j \neq j'$ cancel identically up to $O_K(L_{K-1}^{5.8}/X) = o_K(1)$:
 $$
-\operatorname{Var}_X(Z) \le \sum_{j=0}^{K-1} A_j B_j (1 + A_j + B_j) + o_K(1) \le 0.04\, K + o_K(1),
+\operatorname{Var}_X(Z) \le \sum_{j=0}^{K-1} A_j B_j (1 + A_j + B_j) + o_K(1).
 $$
-since $c_0(1 + \ln(1.2) + \ln(17/15)) = 0.029836\ldots < 0.04$. By Chebyshev's inequality, for all sufficiently large $X$,
+Since $c_0 = 0.0228199\ldots > 0.022$ and $c_0(1 + \ln(1.2) + \ln(17/15)) = 0.029836\ldots < 0.04$ strictly, for all sufficiently large $X$ (depending on $K$) we have $\mathbb{E}_X[Z] \ge 0.022\, K$ and $\operatorname{Var}_X(Z) \le 0.04\, K$. By Chebyshev's inequality,
 $$
-\mathbb{P}_X(Z = 0) \le \frac{\operatorname{Var}_X(Z)}{(\mathbb{E}_X[Z])^2} \le \frac{0.04\, K + o_K(1)}{(0.022\, K + o_K(1))^2} < \frac{83}{K} + o_K(1) \le \frac{100}{K} \le \varepsilon.
+\mathbb{P}_X(Z = 0) \le \frac{\operatorname{Var}_X(Z)}{(\mathbb{E}_X[Z])^2} \le \frac{0.04\, K}{(0.022\, K)^2} < \frac{83}{K} < \frac{100}{K} \le \varepsilon.
 $$
 Thus $\mathcal{B}_1(X) \coloneqq \{1 \le m \le X : Z(m) = 0\}$ satisfies $\#\mathcal{B}_1(X) \le \varepsilon X$.
 
@@ -163,9 +163,9 @@ Inside each block $B_M$, let $m_0(M) \in [M p_1^2, M p_1^2 + p_1 p_2)$ be the sm
 $$
 m(t) = m_0(M) + t p_1 p_2, \qquad 0 \le t < T(M) \le \frac{p_1}{p_2} + 1,
 $$
-and satisfies $m_0(M) \bmod p_1^2 + t p_1 p_2 < p_1^2$. By **Exact Identity 1** (`val_shift_p1_block_exact`) and **Unique Residue Pinning** (`unique_mod_of_val_shift_p1`), the shifts $t \in [0, T(M))$ satisfying $q \mid v_{p_1}(m(t)!)$ form a single sub-progression
+and satisfies $m_0(M) \bmod p_1^2 + t p_1 p_2 < p_1^2$. Since $T(M) \ge \lfloor p_1 / p_2 \rfloor \ge (\ln X)^{15} > (\ln X)^2 \ge q$, every residue class modulo $q$ occurs in $[0, T(M))$. By **Exact Identity 1** (`val_shift_p1_block_exact`) and **Unique Residue Pinning** (`unique_mod_of_val_shift_p1`), the shifts $t \in [0, T(M))$ satisfying $q \mid v_{p_1}(m(t)!)$ form a single nonempty sub-progression
 $$
-t = t_0(M) + q s, \qquad 0 \le s < S(M) \le \frac{T(M)}{q} + 1 \le \frac{p_1}{q p_2} + 2.
+t = t_0(M) + q s, \qquad 0 \le t_0(M) < q, \qquad 0 \le s < S(M) \le \frac{T(M)}{q} + 1 \le \frac{p_1}{q p_2} + 2.
 $$
 Set $S_0 \coloneqq \lfloor (\ln X)^6 \rfloor$, and partition $[0, S(M))$ into $U(M) \coloneqq \lfloor S(M)/S_0 \rfloor$ disjoint full chunks $C_{M, u} = \{u S_0 + s' : 0 \le s' < S_0\}$ ($0 \le u < U(M)$) plus at most one remainder chunk of length $< S_0$.
 
@@ -233,7 +233,7 @@ Summing over all primes $q \in (Q_0, (\ln X)^2]$ (using $\sum_{q > Q_0} q^{-2} \
 $$
 \sum_{Q_0 < q \le (\ln X)^2} N(X; p_2, p_1, q) \le \frac{X}{p_1 p_2}\left(\frac{2}{Q_0} + \frac{6}{(\ln X)^5}\right) + 3 (\ln X)^{10} p_1.
 $$
-Finally, summing over all $j < K$ and all well-spaced pairs $(p_2, p_1) \in I_j \times J_j$ (using $\sum_{j<K} A_j B_j \le 0.03 K$ and at most $K L_{K-1}^{2.9}$ pairs):
+Finally, summing over all $j < K$ and all well-spaced pairs $(p_2, p_1) \in I_j \times J_j$ (using $\sum_{j<K} A_j B_j \le 0.03 K$, at most $K L_{K-1}^{2.9}$ pairs, and $p_1 \le L_{K-1}^{1.7}$, so the non-$X$ sum is at most $3 K (\ln X)^{10} L_{K-1}^{4.6} = o_K(X)$):
 $$
 \sum_{j=0}^{K-1} \sum_{(p_2, p_1) \notin \mathcal{W}_j^{\mathrm{bad}}} \sum_{Q_0 < q \le (\ln X)^2} N(X; p_2, p_1, q)
 \le \left(\frac{0.06\, K}{Q_0} + \frac{0.18\, K}{(\ln X)^5}\right) X + o_K(X)
@@ -251,7 +251,7 @@ Suppose $1 \le m \le X$ satisfies $G(m) \neq 1$.
 - Otherwise, $m+1$ is divisible by at least one well-spaced pair $(p_2, p_1) \in I_j \times J_j$. Since $p_1 < p_1 p_2 - 1 \le m$, we have $v_{p_1}(m!) \ge 1$ and $G(m) \ge 1$, so $G(m) \neq 1$ forces the existence of a prime $q \mid G(m)$ in one of three ranges:
   1. **$q \le Q_0$ (fixed small primes):** By **Corollary A.4** (proved self-containedly in **Appendix A** below, matching Paper 2 (`v3.0.0`), Theorem 2 — specifically **Step 2 of its proof** — and Berend–Kolesnik 2007, Theorem 2.4), for each fixed prime $q$, $\#\{1 \le m \le X : q \mid G(m)\} = o_q(X)$. Summing over the finitely many primes $q \le Q_0$ contributes $o_\varepsilon(X)$.
   2. **$Q_0 < q \le (\ln X)^2$ (intermediate-to-large window):** Since $q \mid G(m)$ implies $q \mid v_{p_1}(m!)$ and $q \mid v_{p_2}(m!)$, Step 5 bounds the total count by $\varepsilon X + o_\varepsilon(X)$.
-  3. **$q > (\ln X)^2$ (super-logarithmic tail):** By Paper 2 (`v3.0.0`), **Theorem 3(1)** with $\psi(X) = \ln X$ (using `GVal_dvd_digit_sum_sub` and Chebyshev variance on $s_p(m)$), either $m+1$ has $< 2$ prime factors $\le z$ (count $\le \varepsilon X$ for large $X$), or two distinct primes $r_1 < r_2 \le z$ divide $m+1$, forcing $q \mid (s_{r_2}(m) - s_{r_1}(m))$ with $|s_{r_2}(m) - s_{r_1}(m)| \le z(\log_2 X + 1) < (\ln X)^2 < q$, hence $s_{r_1}(m) = s_{r_2}(m)$ (count $O_z(X/\ln X) = o_\varepsilon(X)$).
+  3. **$q > (\ln X)^2$ (super-logarithmic tail):** Let $\mathcal{E}_z \coloneqq \{1 \le m \le X : \#\{p \le z \text{ prime} : p \mid (m + 1)\} \le 1\}$. By our choice of $z(\varepsilon)$, $\#\mathcal{E}_z \le \varepsilon X$ for all sufficiently large $X$. For every $m \in [1, X] \setminus \mathcal{E}_z$, choose two distinct primes $r_1 < r_2 \le z$ dividing $m + 1$. By Legendre's identity (`GVal_dvd_digit_sum_sub` in `GDensityReduction.lean`), $q \mid G(m)$ implies $q \mid (s_{r_2}(m) - s_{r_1}(m))$. Since $|s_{r_2}(m) - s_{r_1}(m)| \le z(\log_2 X + 1) < (\ln X)^2 < q$ for large $X$, this forces $s_{r_1}(m) = s_{r_2}(m)$. Summing **Lemma B.1** (proved self-containedly in **Appendix B** below, also matching Paper 2 (`v3.0.0`), Theorem 3(1) with $\psi(X) = \ln X$) over all $\binom{\pi(z)}{2}$ pairs $r_1 < r_2 \le z$ bounds this set by $O_z(X / \ln X) = o_\varepsilon(X)$.
 
 Combining all cases gives
 $$
@@ -263,9 +263,9 @@ Since $\varepsilon > 0$ was arbitrary, $\lim_{X \to \infty} \frac{1}{X}\#\{1 \le
 
 ## 5. Computational Companion & Empirical Tests
 
-Run under `python3 -O -X utf8 experiments/verify_conjecture41_proof.py` (archived in [`experiments/conjecture41_audit.json`](../experiments/conjecture41_audit.json)):
+Run via `python3 -X utf8 experiments/verify_conjecture41_proof.py` (archived in [`experiments/conjecture41_audit.json`](../experiments/conjecture41_audit.json); note that the script uses **zero bare `assert` statements** — every check invokes `require()` raising `RuntimeError`, so running with or without `-O` executes the exact same checks):
 1. **Constant arithmetic consistency** (internal arithmetic check of stated constants/exponents only — *not* a proof check):
-   - $c_0 = \ln(1.2)\ln(17/15) \in [0.0228199390766,\, 0.0228199390766]$, Chebyshev ratio $\le 57.30$ (conservative $< 83 < 100$); explicit Erdős–Turán constant $2(1 + 1/\pi) < 2.64 < 3$.
+   - Outward-rounded 12-digit decimal enclosure $c_0 = \ln(1.2)\ln(17/15) \in [0.022819939076,\, 0.022819939077]$ (computed at 80-digit `mpmath.iv` precision), Chebyshev ratio $\le 57.29571387$ (conservative $< 82.64462810 < 100$); explicit Erdős–Turán constant $2(1 + 1/\pi) \le 2.63661978 < 3$.
 2. **Direct numerical checks of the five Lean-formalized local identities** (including 12 triples with $q \mid (p_i - 1)$):
    - `6,099` Identity 1 checks, `595` unique-mod checks, `922` Identity 2 checks, `922` rational-rotation equivalence checks, `480` carry-hit band checks, `62` explicit Erdős–Turán chunk checks — 0 mismatches.
 3. **Direct empirical test of Steps 3–5 joint count $N(X; p_2, p_1, q)$ vs $2X/(p_1 p_2 q^2)$:**
@@ -280,7 +280,7 @@ Run under `python3 -O -X utf8 experiments/verify_conjecture41_proof.py` (archive
 
 To make Step 6(1) completely self-contained for independent referees without referring to Paper 2 or external papers, we include the full proof that for every fixed prime $q$, $\#\{1 \le m \le X : q \mid G(m)\} = o_q(X)$, covering **both** regimes $q \nmid (p - 1)$ and $q \mid (p - 1)$.
 
-Throughout, write $e(t) \coloneqq e^{2\pi i t}$. A function $u : \mathbb{N}_{\ge 0} \to \mathbb{T} = \{z \in \mathbb{C} : |z| = 1\}$ is **strongly $b$-multiplicative** ($b \ge 2$) if $u(0) = 1$ and $u(b m + a) = u(m) u(a)$ for all $m \ge 0$ and $0 \le a < b$. For $0 \le s < b$, define the no-carry and carry branch coefficients:
+Throughout Appendix A, we state Lemmas A.2–A.3 for positive integers $X \in \mathbb{N}_{\ge 1}$ summed over $0 \le n < X$; passing to an arbitrary real cutoff $X \ge 1$ or shifting between $[0, \lfloor X \rfloor - 1]$ and $[1, X]$ alters any bounded average by at most $O(1/X) \to 0$. Write $e(t) \coloneqq e^{2\pi i t}$. A function $u : \mathbb{N}_{\ge 0} \to \mathbb{T} = \{z \in \mathbb{C} : |z| = 1\}$ is **strongly $b$-multiplicative** ($b \ge 2$) if $u(0) = 1$ and $u(b m + a) = u(m) u(a)$ for all $m \ge 0$ and $0 \le a < b$. For $0 \le s < b$, define the no-carry and carry branch coefficients:
 $$
 \alpha_s \coloneqq \frac{1}{b}\sum_{a=0}^{b-1-s} u(a + s)\overline{u(a)},
 \qquad
@@ -326,7 +326,7 @@ Let $u : \mathbb{N}_{\ge 0} \to \mathbb{T}$ be strongly $b$-multiplicative ($b \
 **Proof.**
 1. Write $n = B m + t$ ($0 \le t < B$). When $t < B - h$, strong $b$-multiplicativity gives $u(B m + t + h)\overline{u(B m + t)} = u(t + h)\overline{u(t)} = g_{h,L}(n)$, so discrepancies occur only for $B - h \le t < B$ (at most $h\lfloor X/B\rfloor + h$ positions in $[0, X - 1]$). Hence $\left|X^{-1}\sum_{n=0}^{X-1} u(n+h)\overline{u(n)} - M(g_{h,L})\right| \le \frac{h}{b^L} + \frac{h + 2b^L}{X}$. For $L_2 > L_1$ with $b^{L_1} > h$, writing $t_2 = b^{L_1} m + t_1$ shows $g_{h,L_2}(t_2) = g_{h,L_1}(t_1)$ whenever $t_1 < b^{L_1} - h$, so $|M(g_{h,L_2}) - M(g_{h,L_1})| \le h / b^{L_1}$. Thus $\{M(g_{h,L})\}_L$ is Cauchy with limit $\gamma_u(h)$ satisfying $|M(g_{h,L}) - \gamma_u(h)| \le h / b^L$, and letting $X \to \infty$ then $L \to \infty$ identifies $\gamma_u(h)$ with the Cesàro limit.
 2. Splitting $n = b m + a$ ($0 \le a < b$) into no-carry ($a < b - s$) and carry ($a \ge b - s$) and letting the block count $M \to \infty$ yields $\gamma_u(b h' + s) = \alpha_s \gamma_u(h') + \beta_s \gamma_u(h' + 1)$.
-3. Set $\lambda_s \coloneqq |\alpha_s| + |\beta_s| \in [0, 1]$. By convexity of $t \mapsto t^2$ (Jensen), $|\gamma_u(b h' + s)|^2 \le \lambda_s(|\alpha_s||\gamma_u(h')|^2 + |\beta_s||\gamma_u(h'+1)|^2)$. Summing over $0 \le h' < b^{L-1}$ and $0 \le s < b$, the endpoint difference is $|\gamma_u(b^{L-1})|^2 - |\gamma_u(0)|^2 \le 1 - 1 = 0$, so $S(L) \coloneqq b^{-L}\sum_{h=0}^{b^L-1} |\gamma_u(h)|^2$ obeys $S(L) \le \theta_u S(L - 1)$ with $\theta_u = b^{-1}\sum_{s=0}^{b-1} \lambda_s^2 \le \frac{(b - 1) + (1 - d)^2}{b} \le 1 - \frac{d}{b}$. By `jensen_contraction_iter` (Lean 4, `AnalyticBridge.lean`), $S(L) \le \exp(-d L / b)$, and Cauchy–Schwarz gives $b^{-L}\sum_{h=0}^{b^L-1} |\gamma_u(h)| \le \sqrt{S(L)} \le \exp(-d L / (2 b))$. $\blacksquare$
+3. Set $\lambda_s \coloneqq |\alpha_s| + |\beta_s| \in [0, 1]$. By convexity of $t \mapsto t^2$ (Jensen), $|\gamma_u(b h' + s)|^2 \le \lambda_s(|\alpha_s||\gamma_u(h')|^2 + |\beta_s||\gamma_u(h'+1)|^2)$. Summing over $0 \le h' < b^{L-1}$ and $0 \le s < b$, the endpoint difference is $|\gamma_u(b^{L-1})|^2 - |\gamma_u(0)|^2 \le 1 - 1 = 0$, so $S(L) \coloneqq b^{-L}\sum_{h=0}^{b^L-1} |\gamma_u(h)|^2$ obeys $S(0) = |\gamma_u(0)|^2 = 1$ and $S(L) \le \theta_u S(L - 1)$ with $\theta_u = b^{-1}\sum_{s=0}^{b-1} \lambda_s^2 \le \frac{(b - 1) + (1 - d)^2}{b} \le 1 - \frac{d}{b}$ (where $0 < d \le 1 < b$). By `jensen_contraction_iter` (Lean 4, `AnalyticBridge.lean`), $S(L) \le \exp(-d L / b)$, and Cauchy–Schwarz gives $b^{-L}\sum_{h=0}^{b^L-1} |\gamma_u(h)| \le \sqrt{S(L)} \le \exp(-d L / (2 b))$. $\blacksquare$
 
 ### Lemma A.3 (Fixed-$q$ Coprime-Base Joint Cancellation — `eq:fixed-q-cancel`)
 Let $k \ge 1$, let $p_1, \dots, p_k$ be distinct primes, let $q$ be a prime, let $(r_1, \dots, r_k) \in (\mathbb{Z}/q\mathbb{Z})^k \setminus \{\mathbf{0}\}$, and let $\alpha_0 \in \mathbb{R}$. Then
@@ -336,7 +336,7 @@ $$
 
 **Proof.** Apply Lemma A.1 to each active index $i$ with $r_i \neq 0$, absorbing all linear phases into $e(\alpha m)$, to rewrite the summand as $F(m) = e(\alpha m)\prod_{i \in A} u_i(m)$ where $A \neq \emptyset$ and the bases $b_i = p_i^{e_i}$ ($i \in A$) are pairwise coprime. Pick any $i_0 \in A$; by Lemma A.1, $u_{i_0}$ has $d \coloneqq 4/(b_{i_0} q^2) > 0$.
 
-For any fixed $h \ge 0$ and depths $L_i$ with $B_i \coloneqq b_i^{L_i} > h$, since $\{B_i\}_{i \in A}$ are pairwise coprime, CRT implies that the $\bigl(\prod_{i \in A} B_i\bigr)$-periodic function $G_h(n) \coloneqq \prod_{i \in A} g_{i,h,L_i}(n)$ has period mean $M(G_h) = \prod_{i \in A} M(g_{i,h,L_i})$. Telescoping $F(n+h)\overline{F(n)} - e(\alpha h) G_h(n)$ via Lemma A.2(1) and letting $X \to \infty$ first gives
+For any fixed $h \ge 0$ and depths $L_i$ with $B_i \coloneqq b_i^{L_i} > h$, since $\{B_i\}_{i \in A}$ are pairwise coprime, CRT implies that the $\bigl(\prod_{i \in A} B_i\bigr)$-periodic function $G_h(n) \coloneqq \prod_{i \in A} g_{i,h,L_i}(n)$ has period mean $M(G_h) = \prod_{i \in A} M(g_{i,h,L_i})$. Restoring the $h$ tail terms $X - h \le n < X$ (error $\le h/X$), telescoping $F(n+h)\overline{F(n)} - e(\alpha h) G_h(n)$ via Lemma A.2(1) (error $\le \sum_{i \in A}(h/B_i + h/X)$), and accounting for the incomplete final period of $G_h$ (error $\le 2(\prod_{i \in A} B_i)/X$) gives, upon letting $X \to \infty$ first (for fixed $h$ and $\{L_i\}$):
 $$
 \limsup_{X \to \infty} \left|C_X(h) - e(\alpha h)\prod_{i \in A} M(g_{i,h,L_i})\right| \le \sum_{i \in A} \frac{h}{b_i^{L_i}},
 \qquad
@@ -366,3 +366,38 @@ $$
 = \left(1 + \sum_{p \le z}\frac{1}{p - 1}\right)\prod_{p \le z}\left(1 - \frac{1}{p}\right) + \prod_{p \le z}\left(1 - \frac{1 - 1/q}{p}\right).
 $$
 Since $1 - 1/q \ge 1/2$, both terms are $O((\ln z)^{-1/2}) \to 0$ as $z \to \infty$. Letting $z \to \infty$ completes the proof. $\blacksquare$
+
+---
+
+## Appendix B: Self-Contained Proof of the Base-Digit-Sum Equality Bound (Step 6(3))
+
+To eliminate the final external dependency in Step 6(3), we include the short self-contained proof that two distinct fixed prime bases rarely share the same digit sum.
+
+### Lemma B.1 (Density Zero for Equal Digit Sums in Two Distinct Prime Bases)
+For any two fixed distinct primes $p < r$,
+$$
+\#\bigl\{1 \le m \le X : s_p(m) = s_r(m)\bigr\} = O_{p, r}\!\left(\frac{X}{\ln X}\right)
+\qquad (X \to \infty),
+$$
+where $s_p(m)$ denotes the sum of base-$p$ digits of $m$.
+
+**Proof.** For $X \ge \max(p, r)$, set $\ell_p \coloneqq \lfloor \log_p X \rfloor + 1$, so that $X < p^{\ell_p} \le p X$. When $m$ is sampled uniformly from the complete block $\{0, 1, \dots, p^{\ell_p} - 1\}$, its $\ell_p$ base-$p$ digits are i.i.d. uniform on $\{0, 1, \dots, p - 1\}$, each with mean $\frac{p - 1}{2}$ and variance $\frac{p^2 - 1}{12}$. Setting $c_p \coloneqq \frac{p - 1}{2 \ln p}$, we obtain
+$$
+\mathbb{E}_{p^{\ell_p}}[s_p] = \frac{p - 1}{2}\,\ell_p = c_p \ln X + O_p(1),
+\qquad
+\operatorname{Var}_{p^{\ell_p}}(s_p) = \frac{p^2 - 1}{12}\,\ell_p = O_p(\ln X).
+$$
+For any fixed $\eta > 0$ and all sufficiently large $X$ (so that the $O_p(1)$ term has magnitude $\le \frac{\eta}{2}\ln X$), Chebyshev's inequality on $\{0, \dots, p^{\ell_p} - 1\}$ yields
+$$
+\#\bigl\{1 \le m \le X : |s_p(m) - c_p \ln X| \ge \eta \ln X\bigr\}
+\le \#\bigl\{0 \le m < p^{\ell_p} : |s_p(m) - \mathbb{E}_{p^{\ell_p}}[s_p]| \ge \tfrac{\eta}{2}\ln X\bigr\}
+\le p^{\ell_p} \cdot \frac{O_p(\ln X)}{(\tfrac{\eta}{2}\ln X)^2}
+= O_{p, \eta}\!\left(\frac{X}{\ln X}\right),
+$$
+and the identical estimate holds for base $r$.
+
+Now consider $f(t) \coloneqq \frac{t - 1}{\ln t}$ on $t > 1$. Its derivative is $f'(t) = \frac{\ln t - (1 - 1/t)}{(\ln t)^2} > 0$ for all $t > 1$ (since $g(t) \coloneqq \ln t - 1 + 1/t$ satisfies $g(1) = 0$ and $g'(t) = (t - 1)/t^2 > 0$). Thus $p < r \implies c_p < c_r$. Setting $\eta \coloneqq (c_r - c_p)/3 > 0$, any $m \in [1, X]$ outside both deviation sets satisfies
+$$
+s_r(m) - s_p(m) > (c_r - c_p - 2\eta)\ln X = \frac{c_r - c_p}{3}\ln X > 0,
+$$
+and hence $s_p(m) \neq s_r(m)$. Consequently $\{1 \le m \le X : s_p(m) = s_r(m)\}$ is contained in the union of the two deviation sets, giving $\#\{1 \le m \le X : s_p(m) = s_r(m)\} = O_{p, r}(X / \ln X)$. $\blacksquare$
