@@ -1,4 +1,6 @@
 # Structural Analysis of Scaled Brocard–Ramanujan Tails (144 + n! = y^2 and 
+
+> 未审阅草稿：不得引用，不得并入 main，直到有独立审阅记录。
 ! = C a(a + 1))
 
 > **Review & Evidence Tier Status:** The Lean 4 algebraic equivalence Erdos1108.shifted_brocard_reduction_144 (Tier 1) and the deterministic sieve through  \le 2 \times 10^8$ / pell_partition_sieve.py (Tier 3) are machine-verified. The analytic propositions below (polylogarithmic solution count ((\ln 2X)^3)$, weighted factorial valuation distribution via Vaughan's identity, Pell index restriction  \in \{1, 2\}$, small norm obstructions via Thorner–Zaman, and quadratic-reciprocity Rédéi rank bounds) are **Tier 2 paper drafts, pending independent peer review**.

@@ -1,5 +1,7 @@
 # The Complete Structural Boundary of Erdős Problem #1108
 
+> 未审阅草稿：不得引用，不得并入 main，直到有独立审阅记录。
+
 > **Review & Evidence Tier Status:** The algebraic/structural theorems in `CubeTailClosure.lean`, `PrefixLocking.lean`, and `GeneralREffective.lean` are machine-checked in Lean 4 (Tier 1; full `Erdos1108Core` library is now **76 / 76** declarations in `AuditCoreCheck.lean`, **77 / 77** in `AuditCheck.lean`). The newly added analytic frontier extensions below (uniform fixed/growing-prefix power-class bounds, effective Chebotarev/Stark bounds, Matomäki–Radziwiłł $E(X) \ll X/(\ln X)^{1/250}$, $|S| \gg \ln m$, support counts $2^{(1-\sigma+o(1))m}$, and $r = 4$ cutoff $e^{2601}$) are **Tier 2 paper drafts, pending independent peer review**.
 
 **Author:** Dezhao Lin (`lindz8866@gmail.com`, ORCID: [0009-0000-5056-1082](https://orcid.org/0009-0000-5056-1082))  
