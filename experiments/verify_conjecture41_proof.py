@@ -1,15 +1,28 @@
 #!/usr/bin/env python3
 """
-Deterministic 80-digit interval arithmetic + exact integer audit for the
-unconditional proof of Conjecture 4.1:
+Deterministic computational companion for the proposed two-scale analytic proof
+of Conjecture 4.1 (Tier 2, pending independent peer review):
     lim_{X -> inf} #{1 <= m <= X : G(m) = 1} / X = 1.
 
+Strict scope separation:
+  1. `constant_arithmetic_consistency`: 80-digit `mpmath.iv` and exact rational
+     arithmetic consistency checks on the constants and exponents written in
+     `docs/CONJECTURE_41_PROOF.md`. This checks internal arithmetic consistency
+     of those constants and does NOT constitute a verification of the proof.
+  2. `exact_identity_audit`: Direct numerical checks of the five local algebraic
+     identities (formalized in `TwoScaleDensityOne.lean`) against Legendre's
+     formula, including cases with q | (p_i - 1).
+  3. `empirical_joint_counts`: Joint divisibility counts on 40,000 candidates
+     per triple for eight prime triples, compared with the benchmark 1/q^2.
+     The triples are outside the scale assumptions of Steps 3–5.
+  4. `finite_scale_comparison`: Exact G(m) = 1 counts and counts of m+1 =
+     b*p1*p2 with b < p2 < p1 for the two largest distinct prime factors.
+
 Designed to be 100% fail-closed (no bare `assert`, safe under `python -O`).
-Outputs machine-readable summary JSON to `experiments/conjecture41_audit.json`
-(or `--json-out <path>`).
 """
 
 import argparse
+from fractions import Fraction
 import json
 import math
 import pathlib
@@ -40,14 +53,36 @@ def frac_dist(num: int, den: int) -> float:
     return min(r, den - r) / den
 
 
-def audit_interval_constants() -> dict:
-    # Startup self-check: verify mpmath.iv is genuinely at >= 75-digit precision
+def fmt_lo(x_iv, places: int = 12) -> str:
+    """Strict downward-rounded decimal string: Decimal(out) <= x_iv.a."""
+    scale = mp.mpf(10) ** places
+    k = int(mp.floor(mp.mpf(x_iv.a) * scale))
+    while mp.mpf(k) / scale > mp.mpf(x_iv.a):
+        k -= 1
+    out = f"{k / (10 ** places):.{places}f}"
+    require(mp.mpf(out) <= mp.mpf(x_iv.a), f"fmt_lo failed downward guarantee: {out} > {x_iv.a}")
+    return out
+
+
+def fmt_hi(x_iv, places: int = 12) -> str:
+    """Strict upward-rounded decimal string: Decimal(out) >= x_iv.b."""
+    scale = mp.mpf(10) ** places
+    k = int(mp.ceil(mp.mpf(x_iv.b) * scale))
+    while mp.mpf(k) / scale < mp.mpf(x_iv.b):
+        k += 1
+    out = f"{k / (10 ** places):.{places}f}"
+    require(mp.mpf(out) >= mp.mpf(x_iv.b), f"fmt_hi failed upward guarantee: {out} < {x_iv.b}")
+    return out
+
+
+def check_constant_arithmetic_consistency() -> dict:
+    """Internal arithmetic consistency check of stated constants/exponents (not a proof check)."""
     probe = iv.log(iv.mpf(4000000))
     width = mp.mpf(probe.b) - mp.mpf(probe.a)
     require(probe.a < probe.b, "mpmath.iv lower endpoint not strictly below upper endpoint")
     require(width < mp.mpf("1e-75"), f"mpmath.iv precision degraded: width={width}")
 
-    # Step 1: Mertens band constants for I_j = [L_j, L_j^1.2], J_j = [L_j^1.5, L_j^1.7]
+    # Step 1 constants for I_j = [L_j, L_j^1.2], J_j = [L_j^1.5, L_j^1.7]
     A_lim = iv.log(iv.mpf("12") / iv.mpf("10"))
     B_lim = iv.log(iv.mpf("17") / iv.mpf("15"))
     c0 = A_lim * B_lim
@@ -58,16 +93,14 @@ def audit_interval_constants() -> dict:
     require(c0.b < iv.mpf("0.022821"), f"c0 upper bound too large: {c0.b}")
     require(var_coeff.b < iv.mpf("0.030"), f"variance coeff too large: {var_coeff.b}")
     require(cheb_const.b < iv.mpf("58"), f"Chebyshev constant unexpectedly large: {cheb_const.b}")
-    # Also verify conservative proof constants: E[Z] >= 0.022 K, Var(Z) <= 0.04 K => 0.04 / 0.022^2 < 83 < 100
     cons_cheb = iv.mpf("0.04") / (iv.mpf("0.022") ** 2)
     require(cons_cheb.b < iv.mpf("83"), f"Conservative Chebyshev bound exceeded 83: {cons_cheb.b}")
 
-    # Step 4: Erdős-Turán explicit constant 2 * (1 + 1/pi) < 3
+    # Step 4 Erdős-Turán explicit constant 2 * (1 + 1/pi) < 3
     et_const = iv.mpf("2") * (iv.mpf("1") + iv.mpf("1") / iv.pi)
     require(et_const.b < iv.mpf("2.64"), f"Erdős-Turán constant exceeded 2.64: {et_const.b}")
 
-    # Step 1-5 exponent margins (exact rational arithmetic via fractions.Fraction)
-    from fractions import Fraction
+    # Exact rational consistency of stated exponent table
     exp_I_lo = Fraction(1, 1)
     exp_I_hi = Fraction(6, 5)
     exp_J_lo = Fraction(3, 2)
@@ -81,38 +114,35 @@ def audit_interval_constants() -> dict:
     require(exp_I_hi < exp_J_lo, "I_j and J_j overlap")
     require(exp_J_hi < exp_next, "J_j and I_{j+1} overlap")
 
-    # Min p1/p2 exponent in ln(X): L0_exp * (1.5 - 1.2) = 15
     min_ratio_p1_p2 = L0_exp * (exp_J_lo - exp_I_hi)
-    # Min p2^2/p1 exponent in ln(X): L0_exp * (2.0 - 1.7) = 15
     min_ratio_p2sq_p1 = L0_exp * (2 * exp_I_lo - exp_J_hi)
-    require(min_ratio_p1_p2 == Fraction(15, 1), f"p1/p2 margin != 15: {min_ratio_p1_p2}")
-    require(min_ratio_p2sq_p1 == Fraction(15, 1), f"p2^2/p1 margin != 15: {min_ratio_p2sq_p1}")
+    require(min_ratio_p1_p2 == Fraction(15, 1), f"p1/p2 exponent mismatch: {min_ratio_p1_p2}")
+    require(min_ratio_p2sq_p1 == Fraction(15, 1), f"p2^2/p1 exponent mismatch: {min_ratio_p2sq_p1}")
 
-    # Remainder chunk margin: (p2/p1) * S0 <= (ln X)^(-15 + 6) = (ln X)^(-9); summed over q <= (ln X)^2 => (ln X)^(-7)
     rem_sum_exp = min_ratio_p1_p2 - S0_exp - q_exp
-    require(rem_sum_exp == Fraction(7, 1), f"Remainder chunk decay margin != 7: {rem_sum_exp}")
-
-    # Carry-hit band margin: (S0 * q * p1 / p2^2) <= (ln X)^(6 + 2 - 15) = (ln X)^(-7); summed over q => (ln X)^(-5)
     carry_sum_exp = min_ratio_p2sq_p1 - S0_exp - q_exp - q_exp
-    require(carry_sum_exp == Fraction(5, 1), f"Carry-hit decay margin != 5: {carry_sum_exp}")
-
-    # Erdős-Turán main/error separation: S0/q >= (ln X)^(6 - 2) = (ln X)^4 vs delta^-1 = (ln X)^3.5 => gap 0.5 > 0
     et_gap_exp = (S0_exp - q_exp) - ws_exp
-    require(et_gap_exp == Fraction(1, 2), f"Erdős-Turán separation margin != 1/2: {et_gap_exp}")
-
-    # Well-spaced bad-pair filter decay: (ln X)^(q_exp - ws_exp) = (ln X)^(-1.5)
     ws_filter_decay = ws_exp - q_exp
-    require(ws_filter_decay == Fraction(3, 2), f"Well-spaced filter decay != 3/2: {ws_filter_decay}")
+
+    require(rem_sum_exp == Fraction(7, 1), f"Remainder exponent mismatch: {rem_sum_exp}")
+    require(carry_sum_exp == Fraction(5, 1), f"Carry-hit exponent mismatch: {carry_sum_exp}")
+    require(et_gap_exp == Fraction(1, 2), f"Erdős-Turán gap exponent mismatch: {et_gap_exp}")
+    require(ws_filter_decay == Fraction(3, 2), f"Well-spaced filter exponent mismatch: {ws_filter_decay}")
+
+    c0_lo_str = fmt_lo(c0, 12)
+    c0_hi_str = fmt_hi(c0, 12)
+    require(mp.mpf(c0_lo_str) < mp.mpf(c0_hi_str), "Outward-rounded c0 display endpoints collapsed")
 
     return {
+        "note": "Internal arithmetic consistency of stated constants/exponents only; does not verify the analytic proof.",
         "precision_digits": 80,
         "probe_width_lt_1e_75": True,
-        "c0_band_product_lo": str(mp.nstr(mp.mpf(c0.a), 12)),
-        "c0_band_product_hi": str(mp.nstr(mp.mpf(c0.b), 12)),
-        "chebyshev_exact_ratio_hi": str(mp.nstr(mp.mpf(cheb_const.b), 10)),
-        "chebyshev_conservative_ratio_hi": str(mp.nstr(mp.mpf(cons_cheb.b), 10)),
-        "erdos_turan_vaaler_const_hi": str(mp.nstr(mp.mpf(et_const.b), 10)),
-        "exponents": {
+        "c0_band_product_lo": c0_lo_str,
+        "c0_band_product_hi": c0_hi_str,
+        "chebyshev_exact_ratio_hi": fmt_hi(cheb_const, 8),
+        "chebyshev_conservative_ratio_hi": fmt_hi(cons_cheb, 8),
+        "erdos_turan_vaaler_const_hi": fmt_hi(et_const, 8),
+        "stated_exponents": {
             "L0_lnX_power": 50,
             "min_p1_over_p2_power": 15,
             "min_p2sq_over_p1_power": 15,
@@ -126,22 +156,21 @@ def audit_interval_constants() -> dict:
 
 def audit_exact_identities() -> dict:
     rng = random.Random(20261209)
-    # Include primes with q | (p1 - 1) and q | (p2 - 1) explicitly!
     test_triples = [
-        (3, 19, 109),    # 3 | 18 and 3 | 108!
-        (5, 31, 211),    # 5 | 30 and 5 | 210!
-        (7, 29, 211),    # 7 | 28 and 7 | 210!
-        (7, 43, 337),    # 7 | 42 and 7 | 336!
-        (11, 23, 331),   # 11 | 22 and 11 | 330!
-        (13, 53, 521),   # 13 | 52 and 13 | 520!
-        (17, 103, 1223), # 17 | 102, 17 ∤ 1222
-        (19, 101, 1601), # neither divides p_i - 1
-        (3, 103, 503),   # band regime: 2 * Delta < p2^3
-        (5, 131, 601),   # band regime + 5 | 130 & 5 | 600
-        (7, 151, 607),   # band regime: 2 * Delta < p2^3
-        (5, 101, 409),   # band regime + 5 | 100
-        (3, 1009, 25013), # long carry-free chunks for Erdős-Turán test (3 | 1008)
-        (5, 1601, 50021), # long carry-free chunks for Erdős-Turán test (5 | 1600 & 5 | 50020)
+        (3, 19, 109),     # 3 | 18 and 3 | 108
+        (5, 31, 211),     # 5 | 30 and 5 | 210
+        (7, 29, 211),     # 7 | 28 and 7 | 210
+        (7, 43, 337),     # 7 | 42 and 7 | 336
+        (11, 23, 331),    # 11 | 22 and 11 | 330
+        (13, 53, 521),    # 13 | 52 and 13 | 520
+        (17, 103, 1223),  # 17 | 102, 17 ∤ 1222
+        (19, 101, 1601),  # neither divides p_i - 1
+        (3, 103, 503),    # band regime: 2 * Delta < p2^3
+        (5, 131, 601),    # band regime + 5 | 130 & 5 | 600
+        (7, 151, 607),    # band regime: 2 * Delta < p2^3
+        (5, 101, 409),    # band regime + 5 | 100
+        (3, 1009, 25013), # long carry-free chunks
+        (5, 1601, 50021), # long carry-free chunks
     ]
 
     id1_checks = 0
@@ -156,7 +185,6 @@ def audit_exact_identities() -> dict:
         if (p1 - 1) % q == 0 or (p2 - 1) % q == 0:
             q_dvd_pm1_cases += 1
 
-        # Test across 40 random p1^2 blocks (including p1^2 | (m0+1) edge cases)
         for blk_idx in range(40):
             if blk_idx == 0:
                 M = 0
@@ -165,7 +193,6 @@ def audit_exact_identities() -> dict:
             else:
                 M = rng.randint(1, 500)
             block_start = M * p1 * p1
-            # First m >= block_start with p1*p2 | (m+1)
             step12 = p1 * p2
             rem = (block_start + 1) % step12
             m0 = block_start if rem == 0 else block_start + (step12 - rem)
@@ -179,19 +206,17 @@ def audit_exact_identities() -> dict:
                 mt = m0 + t * step12
                 require(m0 % (p1 * p1) + t * step12 < p1 * p1, "block condition violated")
                 v1_t = vp_fact(mt, p1)
-                require(v1_t == v1_0 + t * p2, f"Identity 1 failed: {(q,p2,p1,m0,t)}")
+                require(v1_t == v1_0 + t * p2, f"Identity 1 failed: {(q, p2, p1, m0, t)}")
                 id1_checks += 1
                 if v1_t % q == 0:
                     hit_ts.append(t)
 
-            # Verify unique_mod_of_val_shift_p1
             if len(hit_ts) >= 2:
                 r_mod = hit_ts[0] % q
                 for t in hit_ts[1:]:
                     require(t % q == r_mod, f"Unique mod failed: {hit_ts}")
                     unique_mod_checks += 1
 
-            # Test Identity 2, rational-rotation equivalence, and Erdős-Turán bound on sub-AP
             if hit_ts:
                 m_sub = m0 + hit_ts[0] * step12
                 a0 = m_sub // p2
@@ -200,7 +225,6 @@ def audit_exact_identities() -> dict:
                 r0 = (-v2_0) % q
                 S_len = len(hit_ts)
 
-                # Check Identity 2 and equivalence on all carry-free s
                 cf_len = 0
                 hits_cf = 0
                 for s in range(S_len):
@@ -210,18 +234,17 @@ def audit_exact_identities() -> dict:
                     ms = m_sub + s * q * step12
                     v2_s = vp_fact(ms, p2)
                     pred = v2_0 + q * p1 * s + (c0 + q * p1 * s) // p2
-                    require(v2_s == pred, f"Identity 2 failed: {(q,p2,p1,m_sub,s)}")
+                    require(v2_s == pred, f"Identity 2 failed: {(q, p2, p1, m_sub, s)}")
                     id2_checks += 1
 
                     lhs = (v2_s % q == 0)
                     rot_val = (c0 + q * p1 * s) % (q * p2)
                     rhs = (r0 * p2 <= rot_val < (r0 + 1) * p2)
-                    require(lhs == rhs, f"Equivalence failed: {(q,p2,p1,m_sub,s)}")
+                    require(lhs == rhs, f"Equivalence failed: {(q, p2, p1, m_sub, s)}")
                     equiv_checks += 1
                     if lhs:
                         hits_cf += 1
 
-                # Verify explicit Erdős-Turán upper bound on carry-free prefix
                 if cf_len >= 5:
                     H = min(2 * q, p2 - 1)
                     et_sum = 0.0
@@ -233,11 +256,10 @@ def audit_exact_identities() -> dict:
                     require(hits_cf <= et_ub + 1e-9, f"Erdős-Turán bound violated: {hits_cf} > {et_ub}")
                     et_chunk_checks += 1
 
-        # Explicitly test carry_hit_mod_cube_band on carry-hit starting points
         S0_test = 2
         Delta = S0_test * q * p1 * p2
         if 2 * Delta < p2 ** 3:
-            for trial in range(40):
+            for _ in range(40):
                 a_rem = rng.randint(p2 * p2 - S0_test * q * p1, p2 * p2 - 1)
                 m_hit = (rng.randint(0, 50) * (p2 ** 3)) + a_rem * p2 + (p2 - 1)
                 require((m_hit // p2) % (p2 * p2) + S0_test * q * p1 >= p2 * p2, "not carry-hit")
@@ -263,8 +285,69 @@ def audit_exact_identities() -> dict:
     }
 
 
+def audit_empirical_joint_counts(num_samples: int = 40_000) -> dict:
+    """Count joint hits on the first num_samples candidates per prime triple."""
+    triples = [
+        (3, 101, 2003),    # q ∤ (p_i - 1)
+        (3, 103, 2017),    # 3 | 102 and 3 | 2016
+        (5, 131, 3001),    # 5 | 130 and 5 | 3000
+        (5, 137, 3019),    # q ∤ (p_i - 1)
+        (7, 197, 5003),    # 7 | 196, 7 ∤ 5002
+        (11, 211, 6007),   # 11 ∤ 210, 11 | 6006
+        (13, 257, 7001),   # q ∤ (p_i - 1)
+        (17, 307, 9001),   # 17 | 306, 17 ∤ 9000
+    ]
+
+    rows = []
+    for q, p2, p1 in triples:
+        step = p1 * p2
+        joint_hits = 0
+        p1_hits = 0
+        p2_hits = 0
+        for k in range(1, num_samples + 1):
+            m = k * step - 1
+            v1 = vp_fact(m, p1)
+            if v1 % q == 0:
+                p1_hits += 1
+                v2 = vp_fact(m, p2)
+                if v2 % q == 0:
+                    joint_hits += 1
+                    p2_hits += 1
+            else:
+                if vp_fact(m, p2) % q == 0:
+                    p2_hits += 1
+
+        observed_rate = joint_hits / num_samples
+        expected_inv_q2 = 1.0 / (q * q)
+        rows.append({
+            "q": q,
+            "p2": p2,
+            "p1": p1,
+            "q_divides_p2_minus_1": ((p2 - 1) % q == 0),
+            "q_divides_p1_minus_1": ((p1 - 1) % q == 0),
+            "samples": num_samples,
+            "p1_hits": p1_hits,
+            "p2_hits": p2_hits,
+            "joint_hits": joint_hits,
+            "observed_joint_rate": round(observed_rate, 6),
+            "expected_1_over_q2": round(expected_inv_q2, 6),
+            "ratio_to_1_over_q2": round(observed_rate / expected_inv_q2, 4),
+            "twice_benchmark_hit_count": round(2 * num_samples / (q * q), 2),
+            "below_twice_benchmark": joint_hits * q * q < 2 * num_samples,
+            "meets_necessary_scale_condition_p2_ge_q25": p2 >= q**25,
+        })
+
+    return {
+        "samples_per_triple": num_samples,
+        "triples_tested": len(rows),
+        "note": "Descriptive 1/q^2 benchmark. Steps 3–5 require p2 >= q^25, which these triples fail.",
+        "all_below_twice_benchmark": all(row["below_twice_benchmark"] for row in rows),
+        "rows": rows,
+    }
+
+
 def audit_finite_density_comparison(X_max: int = 200_000) -> dict:
-    """Compare G(m) = 1 vs Region A+B (v4.1 61.4% proof) up to X_max."""
+    """Count G(m) = 1 and cofactors b < p2 for the two largest prime factors."""
     n_lim = X_max + 1
     spf = list(range(n_lim + 1))
     for i in range(2, int(math.isqrt(n_lim)) + 1):
@@ -274,9 +357,9 @@ def audit_finite_density_comparison(X_max: int = 200_000) -> dict:
                     spf[j] = i
 
     g1_count = 0
-    reg_ab_count = 0
-    reg_ab_g1 = 0
-    non_ab_g1 = 0
+    cofactor_lt_p2_count = 0
+    cofactor_lt_p2_g1 = 0
+    outside_cofactor_lt_p2_g1 = 0
     prime_succ = 0
     composite_g_gt1 = 0
 
@@ -303,40 +386,40 @@ def audit_finite_density_comparison(X_max: int = 200_000) -> dict:
         else:
             composite_g_gt1 += 1
 
-        in_ab = False
+        cofactor_lt_p2 = False
         if len(pfs) >= 2:
             p1 = pfs[-1]
             p2 = pfs[-2]
-            if M % (p1 * p1) != 0 and M % (p2 * p2) != 0:
-                b = M // (p1 * p2)
-                if b < p2:
-                    in_ab = True
-        if in_ab:
-            reg_ab_count += 1
+            cofactor_lt_p2 = M // (p1 * p2) < p2
+        if cofactor_lt_p2:
+            cofactor_lt_p2_count += 1
             if is_g1:
-                reg_ab_g1 += 1
+                cofactor_lt_p2_g1 += 1
         elif is_g1:
-            non_ab_g1 += 1
+            outside_cofactor_lt_p2_g1 += 1
 
-    require(g1_count == reg_ab_g1 + non_ab_g1, "Count partition mismatch")
+    require(g1_count == cofactor_lt_p2_g1 + outside_cofactor_lt_p2_g1, "Count partition mismatch")
     require(g1_count + prime_succ + composite_g_gt1 == X_max, "Total count mismatch")
     return {
+        "note": "Finite counts. The cofactor condition uses the two largest distinct prime factors and omits the additional prime size conditions of v4.1.",
         "X_max": X_max,
         "g_eq_1_count": g1_count,
         "g_eq_1_fraction": round(g1_count / X_max, 6),
         "prime_m_plus_1_count": prime_succ,
         "composite_g_gt_1_count": composite_g_gt1,
-        "region_AB_count": reg_ab_count,
-        "region_AB_fraction": round(reg_ab_count / X_max, 6),
-        "region_AB_g1_count": reg_ab_g1,
-        "region_AB_g1_rate": round(reg_ab_g1 / reg_ab_count, 6),
-        "outside_AB_g1_count": non_ab_g1,
-        "outside_AB_g1_fraction": round(non_ab_g1 / X_max, 6),
+        "cofactor_lt_p2_count": cofactor_lt_p2_count,
+        "cofactor_lt_p2_fraction": round(cofactor_lt_p2_count / X_max, 6),
+        "cofactor_lt_p2_g1_count": cofactor_lt_p2_g1,
+        "cofactor_lt_p2_g1_rate": round(cofactor_lt_p2_g1 / cofactor_lt_p2_count, 6),
+        "outside_cofactor_lt_p2_g1_count": outside_cofactor_lt_p2_g1,
+        "outside_cofactor_lt_p2_g1_fraction": round(outside_cofactor_lt_p2_g1 / X_max, 6),
     }
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Audit Conjecture 4.1 density-1 proof constants and identities.")
+    parser = argparse.ArgumentParser(
+        description="Computational companion for the proposed Conjecture 4.1 proof (pending independent review)."
+    )
     parser.add_argument(
         "--json-out",
         default=str(pathlib.Path(__file__).resolve().parent / "conjecture41_audit.json"),
@@ -344,28 +427,34 @@ def main() -> int:
     )
     args = parser.parse_args()
 
-    iv_res = audit_interval_constants()
+    const_res = check_constant_arithmetic_consistency()
     id_res = audit_exact_identities()
+    emp_res = audit_empirical_joint_counts(40_000)
     fin_res = audit_finite_density_comparison(200_000)
 
     summary = {
-        "theorem": "Conjecture 4.1 (Unconditional Density-1 All-Exponent Exclusion: lim_{X->inf} #{m<=X : G(m)=1}/X = 1)",
-        "interval_audit": iv_res,
+        "theorem": "Conjecture 4.1 (Proposed analytic proof of lim_{X->inf} #{m<=X : G(m)=1}/X = 1; Tier 2, pending independent review)",
+        "constant_arithmetic_consistency": const_res,
         "exact_identity_audit": id_res,
+        "empirical_joint_counts": emp_res,
         "finite_scale_comparison": fin_res,
         "status": "PASS",
     }
 
     out_path = pathlib.Path(args.json_out)
     out_path.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
-    print(f"OK: Conjecture 4.1 80-digit interval & exact identity audit passed -> {out_path}")
-    print(f"    c0 in [{iv_res['c0_band_product_lo']}, {iv_res['c0_band_product_hi']}], "
-          f"Chebyshev ratio <= {iv_res['chebyshev_exact_ratio_hi']} (< 100)")
-    print(f"    Identities verified: id1={id_res['id1_checks']}, unique_mod={id_res['unique_mod_checks']}, "
+    print(f"OK: Conjecture 4.1 companion audit passed -> {out_path}")
+    print(f"    Constant arithmetic consistency: c0 in [{const_res['c0_band_product_lo']}, {const_res['c0_band_product_hi']}], "
+          f"Chebyshev ratio <= {const_res['chebyshev_exact_ratio_hi']} (< 100)")
+    print(f"    Exact identity checks: id1={id_res['id1_checks']}, unique_mod={id_res['unique_mod_checks']}, "
           f"id2={id_res['id2_checks']}, equiv={id_res['equiv_checks']}, "
           f"carry_band={id_res['carry_band_checks']}, et_chunks={id_res['erdos_turan_chunk_checks']}")
-    print(f"    X={fin_res['X_max']}: G(m)=1 is {fin_res['g_eq_1_fraction']:.6f} "
-          f"(Region A+B covers {fin_res['region_AB_fraction']:.6f}; outside A+B contributes {fin_res['outside_AB_g1_fraction']:.6f})")
+    print(f"    Joint divisibility benchmark on {emp_res['triples_tested']} triples x {emp_res['samples_per_triple']} samples:")
+    for r in emp_res["rows"]:
+        print(f"      (q={r['q']:2d}, p2={r['p2']:3d}, p1={r['p1']:4d}): "
+              f"hits={r['joint_hits']:4d} (rate={r['observed_joint_rate']:.5f}, "
+              f"1/q^2={r['expected_1_over_q2']:.5f}, ratio={r['ratio_to_1_over_q2']:.4f}, "
+              f"twice benchmark={r['twice_benchmark_hit_count']:.1f})")
     return 0
 
 
