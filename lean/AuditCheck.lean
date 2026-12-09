@@ -144,3 +144,14 @@ import Erdos1108Certs.GDensityReduction
 #print axioms Erdos1108.two_large_prime_unique
 #check Erdos1108.shifted_brocard_reduction_144
 #print axioms Erdos1108.shifted_brocard_reduction_144
+
+#check Erdos1108.val_shift_p1_block_exact
+#print axioms Erdos1108.val_shift_p1_block_exact
+#check Erdos1108.unique_mod_of_val_shift_p1
+#print axioms Erdos1108.unique_mod_of_val_shift_p1
+#check Erdos1108.val_shift_p2_block_exact
+#print axioms Erdos1108.val_shift_p2_block_exact
+#check Erdos1108.dvd_val_shift_p2_iff_mod_qp2
+#print axioms Erdos1108.dvd_val_shift_p2_iff_mod_qp2
+#check Erdos1108.carry_hit_mod_cube_band
+#print axioms Erdos1108.carry_hit_mod_cube_band
