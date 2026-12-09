@@ -348,6 +348,61 @@ jobs:
           python3 -O -X utf8 experiments/verify_g1_positive_density.py
           python3 -O -X utf8 experiments/verify_conjecture41_proof.py --json-out /tmp/conjecture41_audit_ci.json
 
+      - name: Cross-check four-term constants and sieves under python3 -O
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -O -X utf8 experiments/verify_four_term_constants.py --json-out /tmp/four_term_constants_ci.json
+          cmp experiments/four_term_constants_audit.json /tmp/four_term_constants_ci.json
+          python3 -O -X utf8 experiments/four_term_prefix_sieve.py --normalized --min-start 1001 --max-start 1043 > /tmp/four_prefix_ci.txt
+          python3 -O -X utf8 experiments/four_term_prefix_sieve.py --min-start 1001 --max-start 1043 > /tmp/four_prefix_exact_ci.txt
+          cc -std=c11 -O2 -Wall -Wextra -Werror -pedantic experiments/four_term_prefix_sieve.c -o /tmp/four_prefix_ci
+          /tmp/four_prefix_ci 1001 1043 > /tmp/four_prefix_ci.json
+          python3 -O -X utf8 experiments/four_term_cube_sieve.py --max-index 100 > /tmp/four_cube_ci.txt
+          python3 -O -X utf8 experiments/four_term_cube_sieve.py --square --max-index 100 > /tmp/four_square_ci.txt
+          python3 -O -X utf8 - <<'PY'
+          import json
+          import sys
+          from math import factorial
+          from pathlib import Path
+
+          sys.path.insert(0, "experiments")
+          from verify_four_term_constants import is_power, primes_through, require
+
+          def output(name):
+              return Path("/tmp", name).read_text(encoding="utf-8")
+
+          require(output("four_prefix_ci.txt").splitlines()[0] ==
+                  "Excluded every powerful 4-term sum with minimum in [1001, 1043].",
+                  "Normalized prefix sieve disagrees")
+          require(output("four_prefix_exact_ci.txt").splitlines()[:3] ==
+                  ["[]", "Certified residual triples: 0", "Exact power checks: 0; powers: []"],
+                  "Exact modular prefix sieve disagrees")
+          require(json.loads(output("four_prefix_ci.json")) ==
+                  {"min_start": 1001, "max_start": 1043, "max_terms": 4,
+                   "minima_checked": 43, "prefixes_checked": 14495, "unresolved": 0},
+                  "C11 prefix sieve disagrees")
+
+          primes = primes_through(1600)
+          for degree, shift, start, name in ((3, 8, 7, "four_cube_ci.txt"),
+                                              (2, 144, 9, "four_square_ci.txt")):
+              finite_pairs = 0
+              for a in range(start, 101):
+                  head = shift + factorial(a)
+                  cutoff = next((p for p in primes if a < p <= a + 1500 and
+                                 p % degree == 1 and
+                                 pow(head, (p - 1) // degree, p) not in (0, 1)), None)
+                  require(cutoff is not None, f"No independent cutoff for index {a}")
+                  for b in range(a + 1, cutoff):
+                      finite_pairs += 1
+                      require(not is_power(head + factorial(b), degree),
+                              f"Unexpected degree {degree} power for {(a, b)}")
+              require(output(name).strip() ==
+                      f"Excluded all b > a for {101 - start} indices; checked {finite_pairs} finite pairs.",
+                      f"Modular degree {degree} sieve disagrees with exact reference")
+          print("Four-term smoke cross-checks passed.")
+          PY
+
   paper-build:
     name: LaTeX Manuscript Build & Overflow Audit
     runs-on: ubuntu-latest

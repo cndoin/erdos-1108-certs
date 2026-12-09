@@ -1,0 +1,212 @@
+{
+  "status": "pass",
+  "interval_decimal_digits": 80,
+  "scope": "numeric implications of cited inputs, trial-division sums and exact finite roots",
+  "general_r": {
+    "minimum_r": 2,
+    "normalized_tail_target": "0.01"
+  },
+  "theta_cutoffs": [
+    {
+      "bound": "Dusart",
+      "L_min": 2500
+    },
+    {
+      "bound": "Johnston\u2013Yang / FKS",
+      "L_min": 35
+    }
+  ],
+  "legacy_gap_segments": [
+    {
+      "m_min": 24000000000,
+      "m_stop": 40000000000,
+      "gap": 382,
+      "next_record_start": 20678048297,
+      "D4_upper": 476019368,
+      "weight_upper": {
+        "lower_numerator": 476019368057,
+        "upper_numerator": 476019368058,
+        "denominator": 1000000000000
+      }
+    },
+    {
+      "m_min": 40000000000,
+      "m_stop": 49000000000,
+      "gap": 394,
+      "next_record_start": 25056082087,
+      "D4_upper": 522400660,
+      "weight_upper": {
+        "lower_numerator": 326500412534,
+        "upper_numerator": 326500412535,
+        "denominator": 1000000000000
+      }
+    },
+    {
+      "m_min": 49000000000,
+      "m_stop": 70000000000,
+      "gap": 456,
+      "next_record_start": 127976334671,
+      "D4_upper": 809510352,
+      "weight_upper": {
+        "lower_numerator": 413015485742,
+        "upper_numerator": 413015485743,
+        "denominator": 1000000000000
+      }
+    },
+    {
+      "m_min": 70000000000,
+      "m_stop": 1000000000000,
+      "gap": 535,
+      "next_record_start": 738832927927,
+      "D4_upper": 1306698980,
+      "weight_upper": {
+        "lower_numerator": 466678207162,
+        "upper_numerator": 466678207163,
+        "denominator": 1000000000000
+      }
+    },
+    {
+      "m_min": 1000000000000,
+      "m_stop": "2*exp(35)",
+      "gap": 1200,
+      "next_record_start": 80873624627234849,
+      "D4_upper": 14715760800,
+      "weight_upper": {
+        "lower_numerator": 412041302401,
+        "upper_numerator": 412041302402,
+        "denominator": 1000000000000
+      }
+    }
+  ],
+  "hybrid_gap_segments": [
+    {
+      "m_min": 500000000,
+      "m_stop": 730000000,
+      "gap": 248,
+      "next_record_start": 387096133,
+      "D3_upper": 256928,
+      "D4_over_m_upper": {
+        "lower_numerator": 23135685075,
+        "upper_numerator": 23135685076,
+        "denominator": 1000000000000
+      },
+      "weight_upper": {
+        "lower_numerator": 464539313899,
+        "upper_numerator": 464539313900,
+        "denominator": 1000000000000
+      },
+      "prime_weight_lower": {
+        "lower_numerator": 473557430506,
+        "upper_numerator": 473557430507,
+        "denominator": 1000000000000
+      }
+    },
+    {
+      "m_min": 730000000,
+      "m_stop": 830000000,
+      "gap": 250,
+      "next_record_start": 436273009,
+      "D3_upper": 261000,
+      "D4_over_m_upper": {
+        "lower_numerator": 16694949452,
+        "upper_numerator": 16694949453,
+        "denominator": 1000000000000
+      },
+      "weight_upper": {
+        "lower_numerator": 341534346890,
+        "upper_numerator": 341534346891,
+        "denominator": 1000000000000
+      },
+      "prime_weight_lower": {
+        "lower_numerator": 473758933831,
+        "upper_numerator": 473758933832,
+        "denominator": 1000000000000
+      }
+    },
+    {
+      "m_min": 830000000,
+      "m_stop": 2400000000,
+      "gap": 282,
+      "next_record_start": 1294268491,
+      "D3_upper": 332196,
+      "D4_over_m_upper": {
+        "lower_numerator": 18502237303,
+        "upper_numerator": 18502237304,
+        "denominator": 1000000000000
+      },
+      "weight_upper": {
+        "lower_numerator": 380881997018,
+        "upper_numerator": 380881997019,
+        "denominator": 1000000000000
+      },
+      "prime_weight_lower": {
+        "lower_numerator": 473820888185,
+        "upper_numerator": 473820888186,
+        "denominator": 1000000000000
+      }
+    },
+    {
+      "m_min": 2400000000,
+      "m_stop": 24000000000,
+      "gap": 382,
+      "next_record_start": 20678048297,
+      "D3_upper": 608908,
+      "D4_over_m_upper": {
+        "lower_numerator": 12297946113,
+        "upper_numerator": 12297946114,
+        "denominator": 1000000000000
+      },
+      "weight_upper": {
+        "lower_numerator": 266220093306,
+        "upper_numerator": 266220093307,
+        "denominator": 1000000000000
+      },
+      "prime_weight_lower": {
+        "lower_numerator": 474230401945,
+        "upper_numerator": 474230401946,
+        "denominator": 1000000000000
+      }
+    }
+  ],
+  "small_minima": {
+    "tails": [
+      {
+        "degree": 5,
+        "finite_start": 8,
+        "finite_stop_inclusive": 999,
+        "eligible_primes_le_1000": 127,
+        "reciprocal_weight": {
+          "lower_numerator": 4187536462071,
+          "upper_numerator": 4187536462072,
+          "denominator": 1000000000000
+        },
+        "per_class_counterexample_x": 1008
+      },
+      {
+        "degree": 7,
+        "finite_start": 10,
+        "finite_stop_inclusive": 999,
+        "eligible_primes_le_1000": 139,
+        "reciprocal_weight": {
+          "lower_numerator": 4689718646426,
+          "upper_numerator": 4689718646427,
+          "denominator": 1000000000000
+        },
+        "per_class_counterexample_x": 1282
+      }
+    ],
+    "small_branch_cases": 22
+  },
+  "span_and_density": {
+    "adjacent_gap_density_lower": {
+      "lower_numerator": 144759698899,
+      "upper_numerator": 144759698900,
+      "denominator": 1000000000000
+    },
+    "cauchy_schwarz_lower": {
+      "lower_numerator": 206599005224,
+      "upper_numerator": 206599005225,
+      "denominator": 1000000000000
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "min_start": 1001,
+  "max_start": 2000000,
+  "max_terms": 4,
+  "minima_checked": 1999000,
+  "prefixes_checked": 16140643006,
+  "unresolved": 0
+}
