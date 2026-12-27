@@ -73,3 +73,18 @@ They include an artificial hit exactly at the upper endpoint.
 The follow-up direct search was time-limited. No unresolved search or
 timeout is counted as evidence against powerfulness. The list above only
 changes when an explicit valuation-one prime or other proof is verified.
+
+## Conditional abc analysis
+
+[Integer comparison and proof](min14_abc.md) · [17-row table](min14_abc.csv)
+
+A powerful sum for any listed d ≥ 172 would contradict Baker's explicit
+abc inequality on the corresponding coprime triple. Assuming that inequality
+leaves 89, 117, 129, 132, 142, 143 and 149. This is a conditional reduction
+only. The unconditional list is unchanged.
+
+Both a segmented prime sieve and an independent primorial gcd calculation
+verified that all 17 reduced sums R are free of prime factors ≤ 10^9.
+Exact root checks exclude perfect powers for R itself. Additional direct
+valuation searches for 89, 117, 129 and 132 each reached a 360-second
+wall-clock limit without a new witness. These timeouts imply no exclusion.
