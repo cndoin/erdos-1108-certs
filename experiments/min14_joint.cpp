@@ -10,6 +10,7 @@
 #include <gmpxx.h>
 using U=std::uint64_t;
 using Z=mpz_class;
+using Wide=unsigned __int128;
 constexpr U D=959920164403200ULL,C=646354171;
 void check(bool ok){if(!ok)throw std::runtime_error("invariant failed");}
 bool prime(int p){for(int i=2;i*i<=p;i++)if(p%i==0)return false;return true;}
@@ -64,7 +65,7 @@ Rule rule(int m,int q,int e,bool alt){
 void run(Test test,int e,bool alt){
     int q=test.q;
     check(std::gcd(q,e)==1);
-    U limit=test.multiplier;
+    Wide limit=test.multiplier;
     for(int i=0;i<test.exponent;i++)limit*=10;
     std::vector<Rule> front{rule(q==9?27:q*q,q,e,alt)},tail;
     for(int p=3;p<=1200;p+=2)if(prime(p)&&std::gcd(p-1,q)>1)
@@ -93,6 +94,7 @@ void run(Test test,int e,bool alt){
     check(step<limit && base.size() && base.size()<100000000);
     // Retain offsets passing the union of the local classes of the two sums.
     // The scalar pass below rechecks a single consistent index across ALL moduli.
+    check(limit/step/64<30000);
     int words=1+limit/step/64;
     std::vector<Bits> filters;
     for(const auto &a:tail){
@@ -127,7 +129,7 @@ void run(Test test,int e,bool alt){
             }
             if(!any)continue;
             for(int k=0;k<words;k++)for(U x=v[k];x;x&=x-1){
-                U z=r+step*(64*k+__builtin_ctzll(x));
+                Wide z=r+Wide(step)*(64*k+__builtin_ctzll(x));
                 if(z>limit)continue;
                 count++;
                 unsigned pair=3;
@@ -139,18 +141,25 @@ void run(Test test,int e,bool alt){
             }
         }
     }
-    std::cout<<q<<','<<e<<','<<limit<<','<<base.size()<<','<<step<<','<<count<<','<<hits<<std::endl;
+    std::string decimal=std::to_string(test.multiplier)+std::string(test.exponent,'0');
+    std::cout<<q<<','<<e<<','<<decimal<<','<<base.size()<<','<<step<<','<<count<<','<<hits<<std::endl;
     check(!hits);
 }
 int main(int argc,char **argv){
     static_assert(sizeof(unsigned long)>=8);
     bool high=argc>1 && std::string(argv[1])=="--143-high";
     bool seventh=argc>1 && std::string(argv[1])=="--143-seventh";
-    only143=seventh || high || (argc>1 && std::string(argv[1])=="--143");
+    bool mixed=argc>1 && std::string(argv[1])=="--143-mixed";
+    only143=mixed || seventh || high || (argc>1 && std::string(argv[1])=="--143");
     int pos=only143?2:1;
     bool alt=argc==pos+1 && std::string(argv[pos])=="--euler";
     check(alt||argc==pos);
     std::cout<<"q,e,limit,classes,step,union_survivors,hits\n";
+    if(mixed){
+        run({7,197,18,24},2,alt);
+        run({3,67,18,5},2,alt);
+        return 0;
+    }
     if(seventh){
         run({7,197,17,2},3,alt);
         return 0;
