@@ -1,0 +1,109 @@
+// Exact necessary-condition sieve for R=(ab)^2*b, b <= 10^16.
+// g++ -std=c++17 -O3 -march=native -fopenmp min14_classes.cpp -lgmpxx -lgmp
+#include <gmpxx.h>
+#include <array>
+#include <vector>
+#include <iostream>
+#include <cstdint>
+#include <algorithm>
+#include <stdexcept>
+using U=std::uint64_t;
+using Z=mpz_class;
+constexpr U D=959920164403200ULL, C=646354171, LIMIT=10000000000000000ULL;
+constexpr U S=25878772920ULL, T=S*31*37;
+constexpr int W=(LIMIT/T)/64+1;
+constexpr int indices[]={89,117,129,132,142,143,149,172,173,181,185,200,210,230,232,261,272};
+constexpr int N=sizeof(indices)/sizeof(int);
+void check(bool a){if(!a)throw std::runtime_error("invariant failed");}
+bool prime(int p){for(int k=2;k*k<=p;k++)if(p%k==0)return false;return p>=2;}
+struct Filter{
+    int p;
+    bool good[600]{};
+    Filter(int q, U residue):p(q){
+        check(q<600 && residue%p);
+        for(int j=1;j<p;j++)good[(residue%p)*j*j%p]=true;
+    }
+};
+using Mask=std::array<U,W>;
+Mask bits[90][90];
+std::vector<Filter> extra[N];
+std::array<Z,N> values;
+std::vector<U> extensions[31*37];
+
+void prepare(){
+    static_assert(sizeof(unsigned long)>=8);
+    auto f=[](unsigned n){Z x;mpz_fac_ui(x.get_mpz_t(),n);return x;};
+    check(f(14)+f(17)+f(24)==Z(D)*C);
+    for(int i=0;i<N;i++){
+        Z x=f(indices[i]);check(x%D==0);
+        values[i]=x/D+C;
+        check(values[i]%8==3);
+        for(int p=3;p<=599;p+=2)if(prime(p)){
+            U r=mpz_fdiv_ui(values[i].get_mpz_t(),p);
+            check(r);
+            if(p<=89)check(r==C%p);
+            else extra[i].emplace_back(p,r);
+        }
+    }
+    Filter a(31,C),b(37,C);
+    for(int r=0;r<31*37;r++){
+        for(U j=0;j<31*37;j++){
+            U v=r+S*j;
+            if(a.good[v%31]&&b.good[v%37])extensions[r].push_back(S*j);
+        }
+        check(extensions[r].size()==270);
+    }
+    for(int p=41;p<=89;p++)if(prime(p)){
+        Filter h(p,C);
+        for(int j=0;j<p;j++)for(int k=0;k<W*64;k++)
+            if(h.good[(j+k*T)%p])bits[p][j][k/64]|=U(1)<<(k%64);
+    }
+}
+inline void tail(U v,U &common,U &hits){
+    const auto &a=bits[41][v%41], &b=bits[43][v%43], &c=bits[47][v%47],
+               &d=bits[53][v%53], &e=bits[59][v%59], &f=bits[61][v%61],
+               &g=bits[67][v%67], &h=bits[71][v%71], &i=bits[73][v%73],
+               &j=bits[79][v%79], &k=bits[83][v%83], &l=bits[89][v%89];
+    Mask m;
+    U any=0;
+    for(int u=0;u<W;u++){
+        m[u]=a[u]&b[u]&c[u]&d[u]&e[u]&f[u]&g[u]&h[u]&i[u]&j[u]&k[u]&l[u];
+        any|=m[u];
+    }
+    if(!any)return;
+    for(int u=0;u<W;u++)for(U mask=m[u];mask;mask&=mask-1){
+        U z=v+T*(64*u+__builtin_ctzll(mask));
+        if(z>LIMIT)continue;
+        common++;
+        for(int t=0;t<N;t++){
+            bool ok=true;
+            for(const auto &q:extra[t])if(!q.good[z%q.p]){ok=false;break;}
+            if(ok){
+                hits++;
+            }
+        }
+    }
+}
+int main(){
+    prepare();
+    U step=8;
+    std::vector<U> bases{3};
+    for(int p=3;p<=29;p++)if(prime(p)){
+        Filter f(p,C);
+        std::vector<U> next;
+        for(U v:bases)for(int j=0;j<p;j++)
+            if(f.good[(v+step*j)%p])next.push_back(v+step*j);
+        step*=p;
+        bases.swap(next);
+    }
+    check(step==S && bases.size()==1995840);
+    U common=0,hits=0;
+    #pragma omp parallel for reduction(+:common,hits) schedule(static)
+    for(int t=0;t<int(bases.size());t++){
+        U r=bases[t];
+        for(U off:extensions[r%(31*37)])tail(r+off,common,hits);
+    }
+    std::cout<<"limit "<<LIMIT<<" classes "<<bases.size()*270<<" period "<<T
+             <<" through89 "<<common<<" through599 pairs "<<hits<<'\n';
+    return hits?1:0;
+}
