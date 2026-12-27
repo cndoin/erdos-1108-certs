@@ -145,11 +145,16 @@ void run(Test test,int e,bool alt){
 int main(int argc,char **argv){
     static_assert(sizeof(unsigned long)>=8);
     bool high=argc>1 && std::string(argv[1])=="--143-high";
-    only143=high || (argc>1 && std::string(argv[1])=="--143");
+    bool seventh=argc>1 && std::string(argv[1])=="--143-seventh";
+    only143=seventh || high || (argc>1 && std::string(argv[1])=="--143");
     int pos=only143?2:1;
     bool alt=argc==pos+1 && std::string(argv[pos])=="--euler";
     check(alt||argc==pos);
     std::cout<<"q,e,limit,classes,step,union_survivors,hits\n";
+    if(seventh){
+        run({7,197,17,2},3,alt);
+        return 0;
+    }
     if(high){
         run({11,353,18},2,alt);
         run({7,197,17},4,alt);
