@@ -109,3 +109,15 @@ witness for this index. The separate PARI attempt reached 190 seconds.
 The shared 480-second direct search returned ten inconclusive rows before
 the limit. Only the square-class checks and exponent bounds cover all
 17 indices in this follow-up. No timeout is used as a mathematical input.
+
+## Unconditional update for d = 143 and 142
+
+[Proof and replay](min14_pair.md) · [Complete exponent lists](min14_pair_list.csv) · [All 17 indices](min14_pair.csv)
+
+Without assuming abc, a powerful reduced sum in either case would have
+at most nine distinct prime factors. At that endpoint the only possible
+exponents are twos and threes with one, two or three threes. The prime
+coverage now reaches 40 billion. Local cube, fifth and seventh power
+conditions further reduce the permitted exponent multisets to 456 for
+143 and 453 for 142. Neither index is excluded. The unconditional
+17-index list and the conditional six-index list remain unchanged.
