@@ -22,6 +22,16 @@ that endpoint. It needs no values from subsequent tiles for that row.
 The separate direct check at the last sample of block 27 is not part of
 the recovered prefix. No inference uses a timeout or a forecast.
 
+A fresh run of the unchanged C++ program reproduced the recovered
+prefix byte for byte on 2026-12-28. This includes both the residue and
+inverse for each checkpoint. SHA-256 of the output including the header,
+ten small controls and the indicated number of large rows:
+
+| Last row | SHA-256 |
+|---|---|
+| 20H | `ae1793da9a9583c41acd3f1543543b2ef63149e30a8239bdfeaa7ac74e793bbf` |
+| 21H | `8a2a25532959df1d750699d6bc6e663b9e585d50c65b1130b3195a446929f123` |
+
 The [square scan](min14_pair_square18.cpp) continues the [previous
 21 intervals](min14_threshold143.md) with the same classes, filters and
 128-bit translations over (21,22], (22,23], (23,24] in units of 10^18.
