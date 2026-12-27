@@ -12,7 +12,18 @@ int legendre(U a, int p) {
 
 int main(){
     prepare();
-    check(T==29682952539240ULL && W==527 && U(W)*64*T>LIMIT);
+    check(T==29682952539240ULL && W==528 && U(W)*64*T>LIMIT+T);
+    // Check both endpoints, and every possible residue modulo T by
+    // interval arithmetic. The first omitted offset exceeds the upper bound.
+    for(U i:{0,1,2}){
+        U low=i*LIMIT, shift=low-low%T;
+        check(shift%T==0 && shift<=low && shift+T>low);
+        check(shift+64*U(W)*T>low+LIMIT);
+        for(U z:{low+1,low+LIMIT}){
+            U j=(z-shift)/T, r=(z-shift)%T;
+            check(j<64*U(W) && r<T && z==shift+j*T+r);
+        }
+    }
     for(int p=3;p<=599;p+=2)if(prime(p)){
         if(p<=89){
             Filter ref(p,C);
