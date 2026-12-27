@@ -59,3 +59,17 @@ For every remaining d, the valuations at 2 and 3 are 11 and 5 respectively,
 as already true of the fixed prefix. Both valuations of d! are larger for
 d at least 25. An exponent of a perfect power would divide both 11 and 5,
 so these candidates concern powerful numbers only.
+
+## Additional necessary condition for the 17 residuals
+
+The [squarefree kernel check](min14_kernel_notes.md) gives a conditional
+bound. Divide the sum by 959920164403200 to obtain R. If R is powerful,
+write R = a²b³ with b squarefree. Then b > 10^13 for all 17 indices.
+This does not exclude a tuple with larger b. C++ and Python independently
+obtained 36,489 cube divisibility checks per index and zero hits.
+Run the control tests with `python -O experiments/min14_kernel_test.py`.
+They include an artificial hit exactly at the upper endpoint.
+
+The follow-up direct search was time-limited. No unresolved search or
+timeout is counted as evidence against powerfulness. The list above only
+changes when an explicit valuation-one prime or other proof is verified.
