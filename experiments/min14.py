@@ -18,7 +18,7 @@ from math import factorial, isqrt
 import sys
 
 INITIAL = (50, 54, 57, 61, 64, 66, 68, 69, 71, 74, 77, 80, 89, 100, 105, 109, 115, 116, 117, 118, 119, 128, 129, 132, 134, 136, 142, 143, 146, 149, 154, 161, 162, 168, 172, 173, 178, 179, 181, 185, 190, 194, 199, 200, 201, 205, 210, 216, 219, 224, 226, 230, 232, 233, 235, 238, 240, 241, 244, 253, 261, 266, 267, 269, 272, 279)
-OPEN = (61, 89, 100, 117, 129, 132, 142, 143, 149, 154, 172, 173, 178, 181, 185, 190, 200, 205, 210, 219, 230, 232, 261, 272)
+OPEN = (89, 100, 117, 129, 132, 142, 143, 149, 172, 173, 181, 185, 200, 210, 230, 232, 261, 272)
 # Last index -> prime for (14,17,24,d), including the earlier d=47 case.
 WITNESS = {
     26: 3823,
@@ -43,6 +43,7 @@ WITNESS = {
     57: 226144153623106129,
     58: 2909,
     59: 108127,
+    61: 50486398797719002879869294449,
     64: 1683871261,
     66: 591713455687,
     67: 11549,
@@ -94,6 +95,7 @@ WITNESS = {
     147: 332039,
     148: 636673,
     151: 32917,
+    154: 1769360784855893279,
     155: 138113,
     158: 67805873,
     161: 312538216849,
@@ -105,6 +107,7 @@ WITNESS = {
     169: 10204871,
     170: 294751,
     176: 749939,
+    178: 13799374368607883057,
     179: 39149521697863,
     182: 3259,
     183: 9043,
@@ -113,6 +116,7 @@ WITNESS = {
     187: 81749,
     188: 66947,
     189: 335104243,
+    190: 1602895102526689,
     191: 507827,
     194: 55934895319,
     196: 547957,
@@ -122,6 +126,7 @@ WITNESS = {
     202: 204361,
     203: 72647,
     204: 761399,
+    205: 734839576471309,
     206: 3307,
     208: 2991619,
     209: 4023353,
@@ -129,6 +134,7 @@ WITNESS = {
     214: 20143,
     216: 14363452273,
     218: 1180961,
+    219: 35110926588383,
     221: 10259,
     222: 4793,
     224: 11486743277557,
@@ -212,10 +218,15 @@ def verify(use_pari):
     require(set(INITIAL) <= leaves, INITIAL)
     require(set(OPEN) <= set(INITIAL) and len(set(OPEN)) == len(OPEN), OPEN)
     require(set(WITNESS) == leaves - set(OPEN), 'witness coverage')
+    for d in OPEN:
+        for p, exponent in ((2,11), (3,5)):
+            r = residue((14,17,24,d), p**(exponent+1))
+            require(r % p**exponent == 0 and r % p**(exponent+1) != 0, (d,p))
     for d, p in WITNESS.items():
         require(p > 2000 and prime(p), ('not prime', d, p))
         r = residue((14,17,24,d), p)
         require(r != 0 and r % p == 0, ('wrong valuation', d, p))
+    require({d for d,p in WITNESS.items() if p <= 10**9} | {47} == leaves - set(INITIAL), "original baseline")
     print('Verified witnesses:', len(WITNESS))
     print('Excluded from previous 66:', len(INITIAL)-len(OPEN))
     print('Unresolved:', len(OPEN), OPEN)
