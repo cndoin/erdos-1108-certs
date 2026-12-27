@@ -27,15 +27,15 @@ not rely on any exponent-pattern counts.
 
 ## Current unconditional restrictions for d = 143
 
-The [previous reduction](min14_factorial143.md) leaves 106 possible
-exponent lists in [11 coprime families](min14_groups143.md).
-The [ordered-prime argument](min14_threshold143.md) strengthens the
-squarefree bound to 21 · 10^18 and gives [individual prime bounds](min14_threshold143.csv)
-for 32 lists, including 17 of the 50 coprime square and cube lists.
-The extended factorial calculation was checked through 13 · 2^44
-before disconnection. The additional factorial rows need regeneration.
-The counts at higher checkpoints are prospective. No further list
-is recorded as excluded at this stage.
+The [recovered factorial output and square-class extension](min14_frontier143.md)
+leave **74 exponent lists in 10 coprime families**, including **33**
+in the canonical square and cube family. The [row audit](min14_frontier143.csv)
+tracks all 106 previous lists. The [original run](min14_long143.csv)
+contains residues and inverses through 21 · 2^44. The [three further
+intervals](min14_tail143.csv) give b > 24 · 10^18. The
+20th large row and this squarefree bound suffice for the reduction,
+including the exclusion of (2,2,9). See the replay instructions for
+the required C++ computations.
 The [character check](min14_adjacent143.py) gives further conditions
 from d=142. The entire d=143 candidate remains unresolved.
 

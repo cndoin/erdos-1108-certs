@@ -1,7 +1,10 @@
 # Ordered prime bounds for d = 143
 
+This page records the earlier 13H stage. The [recovered output and
+new scans](min14_frontier143.md) supersede its checkpoint status.
+
 Put Y = (14! + 17! + 24! + 143!)/959920164403200. The [106 lists](min14_factorial143_patterns.csv)
-and [11 coprime types](min14_groups143.md) are still open. This note
+and [11 coprime types](min14_groups143.md) were open at this stage. This note
 gives stronger necessary conditions on 32 lists, 17 of them in the
 50-list family Y = A² B³. No abc assumption or Lean proof is involved.
 

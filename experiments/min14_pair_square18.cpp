@@ -99,7 +99,8 @@ int main(int argc,char **argv){
     bool extend=argc==2 && std::string(argv[1])=="--extend";
     bool upper=argc==2 && std::string(argv[1])=="--upper";
     bool ninth=argc==2 && std::string(argv[1])=="--ninth";
-    if(argc!=1 && !extend && !upper && !ninth)return 3;
+    bool tail3=argc==2 && std::string(argv[1])=="--tail3";
+    if(argc!=1 && !extend && !upper && !ninth && !tail3)return 3;
     prepare();
     U step=8;
     std::vector<U> bases{3};
@@ -112,8 +113,8 @@ int main(int argc,char **argv){
         bases.swap(next);
     }
     check(step==S && bases.size()==1995840);
-    if(extend || upper || ninth)std::cout<<"lower_exclusive,upper_inclusive,classes,period,through89,through139,pair_hits\n";
-    for(int block=ninth?7:upper?3:(extend?1:0);block<=(ninth?20:upper?6:(extend?2:0));block++){
+    if(extend || upper || ninth || tail3)std::cout<<"lower_exclusive,upper_inclusive,classes,period,through89,through139,pair_hits\n";
+    for(int block=tail3?21:ninth?7:upper?3:(extend?1:0);block<=(tail3?23:ninth?20:upper?6:(extend?2:0));block++){
         const Wide lower=Wide(block)*LIMIT;
         // Translate by full periods, preserving the filters through 37.
         const Wide shift=lower-lower%T;
@@ -123,7 +124,7 @@ int main(int argc,char **argv){
             U r=bases[t];
             for(U off:extensions[r%(31*37)])tail(r+off+shift,lower,common,hits,shared);
         }
-        if(extend || upper || ninth){
+        if(extend || upper || ninth || tail3){
             std::cout<<endpoint(block)<<','<<endpoint(block+1)<<','<<bases.size()*270<<','<<T
                      <<','<<common<<','<<shared<<','<<hits<<std::endl;
         }else{
