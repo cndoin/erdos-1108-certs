@@ -60,7 +60,22 @@ as already true of the fixed prefix. Both valuations of d! are larger for
 d at least 25. An exponent of a perfect power would divide both 11 and 5,
 so these candidates concern powerful numbers only.
 
-## Additional necessary condition for the 17 residuals
+## Updated square-class bound and conditional six-case reduction
+
+[Full argument and commands](min14_split.md) · [Two-case results](min14_split.csv) · [Exponent multisets](min14_patterns.csv)
+
+The squarefree part of each of the 17 reduced sums exceeds 10^16,
+unconditionally. For d = 149, if the sum is powerful with exactly 12
+distinct primes in R, then exactly two or three of those primes are
+cubed and all the rest are squared. The sum remains unresolved without
+additional hypotheses.
+
+Assuming Baker's explicit abc inequality, the new argument also excludes
+149. The conditional list is now **89, 117, 129, 132, 142, 143**. The
+17-index unconditional list above is unchanged. The following earlier
+results are retained to document how the bounds were obtained.
+
+## Earlier necessary condition for the 17 residuals
 
 The [squarefree kernel check](min14_kernel_notes.md) gives a conditional
 bound. Divide the sum by 959920164403200 to obtain R. If R is powerful,
@@ -74,7 +89,7 @@ The follow-up direct search was time-limited. No unresolved search or
 timeout is counted as evidence against powerfulness. The list above only
 changes when an explicit valuation-one prime or other proof is verified.
 
-## Conditional abc analysis
+## Earlier conditional abc analysis (superseded by the two-case reduction)
 
 [Integer comparison and proof](min14_abc.md) · [17-row table](min14_abc.csv)
 
@@ -88,3 +103,9 @@ verified that all 17 reduced sums R are free of prime factors ≤ 10^9.
 Exact root checks exclude perfect powers for R itself. Additional direct
 valuation searches for 89, 117, 129 and 132 each reached a 360-second
 wall-clock limit without a new witness. These timeouts imply no exclusion.
+
+In the follow-up for d=149, a bounded FLINT search produced no new
+witness for this index. The separate PARI attempt reached 190 seconds.
+The shared 480-second direct search returned ten inconclusive rows before
+the limit. Only the square-class checks and exponent bounds cover all
+17 indices in this follow-up. No timeout is used as a mathematical input.
