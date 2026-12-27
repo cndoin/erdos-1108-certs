@@ -1,0 +1,61 @@
+# Four-term powerful sums with minimum index 14
+
+For strictly increasing positive indices (14,b,c,d), any powerful sum must
+have (b,c)=(17,24) and d in the following **unresolved** list.
+
+89, 117, 129, 132, 142, 143, 149, 172, 173, 181, 185, 200, 210, 230, 232, 261, 272
+
+There are 17 such candidates. None is claimed to be powerful. This is a
+finite computer-assisted reduction, not a Lean proof. It makes no assertion
+about solutions with other minima or numbers of terms.
+
+## Reproduce from the repository root
+
+Use Python 3.11+ in an isolated environment. The dependencies below are
+specific to this experiment.
+
+```sh
+python -m pip install python-flint==0.9.0 cypari==2.5.7
+python -O experiments/min14.py
+python -O experiments/min14.py --pari
+python -O experiments/min14_negative.py
+```
+
+Both verification modes check 150 explicit valuation-one primes. The four
+negative tests exercise a missing entry, a composite number, an incorrect
+prime assignment and an overlap with the unresolved list.
+
+## Exhaustiveness
+
+If a prime divides a prefix sum exactly once, appending factorials with
+indices at least twice that prime preserves valuation one. Thus taking
+the smallest such witness up to 2000 gives a complete finite range for
+the next index. The first witness is 11, so b runs from 15 through 21.
+For these seven b the next primes in order are 11, 11, 13, 11, 13, 11, 11.
+The recursion checks every admissible third index and requires a witness
+at every proper prefix. A full tuple with valuation one is excluded.
+All 167 remaining leaves have the prefix (14,17,24). In particular, 283
+divides this prefix sum exactly once, giving d < 566.
+
+Of the 167 leaves, 100 have witnesses up to one billion. The previous
+finite classification also removed d=47, now checked directly with a
+45-digit prime. The remaining 66 indices are embedded in INITIAL.
+49 of these 66 are now excluded. The exclusions do not rely on trusting
+the earlier candidate list, since coverage is checked against all 167 leaves.
+
+## How to read the evidence
+
+The fixed prefix sum is 620448402089014045747200. Removing small prime
+powers from this sum plus d! sometimes leaves a prime, as for d=69,71,74,116.
+In other cases a single prime divisor suffices. Standard integer arithmetic
+in FLINT and PARI supplied candidates. The search is dispensable for
+reproduction. WITNESS records the actual prime for every excluded leaf.
+The default verifier uses FLINT primality and exact factorial sums. The
+second uses PARI isprime and modular products for the supplied witnesses.
+Both share the same enumeration. Each requires S mod p² to be nonzero
+and divisible by p. No probable-prime result alone is accepted.
+
+For every remaining d, the valuations at 2 and 3 are 11 and 5 respectively,
+as already true of the fixed prefix. Both valuations of d! are larger for
+d at least 25. An exponent of a perfect power would divide both 11 and 5,
+so these candidates concern powerful numbers only.
