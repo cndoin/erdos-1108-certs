@@ -6,7 +6,7 @@ indices](README-min14.md). The pair satisfies R(143) = 143 R(142) − 142 C
 and gcd(R(142),R(143)) = 1. D is powerful, coprime to each R, so S is
 powerful exactly when R is powerful.
 
-**Neither d is excluded.** Without any abc assumption, if R is powerful,
+**Historical snapshot.** This calculation predates the [direct exclusion of 142](min14_d142.py). Without any abc assumption, if R is powerful,
 it has between two and nine distinct prime factors. With nine, there can
 only be one, two or three cubes, with all other factors being squares of
 distinct primes. This is a finite computational argument, not a Lean proof.
