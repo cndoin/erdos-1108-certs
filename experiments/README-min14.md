@@ -36,6 +36,8 @@ intervals](min14_tail143.csv) give b > 24 · 10^18. The
 20th large row and this squarefree bound suffice for the reduction,
 including the exclusion of (2,2,9). See the replay instructions for
 the required C++ computations.
+The [direct classification](min14_base143.md) recovers the 33 cases
+from the two bases alone. A nonsquarefree B forces A to be prime.
 The [character check](min14_adjacent143.py) gives further conditions
 from d=142. The entire d=143 candidate remains unresolved.
 
