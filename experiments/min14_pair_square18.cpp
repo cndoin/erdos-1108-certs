@@ -1,4 +1,4 @@
-// Exact necessary-condition sieve for R=(ab)^2*b, b <= 10^18.
+// Exact necessary-condition sieve for R=(ab)^2*b, blocks of length 10^18.
 // g++ -std=c++17 -O3 -march=native -fopenmp min14_pair_square18.cpp -lgmpxx -lgmp
 #include <gmpxx.h>
 #include <array>
@@ -10,6 +10,10 @@
 #include <stdexcept>
 using U=std::uint64_t;
 using Z=mpz_class;
+using Wide=unsigned __int128;
+std::string endpoint(int i){
+    return i ? std::to_string(i)+std::string(18,'0') : "0";
+}
 constexpr U D=959920164403200ULL, C=646354171, LIMIT=1000000000000000000ULL;
 constexpr U S=25878772920ULL, T=S*31*37;
 // An extra word covers the partial period before a shifted interval.
@@ -62,7 +66,7 @@ void prepare(){
             if(h.good[(j+k*T)%p])bits[p][j][k/64]|=U(1)<<(k%64);
     }
 }
-inline void tail(U v,U lower,U &common,U &hits,U &shared){
+inline void tail(Wide v,Wide lower,U &common,U &hits,U &shared){
     const auto &a=bits[41][v%41], &b=bits[43][v%43], &c=bits[47][v%47],
                &d=bits[53][v%53], &e=bits[59][v%59], &f=bits[61][v%61],
                &g=bits[67][v%67], &h=bits[71][v%71], &i=bits[73][v%73],
@@ -75,7 +79,7 @@ inline void tail(U v,U lower,U &common,U &hits,U &shared){
     }
     if(!any)return;
     for(int u=0;u<W;u++)for(U mask=m[u];mask;mask&=mask-1){
-        U z=v+T*(64*u+__builtin_ctzll(mask));
+        Wide z=v+T*(64*u+__builtin_ctzll(mask));
         if(z<=lower || z>lower+LIMIT)continue;
         common++;
         bool same=true;
@@ -94,7 +98,8 @@ inline void tail(U v,U lower,U &common,U &hits,U &shared){
 int main(int argc,char **argv){
     bool extend=argc==2 && std::string(argv[1])=="--extend";
     bool upper=argc==2 && std::string(argv[1])=="--upper";
-    if(argc!=1 && !extend && !upper)return 3;
+    bool ninth=argc==2 && std::string(argv[1])=="--ninth";
+    if(argc!=1 && !extend && !upper && !ninth)return 3;
     prepare();
     U step=8;
     std::vector<U> bases{3};
@@ -107,19 +112,19 @@ int main(int argc,char **argv){
         bases.swap(next);
     }
     check(step==S && bases.size()==1995840);
-    if(extend || upper)std::cout<<"lower_exclusive,upper_inclusive,classes,period,through89,through139,pair_hits\n";
-    for(int block=upper?3:(extend?1:0);block<=(upper?6:(extend?2:0));block++){
-        const U lower=block*LIMIT;
+    if(extend || upper || ninth)std::cout<<"lower_exclusive,upper_inclusive,classes,period,through89,through139,pair_hits\n";
+    for(int block=ninth?7:upper?3:(extend?1:0);block<=(ninth?20:upper?6:(extend?2:0));block++){
+        const Wide lower=Wide(block)*LIMIT;
         // Translate by full periods, preserving the filters through 37.
-        const U shift=lower-lower%T;
+        const Wide shift=lower-lower%T;
         U common=0,hits=0,shared=0;
         #pragma omp parallel for reduction(+:common,hits,shared) schedule(static)
         for(int t=0;t<int(bases.size());t++){
             U r=bases[t];
             for(U off:extensions[r%(31*37)])tail(r+off+shift,lower,common,hits,shared);
         }
-        if(extend || upper){
-            std::cout<<lower<<','<<lower+LIMIT<<','<<bases.size()*270<<','<<T
+        if(extend || upper || ninth){
+            std::cout<<endpoint(block)<<','<<endpoint(block+1)<<','<<bases.size()*270<<','<<T
                      <<','<<common<<','<<shared<<','<<hits<<std::endl;
         }else{
             std::cout<<"limit "<<LIMIT<<" classes "<<bases.size()*270<<" period "<<T
