@@ -27,15 +27,19 @@ not rely on any exponent-pattern counts.
 
 ## Current unconditional restrictions for d = 143
 
-The [seven-prime bound](min14_cap143.md) leaves **131 possible exponent
-multisets**, down from [191](min14_live143.md). See the [complete
-audit](min14_cap143.csv) for the test that removes each of the 60 lists.
-Every prime divisor of R(143) exceeds 8,400,000,000,000. Its squarefree
-part exceeds 3 · 10^18. If R(143) is powerful, the exponents sum to at
-most 17 and there are at most seven distinct prime divisors. At seven
-there must be one, two or three cubes with the remaining primes squared.
-The [character check](min14_adjacent143.py) supplies additional necessary
-conditions using the d=142 prime. The entire d=143 case remains unresolved.
+The [factorial congruence calculation](min14_factorial143.md) leaves
+**106 possible exponent multisets**, down from [131](min14_cap143.md).
+The [complete audit](min14_factorial143_patterns.csv) identifies all 25
+exclusions. The [residues and inverses](min14_factorial143.csv) come
+from computing K! modulo R(143) for K through 2^46. Every prime divisor
+of R(143) exceeds 70,368,744,177,664 and its squarefree part exceeds
+7 · 10^18. If R(143) is powerful, its exponents sum to at most 16.
+At seven distinct primes the only remaining patterns are six squares
+and one cube or five squares and two cubes.
+The [11 coprime power equations](min14_groups143.md) group the same
+106 lists and give explicit bounds on the individual bases.
+The [character check](min14_adjacent143.py) gives further conditions
+from d=142. The entire d=143 candidate remains unresolved.
 
 Assuming the explicit Baker inequality in the [older two-case proof](min14_split.md)
 leaves 89, 117, 129, 132 and 143. That extra reduction is conditional.
