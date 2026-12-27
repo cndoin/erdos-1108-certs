@@ -27,17 +27,15 @@ not rely on any exponent-pattern counts.
 
 ## Current unconditional restrictions for d = 143
 
-The [factorial congruence calculation](min14_factorial143.md) leaves
-**106 possible exponent multisets**, down from [131](min14_cap143.md).
-The [complete audit](min14_factorial143_patterns.csv) identifies all 25
-exclusions. The [residues and inverses](min14_factorial143.csv) come
-from computing K! modulo R(143) for K through 2^46. Every prime divisor
-of R(143) exceeds 70,368,744,177,664 and its squarefree part exceeds
-7 · 10^18. If R(143) is powerful, its exponents sum to at most 16.
-At seven distinct primes the only remaining patterns are six squares
-and one cube or five squares and two cubes.
-The [11 coprime power equations](min14_groups143.md) group the same
-106 lists and give explicit bounds on the individual bases.
+The [previous reduction](min14_factorial143.md) leaves 106 possible
+exponent lists in [11 coprime families](min14_groups143.md).
+The [ordered-prime argument](min14_threshold143.md) strengthens the
+squarefree bound to 21 · 10^18 and gives [individual prime bounds](min14_threshold143.csv)
+for 32 lists, including 17 of the 50 coprime square and cube lists.
+The extended factorial calculation was checked through 13 · 2^44
+before disconnection. The additional factorial rows need regeneration.
+The counts at higher checkpoints are prospective. No further list
+is recorded as excluded at this stage.
 The [character check](min14_adjacent143.py) gives further conditions
 from d=142. The entire d=143 candidate remains unresolved.
 
