@@ -1,5 +1,7 @@
 # The reduced sum for d = 143
 
+The [next calculation](min14_cap143.md) reduces this historical list to 131.
+
 This is an unconditional computational reduction. It leaves **191 possible
 exponent multisets** for a single integer. It does not decide whether
 this integer is powerful. No form of abc is assumed. This is not a Lean proof.
