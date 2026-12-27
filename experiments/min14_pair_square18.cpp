@@ -2,6 +2,7 @@
 // g++ -std=c++17 -O3 -march=native -fopenmp min14_pair_square18.cpp -lgmpxx -lgmp
 #include <gmpxx.h>
 #include <array>
+#include <string>
 #include <vector>
 #include <iostream>
 #include <cstdint>
@@ -11,7 +12,9 @@ using U=std::uint64_t;
 using Z=mpz_class;
 constexpr U D=959920164403200ULL, C=646354171, LIMIT=1000000000000000000ULL;
 constexpr U S=25878772920ULL, T=S*31*37;
-constexpr int W=(LIMIT/T)/64+1;
+// An extra word covers the partial period before a shifted interval.
+constexpr int W=(LIMIT/T)/64+2;
+static_assert(U(64)*W*T>LIMIT+T && U(64)*W*T<2*LIMIT);
 constexpr int indices[]={142,143};
 constexpr int N=sizeof(indices)/sizeof(int);
 void check(bool a){if(!a)throw std::runtime_error("invariant failed");}
@@ -59,7 +62,7 @@ void prepare(){
             if(h.good[(j+k*T)%p])bits[p][j][k/64]|=U(1)<<(k%64);
     }
 }
-inline void tail(U v,U &common,U &hits,U &shared){
+inline void tail(U v,U lower,U &common,U &hits,U &shared){
     const auto &a=bits[41][v%41], &b=bits[43][v%43], &c=bits[47][v%47],
                &d=bits[53][v%53], &e=bits[59][v%59], &f=bits[61][v%61],
                &g=bits[67][v%67], &h=bits[71][v%71], &i=bits[73][v%73],
@@ -73,7 +76,7 @@ inline void tail(U v,U &common,U &hits,U &shared){
     if(!any)return;
     for(int u=0;u<W;u++)for(U mask=m[u];mask;mask&=mask-1){
         U z=v+T*(64*u+__builtin_ctzll(mask));
-        if(z>LIMIT)continue;
+        if(z<=lower || z>lower+LIMIT)continue;
         common++;
         bool same=true;
         for(const auto &q:extra[0]){if(q.p>139)break;if(!q.good[z%q.p]){same=false;break;}}
@@ -88,7 +91,9 @@ inline void tail(U v,U &common,U &hits,U &shared){
         }
     }
 }
-int main(){
+int main(int argc,char **argv){
+    bool extend=argc==2 && std::string(argv[1])=="--extend";
+    if(argc!=1 && !extend)return 3;
     prepare();
     U step=8;
     std::vector<U> bases{3};
@@ -101,13 +106,25 @@ int main(){
         bases.swap(next);
     }
     check(step==S && bases.size()==1995840);
-    U common=0,hits=0,shared=0;
-    #pragma omp parallel for reduction(+:common,hits,shared) schedule(static)
-    for(int t=0;t<int(bases.size());t++){
-        U r=bases[t];
-        for(U off:extensions[r%(31*37)])tail(r+off,common,hits,shared);
+    if(extend)std::cout<<"lower_exclusive,upper_inclusive,classes,period,through89,through139,pair_hits\n";
+    for(int block=extend?1:0;block<=(extend?2:0);block++){
+        const U lower=block*LIMIT;
+        // Translate by full periods, preserving the filters through 37.
+        const U shift=lower-lower%T;
+        U common=0,hits=0,shared=0;
+        #pragma omp parallel for reduction(+:common,hits,shared) schedule(static)
+        for(int t=0;t<int(bases.size());t++){
+            U r=bases[t];
+            for(U off:extensions[r%(31*37)])tail(r+off+shift,lower,common,hits,shared);
+        }
+        if(extend){
+            std::cout<<lower<<','<<lower+LIMIT<<','<<bases.size()*270<<','<<T
+                     <<','<<common<<','<<shared<<','<<hits<<std::endl;
+        }else{
+            std::cout<<"limit "<<LIMIT<<" classes "<<bases.size()*270<<" period "<<T
+                     <<" through89 "<<common<<" through139 "<<shared<<" through599 pairs "<<hits<<'\n';
+        }
+        if(hits)return 1;
     }
-    std::cout<<"limit "<<LIMIT<<" classes "<<bases.size()*270<<" period "<<T
-             <<" through89 "<<common<<" through139 "<<shared<<" through599 pairs "<<hits<<'\n';
-    return hits?1:0;
+    return 0;
 }
