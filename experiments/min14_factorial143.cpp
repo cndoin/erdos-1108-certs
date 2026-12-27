@@ -128,7 +128,8 @@ void record(U k,const Z& r) {
 
 int main(int argc,char** argv) {
     bool small=argc==2 && std::string(argv[1])=="--test";
-    if (!small && argc!=1) return 2;
+    const bool longer=argc==2 && std::string(argv[1])=="--long";
+    if (!small && !longer && argc!=1) return 2;
     const U width=small?512:1UL<<22;
     const U tile=small?73:1UL<<20;
     std::cout<<"K,factorial_mod_Y,inverse_mod_Y\n";
@@ -150,8 +151,9 @@ int main(int argc,char** argv) {
         }
     }
     Z r=1;
-    interpolate(f,4*width-1,tile,[&](U i,const Z& z){
-        if (small || i==width+1 || i==2*width || i==4*width-1)
+    const U blocks=longer?27:4;
+    interpolate(f,blocks*width-1,tile,[&](U i,const Z& z){
+        if (small || i==width+1 || i==2*width || i==4*width-1 || i==blocks*width-1)
             check(z==direct(width,i));
         r=r*z%Y;
         if ((i+1)%width==0 && i+1>width)
