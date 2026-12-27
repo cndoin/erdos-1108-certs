@@ -69,6 +69,41 @@ require at least three, eight require four or more and two require
 at least five. The sole exception to the two-prime bound is (2,3,10).
 For (2,2,9) the second squared prime is at most 983126033292093.
 
+## A necessary cube divisor for 30 lists
+
+Here is a complementary test which uses the exponents of the small
+primes. In **30 of the 32 lists**, including 15 from the square and
+cube family, a solution requires
+
+    p³ dividing Y for some prime K < p ≤ 872446486552557.
+
+The two exceptions to this deduction are (2,2,9) and (2,2,2,2,2,2,3).
+In them all active primes are squared. No claim is made that Y lacks
+a cube divisor in the displayed interval.
+
+To prove this, let g be the sum of the active exponents at least 3.
+If g is positive, let p be the smallest prime with such an exponent.
+All active squares have primes above K, giving
+
+    Y ≥ L^z K^(m−g) p^g.
+
+For m=16 the active exponents cannot consist of squares and just one
+cube, by parity. They cannot all be even since Y is not a square.
+Thus at least two odd exponents occur and g≥6. For m=12 the active
+exponents are all even, so g≥4 if nonzero. At m=4 the sole list in
+the table has g=0. With T = 872446486552557 the two comparisons
+
+    K^10 (T+1)^6 > Y,        L³ K^8 (T+1)^4 > Y
+
+rule out p≥T+1 in both cases, since T+1 > K. The second comparison
+fails with T in place of T+1, for example in (2,2,2,2,3,4).
+
+More generally let r be the total weight on active primes at least
+10^15. Then L^z K^(m−r) (10^15)^r < Y. For m=16,12,4 this gives
+r≤4,2,0 respectively, using evenness for m=12. In particular for m=12
+only one active prime can reach 10^15 and it must be squared if it
+does. The tests check every assignment of exponents to both ranges.
+
 ## Interpreting this for the largest family
 
 By the canonical [base assignment](min14_groups143.md), write B = U V³
