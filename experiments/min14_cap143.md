@@ -5,6 +5,9 @@ and coprime to Y. This calculation is unconditional and specific to that
 integer. It gives necessary conditions for Y to be powerful and leaves
 **131 exponent multisets**. The entire d=143 case remains open.
 
+The [subsequent factorial calculation](min14_factorial143.md) reduces
+these 131 lists to 106. The seven-prime cap still applies.
+
 ## Why eight primes are impossible
 
 Use the following bounds from the scans below. Every prime divisor of Y
