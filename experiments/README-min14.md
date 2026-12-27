@@ -25,8 +25,17 @@ recomputes the sum exactly and by independent modular recurrences.
 The witness table was also verified with FLINT and PARI. This does
 not rely on any exponent-pattern counts.
 
-For d=143 the [joint checks](min14_joint.md) retain 410 exponent
-multisets. The witness above cannot eliminate that neighboring index.
+## Current unconditional restrictions for d = 143
+
+The [updated calculation](min14_live143.md) reduces the 410
+previously surviving exponent multisets to **191**. Every prime divisor of
+R(143) exceeds 1,800,000,000,000. If R(143) is powerful, its exponents
+sum to at most 18 and there are at most eight distinct primes.
+At eight the only possibilities are seven squares and one cube or
+six squares and two cubes. The [character check](min14_adjacent143.py)
+uses the certified d=142 prime to constrain the primes with odd exponent
+at d=143. The entire d=143 candidate remains unresolved.
+
 Assuming the explicit Baker inequality in the [older two-case proof](min14_split.md)
 leaves 89, 117, 129, 132 and 143. That extra reduction is conditional.
 
