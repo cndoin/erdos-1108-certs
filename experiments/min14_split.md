@@ -1,5 +1,7 @@
 # Minimum 14, the case d = 149 and a sharper bound for all 17 residuals
 
+The [subsequent witness](min14_d142.py) excludes 142 unconditionally. The following analysis uses the original 17 indices.
+
 **Unconditional result.** For every d on the [17-index list](README-min14.md),
 the squarefree part of R exceeds 10^16. This improves the previous 10^13
 bound by a factor of 1,000. None of the 17 sums is declared non-powerful
