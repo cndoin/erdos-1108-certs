@@ -3,11 +3,32 @@
 For strictly increasing positive indices (14,b,c,d), any powerful sum must
 have (b,c)=(17,24) and d in the following **unresolved** list.
 
-89, 117, 129, 132, 142, 143, 149, 172, 173, 181, 185, 200, 210, 230, 232, 261, 272
+89, 117, 129, 132, 143, 149, 172, 173, 181, 185, 200, 210, 230, 232, 261, 272
 
-There are 17 such candidates. None is claimed to be powerful. This is a
+There are 16 such candidates. None is claimed to be powerful. This is a
 finite computer-assisted reduction, not a Lean proof. It makes no assertion
 about solutions with other minima or numbers of terms.
+
+## Current direct result for d = 142
+
+The [standard-library certificate](min14_d142.py) proves the following
+without any abc assumption. Put S = 14! + 17! + 24! + 142! and
+p = 7483347383785540447494971. Then
+
+    S mod p² = 38495442085381668902995181397125805924512670856187
+             = p × 5144147413066943686764097.
+
+The multiplier lies strictly between 0 and p. Thus v_p(S)=1, excluding
+the entire d=142 candidate. The prime is certified by a recursive
+Lucas order proof, with direct trial division below 1000. The checker
+recomputes the sum exactly and by independent modular recurrences.
+The witness table was also verified with FLINT and PARI. This does
+not rely on any exponent-pattern counts.
+
+For d=143 the [joint checks](min14_joint.md) retain 410 exponent
+multisets. The witness above cannot eliminate that neighboring index.
+Assuming the explicit Baker inequality in the [older two-case proof](min14_split.md)
+leaves 89, 117, 129, 132 and 143. That extra reduction is conditional.
 
 ## Reproduce from the repository root
 
@@ -15,13 +36,15 @@ Use Python 3.11+ in an isolated environment. The dependencies below are
 specific to this experiment.
 
 ```sh
+python -I -S -O experiments/min14_d142.py
+python -S -O experiments/min14_d142_tests.py
 python -m pip install python-flint==0.9.0 cypari==2.5.7
 python -O experiments/min14.py
 python -O experiments/min14.py --pari
 python -O experiments/min14_negative.py
 ```
 
-Both verification modes check 150 explicit valuation-one primes. The four
+Both verification modes check 151 explicit valuation-one primes. The four
 negative tests exercise a missing entry, a composite number, an incorrect
 prime assignment and an overlap with the unresolved list.
 
@@ -40,7 +63,7 @@ divides this prefix sum exactly once, giving d < 566.
 Of the 167 leaves, 100 have witnesses up to one billion. The previous
 finite classification also removed d=47, now checked directly with a
 45-digit prime. The remaining 66 indices are embedded in INITIAL.
-49 of these 66 are now excluded. The exclusions do not rely on trusting
+50 of these 66 are now excluded. The exclusions do not rely on trusting
 the earlier candidate list, since coverage is checked against all 167 leaves.
 
 ## How to read the evidence
@@ -60,7 +83,12 @@ as already true of the fixed prefix. Both valuations of d! are larger for
 d at least 25. An exponent of a perfect power would divide both 11 and 5,
 so these candidates concern powerful numbers only.
 
-## Updated square-class bound and conditional six-case reduction
+## Historical checks on the original 17-index snapshot
+
+The tables below preserve d=142 as a regression input. They predate
+its direct exclusion. The current list is at the top of this page.
+
+### Square-class bound and conditional six-case reduction
 
 [Full argument and commands](min14_split.md) · [Two-case results](min14_split.csv) · [Exponent multisets](min14_patterns.csv)
 
@@ -71,11 +99,9 @@ cubed and all the rest are squared. The sum remains unresolved without
 additional hypotheses.
 
 Assuming Baker's explicit abc inequality, the new argument also excludes
-149. The conditional list is now **89, 117, 129, 132, 142, 143**. The
-17-index unconditional list above is unchanged. The following earlier
-results are retained to document how the bounds were obtained.
+149. At that stage six conditional cases remained.
 
-## Earlier necessary condition for the 17 residuals
+### Earlier necessary condition for the 17 residuals
 
 The [squarefree kernel check](min14_kernel_notes.md) gives a conditional
 bound. Divide the sum by 959920164403200 to obtain R. If R is powerful,
@@ -89,14 +115,14 @@ The follow-up direct search was time-limited. No unresolved search or
 timeout is counted as evidence against powerfulness. The list above only
 changes when an explicit valuation-one prime or other proof is verified.
 
-## Earlier conditional abc analysis (superseded by the two-case reduction)
+### Earlier conditional abc analysis (superseded by the two-case reduction)
 
 [Integer comparison and proof](min14_abc.md) · [17-row table](min14_abc.csv)
 
 A powerful sum for any listed d ≥ 172 would contradict Baker's explicit
 abc inequality on the corresponding coprime triple. Assuming that inequality
 leaves 89, 117, 129, 132, 142, 143 and 149. This is a conditional reduction
-only. The unconditional list is unchanged.
+only, recorded before the d=142 certificate.
 
 Both a segmented prime sieve and an independent primorial gcd calculation
 verified that all 17 reduced sums R are free of prime factors ≤ 10^9.
@@ -110,7 +136,7 @@ The shared 480-second direct search returned ten inconclusive rows before
 the limit. Only the square-class checks and exponent bounds cover all
 17 indices in this follow-up. No timeout is used as a mathematical input.
 
-## Unconditional update for d = 143 and 142
+### Unconditional update for d = 143 and 142
 
 [Proof and replay](min14_pair.md) · [Complete exponent lists](min14_pair_list.csv) · [All 17 indices](min14_pair.csv)
 
@@ -119,5 +145,19 @@ at most nine distinct prime factors. At that endpoint the only possible
 exponents are twos and threes with one, two or three threes. The prime
 coverage now reaches 40 billion. Local cube, fifth and seventh power
 conditions further reduce the permitted exponent multisets to 456 for
-143 and 453 for 142. Neither index is excluded. The unconditional
-17-index list and the conditional six-index list remain unchanged.
+143 and 453 for 142. Neither index was excluded by this test alone.
+
+### Joint exponent update for the adjacent pair
+
+[Joint argument and replay](min14_joint.md) · [All 909 rows](min14_joint_patterns.csv)
+
+The new squarefree lower bound for these two indices is 10^18. Combining
+it with higher-power conditions removes 49 of 453 patterns at d=142 and
+46 of 456 at d=143, leaving 404 and 410 respectively. These are sorted
+exponent lists for the reduced numbers, not new sums. In particular
+p^4 q^9 and p^5 q^11 are impossible for either reduced number. The
+nine-prime cap is unchanged. The later prime witness supersedes the d=142 row.
+
+The unit-residue lemma explains why the affine relation alone gives no
+contradiction when prime bases are relaxed to arbitrary residue units.
+The reductions instead use both the modular conditions and the exact sizes.
