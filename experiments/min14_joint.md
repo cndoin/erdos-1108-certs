@@ -3,7 +3,8 @@
 **Unconditional update.** A separate [prime certificate](min14_d142.py)
 now excludes d=142 in full. This document preserves the joint calculation
 before that step. All 404 surviving patterns for 142 are superseded by
-the prime certificate. The 410 for 143 remain inconclusive.
+the prime certificate. The 410 for 143 are the input to
+the [subsequent d=143 reduction](min14_live143.md), leaving 191.
 No abc assumption is used.
 Let D = 959920164403200, C = 646354171 and R(d) = C + d!/D. The original
 sum is D R(d). The [earlier certificate](min14_pair.md) verifies that
