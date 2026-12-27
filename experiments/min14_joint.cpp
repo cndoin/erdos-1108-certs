@@ -20,13 +20,16 @@ int power(int a,int n,int p){
 }
 struct Rule{int m; std::vector<unsigned> hit;};
 struct Bits{int m;std::vector<std::vector<U>> masks;};
-struct Test{int q,stop,exponent;};
+struct Test{int q,stop,exponent; U multiplier=1;};
 
+bool only143=false;
 Rule rule(int m,int q,int e,bool alt){
     Rule a{m,std::vector<unsigned>(m)};
     int phi=(q==9 && m==27)?18:(m==q*q?q*(q-1):m-1);
     int order=std::gcd(phi,q);
     for(int d:{142,143}){
+        if(only143 && d==142)continue;
+        const unsigned bit=only143?3u:(1u<<(d-142));
         U x=1;
         if(alt){
             U rem=D;
@@ -48,12 +51,12 @@ Rule rule(int m,int q,int e,bool alt){
         if(alt){
             int target=power(r,phi/order,m);
             for(int z=1;z<m;z++)if(power(z,e*(phi/order),m)==target)
-                a.hit[z]|=1u<<(d-142);
+                a.hit[z]|=bit;
         }else{
             int inv=1;
             while(inv*e%q!=1)inv++;
             for(int u=1;u<m;u++)if(std::gcd(u,m)==1)
-                a.hit[power(r,inv,m)*power(u,q,m)%m]|=1u<<(d-142);
+                a.hit[power(r,inv,m)*power(u,q,m)%m]|=bit;
         }
     }
     return a;
@@ -61,7 +64,7 @@ Rule rule(int m,int q,int e,bool alt){
 void run(Test test,int e,bool alt){
     int q=test.q;
     check(std::gcd(q,e)==1);
-    U limit=1;
+    U limit=test.multiplier;
     for(int i=0;i<test.exponent;i++)limit*=10;
     std::vector<Rule> front{rule(q==9?27:q*q,q,e,alt)},tail;
     for(int p=3;p<=1200;p+=2)if(prime(p)&&std::gcd(p-1,q)>1)
@@ -141,9 +144,26 @@ void run(Test test,int e,bool alt){
 }
 int main(int argc,char **argv){
     static_assert(sizeof(unsigned long)>=8);
-    bool alt=argc==2 && std::string(argv[1])=="--euler";
-    check(alt||argc==1);
+    bool high=argc>1 && std::string(argv[1])=="--143-high";
+    only143=high || (argc>1 && std::string(argv[1])=="--143");
+    int pos=only143?2:1;
+    bool alt=argc==pos+1 && std::string(argv[pos])=="--euler";
+    check(alt||argc==pos);
     std::cout<<"q,e,limit,classes,step,union_survivors,hits\n";
+    if(high){
+        run({11,353,18},2,alt);
+        run({7,197,17},4,alt);
+        run({5,131,17},2,alt);
+        run({5,131,18,6},1,alt);
+        return 0;
+    }
+    if(only143){
+        run({7,197,18},6,alt);
+        run({5,131,18},3,alt);
+        run({3,67,18},1,alt);
+        run({3,67,18},2,alt);
+        return 0;
+    }
     for(auto t:std::array<Test,5>{{{3,61,16},{5,101,15},{7,127,15},{11,89,13},{13,131,13}}})
         for(int e=1;e<t.q;e++)run(t,e,alt);
     for(int e=1;e<=4;e++)run({5,101,16},e,alt);
