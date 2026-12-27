@@ -93,7 +93,8 @@ inline void tail(U v,U lower,U &common,U &hits,U &shared){
 }
 int main(int argc,char **argv){
     bool extend=argc==2 && std::string(argv[1])=="--extend";
-    if(argc!=1 && !extend)return 3;
+    bool upper=argc==2 && std::string(argv[1])=="--upper";
+    if(argc!=1 && !extend && !upper)return 3;
     prepare();
     U step=8;
     std::vector<U> bases{3};
@@ -106,8 +107,8 @@ int main(int argc,char **argv){
         bases.swap(next);
     }
     check(step==S && bases.size()==1995840);
-    if(extend)std::cout<<"lower_exclusive,upper_inclusive,classes,period,through89,through139,pair_hits\n";
-    for(int block=extend?1:0;block<=(extend?2:0);block++){
+    if(extend || upper)std::cout<<"lower_exclusive,upper_inclusive,classes,period,through89,through139,pair_hits\n";
+    for(int block=upper?3:(extend?1:0);block<=(upper?6:(extend?2:0));block++){
         const U lower=block*LIMIT;
         // Translate by full periods, preserving the filters through 37.
         const U shift=lower-lower%T;
@@ -117,7 +118,7 @@ int main(int argc,char **argv){
             U r=bases[t];
             for(U off:extensions[r%(31*37)])tail(r+off+shift,lower,common,hits,shared);
         }
-        if(extend){
+        if(extend || upper){
             std::cout<<lower<<','<<lower+LIMIT<<','<<bases.size()*270<<','<<T
                      <<','<<common<<','<<shared<<','<<hits<<std::endl;
         }else{
