@@ -15,7 +15,7 @@ int main(){
     check(T==29682952539240ULL && W==528 && U(W)*64*T>LIMIT+T);
     // Check both endpoints, and every possible residue modulo T by
     // interval arithmetic. The first omitted offset exceeds the upper bound.
-    for(U i:{0,1,2}){
+    for(U i=0;i<=6;++i){
         U low=i*LIMIT, shift=low-low%T;
         check(shift%T==0 && shift<=low && shift+T>low);
         check(shift+64*U(W)*T>low+LIMIT);
