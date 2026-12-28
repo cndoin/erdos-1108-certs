@@ -83,6 +83,14 @@ other has y > 506869115 x. In the 30 canonical lists, 205 of 265
 [orders by increasing prime](min14_order143.csv) remain possible
 under the prime bounds. This does not remove another multiset.
 
+The [sixth-root window](min14_balance143.md) gives |x² − y³| > 10^96
+in every such representation. Two interval sweeps agree at three
+cutoffs. If 10^(-17) ≤ x²/y³ ≤ 167, the representation is unique
+and only 16 lists remain in that range. In the canonical family
+this range permits 10 lists and 34 of the 205 orders. The
+[comparison table](min14_balance143_orders.csv) also covers both
+outer ranges, so the overall counts remain 61 and 30.
+
 The [seventh-power scans and radical comparison](min14_radical143.md)
 show that, if Y is powerful and Y ≥ rad(Y)^5, then Y = p³ q⁵ r⁷
 with distinct primes and 1 < r/p < 60.127. In Y = z³ w⁷ the bases
