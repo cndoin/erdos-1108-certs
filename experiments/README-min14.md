@@ -9,6 +9,16 @@ There are 16 such candidates. None is claimed to be powerful. This is a
 finite computer-assisted reduction, not a Lean proof. It makes no assertion
 about solutions with other minima or numbers of terms.
 
+## Arbitrary later terms
+
+The [least-index certificate](minimum_windows.md) gives a separate
+result for any number of terms. With minimum index at most 10^9, a
+perfect power must start at 1, 2 or 4. For minimum 14 the orders at
+3 and 5 alone rule out every perfect power. Only 20 initial subsets
+of indices 14 through 25 pass the powerfulness tests at 11 and 13.
+The sparse cases recover the prefix (14,17,24) for four terms.
+They leave the powerfulness question at d = 143 open.
+
 ## Current direct result for d = 142
 
 The [standard-library certificate](min14_d142.py) proves the following
