@@ -11,6 +11,11 @@ list covers **all** powerful sums of at most four distinct positive-index
 factorials whose minimum exceeds 10. No upper bound on any index is
 assumed. These are computer-assisted arguments without a Lean proof.
 
+The [fourth-index bounds](four_bounds.md) give **finiteness for all
+minima at least 5** with at most four terms, using the earlier 217
+triple certificates. The same note classifies perfect powers of
+exponent at least 4 with at most four terms and minimum at least 2.
+
 ## Arbitrary later terms
 
 For every minimum m at least 18, a powerful sum must use at least five
