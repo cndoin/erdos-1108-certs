@@ -39,7 +39,8 @@ def check_scans(large,small):
     for i,(e,l,j,n,f,g,t,z,h) in enumerate(small_data):
         require((e,l,j)==(2,353,i),'second wrap')
         record(2,(n,f,g,t),z,h)
-    require(tuple(sum(r[k] for r in small_data) for k in (3,6))==(6509316142,132499),'second totals')
+    require(tuple(sum(r[k] for r in small_data) for k in (3,4,5,6))==
+            (6509316142,927683625,132228950,132499),'second totals')
 
 
 def check_archives(replay=()):

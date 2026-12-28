@@ -1,6 +1,8 @@
-// Independent checks for the e=1 computation. See min14_twocubes.md.
+// Independent checks for both cubic classes. See min14_twocubes.md.
 #define CUBE143_CONTROL
 #include "min14_twocubes.cpp"
+#include <fstream>
+#include <sstream>
 using namespace cube143;
 
 int residual(int m){
@@ -19,12 +21,21 @@ int power(int x,int k,int m){
     return a;
 }
 void classes(const Test& t){
-    for(int p=2;p<=last;p++)if(!t.pass[p].empty()){
+    std::vector<int> expected;
+    for(int p=2;p<=last;p++){
+        bool prime=true;
+        for(int d=2;d<p;d++)if(p%d==0)prime=false;
+        bool used=p==9 || (prime && p%3==1);
+        check(used==!t.pass[p].empty());
+        if(!used)continue;
+        if(p>229)expected.push_back(p);
         int k=p==9?2:(p-1)/3;
         int target=power(residual(p),k,p);
         check(target!=0);
+        if(t.e==2)target=target*target%p;
         for(int x=0;x<p;x++)check(t.pass[p][x]==(power(x,k,p)==target));
     }
+    check(t.tail==expected);
     // Exact counts, strict order and membership suffice for the CRT lists.
     U n=1,m=2;
     for(int p:{7,9,13,19,31,37,61,67}){
@@ -44,8 +55,8 @@ void classes(const Test& t){
     check(m==jump && t.right.size()==n && t.right.back()<m);
     for(U i=1;i<t.right.size();++i)check(t.right[i-1]<t.right[i]);
 }
-void sample(Test& t,U j){
-    Slice s(t,j,40);
+template<int words> void sample(Test& t,U j){
+    Slice s(t,j,words);
     // Directly enumerate all integers in the interval, without lifting by jump.
     U at=0;
     for(U h=s.lo;h<=s.hi;h++){
@@ -80,13 +91,14 @@ void sample(Test& t,U j){
             check(idx!=s.h.end());
             if(synthetic){
                 // Put a known hit on the inclusive edge, then just outside it.
+                check(s.h.end()-idx>=14);
                 W z=W(T)*idx[13]-base;
                 check(z>1 && z<=old);
                 t.limit=z;
                 Stats hit,miss;
-                s.scan<40>(v,off,hit);
+                s.scan<words>(v,off,hit);
                 t.limit=z-1;
-                s.scan<40>(v,off,miss);
+                s.scan<words>(v,off,miss);
                 check(hit.through==14 && miss.through==13);
                 t.limit=old;
             }
@@ -103,14 +115,49 @@ void sample(Test& t,U j){
                 for(int p:t.tail)if(!t.pass[p][z%p]){yes=false;break;}
                 if(yes)++ref.hits;
             }
-            s.scan<40>(v,off,got);
+            s.scan<words>(v,off,got);
             check(got.rows==1 && ref.through==got.through && ref.hits==got.hits);
         }
     }
 }
-int main(){
-    Test test(1);
-    classes(test);
-    for(U j:{0UL,1UL,lifts/2,lifts-2,lifts-1})sample(test,j);
-    std::cout<<"Cube characters, both CRT lists, five slices and injected endpoints passed\n";
+// Count every group of 139 blocks by a histogram of x modulo 127*139.
+// Given an allowed remainder v and a block j the residue of x is fixed.
+void groups(const Test& t,const char *path){
+    std::array<U,lifts> hist{};
+    for(U x:t.left)++hist[x%lifts];
+    std::vector<U> residues;
+    for(U v=0;v<lifts;v++)
+        if(t.pass[127][W(C)*v%127] && t.pass[139][W(C)*v%139])residues.push_back(v);
+    check(residues.size()==42*46);
+    std::ifstream in(path);
+    std::string line;
+    check(bool(std::getline(in,line)) && line=="e,first,stop,rows,through229,hits");
+    for(U a=0;a<lifts;a+=139){
+        U n=0;
+        for(U j=a;j<a+139;j++){
+            U shift=step*j%lifts;
+            for(U v:residues)n+=hist[(v+lifts-shift)%lifts];
+        }
+        check(bool(std::getline(in,line)));
+        std::replace(line.begin(),line.end(),',',' ');
+        std::istringstream row(line);
+        int e;
+        U begin,end,count,through,hits;
+        check(bool(row>>e>>begin>>end>>count>>through>>hits));
+        check(e==t.e && begin==a && end==a+139 && count==n && through>0 && !hits);
+    }
+    check(!std::getline(in,line) && in.eof());
+}
+int main(int argc,char** argv){
+    check(argc==1 || argc==3);
+    for(int e:{1,2}){
+        Test test(e);
+        classes(test);
+        if(argc==3)groups(test,argv[e]);
+        for(U j:{0UL,1UL,lifts/2,lifts-2,lifts-1}){
+            if(e==1)sample<40>(test,j);
+            else sample<56>(test,j);
+        }
+    }
+    std::cout<<"Cube characters, both CRT lists, ten slices and injected endpoints passed\n";
 }

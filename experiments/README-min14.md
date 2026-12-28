@@ -41,6 +41,13 @@ and at most three representations across all pairs. The only remaining
 list with an individual prime exponent of nine is
 (2,3,9). See the [proof and replay](min14_powerpairs143.md).
 
+The [second cubic scan](min14_cube6500.md) proves z > 6500 · 10^18
+in every Y = z² u³. If a prime r has exponent 6, 8 or 9 in a
+powerful Y, some other prime exceeds 4r. In the 30 canonical
+square-cube lists the largest prime can therefore have exponent
+only 2, 3 or 4. The [original 50 lists](min14_cube6500_lists.csv)
+are audited individually, including the 20 earlier exclusions.
+
 The [seventh-power scans and radical comparison](min14_radical143.md)
 show that, if Y is powerful and Y ≥ rad(Y)^5, then Y = p³ q⁵ r⁷
 with distinct primes and 1 < r/p < 60.127. In Y = z³ w⁷ the bases
