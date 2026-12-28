@@ -27,8 +27,16 @@ not rely on any exponent-pattern counts.
 
 ## Current unconditional restrictions for d = 143
 
-The [two-base power tests](min14_twobase143.md) leave **70 exponent
-lists in 10 coprime families**, including **32** in the canonical square
+The [power-class calculations](min14_cosets143.md) leave **64 exponent
+lists in nine canonical families**, including **31** in the coprime
+square-cube family. In particular (3,4,6) is excluded. If every prime
+exponent of Y is at least four, the only remaining possibility is
+Y = p⁴ q⁵ for distinct primes. See the [70-row audit](min14_cosets143_lists.csv)
+and the [cubic computation](min14_twocubes.md). The entire d=143
+candidate remains open.
+
+The [two-base power tests](min14_twobase143.md) previously left 70
+lists in 10 coprime families, including 32 in the canonical square
 and cube family. They rule out Y = x³ y⁸ and Y = x⁵ y⁶ even with
 common factors, eliminating (3,8) and (5,6). In (2,9) the squared
 prime must exceed the ninth-power prime. See the [updated list
