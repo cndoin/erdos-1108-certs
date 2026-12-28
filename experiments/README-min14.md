@@ -112,6 +112,8 @@ The [seventh-power scans and radical comparison](min14_radical143.md)
 show that, if Y is powerful and Y ≥ rad(Y)^5, then Y = p³ q⁵ r⁷
 with distinct primes and 1 < r/p < 60.127. In Y = z³ w⁷ the bases
 must satisfy z > 183000 · 10^18 and z > w.
+The [fifth-power gap](min14_fifth_gap143.md) gives |p − r| ≥ 122
+in (3,5,7) and |rad(Y)^5 − Y| > 10^219 in all 61 lists.
 
 ### Earlier reductions for d = 143
 
