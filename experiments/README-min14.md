@@ -15,6 +15,9 @@ The [fourth-index bounds](four_bounds.md) give **finiteness for all
 minima at least 5** with at most four terms, using the earlier 217
 triple certificates. The same note classifies perfect powers of
 exponent at least 4 with at most four terms and minimum at least 2.
+With exactly four terms and minimum at least 2, a power of exponent
+at least 3 must be a cube of the form 8 + c! + d! with
+[d > c > 10^8](four_cubes.md). The fourth index is unrestricted.
 
 ## Arbitrary later terms
 
