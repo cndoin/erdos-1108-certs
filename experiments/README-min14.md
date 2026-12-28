@@ -85,6 +85,14 @@ square-cube lists the largest prime can therefore have exponent
 only 2, 3 or 4. The [original 50 lists](min14_cube6500_lists.csv)
 are audited individually, including the 20 earlier exclusions.
 
+The [radical comparisons](min14_rad3.md) separate these 30 cases.
+In 28, rad(Y) > 2.9 · 10^63. In (2,3,8) and (2,3,9), rad(Y) < 9 · 10^61.
+All 30 imply |S − rad(S)³| > 10^216. Among all 61 open lists, a
+powerful S with |S − rad(S)³| ≤ 10^215 requires (2,3,5) or (2,2,3,5).
+The [two offset sweeps](min14_rad3.csv) rule out a difference of at
+most 2 · 10^214 in absolute value for any powerful S at d = 143.
+The [table](min14_rad3_lists.csv) retains the global counts.
+
 The [weighted-sum sieve](min14_gap143.md) gives |x − y| > 10^30
 for every Y = x² y³, including bases with a common factor. There are
 at most two such pairs. If both occur, one has x > 10^32 y and the
