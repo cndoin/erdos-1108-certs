@@ -6,6 +6,7 @@ from min14_factorial143 import BLOCK, SMALL, ROOT, verify_rows, require
 
 ARCHIVE = ROOT/'min14_long143.csv'
 DIGEST21 = '8a2a25532959df1d750699d6bc6e663b9e585d50c65b1130b3195a446929f123'
+DIGEST27 = '50c7367bcf8577865a62f6894430006007eaca45ced6706c3150aada87c1594a'
 
 
 def prefix(data, n):
@@ -15,13 +16,14 @@ def prefix(data, n):
 def validate(path=ARCHIVE, replay=None):
     data = path.read_bytes()
     n = data.count(b'\n') - len(SMALL) - 1
-    require(21 <= n <= 27 and data.endswith(b'\n'), 'incomplete archive')
+    require(n == 27 and data.endswith(b'\n'), 'incomplete archive')
     require(prefix(data, 4) == (ROOT/'min14_factorial143.csv').read_bytes(), 'old prefix')
     require(sha256(prefix(data, 21)).hexdigest() == DIGEST21, 'recovered run')
+    require(sha256(data).hexdigest() == DIGEST27, 'full run')
     keys = SMALL + tuple(i*BLOCK for i in range(1, n+1))
     require(verify_rows(path, keys) == n*BLOCK, 'last checkpoint')
     if replay is not None:
-        require(prefix(replay.read_bytes(), n) == data, 'factorial replay mismatch')
+        require(replay.read_bytes() == data, 'factorial replay mismatch')
     return n
 
 

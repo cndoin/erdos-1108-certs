@@ -1,7 +1,7 @@
 # The recovered 143 factorial run and the square-class extension
 
 Write Y = (14! + 17! + 24! + 143!)/959920164403200 and H = 2^44.
-The [original long run](min14_long143.csv) and [three more intervals](min14_tail143.csv)
+The [completed long run](min14_long143.csv) and [three more intervals](min14_tail143.csv)
 give **74 open exponent lists in 10 coprime families**, including **33**
 in the canonical Y = A² B³ family. These are computer-assisted necessary
 conditions. They do not decide whether Y is powerful. No abc hypothesis
@@ -31,6 +31,13 @@ ten small controls and the indicated number of large rows:
 |---|---|
 | 20H | `ae1793da9a9583c41acd3f1543543b2ef63149e30a8239bdfeaa7ac74e793bbf` |
 | 21H | `8a2a25532959df1d750699d6bc6e663b9e585d50c65b1130b3195a446929f123` |
+
+The fresh run continued through **27H = 474989023199232** and exited
+successfully. Its full 38-line file has SHA-256
+`50c7367bcf8577865a62f6894430006007eaca45ced6706c3150aada87c1594a`.
+This includes the six new rows for 22H through 27H. The original C++
+code compared the final interpolated sample with a direct product.
+All 37 residue and inverse pairs passed the Python checks.
 
 The [square scan](min14_pair_square18.cpp) continues the [previous
 21 intervals](min14_threshold143.md) with the same classes, filters and
@@ -68,7 +75,13 @@ For K = 351843720888320 the greatest integers x with K^m x^z < Y are
 | 4 | 9 | 23978015620102960484 |
 
 Both are below 24 · 10^18. This rules out the lone ninth power with two
-squared primes without a factorial calculation through 27H.
+squared primes without needing a factorial calculation through 27H.
+
+The completed run gives a second way to exclude (2,2,9) using just
+the older L = 21 · 10^18. At 26H the old comparison still leaves 75
+lists. At 27H the largest integer x with (27H)^4 x^9 < Y is
+20983944041803268458, strictly below the older L. The same 74 rows
+remain in both calculations. This exclusion is counted only once.
 
 A shorter independent enumeration starts at 20H with **no historical
 list**. Since K^16 > Y, there are at most 15 prime factors counted with

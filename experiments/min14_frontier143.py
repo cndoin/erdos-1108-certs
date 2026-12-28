@@ -62,6 +62,9 @@ def frontier():
     require(all([e for e in es if e%2]==[3] and sum(es)==15 for es in b-c), 'lone cube')
     require(c-d=={(2,2,9)}, 'lone ninth')
     require(remaining(20,24)==d==remaining(n,24), 'alternate order')
+    require(n==27 and remaining(26,21)==c and remaining(27,21)==d, 'old square bound')
+    v = 20983944041803268458
+    require((27*BLOCK)**4*v**9 < R <= (27*BLOCK)**4*(v+1)**9, '27H ninth')
     require(Counter(map(len,d))=={2:12,3:27,4:22,5:10,6:3}, 'distinct primes')
     require({es for es in d if len(es)==6}=={(2,)*(6-i)+(3,)*i for i in (1,2,3)}, 'six')
     require({es for es in d if 9 in es}=={(2,9),(2,3,9)}, 'ninth')

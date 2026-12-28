@@ -59,6 +59,10 @@ with TemporaryDirectory() as tmp:
     file.write_bytes(prefix(data,20))
     reject(validate,file)
     reject(validate,ARCHIVE,file)
+    file.write_bytes(prefix(data,26))
+    reject(validate,file)
+    file.write_bytes(data.rsplit(b',',1)[0]+b',1\n')
+    reject(validate,file)
     lines = data.splitlines(keepends=True)
     # A valid unit/inverse pair is not necessarily the specified factorial.
     lines[30] = lines[30].split(b',')[0]+b',1,1\n'

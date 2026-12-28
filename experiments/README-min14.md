@@ -30,11 +30,13 @@ not rely on any exponent-pattern counts.
 The [recovered factorial output and square-class extension](min14_frontier143.md)
 leave **74 exponent lists in 10 coprime families**, including **33**
 in the canonical square and cube family. The [row audit](min14_frontier143.csv)
-tracks all 106 previous lists. The [original run](min14_long143.csv)
-contains residues and inverses through 21 · 2^44. The [three further
+tracks all 106 previous lists. The [complete run](min14_long143.csv)
+reproduced the recovered 21-row large prefix and continued through
+27 · 2^44 = 474989023199232 with all residues and inverses checked. The [three further
 intervals](min14_tail143.csv) give b > 24 · 10^18. The
 20th large row and this squarefree bound suffice for the reduction,
-including the exclusion of (2,2,9). See the replay instructions for
+including the exclusion of (2,2,9). The 27th row gives the same 74
+lists even with the earlier bound b > 21 · 10^18. See the replay instructions for
 the required C++ computations.
 The [direct classification](min14_base143.md) recovers the 33 cases
 from the two bases alone. A nonsquarefree B forces A to be prime.
