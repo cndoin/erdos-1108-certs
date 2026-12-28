@@ -27,21 +27,34 @@ not rely on any exponent-pattern counts.
 
 ## Current unconditional restrictions for d = 143
 
-The [power-class calculations](min14_cosets143.md) leave **64 exponent
-lists in nine canonical families**, including **31** in the coprime
-square-cube family. In particular (3,4,6) is excluded. If every prime
+Put Y = (14! + 17! + 24! + 143!)/959920164403200. The
+[square and ninth-power tests](min14_powerpairs143.md) leave **61
+exponent lists in nine canonical families**, including **30** in the
+canonical coprime square-cube family. The squarefree part of Y exceeds
+446 · 10^18. There is no representation Y = x² y⁹, even allowing
+common primes. The three exclusions at this step are (2,9), (2,4,7)
+and (2,2,2,7). The tuple (14,17,24,143) remains unresolved.
+
+For Y = x^m y^n with positive bases and 2 ≤ m < n, the
+[representation audit](min14_powerpairs143_lists.csv) gives n ≤ 7
+and at most three representations across all pairs. The only remaining
+list with an individual prime exponent of nine is
+(2,3,9). See the [proof and replay](min14_powerpairs143.md).
+
+### Earlier reductions for d = 143
+
+The [power-class calculations](min14_cosets143.md) reduced the count
+to 64 lists, including 31 in the canonical square-cube family.
+In particular (3,4,6) was excluded. If every prime
 exponent of Y is at least four, the only remaining possibility is
 Y = p⁴ q⁵ for distinct primes. See the [70-row audit](min14_cosets143_lists.csv)
-and the [cubic computation](min14_twocubes.md). The entire d=143
-candidate remains open.
+and the [cubic computation](min14_twocubes.md).
 
 The [two-base power tests](min14_twobase143.md) previously left 70
 lists in 10 coprime families, including 32 in the canonical square
 and cube family. They rule out Y = x³ y⁸ and Y = x⁵ y⁶ even with
-common factors, eliminating (3,8) and (5,6). In (2,9) the squared
-prime must exceed the ninth-power prime. See the [updated list
-audit](min14_twobase143_lists.csv) for the remaining possibilities.
-The tuple (14,17,24,143) is still unresolved.
+common factors, eliminating (3,8) and (5,6). The [earlier audit](min14_twobase143_lists.csv)
+gave an ordering in (2,9), now superseded by the exclusion.
 
 The [four-factor cube base argument](min14_cube127.md) previously left
 72 lists, including 33 in the canonical square and cube family.
@@ -56,15 +69,15 @@ left 74 lists. The [row audit](min14_frontier143.csv)
 tracks all 106 previous lists. The [complete run](min14_long143.csv)
 reproduced the recovered 21-row large prefix and continued through
 27 · 2^44 = 474989023199232 with all residues and inverses checked. The [three further
-intervals](min14_tail143.csv) give b > 24 · 10^18. The
-20th large row and this squarefree bound suffice for the reduction to 74,
+intervals](min14_tail143.csv) give b > 24 · 10^18. At this stage the
+20th large row and this squarefree bound sufficed for the reduction to 74,
 including the exclusion of (2,2,9). The 27th row gives the same 74
 lists even with the earlier bound b > 21 · 10^18. See the replay instructions for
 the required C++ computations.
 The [direct classification](min14_base143.md) recovers the earlier 33 cases
 from the two bases alone. A nonsquarefree B forces A to be prime.
 The [character check](min14_adjacent143.py) gives further conditions
-from d=142. The entire d=143 candidate remains unresolved.
+from d=142.
 
 Assuming the explicit Baker inequality in the [older two-case proof](min14_split.md)
 leaves 89, 117, 129, 132 and 143. That extra reduction is conditional.
