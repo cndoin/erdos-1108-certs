@@ -16,6 +16,10 @@ gcd 1. Such a gcd on its own does not rule out powerful values.
 Neither result implies finiteness in Erdős #1108. For example the
 minimum 1 still permits the entire family 1! + n!.
 
+The [exponent check](minimum_exponents.md) further shows that at 2
+the exponent must be an odd prime at most 251, and at 4 it must be 2.
+Consequently a composite exponent forces minimum 1 within this range.
+
 ## Asymptotic results
 
 The same window gives two arguments with no computational cutoff.
