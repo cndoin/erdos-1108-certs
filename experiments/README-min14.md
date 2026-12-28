@@ -5,11 +5,17 @@ have (b,c)=(17,24) and d in the following **unresolved** list.
 
 89, 117, 129, 132, 143, 149, 172, 173, 181, 185, 200, 210, 230, 232, 261, 272
 
-There are 16 such candidates. None is claimed to be powerful. This is a
-finite computer-assisted reduction, not a Lean proof. It makes no assertion
-about solutions with other minima or numbers of terms.
+There are 16 such candidates. None is claimed to be powerful.
+The [four-term minimum theorem](minimum_four.md) shows that the same
+list covers **all** powerful sums of at most four distinct positive-index
+factorials whose minimum exceeds 10. No upper bound on any index is
+assumed. These are computer-assisted arguments without a Lean proof.
 
 ## Arbitrary later terms
+
+For every minimum m at least 18, a powerful sum must use at least five
+indices in [m,2m), regardless of the suffix. See the
+[prime intervals and range checks](minimum_four.md).
 
 The [least-index certificate](minimum_windows.md) gives a separate
 result for any number of terms. With minimum index at most 10^9, a
