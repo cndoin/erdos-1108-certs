@@ -55,6 +55,15 @@ not rely on any exponent-pattern counts.
 
 ## Current unconditional restrictions for d = 143
 
+Write S = 14! + 17! + 24! + 143!. If S = P Q with P and Q
+nontrivial perfect powers, then one is a square, the other a cube,
+and **|P − Q| > 10^104**. There are zero, two or four unordered pairs.
+The [full-sum argument](min14_sum143.md) also treats pairwise
+coprime products and the two contributions after removing 2^11 and
+3^5. A factor ratio between 2/3 and 3/2 permits 29 canonical prime
+orders for the product after removal, or 54 for S itself. No such
+ratio is assumed in general.
+
 Put Y = (14! + 17! + 24! + 143!)/959920164403200. The
 [square and ninth-power tests](min14_powerpairs143.md) leave **61
 exponent lists in nine canonical families**, including **30** in the
