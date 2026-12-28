@@ -19,6 +19,10 @@ of indices 14 through 25 pass the powerfulness tests at 11 and 13.
 The sparse cases recover the prefix (14,17,24) for four terms.
 They leave the powerfulness question at d = 143 open.
 
+See also the [exponent restriction at 2 and 4](minimum_exponents.md)
+and the asymptotic arguments for [perfect powers](minimum_powers.md)
+and [powerful values](minimum_powerful.md).
+
 ## Current direct result for d = 142
 
 The [standard-library certificate](min14_d142.py) proves the following
@@ -57,6 +61,13 @@ powerful Y, some other prime exceeds 4r. In the 30 canonical
 square-cube lists the largest prime can therefore have exponent
 only 2, 3 or 4. The [original 50 lists](min14_cube6500_lists.csv)
 are audited individually, including the 20 earlier exclusions.
+
+The [weighted-sum sieve](min14_gap143.md) gives |x − y| > 10^30
+for every Y = x² y³, including bases with a common factor. There are
+at most two such pairs. If both occur, one has x > 10^32 y and the
+other has y > 506869115 x. In the 30 canonical lists, 205 of 265
+[orders by increasing prime](min14_order143.csv) remain possible
+under the prime bounds. This does not remove another multiset.
 
 The [seventh-power scans and radical comparison](min14_radical143.md)
 show that, if Y is powerful and Y ≥ rad(Y)^5, then Y = p³ q⁵ r⁷
