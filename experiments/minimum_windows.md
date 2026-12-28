@@ -16,6 +16,22 @@ gcd 1. Such a gcd on its own does not rule out powerful values.
 Neither result implies finiteness in Erdős #1108. For example the
 minimum 1 still permits the entire family 1! + n!.
 
+## Asymptotic results
+
+The same window gives two arguments with no computational cutoff.
+
+* [Perfect powers](minimum_powers.md). The set of possible least
+  indices has density zero, even taking the union over all exponents.
+* [Powerful values](minimum_powerful.md). The excluded least indices
+  have lower density greater than 0.2109. For each sufficiently large m,
+  at most 2^(0.89m) initial strings on [m,2m) can extend to a powerful sum.
+
+See [finite controls](minimum_density_tests.py) for checks on the
+constants, window identities and Fourier phases. Run
+`python3 -S -O minimum_density_tests.py` in experiments. The asymptotic
+proofs are mathematical arguments for review, independent of the finite
+sieve and these controls.
+
 ## The window before a multiple of p
 
 Let p be prime and let 1 ≤ t < p with p dividing m+t. Write a_j for
