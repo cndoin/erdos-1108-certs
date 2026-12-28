@@ -6,6 +6,7 @@ using namespace fixed143;
 const Job cases[]={{4,1,110000,s4},{5,4,2900,s5}};
 using Filters=std::array<int,5>;
 constexpr Filters four{137,149,157,173,181},five{251,271,281,311,331};
+constexpr Filters seven{421,449,463,491,547};
 struct Row{W x; U i,j;};
 struct Batch : Survivors{
     const Rules& r;
@@ -18,7 +19,7 @@ struct Batch : Survivors{
     U pairs=0,passed=0;
     static constexpr U cap=65536;
     Batch(const Rules& rules,const std::vector<U>& right,W m):
-        r(rules),b(right),offset(m),primes(r.job.d==4?four:five){
+        r(rules),b(right),offset(m),primes(r.job.d==7?seven:(r.job.d==4?four:five)){
         check(primes[0]==r.job.s.first && primes[1]==r.job.s.second);
         for(int p:primes)check(prime(p) && r.period%p && (p-1)%r.job.d==0);
         for(int p:r.tail)if(std::find(primes.begin(),primes.end(),p)==primes.end())

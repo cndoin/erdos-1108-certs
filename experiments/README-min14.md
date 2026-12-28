@@ -41,6 +41,11 @@ and at most three representations across all pairs. The only remaining
 list with an individual prime exponent of nine is
 (2,3,9). See the [proof and replay](min14_powerpairs143.md).
 
+The [seventh-power scans and radical comparison](min14_radical143.md)
+show that, if Y is powerful and Y ≥ rad(Y)^5, then Y = p³ q⁵ r⁷
+with distinct primes and 1 < r/p < 60.127. In Y = z³ w⁷ the bases
+must satisfy z > 183000 · 10^18 and z > w.
+
 ### Earlier reductions for d = 143
 
 The [power-class calculations](min14_cosets143.md) reduced the count
