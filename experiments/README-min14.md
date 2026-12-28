@@ -72,6 +72,15 @@ canonical coprime square-cube family. The squarefree part of Y exceeds
 common primes. The three exclusions at this step are (2,9), (2,4,7)
 and (2,2,2,7). The tuple (14,17,24,143) remains unresolved.
 
+Every factorization of Y into at least two integers greater than one
+has a [gap above 10^11 between consecutive factors](min14_centers143.md)
+after sorting, including the prime factorization. This uses 24 translated
+factorial intervals and an integer bound on the sum of the factors.
+If Y is powerful and the largest and smallest primes differ by at most
+110000000000, their total multiplicity is 12 or 14 and the two sides
+of the gap have equal weight. The [restricted orders](min14_centers143_orders.csv)
+give 11 lists in that range, including 5 of the canonical 30.
+
 For Y = x^m y^n with positive bases and 2 ≤ m < n, the
 [representation audit](min14_powerpairs143_lists.csv) gives n ≤ 7
 and at most three representations across all pairs. The only remaining
