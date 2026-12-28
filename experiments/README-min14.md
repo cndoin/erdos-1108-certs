@@ -27,9 +27,17 @@ not rely on any exponent-pattern counts.
 
 ## Current unconditional restrictions for d = 143
 
-The [four-factor cube base argument](min14_cube127.md) leaves **72
-exponent lists in 10 coprime families**, including **33** in the canonical
-square and cube family. For any Y = z² u³ with Ω(u) ≥ 4, the new
+The [two-base power tests](min14_twobase143.md) leave **70 exponent
+lists in 10 coprime families**, including **32** in the canonical square
+and cube family. They rule out Y = x³ y⁸ and Y = x⁵ y⁶ even with
+common factors, eliminating (3,8) and (5,6). In (2,9) the squared
+prime must exceed the ninth-power prime. See the [updated list
+audit](min14_twobase143_lists.csv) for the remaining possibilities.
+The tuple (14,17,24,143) is still unresolved.
+
+The [four-factor cube base argument](min14_cube127.md) previously left
+72 lists, including 33 in the canonical square and cube family.
+For any Y = z² u³ with Ω(u) ≥ 4, that
 cube scan and the 27H factorial bound force z to be prime and strictly
 larger than every prime of u. This excludes (3,5,6) and (3,3,3,5).
 Nine of the 33 cases have a stronger prime bound. See the linked note
@@ -45,7 +53,7 @@ intervals](min14_tail143.csv) give b > 24 · 10^18. The
 including the exclusion of (2,2,9). The 27th row gives the same 74
 lists even with the earlier bound b > 21 · 10^18. See the replay instructions for
 the required C++ computations.
-The [direct classification](min14_base143.md) recovers the 33 cases
+The [direct classification](min14_base143.md) recovers the earlier 33 cases
 from the two bases alone. A nonsquarefree B forces A to be prime.
 The [character check](min14_adjacent143.py) gives further conditions
 from d=142. The entire d=143 candidate remains unresolved.
