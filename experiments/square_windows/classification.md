@@ -103,6 +103,26 @@ residue 100002796, hence it cannot be a square. See the [individual
 tests](last_witness.txt). This checks one difficult leaf, not the full
 coverage argument.
 
+## Second enumeration
+
+[reverse_bands.py](reverse_bands.py) provides an additional replay. It
+constructs a list of possible first indices for each middle index using
+a difference array. It then takes the last index in decreasing order.
+The offset tests use Jacobi symbols and inverse recurrences. Final
+witnesses use 48 different primes above 100005000. A row must match
+the original first seven columns, including both upper offsets, and
+all final pairs must have witnesses before it is written. The two
+methods share the mathematical reduction, Python/Numba environment and
+band boundaries. This second calculation is not an assumption of the
+classification. A partial output tests only its completed bands.
+
+Run with a new output path; the script uses exclusive creation:
+
+~~~sh
+python -B reverse_bands.py --bands 4 --output sample-second.csv
+python -B reverse_bands.py --output full-second.csv
+~~~
+
 ## Reproduction
 
 Use Python 3.11+ with NumPy and Numba in this directory. Use a shell
