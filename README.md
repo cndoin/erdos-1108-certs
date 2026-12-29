@@ -4,6 +4,12 @@ This repository contains partial results on [Erdős Problem #1108](https://www.e
 
 The results are infinite-family exclusions, complete Lean classifications at specified finite bounds, and deterministic computations at larger finite bounds. Both global finiteness questions remain open.
 
+## Spectral results in Lean
+
+[The spectral extension](spectral/README.md) proves $4!+5!+n!$ is a square exactly at $n=7$. It classifies six shifts for every natural index and imports Tariolle's classification of $n!+1$. For each fixed positive integer $c$, powerfulness of $n!+c$ forces $n<\max(10^{18},3c+8)$. The corresponding square bound is $n<\max(10^6,3c+8)$.
+
+There is also an estimate for every split of a powerful factorial sum into two nonempty blocks. In particular, once $N\ge10^6$ and $\log N\ge310$, its two largest indices $m<N$ must satisfy $N<25m$. See [the final statements](spectral/Results.lean), [axiom audit](spectral/axioms.txt) and [full replay instructions](spectral/README.md#reproduction). The global finiteness problem still allows widely varying index sets.
+
 ## Research updates for review
 
 * [A power saving at fixed cardinality](docs/TWO_INDEX_DETERMINANT.md). This proof draft counts all perfect powers together. For three terms it gives $O_\epsilon(X^{16/17+\epsilon})$, and for fixed $r\ge4$ it gives $O_{r,\epsilon}(X^{r-2-1/32+\epsilon})$. See the [factorial curve lemma](docs/FACTORIAL_CURVE.md), [third-index estimate](docs/THIRD_INDEX.md) and the last-index estimate below. These are analytic arguments for review.

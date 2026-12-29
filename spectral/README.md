@@ -1,0 +1,98 @@
+# Spectral estimates for sums of distinct factorials
+
+This extension proves two fixed-shift finiteness statements, six exact square classifications and necessary inequalities for **arbitrary cardinality**. It leaves both unrestricted questions in [Erdős #1108](https://www.erdosproblems.com/1108) open. The main Lean entry point is [Results.lean](Results.lean). Logs are natural. All new bounds below have no conjectural hypothesis in the final Lean declarations.
+
+## Exact square shifts
+
+The table lists every natural number $n$ for which $n!+c$ is a square, including the checks at $n=0$. When using a row as a factorial prefix, require the added index to be strictly larger than the indices already used.
+
+| $c$ | Prefix of factorial indices | All $n$ | Positive roots | Lean |
+|---:|---|---|---|---|
+| 1 | 1 | 4, 5, 7 | 5, 11, 71 | `class1`, upstream |
+| 9 | 1, 2, 3 | 6 | 27 | `class9` |
+| 25 | 1, 4 | 4 | 7 | `class25` |
+| 121 | 1, 5 | 6 | 29 | `class121` |
+| 144 | 4, 5 | 7 | 72 | `class144` |
+| 5041 | 1, 7 | none | — | `class5041` |
+| 5184 | 4, 5, 7 | none | — | `class5184` |
+
+The row $c=25$ repeats index 4 and gives no extension by a distinct larger factorial. In particular `four_five_tail` proves
+
+$$
+\big(\exists y\in\mathbb N,\ 4!+5!+n!=y^2\big)\quad\Longleftrightarrow\quad n=7.
+$$
+
+This closes the square equation left after the [earlier reduction](../lean/Erdos1108Certs/TwoLargePrimeDensity.lean). The reduction of **all** three-term sums with minimum at least 2 to the two possible prefixes uses the project's separate paper and computational results. That reduction is outside the dependency graph of `four_five_tail`.
+
+## Fixed shifts and narrow intervals
+
+For every positive integer $c$, the Lean theorems `square_cutoff` and `powerful_cutoff` give
+
+$$
+\begin{aligned}
+ n!+c=y^2 &\implies n<\max(10^6,3c+8),\\
+ n!+c\text{ powerful} &\implies n<\max(10^{18},3c+8).
+\end{aligned}
+$$
+
+Powerful means $p^2\mid v$ for each prime $p\mid v$. The second statement covers powers with every exponent at least two simultaneously. The upper bound for powerful numbers is a finiteness result. No search up to $10^{18}$ is asserted.
+
+Let $S$ be a nonempty finite set of indices in $[n,N]$, $n\ge1$, and put $v=c+\sum_{i\in S}i!$. Under $3c+8\le n$, the following bounds apply.
+
+| Condition on $v$ | Threshold | Necessary width |
+|---|---|---|
+| square | $n\ge10^6$ | $10000N>10001n$ |
+| square | $n\ge10^6,\ \log n\ge170$ | $100N>109n$ |
+| powerful | $n\ge10^{18}$ | $1000N>1001n$ |
+| powerful | $n\ge10^{18},\ \log n\ge220$ | $100N>103n$ |
+
+[Cluster.lean](Cluster.lean) defines the set of **values** with a variable shift satisfying $1\le c\le C$ or $c>0,\ 3c+8\le n$, for an arbitrary fixed $C$. The theorems `square_cluster` and `powerful_cluster` give finiteness for $100N\le109n$ and $100N\le103n$ respectively. There is no restriction on the number of terms in $S$.
+
+## A bound for every split
+
+[ArbitraryShift.lean](ArbitraryShift.lean) removes the upper bound on $c$. Let $n\ge10^6$ and let $Q,c,w$ be positive integers. Suppose every prime of multiplicity one in $n!Q+c$ divides $w$. Then `arbitrary_shift` gives
+
+$$
+ (0.092\log n-3.69)n
+ < 2.5\log Q+2\log c+1.5\log w.
+$$
+
+One may take $w$ to be the product of the primes of multiplicity one. For a powerful sum take $w=1$. For $Q=1$, `powerful_shift` therefore gives $\log c>(0.046\log n-1.845)n$ with **no upper bound on $c$**.
+
+Suppose a powerful factorial sum has a nonempty low part with indices at most $m$ and a nonempty high part with indices in $[n,N]$, where $1\le m<n$ and $n\ge10^6$. Take $c$ equal to the low part and $Q$ equal to the high part divided by $n!$. The elementary bounds $c\le2m!\le 2N^m$ and $Q\le2N^{N-n}$ yield [Cut.lean](Cut.lean)
+
+$$
+ (0.092\log n-3.69)n
+ < 4.5\log 2 + \big(2m+2.5(N-n)\big)\log N.
+$$
+
+When $\log n\ge310$, this implies $4n<100m+125(N-n)$. In particular the largest index $N$ and the penultimate index $m$ satisfy $N<25m$ once $N\ge10^6$ and $\log N\ge310$. This still allows, for instance, the indices $1,a,2a$ for arbitrarily large $a$ as far as these width inequalities alone are concerned. They do not assert that such sums are powerful.
+
+## Proof structure
+
+The starting point is [Florent Tariolle's proof of Erdős #398](https://arxiv.org/abs/2612.26449), using the cyclic spectral height inequality from [OpenAI Math](https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676/lean). We use the [pinned Lean 4.36 port](https://github.com/Tariolle/brocard-ramanujan/tree/064826230832ae3fdbad50cc0b242df1a528839b). The preprint by [Goel on factorial gaps](https://hexagonmath.org/pdf/2612.02373v2) also discusses gaps from powerful numbers. We make no priority claim. Its estimates are not inputs to this proof.
+
+1. **Squares.** Write $K=4c$. If $K^3\mid n!$, coprime square extraction gives $n!Q=Kx(x+1)$ with $x>0$. The divisibility holds when $3c+8\le n$. Each prime of $x(x+1)$ divides $n\#\, Q$, where $n\#$ is the primorial. Each prime of multiplicity one divides $\binom n{\lfloor n/2\rfloor}(n+1)Q$. Applying the upstream estimate in both orientations and keeping the exact multiplier costs gives
+   $$(0.392\log n-5.375)n<4\log Q+0.392\log(4c).$$
+   These steps are in [ShiftReduction](ShiftReduction.lean), [ShiftOrders](ShiftOrders.lean), [ShiftHeight](ShiftHeight.lean), [ShiftEndpoint](ShiftEndpoint.lean) and [ShiftCore](ShiftCore.lean). [ShiftWidth](ShiftWidth.lean) handles the suffix. For the six explicit shifts, [generate.py](generate.py) emits proofs for $8\le n<10^6$. Each digit certifies $a^2\equiv-(n!+c)\pmod p$, with $p\equiv3\pmod4$ prime and $a\ne0\bmod p$. [ShiftSound](ShiftSound.lean) proves these tests sufficient. [ShiftFinite](ShiftFinite.lean) handles $0\le n<8$ and joins the three ranges.
+2. **Powerful successors.** When $c^3\mid n!$, write $A=n!Q/c$. Then $c$ is coprime to $A+1$, so powerfulness of $c(A+1)$ passes to $A+1$. [PowerHeight](PowerHeight.lean) uses $q=2$ in the cyclic inequality. The two rates are $0.364$ and $0$. A prime of multiplicity at least two on the successor side costs nothing. The other side has a rate strictly above $1/3$. [PowerBook](PowerBook.lean), [PowerCore](PowerCore.lean) and [PowerWidth](PowerWidth.lean) make the resulting estimates explicit.
+3. **Arbitrary shifts.** Put $d=\gcd(n!Q,c)$, $A=n!Q/d$, $C=c/d$ and $J=A+C$. A prime of multiplicity one in $J$ divides $dw$. A prime of $A$ divides $M=n\#\,Q$. The new [divisor](DivisorPlace.lean) and [unit](UnitPlace.lean) cases allow $C$ to have arbitrary prime orders, including order one at 2. For $D=dw$, [PrimitiveHeight](PrimitiveHeight.lean) proves
+   $$0.364\log A\le\max((\log J)/3,10)+17+0.864\log M+0.5\log D+(2/3)\log C.$$
+   For $c\le n!Q$ use $J\le2A$. After multiplying by 3, the net coefficient of $\log d$ on the right is $1.5+0.092-2<0$. The case $c>n!Q$ follows from the factorial lower bound alone.
+
+## Reproduction
+
+Use a fresh directory with Git, Python 3.10 or later, and Elan. The full proof is substantially larger than the normal CI job. From the root of this repository run
+
+```sh
+git clone https://github.com/Tariolle/brocard-ramanujan.git ../brocard-398
+git -C ../brocard-398 checkout --detach 064826230832ae3fdbad50cc0b242df1a528839b
+(cd ../brocard-398 && lake exe cache get)
+python3 -B spectral/replay.py ../brocard-398 ../proof-1108 -j 4
+```
+
+A matching Mathlib checkout and cache may instead be supplied with `--packages /path/to/lean/.lake/packages`. The output directory must be new. The driver validates all dependency revisions, regenerates six certificates, builds the import graph with Lean and compares every axiom list with the standard set. The optional `--plan` flag stops before compilation.
+
+The graph has 860 upstream modules, 252 generated modules and 20 local source modules. The upstream `Challenge` placeholder is excluded. The generated rows use `decide +kernel`. The [recorded audit](axioms.txt) contains 24 entries including the upstream theorem and global inequality. The normal CI job checks the independent arithmetic and conditional implications. Use the full replay to check the spectral inputs and all finite certificates.
+
+See [NOTICE](NOTICE) and [LICENSE](LICENSE) for the adapted files.
