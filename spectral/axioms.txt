@@ -98,3 +98,5 @@
 'Erdos1108.Spectral.cofactor_count' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos1108.Spectral.cofactor_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos1108.Spectral.tail_missing_divisor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1108.Spectral.cluster_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1108.Spectral.cluster_words' depends on axioms: [propext, Classical.choice, Quot.sound]
