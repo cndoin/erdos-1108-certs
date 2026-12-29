@@ -6,6 +6,7 @@ import PowerBook
 public import SmallCardinality
 public import RootCutoff
 public import TailContact
+public import RootCut
 import Solution
 
 @[expose] public section
@@ -132,3 +133,6 @@ end Erdos1108.Spectral
 #print axioms Erdos1108.Spectral.three_small_min
 #print axioms Erdos1108.Spectral.tail_contact
 #print axioms Erdos1108.Spectral.tail_degree
+#print axioms Erdos1108.Spectral.root_shift
+#print axioms Erdos1108.Spectral.root_cut
+#print axioms Erdos1108.Spectral.root_penultimate

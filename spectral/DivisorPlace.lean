@@ -2,7 +2,7 @@
 Adapted from the cyclic DegreeSixBound module of OpenAI Math and the
 Brocard-Ramanujan Lean project (copyright 2026 Florent Tariolle).
 Apache-2.0, see LICENSE and NOTICE in this directory.
-Allow all positive orders of the third term and use the q = 2 local predicate.
+Allow all positive orders of the third term and allow a variable spectral parameter.
 -/
 module
 public import PowerHeight
@@ -18,16 +18,16 @@ namespace OAI.NumberTheory.Beal.Cyclic.Brocard
 open Shape DegreeSix Real
 
 variable {p : Nat.Primes} {x y r t : PadicAlgCl p.val} {X Y : ℤ} {A J C : ℕ}
-variable {g α β : ℝ}
+variable {g α β q : ℝ}
 
 /-- At places dividing the third summand, a nonzero content can be
 credited back to the local estimate. -/
-@[expose] public def Allowed (p : Nat.Primes) (r t : PadicAlgCl p.val) (g : ℝ) : Prop :=
-  hex.Local p 2 (r/t) (g - hex.padMin r t) ∧ hex.padMin r t ≤ 2 / 3 * (if p.val = 2 then 1 else 0)
+@[expose] public def Allowed (q : ℝ) (p : Nat.Primes) (r t : PadicAlgCl p.val) (g : ℝ) : Prop :=
+  hex.Local p q (r/t) (g - hex.padMin r t) ∧ hex.padMin r t ≤ 2 / 3 * (if p.val = 2 then 1 else 0)
 
 private lemma regular_divisor (hr : JExact r α (α-1)) (ht : JExact t β (β-1))
     (ha : 0 ≤ α) (hb : 0 ≤ β) (hm : min α β ≤ w p) (hs : 1 ≤ α+β)
-    (hg : g ≤ -(2/3)*(α+β) - hex.vd p.val) : Allowed p r t g := by
+    (hg : g ≤ -(2/3)*(α+β) - hex.vd p.val) : Allowed q p r t g := by
   rw [Allowed,padMin,hr.val.padVal,ht.val.padVal,show (hex.n : ℝ) = 3 by norm_num [n]]
   refine ⟨.inactive (hr.div_loss ht) (by norm_num) ?_, by change _ ≤ 2/3 * w p; gcongr⟩
   rw [wild_hex, show (hex.n : ℝ) = 3 by norm_num [n]]
@@ -37,7 +37,7 @@ private lemma regular_divisor (hr : JExact r α (α-1)) (ht : JExact t β (β-1)
 
 private lemma two_divisor (hp : p.val = 2)
     (hr : JBound r 0 (-1-w p)) (ht : JBound t 0 (-1-w p))
-    (h : VExact p.val (r*t) 1) (hg : g ≤ -4) : Allowed p r t g := by
+    (h : VExact p.val (r*t) 1) (hg : g ≤ -4) : Allowed q p r t g := by
   obtain ⟨rn,tn⟩ := mul_ne_zero_iff.mp h.ne
   obtain ⟨a,ha⟩ := VExact.exists (p:=p.val) rn
   obtain ⟨b,hb⟩ := VExact.exists (p:=p.val) tn
@@ -60,7 +60,7 @@ public theorem divisor_place (h : PrimitiveSum A J C)
     (hx : x^2 = X) (hy : y^2 = Y)
     (pc : p.val ∣ C) (hg : g ≤ -(2/3)*(C.factorization p.val:ℝ) -
       (if p.val = 2 then 4 else 0) - (if p.val = 3 then 5 else 0)) :
-    Allowed p (y+x) (y-x) g := by
+    Allowed q p (y+x) (y-x) g := by
   have hc := int_exact p (X := Y-X) (by omega) h.c_pos
   rw [Int.cast_sub, ← hy, ← hx] at hc
   have hz : A.factorization p.val = 0 := by

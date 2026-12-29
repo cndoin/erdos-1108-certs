@@ -22,9 +22,12 @@ variable {p : Nat.Primes} {x y : PadicAlgCl p.val} {X Y : ℤ} {A J C : ℕ}
 public theorem unit_place (h : PrimitiveSum A J C)
     (hX : X.natAbs = A) (hY : Y.natAbs = J) (hd : Y-X = C)
     (hx : x^2 = X) (hy : y^2 = Y) (pc : ¬p.val ∣ C)
-    {g : ℝ} (hg : g ≤ powerContribution A J p)
+    {q g : ℝ} (f : Bool → ℕ → ℝ) (hf : ∀ s, f s 0 = 0)
+    (hmark : ∀ {z : PadicAlgCl p.val} (s : Bool) {k : ℕ}, 0 < k → (p.val = 3 → 5 ≤ k) →
+      JBound (z - ε s) ((k:ℝ)/2) ((k:ℝ)/2 - 1) → hex.Local p q z (f s k))
+    (hg : g ≤ f true (A.factorization p.val) + f false (J.factorization p.val))
     (hbad : p.val = 3 → A.factorization 3 + J.factorization 3 < 5 → g ≤ -3) :
-    Allowed p (y+x) (y-x) g := by
+    Allowed q p (y+x) (y-x) g := by
   have ha := coarseRoot (p:=p) hX h.a_pos hx
   have hb := coarseRoot (p:=p) hY h.b_pos hy
   have hc := int_exact p (X := Y-X) (by omega) h.c_pos
@@ -53,19 +56,18 @@ public theorem unit_place (h : PrimitiveSum A J C)
   have hp3 : p.val = 3 → 5 ≤ A.factorization p.val + J.factorization p.val := by
     intro hp; rw [hp]; omega
   apply Local.mono _ hg
-  unfold powerContribution
   by_cases pa : p.val ∣ A
   · have pj : ¬p.val ∣ J := fun hj =>
       p.property.not_dvd_one (h.ab.gcd_eq_one ▸ Nat.dvd_gcd pa hj)
     rw [Nat.factorization_eq_zero_of_not_dvd pj] at hp3 ⊢
-    rw [show powerGain p false 0 = 0 from rfl, add_zero]
-    exact powerMarked true (p.property.factorization_pos_of_dvd h.a_pos.ne' pa)
+    rw [hf false, add_zero]
+    exact hmark true (p.property.factorization_pos_of_dvd h.a_pos.ne' pa)
       (by simpa using hp3) near
   have pa' := Nat.factorization_eq_zero_of_not_dvd pa
   rw [pa'] at hp3 ⊢
-  rw [show powerGain p true 0 = 0 from rfl, zero_add]
+  rw [hf true, zero_add]
   by_cases pj : p.val ∣ J
-  · exact powerMarked false (p.property.factorization_pos_of_dvd h.b_pos.ne' pj)
+  · exact hmark false (p.property.factorization_pos_of_dvd h.b_pos.ne' pj)
       (by simpa using hp3) far
   have pj' := Nat.factorization_eq_zero_of_not_dvd pj
   have p3 : p.val ≠ 3 := by rw [pj'] at hp3; omega
@@ -79,7 +81,7 @@ public theorem unit_place (h : PrimitiveSum A J C)
   have hv := (unitRoot hY h.b_pos hy pj' p2).bound
   have hz : JExact ((y+x)/(y-x)) 0 (0-0) := by
     simpa using ((hv.add hu).exact hr).div ((hv.sub hu).exact ht)
-  rw [pj', show powerGain p false 0 = 0 from rfl]
+  rw [pj', hf false]
   exact Local.inactive hz le_rfl (by norm_num [vd,wild,n,p3])
 
 end OAI.NumberTheory.Beal.Cyclic.Brocard

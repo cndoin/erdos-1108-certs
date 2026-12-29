@@ -72,6 +72,25 @@ When $\log n\ge310$, this implies $4n<100m+125(N-n)$. In particular the largest 
 
 [SmallCardinality.lean](SmallCardinality.lean) also proves $N<1000m$ for $N\ge10^{18}$. Combining this with Bertrand's theorem bounds powerful sums of three terms whose minimum is between 2 and $10^7$. The [large-minimum proof](../docs/SMALL_CARDINALITY_FINITE.md) uses separate published prime estimates.
 
+## Bounds using the exponent itself
+
+[RootHeight.lean](RootHeight.lean), [RootShift.lean](RootShift.lean) and [RootCut.lean](RootCut.lean) give a second estimate using both sides of the cyclic inequality with parameter 4. For $n\ge10^6$, $c,Q>0$, $k\ge2$ and $n!Q+c=y^k$, the theorem **root_shift** gives
+$$
+ (0.392\log n-3.77)n < 2.035\log Q + 2\log c + 0.93\log y.
+$$
+In the notation for a split above, **root_cut** replaces the right side by $4.035\log2+(2m+2.035(N-n))\log N+0.93\log y$. In particular, if $m<N$ are the final two indices, $N\ge10^6$ and $\log N\ge310$, **root_penultimate** proves
+$$
+ 379kN < 2000km+930N.
+$$
+For $k=4,8,24$ this forces respectively $N<14m$, $N<8m$, $N<6m$, without any restriction on the number of terms. For small $k$ keep the earlier powerful bound as well.
+
+In the primitive equation $A+C=J$, use $M=n\#\,Q$. The prime supports of $A$ and $J$ are disjoint. If a prime of $J$ is outside $M$, it cannot divide the removed gcd, so it divides $y$ and occurs at least twice in $J$. The two rates $0.309$ and $0.155$ then give
+$$
+ 0.309\log A +0.155\log J\le\max((\log J)/3,10)+17+
+ 0.809\log M+0.31\log y+(2/3)\log C.
+$$
+The global argument and the cases at the primes of $C$ are shared with the parameter 2 proof. The root estimate keeps the cost of the base separate so one can use $k\log y\le\log2+N\log N$ on factorial sums.
+
 ## Two moving indices
 
 [TailContact.lean](TailContact.lean) proves the local prime-power divisibility given a contact identity, a unit and a choice of residue modulo the prime. It also verifies the real inequality and rounding step for the choice of interpolation degree. [The paper argument](../docs/TWO_TAIL_EXPONENTS.md) combines these with the shift bound and a progression estimate to obtain finiteness of $c+a!+b!=y^k$ for fixed positive $c$ and the union over $k\nmid24$. The whole argument is not a Lean theorem.
@@ -101,6 +120,6 @@ python3 -B spectral/replay.py ../brocard-398 ../proof-1108 -j 4
 
 A matching Mathlib checkout and cache may instead be supplied with `--packages /path/to/lean/.lake/packages`. The output directory must be new. The driver validates all dependency revisions, regenerates six certificates, builds the import graph with Lean and compares every axiom list with the standard set. The optional `--plan` flag stops before compilation.
 
-The graph has 860 upstream modules, 252 generated modules and 23 local source modules. The upstream `Challenge` placeholder is excluded. The generated rows use `decide +kernel`. The [recorded audit](axioms.txt) contains 32 entries including the upstream theorem and global inequality. The normal CI job checks the independent arithmetic and conditional implications. Use the full replay to check the spectral inputs and all finite certificates.
+The graph has 860 upstream modules, 252 generated modules and 26 local source modules. The upstream `Challenge` placeholder is excluded. The generated rows use `decide +kernel`. The [recorded audit](axioms.txt) contains 35 entries including the upstream theorem and global inequality. The normal CI job checks the independent arithmetic and conditional implications. Use the full replay to check the spectral inputs and all finite certificates.
 
 See [NOTICE](NOTICE) and [LICENSE](LICENSE) for the adapted files.
