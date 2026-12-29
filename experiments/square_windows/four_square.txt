@@ -1,0 +1,28 @@
+largest prime bound 1000121 max p-c 308
+pairs 22525508
+witness 1002049 11265055
+witness 1002061 5630417
+witness 1002073 2814499
+witness 1002077 1409081
+witness 1002083 703248
+witness 1002091 351350
+witness 1002101 176410
+witness 1002109 87789
+witness 1002121 43734
+witness 1002143 21729
+witness 1002149 11124
+witness 1002151 5490
+witness 1002173 2831
+witness 1002191 1396
+witness 1002227 676
+witness 1002241 332
+witness 1002247 168
+witness 1002257 96
+witness 1002259 36
+witness 1002263 19
+witness 1002289 14
+witness 1002299 7
+witness 1002341 3
+witness 1002343 3
+witness 1002349 1
+PASS. Only c=7 requires a separate tail test.
