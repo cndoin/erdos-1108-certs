@@ -19,6 +19,7 @@ public import CutRoot
 public import ThinPair
 public import Cofactor
 public import ClusterGrid
+public import FreshSimple
 public import RootCut
 public import LowOrders
 public import CompletionCount
@@ -218,3 +219,5 @@ end Erdos1108.Spectral
 #print axioms Erdos1108.Spectral.tail_missing_divisor
 #print axioms Erdos1108.Spectral.cluster_grid
 #print axioms Erdos1108.Spectral.cluster_words
+#print axioms Erdos1108.Spectral.fresh_square
+#print axioms Erdos1108.Spectral.fresh_scale
