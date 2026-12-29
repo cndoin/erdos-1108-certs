@@ -3,6 +3,7 @@ public import Cluster
 public import ShiftFinite
 import ShiftHeight
 import PowerBook
+import PrimitiveHeight
 import Solution
 
 @[expose] public section
