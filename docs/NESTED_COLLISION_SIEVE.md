@@ -3,7 +3,7 @@
 **Status.** Proposed analytic proof for independent review. This note
 strengthens the [above-index sieve](ABOVE_INDEX_SIEVE.md) by replacing
 the single collision estimate with a nested family of shorter intervals.
-No numerical onset, Lean proof or priority claim is asserted.
+No numerical onset, complete Lean proof or priority claim is asserted.
 
 ## 1. Statement
 
@@ -229,3 +229,15 @@ relative to the product, proving (1).
 The [finite controls](../experiments/nested_collision_controls.py)
 check the auxiliary inequalities and exponent arithmetic. These
 checks do not replace the asymptotic argument.
+
+## 6. Formal coverage
+
+[AuditNestedCollision.lean](../lean/AuditNestedCollision.lean) checks five
+finite steps. The convolution lemma takes the two input mass functions
+on a finite additive group and bounds their collision sum after convolution.
+The other lemmas verify the diagonal inequality, summation of a pointwise
+hit bound, its iteration over nonempty classes and the discounted profile
+cost. In particular the pointwise divisor estimate is an explicit
+hypothesis of the summation lemma and is proved on paper in Section 3.
+The analytic comparison of exponents and the transition to a sieve
+asymptotic are not covered by these declarations.
