@@ -103,14 +103,15 @@ jobs:
           print(f"OK: all {len(lines)} Core declarations depend only on {sorted(allowed)}.")
           PY
 
-      - name: Run the three simple-prime algebra checks
+      - name: Audit simple-prime algebra and the local power extension
         run: |
           set -euo pipefail
           lake env lean AuditSimplePrime.lean | tee /tmp/simple-prime.out
+          lake env lean AuditLocalPower.lean | tee -a /tmp/simple-prime.out
           python3 - <<'PY'
           import re
           text = open('/tmp/simple-prime.out', encoding='utf-8').read()
-          expected = {'simple_prime_excludes_completion', 'dense_prefix_obstruction', 'three_phase_identity'}
+          expected = {'simple_prime_excludes_completion', 'dense_prefix_obstruction', 'three_phase_identity', 'local_power_extension'}
           rows = re.findall(r"'Erdos1108\.(\w+)' depends on axioms: \[([^\]]*)\]", text)
           if {name for name,_ in rows} != expected or 'sorryAx' in text:
               raise SystemExit('Missing simple-prime audit results or sorryAx present')

@@ -161,6 +161,12 @@ half, which has probability $\ll\sum_{p>N/2}1/p^2$. The combined event
 is determined by the first $N$ bits. Formula (3) now gives matching
 upper and lower asymptotics for (1).
 
+**Formal check.** [AuditLocalPower.lean](../lean/AuditLocalPower.lean)
+proves the coprime-prefix construction for every nonempty positive-index
+prefix, with all new indices strictly between $N$ and $M$ and exponent
+$1+\varphi(M)$. The exponent can vary with $M$. This formalization does
+not concern the asymptotic counts or the more general nonunit case.
+
 **Implication for the global problem.** Any proof that every sufficiently
 long prefix fails some congruence irrespective of continuation would
 contradict the construction. A complete argument can still use the
