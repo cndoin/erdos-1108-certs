@@ -1,6 +1,6 @@
 # Explicit exponent lists with four factorials
 
-For the subfamily $a\ge\eta N$ with $\eta>0$ fixed, the [comparable-tail proof](COMPARABLE_TAILS.md) leaves only $k=2,4$. The bounds below also treat smaller $a$.
+For the subfamily $a\ge N/(\log N)^{1-\epsilon}$ with $\epsilon>0$ fixed, the [slow-ratio proof](SLOW_RATIOS.md) leaves only $k=2,4$. The bounds below also treat smaller $a$.
 
 Consider $1+a!+b!+N!=y^k$ with $1<a<b<N$, $k\ge2$. The following restrictions are asymptotic. They bound the **full** exponent $k$, including its prime-power factors.
 
