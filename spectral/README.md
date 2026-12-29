@@ -91,6 +91,14 @@ $$
 $$
 The global argument and the cases at the primes of $C$ are shared with the parameter 2 proof. The root estimate keeps the cost of the base separate so one can use $k\log y\le\log2+N\log N$ on factorial sums.
 
+## Prime orders after deleting the largest factorial
+
+Write $F=U+N!$, where $U$ contains all terms except the last. If both $F$ and $U$ are powerful, and at least one is 3-full, [TruncatedGap](TruncatedGap.lean) and [TruncatedSpan](TruncatedSpan.lean) give
+$$
+ g\log N < 41N,\qquad (N-m)\log N < 41(r-1)N
+$$
+for $N\ge2000$, every consecutive gap $g$, minimum $m$, and $r\ge2$ terms. The Lean statements allow any exceptions at primes up to $N$ and add $29\log w$ to $41N$ when further exceptions divide $w$. See the [deduction for fixed cardinality](../docs/PRIME_ORDERS_AFTER_DELETION.md) and the lower bounds for prime products in the remaining cases.
+
 ## Two moving indices
 
 [TailContact.lean](TailContact.lean) proves the local prime-power divisibility given a contact identity, a unit and a choice of residue modulo the prime. It also verifies the real inequality and rounding step for the choice of interpolation degree. [The paper argument](../docs/TWO_TAIL_EXPONENTS.md) combines these with the shift bound and a progression estimate to obtain finiteness of $c+a!+b!=y^k$ for fixed positive $c$ and the union over $k\nmid24$. The whole argument is not a Lean theorem.
@@ -120,6 +128,6 @@ python3 -B spectral/replay.py ../brocard-398 ../proof-1108 -j 4
 
 A matching Mathlib checkout and cache may instead be supplied with `--packages /path/to/lean/.lake/packages`. The output directory must be new. The driver validates all dependency revisions, regenerates six certificates, builds the import graph with Lean and compares every axiom list with the standard set. The optional `--plan` flag stops before compilation.
 
-The graph has 860 upstream modules, 252 generated modules and 26 local source modules. The upstream `Challenge` placeholder is excluded. The generated rows use `decide +kernel`. The [recorded audit](axioms.txt) contains 35 entries including the upstream theorem and global inequality. The normal CI job checks the independent arithmetic and conditional implications. Use the full replay to check the spectral inputs and all finite certificates.
+The graph has 860 upstream modules, 252 generated modules and 30 local source modules. The upstream `Challenge` placeholder is excluded. The generated rows use `decide +kernel`. The [recorded audit](axioms.txt) contains 41 entries including the upstream theorem and global inequality. The normal CI job checks the independent arithmetic and conditional implications. Use the full replay to check the spectral inputs and all finite certificates.
 
 See [NOTICE](NOTICE) and [LICENSE](LICENSE) for the adapted files.

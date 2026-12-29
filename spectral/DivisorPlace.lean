@@ -26,8 +26,9 @@ credited back to the local estimate. -/
   hex.Local p q (r/t) (g - hex.padMin r t) ∧ hex.padMin r t ≤ 2 / 3 * (if p.val = 2 then 1 else 0)
 
 private lemma regular_divisor (hr : JExact r α (α-1)) (ht : JExact t β (β-1))
-    (ha : 0 ≤ α) (hb : 0 ≤ β) (hm : min α β ≤ w p) (hs : 1 ≤ α+β)
-    (hg : g ≤ -(2/3)*(α+β) - hex.vd p.val) : Allowed q p r t g := by
+    (ha : 0 ≤ α) (hb : 0 ≤ β) (hm : min α β ≤ w p)
+    (hg0 : g ≤ -hex.vd p.val)
+    (hg : g ≤ (α+β)/3 - 1 - hex.vd p.val) : Allowed q p r t g := by
   rw [Allowed,padMin,hr.val.padVal,ht.val.padVal,show (hex.n : ℝ) = 3 by norm_num [n]]
   refine ⟨.inactive (hr.div_loss ht) (by norm_num) ?_, by change _ ≤ 2/3 * w p; gcongr⟩
   rw [wild_hex, show (hex.n : ℝ) = 3 by norm_num [n]]
@@ -55,10 +56,13 @@ private lemma two_divisor (hp : p.val = 2)
     apply le_min <;> linarith [le_min h1 h2,abs_nonneg (a-b)]
   · linarith [min_le_left a b]
 
-public theorem divisor_place (h : PrimitiveSum A J C)
+/-- At orders three and higher only the exceptional primes cost anything. -/
+public theorem divisor_place_truncated (h : PrimitiveSum A J C)
     (hX : X.natAbs = A) (hY : Y.natAbs = J) (hd : Y-X = C)
     (hx : x^2 = X) (hy : y^2 = Y)
-    (pc : p.val ∣ C) (hg : g ≤ -(2/3)*(C.factorization p.val:ℝ) -
+    (pc : p.val ∣ C)
+    (hg0 : g ≤ -(if p.val = 2 then 4 else 0) - (if p.val = 3 then 5 else 0))
+    (hg : g ≤ (C.factorization p.val:ℝ)/3 - 1 -
       (if p.val = 2 then 4 else 0) - (if p.val = 3 then 5 else 0)) :
     Allowed q p (y+x) (y-x) g := by
   have hc := int_exact p (X := Y-X) (by omega) h.c_pos
@@ -76,8 +80,7 @@ public theorem divisor_place (h : PrimitiveSum A J C)
     apply two_divisor htwo.1 (hJ.add hA) (hJ.sub hA)
     · rw [← sq_sub_sq]
       simpa [htwo.2] using hc.val
-    · norm_num [htwo.1] at hg
-      linarith
+    · simpa [htwo.1] using hg0
   have h2 : 2*w p ≤ (C.factorization p.val:ℝ) := by
     by_cases hp : p.val = 2
     · rw [show w p = 1 from ite_eq_left hp, mul_one]
@@ -93,7 +96,10 @@ public theorem divisor_place (h : PrimitiveSum A J C)
     have ht := hs.of_pow (two p)
     simp only [Nat.cast_ofNat, zero_div, sub_zero] at ht
     exact ht.mono (by linarith)
-  have hg' : g ≤ -(2/3)*(C.factorization p.val:ℝ) - hex.vd p.val := by
+  have hg0' : g ≤ -hex.vd p.val := by
+    by_cases hp : p.val = 2 <;> by_cases hp' : p.val = 3 <;>
+      norm_num [vd,wild,n,hp,hp'] at hg0 ⊢ <;> linarith
+  have hg' : g ≤ (C.factorization p.val:ℝ)/3 - 1 - hex.vd p.val := by
     by_cases hp : p.val = 2 <;> by_cases hp' : p.val = 3 <;>
       norm_num [vd,wild,n,hp,hp'] at hg ⊢ <;> linarith
   rcases hc.peel_sq hu (show VExact p.val 2 (w p) from VExact.two)
@@ -101,6 +107,16 @@ public theorem divisor_place (h : PrimitiveSum A J C)
     apply regular_divisor hr ht (by linarith) (by linarith) _ (by linarith) (by linarith)
   · exact min_le_left ..
   · exact min_le_right ..
+
+public theorem divisor_place (h : PrimitiveSum A J C)
+    (hX : X.natAbs = A) (hY : Y.natAbs = J) (hd : Y-X = C)
+    (hx : x^2 = X) (hy : y^2 = Y)
+    (pc : p.val ∣ C) (hg : g ≤ -(2/3)*(C.factorization p.val:ℝ) -
+      (if p.val = 2 then 4 else 0) - (if p.val = 3 then 5 else 0)) :
+    Allowed q p (y+x) (y-x) g := by
+  have he : (1:ℝ) ≤ C.factorization p.val := by
+    exact_mod_cast p.property.factorization_pos_of_dvd h.c_pos.ne' pc
+  apply divisor_place_truncated h hX hY hd hx hy pc <;> linarith only [he,hg]
 
 end OAI.NumberTheory.Beal.Cyclic.Brocard
 #print axioms OAI.NumberTheory.Beal.Cyclic.Brocard.divisor_place

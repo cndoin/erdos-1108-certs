@@ -16,6 +16,8 @@ The [small-cardinality argument](docs/SMALL_CARDINALITY_FINITE.md) combines Lean
 
 For an exact $k$-th power the [exponent-dependent Lean inequality](spectral/RootCut.lean) gives $379kN<2000km+930N$ under the same large-index hypotheses. This gives $N<14m$ for fourth powers and $N<8m$ for eighth powers, with no restriction on the number of terms.
 
+[Deleting the largest factorial](docs/PRIME_ORDERS_AFTER_DELETION.md) gives another necessary condition. If the sum and the remaining prefix are both powerful, with one of them 3-full, each adjacent gap $g$ satisfies $g\log N<41N$ for $N\ge2000$. Combining the Lean result with Brindza and Erdős gives finiteness under these extra hypotheses for every fixed number of terms.
+
 ## Research updates for review
 
 * [Two moving factorials](docs/TWO_TAIL_EXPONENTS.md). For any fixed $c>0$ the paper argument proves finiteness of $c+a!+b!=y^k$ for the union of exponents $k\ge2$ not dividing 24. It uses the spectral theorem and two [Lean interpolation steps](spectral/TailContact.lean).

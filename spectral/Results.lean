@@ -7,6 +7,7 @@ public import SmallCardinality
 public import RootCutoff
 public import TailContact
 public import RootCut
+public import TruncatedSpan
 import Solution
 
 @[expose] public section
@@ -136,3 +137,9 @@ end Erdos1108.Spectral
 #print axioms Erdos1108.Spectral.root_shift
 #print axioms Erdos1108.Spectral.root_cut
 #print axioms Erdos1108.Spectral.root_penultimate
+#print axioms Erdos1108.Spectral.truncated_height
+#print axioms Erdos1108.Spectral.joint_factor
+#print axioms Erdos1108.Spectral.joint_gap
+#print axioms Erdos1108.Spectral.joint_gap_set
+#print axioms Erdos1108.Spectral.high_power_gaps
+#print axioms Erdos1108.Spectral.joint_span
