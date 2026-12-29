@@ -113,10 +113,12 @@ jobs:
           lake env lean AuditAuxiliary.lean | tee -a /tmp/simple-prime.out
           lake env lean AuditVandermonde.lean | tee -a /tmp/simple-prime.out
           lake env lean AuditQuadratic.lean | tee -a /tmp/simple-prime.out
+          lake env lean ../spectral/ShiftReduction.lean | tee -a /tmp/simple-prime.out
           python3 - <<'PY'
           import re
           text = open('/tmp/simple-prime.out', encoding='utf-8').read()
-          expected = {'simple_prime_excludes_completion', 'dense_prefix_obstruction', 'three_phase_identity', 'local_power_extension',
+          expected = {'Spectral.shift_to_neighbors', 'Spectral.cube_scale_dvd',
+                      'simple_prime_excludes_completion', 'dense_prefix_obstruction', 'three_phase_identity', 'local_power_extension',
                       'nested_profile_cost', 'nested_diagonal_bound', 'collision_translate_le',
                       'nested_collision_step', 'nested_collision_iterate',
                       'square_mixed_step', 'difference_projection', 'one_bit_distance',
@@ -124,7 +126,7 @@ jobs:
                       'short_vector_count', 'auxiliary_columns_dvd', 'auxiliary_det_zero',
                       'monic_differences_dvd', 'difference_floor_remainder',
                       'orthogonal_sieve_moment', 'sieve_zero_hit_bound'}
-          rows = re.findall(r"'Erdos1108\.(\w+)' depends on axioms: \[([^\]]*)\]", text)
+          rows = re.findall(r"'Erdos1108\.([\w.]+)' depends on axioms: \[([^\]]*)\]", text)
           if {name for name,_ in rows} != expected or 'sorryAx' in text:
               raise SystemExit('Missing research audit results or sorryAx present')
           for name, axioms in rows:
