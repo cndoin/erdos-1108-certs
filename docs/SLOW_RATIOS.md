@@ -1,5 +1,7 @@
 # Three moving factorials with a slowly growing index ratio
 
+The [prime separation argument using residue classes](POWER_RANGE.md) extends the result to $a\ge N^{39/40}$.
+
 **Theorem (paper proof for review).** Fix $c\in\mathbb Z_{>0}$. There is no sequence of solutions
 $$
  c+a!+b!+N!=y^k,\qquad 1\le a<b<N,\quad y,k\ge2,\quad k\notin\{2,4\},
