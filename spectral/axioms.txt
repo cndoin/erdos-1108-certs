@@ -28,3 +28,5 @@
 'Erdos1108.Spectral.penultimate_effective' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos1108.Spectral.two_small_min' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos1108.Spectral.three_small_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1108.Spectral.tail_contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1108.Spectral.tail_degree' depends on axioms: [propext, Classical.choice, Quot.sound]

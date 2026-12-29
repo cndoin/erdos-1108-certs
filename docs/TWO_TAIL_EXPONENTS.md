@@ -95,6 +95,8 @@ Single terms with index above 1 fail by Bertrand's theorem. Pairs and triples st
 
 ## Verification scope
 
+[TailContact.lean](../spectral/TailContact.lean) verifies the degree choice in `tail_degree` with $\rho=1/q$. It also checks an algebraic variant of the local step in `tail_contact`. Put $P=-u^dc^i A_i(z/c)$, $B=c^i B_i(z/c)$ and $w=Y^d$. The formal identity implies $z^t\mid P^q-(c+z)B^q$ since the polynomial in $z$ has integer coefficients and its first $t$ coefficients vanish. The constant terms give $P\equiv wB\pmod p$ for retained primes. After discarding the finitely many primes dividing the nonzero constant term of $P$, the lemma gives $p^{e_p}\mid P-wB=-H_i$. Discarding these primes costs $O_{K,i,c}(a)$ in logarithmic weight. The lemma takes the contact identity and branch congruence as hypotheses.
+
 The [arithmetic controls](../experiments/two_tail_exponent_controls.py) check interpolation, leading coefficients, reduced classes, the two linear pieces of the degree selection and modular divisibility in both regimes of the minimum. They test $u=1,2$ and include $q=4$. Run
 
 ~~~sh

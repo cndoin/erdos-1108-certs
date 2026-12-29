@@ -5,6 +5,7 @@ import ShiftHeight
 import PowerBook
 public import SmallCardinality
 public import RootCutoff
+public import TailContact
 import Solution
 
 @[expose] public section
@@ -129,3 +130,5 @@ end Erdos1108.Spectral
 #print axioms Erdos1108.Spectral.penultimate_effective
 #print axioms Erdos1108.Spectral.two_small_min
 #print axioms Erdos1108.Spectral.three_small_min
+#print axioms Erdos1108.Spectral.tail_contact
+#print axioms Erdos1108.Spectral.tail_degree
