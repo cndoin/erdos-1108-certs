@@ -1,5 +1,7 @@
 # Exponents outside the divisors of 24 with two moving factorials
 
+The [two-variable extension](BIVARIATE_TAILS.md) treats the additional exponents 3 and 8, leaving only 2 and 4 in the two-moving-factorial problem.
+
 **Theorem (paper proof for review).** Fix any positive integer $c$. There are only finitely many tuples
 $$
  (a,b,y,k),\qquad 1\le a<b,\quad y\ge2,\quad k\ge2,\quad

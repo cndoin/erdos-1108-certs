@@ -22,6 +22,8 @@ For an exact $k$-th power the [exponent-dependent Lean inequality](spectral/Root
 
 ## Research updates for review
 
+* [Two moving factorials](docs/BIVARIATE_TAILS.md). The paper argument reduces $c+a!+b!=y^k$ for fixed positive $c$ and $y\ge2$ to the exponents 2 and 4, up to finitely many tuples in all other exponents combined. It uses weighted interpolation in both factorials, including a nonvanishing argument for tied monomials.
+
 * [Two completions of a common prefix](docs/COMPLETION_SEPARATION.md). For each fixed $r$ the number of 3-full extensions of an $(r-1)$-term prefix by one factorial is bounded uniformly in the prefix. This gives $O_r(X^{r-2})$ sets with 3-full sum among $r$-subsets of $[1,X]$ for $r\ge2$.
 
 * [Two moving factorials](docs/TWO_TAIL_EXPONENTS.md). For any fixed $c>0$ the paper argument proves finiteness of $c+a!+b!=y^k$ for the union of exponents $k\ge2$ not dividing 24. It uses the spectral theorem and two [Lean interpolation steps](spectral/TailContact.lean).
