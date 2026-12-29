@@ -62,3 +62,13 @@ Lifting these roots proves the claim. The size restriction is relevant: with six
 Use the generic factorization of [the scale argument](SCALE_HEIGHT.md#2-weight-carried-by-simple-factors). For the rounded direction with parameter $R$ the exponents satisfy $e_i/R\to\lambda_i-\lambda_0$. For every sufficiently large **fixed** $R$, Section 1 with $M=2e_k$ yields (3) eventually. Section 2 then gives at least $\min_i(e_i-e_{i-1})$ simple roots. As in that argument only factors of multiplicity one can contribute. Divide by $R$ and let $R$ tend to infinity to get simple-factor weight at least $\delta$. The geometric transfer in Sections 3 and 4 of the same reference proves the asserted lower bound.
 
 The distinction from the [vertex test](SCALE_VERTICES.md) is that the support can even lie on a single rational line with many intermediate points. The distinction from [the all-group edge bound](SCALE_HEIGHT.md) is the absence of restrictions on all intermediate groups at the cost of using the minimum gap.
+
+## 4. A six-term obstruction to the method
+
+Take $p=7$, $n=5$ and
+$$
+                       (1+V)^2(1+7^7 V)^3.
+$$
+All six coefficients are positive and their 7-adic orders from degree zero up are $0,0,0,7,14,21$. The rise is $21\equiv1\pmod{10}$, so (3) holds. Nevertheless the two roots have multiplicities two and three. This refutes the polynomial criterion for six terms. It is not a factorial-sum counterexample.
+
+[OuterEdges.lean](../spectral/OuterEdges.lean) verifies the primitive chord, two-edge parity, root-count arithmetic and the vanishing derivative of a product of a square and a cube at any root. The Newton polygon and height arguments are on paper. Run `python -B -S -O experiments/outer_edge_controls.py` for 142,785 small polygons including 11 two-trinomial cases, and the six-term obstruction. The program counts simple roots of the edge reductions over the algebraic closure via polynomial gcds.
