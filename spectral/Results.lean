@@ -5,7 +5,7 @@ import ShiftHeight
 import PowerBook
 public import SmallCardinality
 public import RootCutoff
-public import BivariateTail
+public import ComparableTail
 public import RootCut
 public import LowOrders
 public import CompletionCount
@@ -164,3 +164,5 @@ end Erdos1108.Spectral
 #print axioms Erdos1108.Spectral.bivariate_budget
 #print axioms Erdos1108.Spectral.bivariate_order
 #print axioms Erdos1108.Spectral.bivariate_lift
+#print axioms Erdos1108.Spectral.graded_margin
+#print axioms Erdos1108.Spectral.graded_order

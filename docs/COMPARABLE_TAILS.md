@@ -99,3 +99,9 @@ At every other prime $p\le a$ except $q$ itself, $Y\equiv1\bmod p$ and $v_p(Y-1)
 * For fourth powers $Y^4=c+\sum_i x_i$, $c=u^4$, the two signs $Y\equiv\pm u$ have weight tending to $1/4$ **each**. Both are bounded above by (3) for $q=4$. Together they already contain the primes $p\equiv3\bmod4$ outside divisors of $u$, of weight tending to $1/2$. Hence the weight of primes $p\equiv1\bmod4$ with $Y^2\equiv-u^2\bmod p$ tends to $1/2$.
 
 These are necessary distributions along a hypothetical unbounded sequence. They give neither existence nor a contradiction for squares. The proof permits any fixed number of comparable moving indices, with any additional fixed positive shift. The number of moving indices and the ratio bound are not uniform. The unrestricted questions of Erdős #1108 remain open.
+
+## Checks
+
+[ComparableTail.lean](../spectral/ComparableTail.lean) proves the strict dimension margin for every positive integer $l$ by continuity of two finite geometric sums. It also proves the divisibility implication for weighted monomial support with any finite number of variables. The growth law, subsequence arguments, irreducibility and asymptotic steps above remain on paper.
+
+The command `python -B -S -O experiments/comparable_tail_controls.py` checks 364 reductions using the consecutive-factorial relation, 720 dimension margins in dimensions 1 through 40 and seven forced-branch counts. In the quotient by $XW-Z^2-XZ$, the kept monomials of total degree $d$ with no $XW$ factor number $2d+1$. The script verifies degree preservation and evaluation at three factorial triples.
