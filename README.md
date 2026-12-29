@@ -24,6 +24,8 @@ For an exact $k$-th power the [exponent-dependent Lean inequality](spectral/Root
 
 [External height inputs](docs/HEIGHT_REPLAY.md#local-result) have a separate Lean 4.34.1 rebuild. Both the truncated height inequality and sharp higher abc passed their [axiom checks](spectral/height-axioms.txt) after compilation of 1,507 OAI modules with cached dependencies. The geometric applications to factorial sums below remain paper arguments.
 
+[Minima for large powers](docs/NODES.md) gives a power saving for all $k\ge m^{1/4+\eta}$ in union. In particular at most $O(X^{0.942})$ minima $m\le X$ admit a power of exponent at least $m^{0.28}$. Lean checks a table of six prime-power tests and one elimination identity. The interpolation and counting argument are on paper.
+
 [Prefixes of large powers](docs/CROSSING.md) gives an unconditional lower bound $\gg_\eta(\log m)^2/\log\log m$ for the number of terms below $(m+k)!$ when the minimum is $m$ and the exponent satisfies $k\ge m^{1/4+\eta}$. Just the top $O_\eta(k\log\log m/\log m)$ bits below that cut determine all earlier bits. Three prime-order steps are in Lean.
 
 [Small remaining roots](docs/SMALL_SCALE.md) completes the uniform bound for binary sums $Bz^q$ with maximum $n$. For any prescribed $B\ge1$, $q\ge2$, put $R=\max(0,\log(n!/B))/(q\log n)$. There are at most $C_\epsilon 2^{(1/2+\epsilon)R}$ such sums for every $\epsilon>0$. Lean checks the pivot selection inequality, the factorial ratio error bound and the affine diameter bound.

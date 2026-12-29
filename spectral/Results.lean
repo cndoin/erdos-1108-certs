@@ -34,6 +34,7 @@ public import ColumnSums
 public import CommonPower
 public import SmallScale
 public import Crossing
+public import Nodes
 public import RootCut
 public import LowOrders
 public import CompletionCount
@@ -269,3 +270,5 @@ end Erdos1108.Spectral
 #print axioms Erdos1108.Spectral.legendre_compare
 #print axioms Erdos1108.Spectral.unique_crossing
 #print axioms Erdos1108.Spectral.crossing_divisor
+#print axioms Erdos1108.Spectral.bounded_node
+#print axioms Erdos1108.Spectral.shifted_elimination
