@@ -46,3 +46,5 @@
 'Erdos1108.Spectral.supported_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos1108.Spectral.completion_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos1108.Spectral.completion_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1108.Spectral.completion_gcd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1108.Spectral.completion_window' depends on axioms: [propext, Classical.choice, Quot.sound]

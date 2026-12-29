@@ -8,7 +8,7 @@ public import RootCutoff
 public import TailContact
 public import RootCut
 public import LowOrders
-public import CompletionGap
+public import CompletionGcd
 import Solution
 
 @[expose] public section
@@ -151,3 +151,5 @@ end Erdos1108.Spectral
 #print axioms Erdos1108.Spectral.supported_pair
 #print axioms Erdos1108.Spectral.completion_gap
 #print axioms Erdos1108.Spectral.completion_unique
+#print axioms Erdos1108.Spectral.completion_gcd
+#print axioms Erdos1108.Spectral.completion_window
