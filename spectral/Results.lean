@@ -17,6 +17,7 @@ public import RowAvoidance
 public import TieBudget
 public import CutRoot
 public import ThinPair
+public import Cofactor
 public import RootCut
 public import LowOrders
 public import CompletionCount
@@ -211,3 +212,6 @@ end Erdos1108.Spectral
 #print axioms Erdos1108.Spectral.thin_first_pair
 #print axioms Erdos1108.Spectral.thin_second_pair
 #print axioms Erdos1108.Spectral.thin_third_pair
+#print axioms Erdos1108.Spectral.cofactor_count
+#print axioms Erdos1108.Spectral.cofactor_triangle
+#print axioms Erdos1108.Spectral.tail_missing_divisor

@@ -95,3 +95,6 @@
 'Erdos1108.Spectral.thin_first_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos1108.Spectral.thin_second_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos1108.Spectral.thin_third_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1108.Spectral.cofactor_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1108.Spectral.cofactor_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1108.Spectral.tail_missing_divisor' depends on axioms: [propext, Classical.choice, Quot.sound]
