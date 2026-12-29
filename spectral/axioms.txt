@@ -146,3 +146,5 @@
 'Erdos1108.Spectral.locked_valuation' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos1108.Spectral.pattern_escape' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos1108.Spectral.pattern_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1108.Spectral.fresh_excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1108.Spectral.fresh_cut_product' depends on axioms: [propext, Classical.choice, Quot.sound]

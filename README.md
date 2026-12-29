@@ -24,6 +24,8 @@ For an exact $k$-th power the [exponent-dependent Lean inequality](spectral/Root
 
 [External height inputs](docs/HEIGHT_REPLAY.md#local-result) have a separate Lean 4.34.1 rebuild. Both the truncated height inequality and sharp higher abc passed their [axiom checks](spectral/height-axioms.txt) after compilation of 1,507 OAI modules with cached dependencies. The geometric applications to factorial sums below remain paper arguments.
 
+[Both sides of a cut](docs/SPLIT_PRIMES.md) uses the external height input to give simultaneous lower bounds for primes of order one outside the full sum, with only boundedly many exceptional cuts in any word. Fixed positive lower digits admit boundedly many powerful completions in $[n,(2-\epsilon)n]$. Powerful prefixes with at most $i^{1-\alpha}$ prime divisors through their endpoint $i$ number $O_\alpha(\log(2N))$. Two support identities are in Lean.
+
 [Local order patterns](docs/ORDER_PATTERNS.md) gives an upper Banach density zero bound for minima of sums in any fixed square class, uniform in the position of the interval and in the class. On $[X,2X)$, outside $O(X\exp(-c\sqrt{\log X/\log\log X}))$ minima, every sum has squarefree part of log size at least a positive multiple of $\sqrt{\log X\log\log X}$. Three finite steps are in Lean.
 
 [One prime list per short word](docs/WORD_SIEVE.md) improves the upper bound for possible minima to $O(X\exp(-c\sqrt{\log X/\log\log X}))$ for some $c>0$. This is an unconditional paper proof for all exponents together, even for signed sums. Lean verifies the incidence bound and a numerical inequality paying for every short word.
