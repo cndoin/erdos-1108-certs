@@ -114,7 +114,7 @@ jobs:
           lake env lean AuditVandermonde.lean | tee -a /tmp/simple-prime.out
           lake env lean AuditQuadratic.lean | tee -a /tmp/simple-prime.out
           mkdir -p /tmp/shift-oleans
-          for module in ShiftReduction ShiftEndpoint ShiftOrders ShiftCore PowerCore ShiftWidth PowerWidth Cluster TailContact BivariateTail ComparableTail SlowRatio PowerRange IntegralTop TopCoefficient DegreeGrid EndpointGrid PowerBands OuterEdges ResidueRadical; do
+          for module in ShiftReduction ShiftEndpoint ShiftOrders ShiftCore PowerCore ShiftWidth PowerWidth Cluster TailContact BivariateTail ComparableTail SlowRatio PowerRange IntegralTop TopCoefficient DegreeGrid EndpointGrid PowerBands OuterEdges ResidueRadical PrimitiveDegree; do
             LEAN_PATH="/tmp/shift-oleans:${LEAN_PATH:-}" lake env lean -R ../spectral \
               -o "/tmp/shift-oleans/$module.olean" "../spectral/$module.lean" | tee -a /tmp/simple-prime.out
           done
@@ -133,6 +133,7 @@ jobs:
                       'Spectral.crossing_prime', 'Spectral.crossing_product', 'Spectral.power_band',
                       'Spectral.primitive_edge', 'Spectral.odd_edge', 'Spectral.edge_width', 'Spectral.mixed_multiple',
                       'Spectral.residue_radical', 'Spectral.residue_forced',
+                      'Spectral.repeated_lead', 'Spectral.simple_degree', 'Spectral.vertex_product',
                       'Spectral.square_cluster_of_pair', 'Spectral.powerful_cluster_of_estimate',
                       'Spectral.powerful_indices_of_estimate', 'Spectral.power_width_of_estimate',
                       'Spectral.power_gaps_of_estimate', 'Spectral.powerful_successor', 'Spectral.powerful_growth_of_estimate', 'Spectral.powerful_cutoff_of_estimate',
@@ -189,6 +190,7 @@ jobs:
           python -B -S -O experiments/power_band_controls.py
           python -B -S -O experiments/outer_edge_controls.py
           python -B -S -O experiments/residue_radical_controls.py
+          python -B -S -O experiments/primitive_vertex_controls.py
           python -B -S -O experiments/growing_degree_controls.py
           python -B -S -O experiments/four_term_exponents.py
           python -B -S -O experiments/completion_count_controls.py

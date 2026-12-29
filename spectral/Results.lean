@@ -12,6 +12,7 @@ public import EndpointGrid
 public import PowerBands
 public import OuterEdges
 public import ResidueRadical
+public import PrimitiveDegree
 public import RootCut
 public import LowOrders
 public import CompletionCount
@@ -194,3 +195,6 @@ end Erdos1108.Spectral
 #print axioms Erdos1108.Spectral.mixed_multiple
 #print axioms Erdos1108.Spectral.residue_radical
 #print axioms Erdos1108.Spectral.residue_forced
+#print axioms Erdos1108.Spectral.repeated_lead
+#print axioms Erdos1108.Spectral.simple_degree
+#print axioms Erdos1108.Spectral.vertex_product

@@ -127,3 +127,9 @@ This follows from the intervals in (4), now requiring that the crossing has occu
 For example suppose $m/N\to0$, $\lambda_1>1/2$ and $(d_0+d_k)\log N/N$ has upper limit below $\lambda_1-1/2$. Then (6) with $t=1$ gives the full limiting weight 1. No control on the middle groups beyond the specified limits is needed.
 
 The width hypothesis at the start allows removal of all primes through $N$. When $W\log N/N$ stays bounded, that removal is no longer justified. Likewise (1) leaves open sequences where the indicated primitive coefficients are themselves powerful, and the argument requires a finite limiting position set.
+
+## 4. Verification scope
+
+[PrimitiveDegree.lean](../spectral/PrimitiveDegree.lean) verifies the leading coefficient argument for arbitrary repeated integer polynomial factors and the bound $\deg f\le \deg h+D$ from a nonzero reduction of degree at most $D$ and $p^2\nmid\operatorname{lc}(f)$. It also proves the prime product implication (3) for nonnegative integer data, with the powerful quotient condition supplied as a hypothesis. Use absolute values and set $A=a_v!/a_l!$, $B=a_j!/a_l!$, $C=|D_v|$, $E=|D_j|$, $g=g_I/a_l!$ and $T=|B_v|/g_I$. The geometric transfer, Laurent factorization and asymptotic estimates are on paper.
+
+Run `python -B -S -O experiments/primitive_vertex_controls.py` for 21,136 polynomial tests, including 3,152 positive degree drops, and 4,851 factorial group configurations. They include 34 powerful primitive quotients and 7,712 individual witnesses of a prime of order one. The tests also check why the leading order hypothesis matters.
