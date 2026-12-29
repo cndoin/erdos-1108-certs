@@ -3,7 +3,7 @@ public import Cluster
 public import ShiftFinite
 import ShiftHeight
 import PowerBook
-public import ArbitraryShift
+public import Cut
 import Solution
 
 @[expose] public section
@@ -119,3 +119,6 @@ end Erdos1108.Spectral
 #print axioms Erdos1108.Spectral.four_five_tail
 #print axioms Erdos1108.Spectral.arbitrary_shift
 #print axioms Erdos1108.Spectral.powerful_shift
+#print axioms Erdos1108.Spectral.cut_bound
+#print axioms Erdos1108.Spectral.cut_gap
+#print axioms Erdos1108.Spectral.penultimate_gap
