@@ -109,3 +109,5 @@ This proves (1).
 ## Consequence for the unrestricted question
 
 Under the height input, an infinite sequence of powerful sums with at most $(1-\eta)\log N/\log\log N$ terms cannot have a finite limiting set of normalized indices with two or more points. Indeed disjoint neighborhoods of those points give the groups above under Hausdorff convergence. The argument allows the one-point limit $\{1\}$ and infinite limiting sets. It also leaves general sums with larger term counts open.
+
+[The vertex argument](SCALE_VERTICES.md) gives further restrictions without a cardinality condition on the groups. It uses the factor weights from Section 4 directly.

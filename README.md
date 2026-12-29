@@ -22,6 +22,8 @@ For an exact $k$-th power the [exponent-dependent Lean inequality](spectral/Root
 
 ## Research updates for review
 
+[Vertex conditions for arbitrary group sizes](docs/SCALE_VERTICES.md) also uses the external truncated Vojta inequality. With any fixed finite number of distinct limiting scales, a perfect power eventually forces separate powers of the same exponent in both extreme groups. For three scales a powerful sum requires an exact geometric-mean identity. The argument gives a test from the limiting scales alone, without a term bound.
+
 [Primes of order one across several limiting scales](docs/SCALE_HEIGHT.md) applies the following prime selection to factorial sums. **Using the external truncated Vojta inequality**, it rules out unbounded powerful sums under these growth and scale conditions, including a positive lowest scale. The proof and the external dependency have not been formalized together here. Pineda Montoya already obtains fixed-cardinality finiteness under the height input. The unrestricted problem remains open.
 
 [Reciprocal prime powers](docs/RECIPROCAL_PRIME_GRID.md) gives a prime-selection argument for signed sums concentrated at a fixed number of distinct limiting scales. It treats up to $(1-\eta)\log N/\log\log N$ terms, and also a condition allowing arbitrarily many later terms in each group. The paper proof extends the Newton polygon approach in [Pineda Montoya, Lemma 6.2](https://hexagonmath.org/pdf/2612.02765v1#page=15).
