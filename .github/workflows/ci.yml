@@ -44,18 +44,29 @@ jobs:
           mkdir -p repro
           gcc -std=c11 -O3 -march=native -fPIC -shared hunt_1108_core.c -o repro/gcc-check.so
           clang -std=c11 -O3 -march=native -fPIC -shared hunt_1108_core.c -o repro/hunt_1108_core.so
+          printf 'CC=%s\n' "$(command -v clang)" >> "$GITHUB_ENV"
       - name: Build (Windows)
         if: matrix.os == 'windows-latest'
         shell: msys2 -e {0}
         run: |
           mkdir -p repro
           gcc -std=c11 -O3 -march=native -shared -static-libgcc hunt_1108_core.c -o repro/hunt_1108_core.dll
+          compiler=$(command -v gcc)
+          printf 'CC=%s\n' "$(cygpath -aw "${compiler%.exe}.exe")" >> "$GITHUB_ENV"
       - name: Witness & Tamper Tests
         shell: pwsh
         run: python -X utf8 test_hunt_1108.py --dll-path $env:LIBRARY
       - name: Mini End-to-End Coverage
         shell: pwsh
-        run: python -X utf8 hunt_1108_fast.py --mode full_v32 --t1-end 5 --t2-end 5 --dll-path $env:LIBRARY --out-dir repro/mini
+        run: |
+          python -X utf8 hunt_1108_fast.py --mode full_v32 --t1-end 5 --t2-end 5 --dll-path $env:LIBRARY --out-dir repro/mini --compiler-cmd "$env:CC"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $release = Get-Content -Raw -LiteralPath repro/mini/result_1108_release_v321.json | ConvertFrom-Json
+          $compiler = $release.provenance.compiler
+          if (-not $env:CC -or $compiler.executable -cne $env:CC -or -not $compiler.version_output) {
+            throw "The recorded compiler must match the one that built the verified library."
+          }
+          Write-Output $compiler.version_output[0]
 
   lean-core:
     name: Lean 4 Core Build & Axiom Audit
