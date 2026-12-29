@@ -110,6 +110,7 @@ jobs:
           lake env lean AuditLocalPower.lean | tee -a /tmp/simple-prime.out
           lake env lean AuditNestedCollision.lean | tee -a /tmp/simple-prime.out
           lake env lean AuditDifferences.lean | tee -a /tmp/simple-prime.out
+          lake env lean AuditAuxiliary.lean | tee -a /tmp/simple-prime.out
           python3 - <<'PY'
           import re
           text = open('/tmp/simple-prime.out', encoding='utf-8').read()
@@ -118,7 +119,7 @@ jobs:
                       'nested_collision_step', 'nested_collision_iterate',
                       'square_mixed_step', 'difference_projection', 'one_bit_distance',
                       'short_pair_lower', 'signed_zero_iff', 'signed_row_bound',
-                      'short_vector_count'}
+                      'short_vector_count', 'auxiliary_columns_dvd', 'auxiliary_det_zero'}
           rows = re.findall(r"'Erdos1108\.(\w+)' depends on axioms: \[([^\]]*)\]", text)
           if {name for name,_ in rows} != expected or 'sorryAx' in text:
               raise SystemExit('Missing research audit results or sorryAx present')

@@ -191,3 +191,11 @@ balances, including $\ell=q$. The [curve checks](../experiments/factorial_curve_
 cover the separate argument on lines. No finite test establishes a
 bound for all $X$. In particular even the three-term estimate is much
 larger than the constant bound that finiteness would require.
+
+[Two Lean lemmas](../lean/AuditAuxiliary.lean) prove the simultaneous
+column divisibility step and the resulting determinant vanishing
+under a strict height inequality. For the integer version one can
+take integer representatives of the approximating coefficients modulo
+the prescribed prime power. The expansion and the estimates furnishing
+the hypotheses are outside these lemmas. Run
+`lake env lean AuditAuxiliary.lean` from the prepared Lean project.
