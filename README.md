@@ -22,6 +22,8 @@ For an exact $k$-th power the [exponent-dependent Lean inequality](spectral/Root
 
 ## Research updates for review
 
+[Two initial groups and an unrestricted tail](docs/TWO_PREFIX_CURVE.md) uses the external higher abc and truncated height inputs. For two narrow initial groups at distinct positions followed by an arbitrary tail starting above the $1/q$ fraction of the span, a $q$-th power forces an exact truncated binomial identity. For powerful sums with $m=o(N)$ and tail starting at a limiting fraction above $1/2$, the combined initial widths must be at least a positive multiple of $N/\log N$. This paper argument needs no term cap or finite limiting set for the tail.
+
 [All gaps in sparse sums](docs/SPARSE_GAPS.md) gives a paper argument for avoiding the exceptional polynomial in higher abc. If the number of terms is $o(\log N/\log\log N)$, every Hausdorff limit of the normalized positions in an unbounded sequence of powerful sums must have measure at least $1/2$ under that input. The corresponding necessary bound for $q$-th powers is $1-1/q$. This allows infinitely many limiting positions with rationally dependent gaps.
 
 [Several Legendre rows](docs/LEGENDRE_HULL.md) uses different prime powers of one prime to separate both outer edges or make every lower edge binomial. For $k+1$ distinct limiting positions on the actual span and $D=\max(1,k-1)$, the term bound $(1-\eta)\log N/(D\log\log N)$ suffices for all roots of the fixed-exponent test polynomial to be simple. The external height argument then gives full simple prime weight for the sum divided by its least factorial. With $D=1$ the weaker endpoint bound already confines powerful sequences with finitely many rescaled positions to spans of order $N/\log N$.
