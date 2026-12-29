@@ -102,3 +102,5 @@
 'Erdos1108.Spectral.cluster_words' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos1108.Spectral.fresh_square' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos1108.Spectral.fresh_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1108.Spectral.offset_lock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1108.Spectral.offset_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]

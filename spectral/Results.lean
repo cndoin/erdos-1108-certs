@@ -20,6 +20,7 @@ public import ThinPair
 public import Cofactor
 public import ClusterGrid
 public import FreshSimple
+public import OffsetLock
 public import RootCut
 public import LowOrders
 public import CompletionCount
@@ -221,3 +222,5 @@ end Erdos1108.Spectral
 #print axioms Erdos1108.Spectral.cluster_words
 #print axioms Erdos1108.Spectral.fresh_square
 #print axioms Erdos1108.Spectral.fresh_scale
+#print axioms Erdos1108.Spectral.offset_lock
+#print axioms Erdos1108.Spectral.offset_exponent

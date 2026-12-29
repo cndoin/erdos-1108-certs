@@ -713,6 +713,8 @@ To reconstruct on this union, order the cutoffs $t_i=2p_i$ increasingly. Truncat
 
 ### Density-one exclusion by nearby prime multiples
 
+The later [offset sieve](OFFSET_SIEVE.md) strengthens the bound for possible minima to $O(X\exp(-c(\log X)^{1/3}))$ for some $c>0$, using several offsets. It does not address the gcd restricted to primes dividing $m+1$.
+
 Let $E(X)$ count minima $m\le X$ that occur in some perfect-power factorial sum, allowing all finite supports and all exponents $k\ge2$. Then
 $$
 E(X)\ll \frac{X}{(\ln X)^{1/250}}

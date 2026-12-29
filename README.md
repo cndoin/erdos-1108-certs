@@ -24,6 +24,8 @@ For an exact $k$-th power the [exponent-dependent Lean inequality](spectral/Root
 
 [External height inputs](docs/HEIGHT_REPLAY.md#local-result) have a separate Lean 4.34.1 rebuild. Both the truncated height inequality and sharp higher abc passed their [axiom checks](spectral/height-axioms.txt) after compilation of 1,507 OAI modules with cached dependencies. The geometric applications to factorial sums below remain paper arguments.
 
+[The offset sieve](docs/OFFSET_SIEVE.md) bounds the number of minima $m\le X$ that permit any perfect power by $O(X\exp(-c(\log X)^{1/3}))$ for some $c>0$. This unconditional paper argument covers all exponents and all finite signed supports at once. It uses [joint cancellation](docs/DIGIT_CORRELATIONS.md) for a growing set of prime bases in one prescribed progression. Lean handles two finite reductions. The estimate leaves exceptional minima and has no bound on completions at a fixed minimum.
+
 [Deleting low factorials](docs/SUFFIX_SUPPORT.md) leaves at most $O(\log\log(3N))$ powerful suffixes of any one word with maximum $N$. At fixed positive fractions of the log factorial height, all but boundedly many occupied starts leave almost full log weight in order-one primes above $N$ coprime to the original sum. This paper argument uses the same height input and two more integer lemmas in Lean.
 
 [Counting by short intervals](docs/CLUSTER_GRID.md) gives at most $2^{(1/2+o(1))N}$ powerful sums from subsets of $[1,N]$, with no term cap. More generally the exponent is $1/j+o(1)$ for sums whose prime divisors above $N$ all have order at least $j$. The paper proof uses the external truncated height inequality. Two Lean lemmas handle the exceptional polynomial and the count by high digits.
