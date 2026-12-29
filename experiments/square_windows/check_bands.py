@@ -8,12 +8,13 @@ def require(ok, msg):
     if not ok:
         raise ValueError(msg)
 
-def check(path, bands=400):
+def check(path, bands=400, reverse=False):
     require(4 <= bands <= 400, 'expected 4..400 complete bands')
     with path.open(encoding='utf-8-sig',newline='') as f:
         head, *rows = reader(f)
     require(head[:7] == ['lo','hi','a','b','c','max_p_a','max_q_b'], 'header')
-    ps = [n for n in range(100002049,100006049)
+    lower = 100005001 if reverse else 100002049
+    ps = [n for n in range(lower,lower+4000)
           if all(n % d for d in range(2,isqrt(n)+1))][:48]
     require(list(map(int,head[7:])) == ps, 'prime list')
     require(len(rows) == bands, 'incomplete ledger')

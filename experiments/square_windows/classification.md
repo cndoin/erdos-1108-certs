@@ -113,14 +113,18 @@ witnesses use 48 different primes above 100005000. A row must match
 the original first seven columns, including both upper offsets, and
 all final pairs must have witnesses before it is written. The two
 methods share the mathematical reduction, Python/Numba environment and
-band boundaries. This second calculation is not an assumption of the
-classification. A partial output tests only its completed bands.
+band boundaries. The full [second ledger](reverse_bands.csv) agrees with the original
+in all 400 bands, including 101,701,413,309 finite triples. These are
+the same triples tested again, not twice as many distinct triples.
+A partial output tests only its completed bands.
 
 Run with a new output path; the script uses exclusive creation:
 
 ~~~sh
 python -B reverse_bands.py --bands 4 --output sample-second.csv
 python -B reverse_bands.py --output full-second.csv
+diff -u reverse_bands.csv full-second.csv
+python -B compare_ledgers.py
 ~~~
 
 ## Reproduction
