@@ -146,6 +146,7 @@ jobs:
           python -B -S -O experiments/tail_pair_controls.py
           python -B -S -O experiments/factorial_curve_controls.py
           python -B -S -O experiments/third_index_controls.py
+          python -B -S -O experiments/two_index_controls.py
           python -B -O experiments/uniform_cardinality_controls.py
           python -B -O experiments/local_admissibility_controls.py
           cd experiments/square_windows
