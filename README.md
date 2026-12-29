@@ -14,7 +14,13 @@ Combining the Lean cutoff with the finite sieves [removes the bound on the large
 
 The [small-cardinality argument](docs/SMALL_CARDINALITY_FINITE.md) combines Lean with two estimates of Dusart. For powerful sums of two terms, or of three terms with minimum at least 2, the largest index is less than $10^{18}$. The argument leaves $1+a!+b!$ open in general.
 
+For an exact $k$-th power the [exponent-dependent Lean inequality](spectral/RootCut.lean) gives $379kN<2000km+930N$ under the same large-index hypotheses. This gives $N<14m$ for fourth powers and $N<8m$ for eighth powers, with no restriction on the number of terms.
+
 ## Research updates for review
+
+* [Two moving factorials](docs/TWO_TAIL_EXPONENTS.md). For any fixed $c>0$ the paper argument proves finiteness of $c+a!+b!=y^k$ for the union of exponents $k\ge2$ not dividing 24. It uses the spectral theorem and two [Lean interpolation steps](spectral/TailContact.lean).
+* [A bound for the full exponent](docs/GROWING_DEGREE.md). For $1+a!+b!+N!=y^k$ it gives $k\le(\log N/\log\log N)^{1+o(1)}$. [Explicit lists](docs/FOUR_TERM_EXPONENTS.md) apply when $a$ grows at least as a fixed positive power of $N$.
+* [Independent four-term minimum check](docs/FOUR_TERM_PRIME_PRODUCT.md). A prime-product proof for large minima and a grouped integer calculation through $10^9$ recover the cutoff at 1001. A separate square sieve leaves only the minima 1 and 4 through $10^9$ for any number of terms.
 
 * [A power saving at fixed cardinality](docs/TWO_INDEX_DETERMINANT.md). This proof draft counts all perfect powers together. For three terms it gives $O_\epsilon(X^{16/17+\epsilon})$, and for fixed $r\ge4$ it gives $O_{r,\epsilon}(X^{r-2-1/32+\epsilon})$. See the [factorial curve lemma](docs/FACTORIAL_CURVE.md), [third-index estimate](docs/THIRD_INDEX.md) and the last-index estimate below. These are analytic arguments for review.
 * [Vandermonde proof for last indices](docs/VANDERMONDE_TAILS.md). The alternate proof also gives a proposed $O_{P,b}(\log^3(2X))$ bound for the number of $n\le X$ solving $P(x)=b n!$ for an integer $x$, with fixed integral polynomial $P$ of degree at least two and fixed nonzero integer $b$. [Two Lean lemmas](lean/AuditVandermonde.lean) check the common divisor and floor sum identities.

@@ -168,6 +168,7 @@ jobs:
           python -B -S -O experiments/third_index_controls.py
           python -B -S -O experiments/two_tail_exponent_controls.py
           python -B -S -O experiments/growing_degree_controls.py
+          python -B -S -O experiments/four_term_exponents.py
           python -B -S -O experiments/two_index_controls.py
           python -B -O experiments/uniform_cardinality_controls.py
           python -B -O experiments/local_admissibility_controls.py
