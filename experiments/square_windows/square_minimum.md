@@ -42,3 +42,26 @@ tests the first decision for the first 20,000 minima using actual products
 and every shorter prefix. This finite check covers a sample; the first
 command reruns all 100 bands of one million minima. The full scan was
 run both with and without Python optimization. No Lean result is claimed.
+
+## Extension to one billion
+
+[minimum_billion.py](minimum_billion.py) applies the same two steps through
+$10^9$ using an odd-only divisor sieve. The stored divisors are primes at
+most $\lfloor\sqrt{10^9+10}\rfloor$, which fit in 16 bits. Even factors
+are removed separately. The first band was compared entry by entry with
+the earlier sieve, and all first 100 rows match the earlier ledger.
+
+The [1,000 bands](minimum_billion.csv) left 1,812 possible minima after
+the modular screen. Of these, 1 and 4 occur, and all 1,810 other searches
+terminate by $t=15$. The same two minima therefore suffice up to $10^9$,
+independently of the number or size of later terms. For at most four
+terms see the [argument above one billion](../../docs/FOUR_TERM_PRIME_PRODUCT.md).
+
+~~~sh
+python -B minimum_billion.py > fresh-billion.csv
+diff -u minimum_billion.csv fresh-billion.csv
+python -B check_minimum.py
+~~~
+
+CI checks the archived billion-range totals and reruns the earlier
+hundred-million calculation. The full billion-range command is separate.
