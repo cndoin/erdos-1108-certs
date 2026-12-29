@@ -114,3 +114,9 @@ $$
 For $k=2$ this recovers $4A\mid B(0)^2$. For general fixed $k$, every prime up to $n$ outside the finitely many divisors of $k-1$ divides $B(0)$. Section 1 still applies if a fixed finite set of primes is omitted, since their total log cost is constant. This is the required contradiction.
 
 This result is about ratios. If both sums are powers of the same exponent they fall under it, as do two powers whose exponents share a prime divisor. No implication for a pair of coprime exponents follows from the ratio condition alone.
+
+## Verification scope
+
+[TopCoefficient.lean](../spectral/TopCoefficient.lean) verifies the coefficient obstruction starting directly from $h^k=f^{k-1}g$ in $\mathbb Z[t]$, $f(0)=h(0)=A\ne0$. The exponent is represented by a natural number plus two. The code derives the second order quotient by induction and uses multiplicativity of trailing coefficients to recover $2kA\mid(k-1)B(0)^2$. The analytic estimates and construction of the polynomial relation remain on paper.
+
+Run `python -B -S -O experiments/top_coefficient_controls.py` to check 576 coefficient identities in degrees $k=2,\ldots,17$ and 58,240 signed prefix steps independently.
