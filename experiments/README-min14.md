@@ -80,6 +80,15 @@ leaves **422 orders overall and 200 canonical orders**.
 For every Y = x² y³ with 10^(-70) ≤ x²/y³ ≤ 200, some prime
 occurs in Y with exponent exactly three.
 
+The [fourth-power comparison](min14_trace143.md) proves that for
+every positive x with x² dividing Y, |Y − x⁴| > 10^183.
+If S is powerful then |S − rad(S)⁴| > 10^195.
+In the canonical family, 0.182 ≤ rad(Y)⁴/Y ≤ 1.004 forces **823**
+in increasing prime order. Across all families, a ratio within
+10^(-23) of 1 leaves only 273, 372 and 823. These are conditional
+restrictions in the [order table](min14_trace143_orders.csv).
+No upper bound on the distance from 1 is assumed globally.
+
 Every factorization of Y into at least two integers greater than one
 has a [gap above 10^11 between consecutive factors](min14_centers143.md)
 after sorting, including the prime factorization. This uses 24 translated
