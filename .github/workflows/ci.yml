@@ -113,13 +113,16 @@ jobs:
           lake env lean AuditAuxiliary.lean | tee -a /tmp/simple-prime.out
           lake env lean AuditVandermonde.lean | tee -a /tmp/simple-prime.out
           lake env lean AuditQuadratic.lean | tee -a /tmp/simple-prime.out
-          lake env lean ../spectral/ShiftReduction.lean | tee -a /tmp/simple-prime.out
-          lake env lean ../spectral/ShiftEndpoint.lean | tee -a /tmp/simple-prime.out
-          lake env lean ../spectral/ShiftOrders.lean | tee -a /tmp/simple-prime.out
+          mkdir -p /tmp/shift-oleans
+          for module in ShiftReduction ShiftEndpoint ShiftOrders ShiftCore; do
+            LEAN_PATH="/tmp/shift-oleans:${LEAN_PATH:-}" lake env lean -R ../spectral \
+              -o "/tmp/shift-oleans/$module.olean" "../spectral/$module.lean" | tee -a /tmp/simple-prime.out
+          done
           python3 - <<'PY'
           import re
           text = open('/tmp/simple-prime.out', encoding='utf-8').read()
-          expected = {'Spectral.orders', 'Spectral.small_orders', 'Spectral.prime_expenses',
+          expected = {'Spectral.bound_of_pair', 'Spectral.growth_of_pair', 'Spectral.cutoff_of_pair',
+                      'Spectral.orders', 'Spectral.small_orders', 'Spectral.prime_expenses',
                       'Spectral.log_index', 'Spectral.small_scale', 'Spectral.multiplier_bound',
                       'Spectral.multiple_to_neighbors', 'Spectral.shift_to_neighbors', 'Spectral.cube_scale_dvd',
                       'simple_prime_excludes_completion', 'dense_prefix_obstruction', 'three_phase_identity', 'local_power_extension',
