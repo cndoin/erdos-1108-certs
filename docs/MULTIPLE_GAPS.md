@@ -2,6 +2,8 @@
 
 **Paper proof for review using an external higher abc input.** Measure each gap as a fraction of the actual span $W=N-m$ from minimum to maximum. We give a restriction valid also for **infinitely many limiting positions**, and a finite collection of possible near-equalities of factorial products when the restriction fails without the independence condition.
 
+With a sparsity condition, the [polynomial avoidance argument](SPARSE_GAPS.md) removes the rational independence requirement for every finite selection of gaps.
+
 ## 1. A restriction on limiting sets
 
 Let $F$ be a signed sum of distinct positive-index factorials, $N\to\infty$, with $W\gg N/\log N$. The width hypothesis is automatic for powerful absolute values by [the span estimate](SMALL_RELATIVE_SPAN.md#1-lower-bound-for-the-span). Put

@@ -13,6 +13,7 @@ public import PowerBands
 public import OuterEdges
 public import ResidueRadical
 public import PrimitiveDegree
+public import RowAvoidance
 public import RootCut
 public import LowOrders
 public import CompletionCount
@@ -198,3 +199,6 @@ end Erdos1108.Spectral
 #print axioms Erdos1108.Spectral.repeated_lead
 #print axioms Erdos1108.Spectral.simple_degree
 #print axioms Erdos1108.Spectral.vertex_product
+#print axioms Erdos1108.Spectral.hull_removal
+#print axioms Erdos1108.Spectral.avoid_row
+#print axioms Erdos1108.Spectral.unique_lowest

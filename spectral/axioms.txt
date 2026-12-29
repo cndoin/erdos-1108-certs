@@ -86,3 +86,6 @@
 'Erdos1108.Spectral.repeated_lead' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos1108.Spectral.simple_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos1108.Spectral.vertex_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1108.Spectral.hull_removal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1108.Spectral.avoid_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1108.Spectral.unique_lowest' depends on axioms: [propext, Classical.choice, Quot.sound]
