@@ -8,6 +8,7 @@ public import RootCutoff
 public import TailContact
 public import RootCut
 public import LowOrders
+public import CompletionGap
 import Solution
 
 @[expose] public section
@@ -147,3 +148,6 @@ end Erdos1108.Spectral
 #print axioms Erdos1108.Spectral.powerful_prefix_weight
 #print axioms Erdos1108.Spectral.full_prefix_weight
 #print axioms Erdos1108.Spectral.power_prefix_weight
+#print axioms Erdos1108.Spectral.supported_pair
+#print axioms Erdos1108.Spectral.completion_gap
+#print axioms Erdos1108.Spectral.completion_unique

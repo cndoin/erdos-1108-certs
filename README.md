@@ -20,6 +20,8 @@ For an exact $k$-th power the [exponent-dependent Lean inequality](spectral/Root
 
 ## Research updates for review
 
+* [Two completions of a common prefix](docs/COMPLETION_SEPARATION.md). For each fixed $r$ the number of 3-full extensions of an $(r-1)$-term prefix by one factorial is bounded uniformly in the prefix. This gives $O_r(X^{r-2})$ sets with 3-full sum among $r$-subsets of $[1,X]$ for $r\ge2$.
+
 * [Two moving factorials](docs/TWO_TAIL_EXPONENTS.md). For any fixed $c>0$ the paper argument proves finiteness of $c+a!+b!=y^k$ for the union of exponents $k\ge2$ not dividing 24. It uses the spectral theorem and two [Lean interpolation steps](spectral/TailContact.lean).
 * [A bound for the full exponent](docs/GROWING_DEGREE.md). For $1+a!+b!+N!=y^k$ it gives $k\le(\log N/\log\log N)^{1+o(1)}$. [Explicit lists](docs/FOUR_TERM_EXPONENTS.md) apply when $a$ grows at least as a fixed positive power of $N$.
 * [Independent four-term minimum check](docs/FOUR_TERM_PRIME_PRODUCT.md). A prime-product proof for large minima and a grouped integer calculation through $10^9$ recover the cutoff at 1001. A separate square sieve leaves only the minima 1 and 4 through $10^9$ for any number of terms.
