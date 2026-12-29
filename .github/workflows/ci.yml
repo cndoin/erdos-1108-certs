@@ -176,6 +176,8 @@ jobs:
         run: |
           set -euo pipefail
           python -m pip install numpy numba
+          NUMBA_BOUNDSCHECK=1 python -B -O experiments/four_term_prime_product.py > /tmp/product.jsonl
+          diff -u experiments/four_term_prime_product.jsonl /tmp/product.jsonl
           cd experiments/square_windows
           python -B check_minimum.py
           python -B square_minimum.py > /tmp/minima.csv
