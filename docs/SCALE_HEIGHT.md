@@ -35,6 +35,8 @@ $$
 $$
 The count charges $\log p$ once for each finite prime of reduction into the boundary outside a fixed finite set. We take degree one over $\mathbb Q$, so the discriminant term is zero. See the [external Lean theorem](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/OAI/NumberTheory/Vojta/Main.lean#L44-L65). The linked declaration and its proof are external to the present local audit. We have checked the statement against the use here, without independently replaying that development or formalizing the geometric deductions in this note.
 
+See [the separate height replay](HEIGHT_REPLAY.md) for the source pins, module selection and audit procedure.
+
 ## 1. A torus directly from factorials
 
 Suppose (1) fails by a fixed margin along a subsequence. Set $a_i=\min C_i$, $B_i=\sum_{m\in C_i}\epsilon_m m!$, $b_i=B_i/a_0!$, $\mu_i=\lambda_i-\lambda_0$ and $x_i=b_i/b_0$ for $1\le i\le k$. All sums within nonempty groups are nonzero by factorial dominance. We have
