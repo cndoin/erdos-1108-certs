@@ -84,3 +84,33 @@ As $n!\mid A$, every prime up to $n$ divides $B$. But $B$ has at most $2s$ terms
 ## What this controls
 
 For each fixed $s$, any two distinct square sums of at most $s$ terms with the same maximum $N$ must have their largest differing index $N-o(N)$ as $N\to\infty$. The proof leaves open both a cluster of differing indices near $N$ and a sequence of isolated solutions at different maxima. It does not assert uniformity as $s$ grows.
+
+## 4. Extension to every rational perfect-power ratio
+
+Under the same hypotheses, for sufficiently large $N$ no two **distinct** sets have $F(T)/F(S)$ equal to a $k$-th power in $\mathbb Q$ for any $k\ge2$. This includes a simultaneous assertion over exponents.
+
+First swap the sets if necessary to have $F(T)>F(S)$. The ratio differs from 1 by at most $(N!)^{-\eta+o(1)}$, since all differences are at indices $\le(1-\eta)N$. If it equals $(u/v)^k$ for coprime positive integers $u>v$, then $v^k\mid F(S)$, $v\le (2N!)^{1/k}$ and
+$$
+             (u/v)^k-1\ge 1/v\ge(2N!)^{-1/k}.
+$$
+So on any counterexample sequence $k$ is bounded, and we may fix it after extraction.
+
+Use the notation of Section 2. Now $W=F(S)^{(k-1)/k} F(T)^{1/k}$ is an integer, since $W=F(S)u/v$. In Section 3 replace the two binomial exponents by $(k-1)/k$ and $1/k$. Their sum is 1, so the same truncation, size and divisibility arguments give $WA^L=P$ eventually. Raise to $k$, split by weight, rescale and reverse. This gives
+$$
+                     h^k=f^{k-1}g,\qquad h(0)=A
+$$
+with $h\in\mathbb Z[t]$ by the same denominator argument. One may take the sign with $h(0)=A$ for even $k$.
+
+Let $j\ge1$ be the least degree in $g-f$ and write $g-f=t^j B(t)$, $B(0)\ne0$. Comparing $h^k-f^k=f^{k-1}(g-f)$ shows that $h-f=t^j E(t)$ with $kE(0)=B(0)$, since the other factor in the difference of powers has constant $kA^{k-1}\ne0$. The binomial expansion gives
+$$
+ f^{k-1}(B-kE)
+     =t^j\binom{k}{2}f^{k-2}E^2 + t^{2j}R(t)
+$$
+with integral $R$. Hence $t^j\mid B-kE$. At degree $j$ we obtain
+$$
+      A [t^j](B-kE)=\binom{k}{2} E(0)^2,\qquad
+      2kA [t^j](B-kE)=(k-1)B(0)^2.
+$$
+For $k=2$ this recovers $4A\mid B(0)^2$. For general fixed $k$, every prime up to $n$ outside the finitely many divisors of $k-1$ divides $B(0)$. Section 1 still applies if a fixed finite set of primes is omitted, since their total log cost is constant. This is the required contradiction.
+
+This result is about ratios. If both sums are powers of the same exponent they fall under it, as do two powers whose exponents share a prime divisor. No implication for a pair of coprime exponents follows from the ratio condition alone.
