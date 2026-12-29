@@ -74,3 +74,6 @@
 'Erdos1108.Spectral.degree_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos1108.Spectral.endpoint_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos1108.Spectral.endpoint_slopes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1108.Spectral.crossing_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1108.Spectral.crossing_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1108.Spectral.power_band' depends on axioms: [propext, Classical.choice, Quot.sound]

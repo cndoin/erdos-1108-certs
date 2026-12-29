@@ -76,3 +76,13 @@ $$
                    \log|P|\le l\log(m+D)+\log(D+1).
 $$
 Take a positive uniform lower constant $c$ in (2) and choose $c_\epsilon<\min(1/2,c/4)$. If the band in Section 1 is empty then $l<c_\epsilon D$, so the discarded cost leaves at least $c_\epsilon D\log m$ for all large $m$. This proves (1).
+
+## Verification scope
+
+[PowerBands.lean](../spectral/PowerBands.lean) proves the exact crossing-prime test and the product bound for positive sums. For any finite set $T$ of primes crossing the cut whose initial orders are not divisible by $q$, if the sum is $b y^q$ with $b>0$, then
+$$
+                    \prod_{p\in T}p\le b\,|S_{<m+D}|(m+l)^l
+$$
+when the prefix ends at or before $m+l$ with $l<D$. No analytic estimate is assumed for this finite statement. The prime estimate (2) and the asymptotic conclusions are paper arguments.
+
+Run `python -B -S -O experiments/power_band_controls.py` for 54,000 signed band tests including 3,000 strict exclusions, and 14,256 trinomial tests for the [three-scale argument](SCALE_VERTICES.md#3-three-limiting-scales).

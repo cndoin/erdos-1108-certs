@@ -9,6 +9,7 @@ public import IntegralTop
 public import TopCoefficient
 public import DegreeGrid
 public import EndpointGrid
+public import PowerBands
 public import RootCut
 public import LowOrders
 public import CompletionCount
@@ -182,3 +183,6 @@ end Erdos1108.Spectral
 #print axioms Erdos1108.Spectral.degree_grid
 #print axioms Erdos1108.Spectral.endpoint_gap
 #print axioms Erdos1108.Spectral.endpoint_slopes
+#print axioms Erdos1108.Spectral.crossing_prime
+#print axioms Erdos1108.Spectral.crossing_product
+#print axioms Erdos1108.Spectral.power_band
