@@ -96,3 +96,9 @@ The two lower bounds are 4500 and 5250, strictly larger than 4350 and 5000 respe
 ## Consequence for Erdős #1108
 
 Combining with [the minimum bounds](FOUR_TERM_PRIME_PRODUCT.md) and [the small-cardinality reduction](SMALL_CARDINALITY_FINITE.md), only finitely many tuples with $k\notin\{2,4\}$ arise from sums of at most three distinct positive factorials, or at most four with minimum at least 2. For the latter case with four terms, the first two indices are bounded and their factorials supply the fixed positive $c$. For a triple starting at 1 use $c=1$. Here bases are at least 2, so the value 1 contributes no tuples. Since fourth powers are squares, the only remaining finiteness problem for perfect-power **values** in these families is the square case. General powerful numbers are still outside this conclusion.
+
+## Verification scope
+
+[BivariateTail.lean](../spectral/BivariateTail.lean) checks three implications. The dimension and strict size margins follow from the area estimates after multiplying the lattice counts by $2R$. The support condition transfers the two factorial orders to the order of any integral polynomial with the indicated monomials. The lifting lemma works with $S/B$ for an integer numerator and a denominator prime to $p$, and checks the transfer to $Y$ after clearing the denominator to power $q$. These lemmas do not formalize the whole theorem. The prime estimates, polynomial construction, eventual nonvanishing and asymptotic comparison remain on paper.
+
+Run `python -B -S -O experiments/bivariate_tail_controls.py` for 14 exact lattice budgets at the stated parameters and 32 small examples of the linear system using exact rational elimination. For these examples we normalize $X,Z$ by $c$ and $T$ by $u^d$. Both local orders are checked with independent lifts of modular roots at $u=1,2$, with 256 distinguished and 320 other roots. The small systems test contact only and use a wider support than the dimension proof.

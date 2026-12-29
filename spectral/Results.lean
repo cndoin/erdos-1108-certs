@@ -5,7 +5,7 @@ import ShiftHeight
 import PowerBook
 public import SmallCardinality
 public import RootCutoff
-public import TailContact
+public import BivariateTail
 public import RootCut
 public import LowOrders
 public import CompletionCount
@@ -161,3 +161,6 @@ end Erdos1108.Spectral
 #print axioms Erdos1108.Spectral.weighted_gcd
 #print axioms Erdos1108.Spectral.weighted_window
 #print axioms Erdos1108.Spectral.weighted_count
+#print axioms Erdos1108.Spectral.bivariate_budget
+#print axioms Erdos1108.Spectral.bivariate_order
+#print axioms Erdos1108.Spectral.bivariate_lift
