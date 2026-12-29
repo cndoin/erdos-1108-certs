@@ -138,6 +138,7 @@ jobs:
           python -B -O experiments/above_index_controls.py
           python -B -S -O experiments/nested_collision_controls.py
           python -B -S -O experiments/joint_sieve_controls.py
+          python -B -S -O experiments/repeated_difference_controls.py
           python -B -O experiments/uniform_cardinality_controls.py
           python -B -O experiments/local_admissibility_controls.py
           cd experiments/square_windows

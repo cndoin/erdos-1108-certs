@@ -6,6 +6,7 @@ The results are infinite-family exclusions, complete Lean classifications at spe
 
 ## Research updates for review
 
+* [Repeated differences in high factorial digits](docs/REPEATED_DIFFERENCES.md). For fixed $d \ge 2$, this draft bounds the number of words giving powers of any exponent at least $d$ by $2^{5N/(7d)+O_d(N/\log N)}$. It uses the positive, unshifted setting of the problem.
 * [Square classification through 100 million with at most four terms](experiments/square_windows/classification.md). The ten solutions include 1. The search uses exact modular witnesses, an independent minimum sieve and a [400-band ledger](experiments/square_windows/one_large.csv). This has not been formalized in Lean.
 * [Joint sieve](docs/JOINT_SIEVE.md). The proposed bound for actual powerful sums is $O(N^{-1/100})$ as a fraction of all subsets of each nonzero size. For central cardinalities the draft also derives an asymptotic for words avoiding simple prime factors up to $\exp(N^{1/100})$. Survival need not imply powerfulness.
 * [Nested collision sieve](docs/NESTED_COLLISION_SIEVE.md). This draft strengthens the above-index sieve method to an upper bound of $(1+o(1))(\log N)/N^{1/100}$ for the proportion of powerful sums, uniformly in cardinality. It applies to unextended sums and does not settle finiteness.
