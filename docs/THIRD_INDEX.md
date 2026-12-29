@@ -1,5 +1,7 @@
 # A prime-exponent bound from the third index
 
+A [subsequent argument for composite exponents](GROWING_DEGREE.md) sharpens the coefficient bound in Section 2 and uses the spectral result for four terms.
+
 **Status.** Draft for independent review. Only the small-shift case
 uses a lower bound for a linear form in logarithms. The interpolation
 argument below is given explicitly.
