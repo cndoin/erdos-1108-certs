@@ -22,6 +22,8 @@ For an exact $k$-th power the [exponent-dependent Lean inequality](spectral/Root
 
 ## Research updates for review
 
+[Counting with the penultimate-index bound](docs/PENULTIMATE_COUNT.md) gives $O((\log X)^{19})$ perfect-power triples and $O_r(X^{r-3}(\log X)^{18})$ sets of fixed size $r\ge4$ up to maximum $X$, in union over all exponents. The same bounds hold for powerful sums in any one prescribed square class. This paper argument uses the Lean spectral bound, the determinant method and a summation over exponents.
+
 [Quantitative high-digit uniqueness](docs/QUANTITATIVE_TOP.md) allows the common high interval to shrink to length $N/(\log N)^{\gamma_s}$ for a fixed term bound $s$, with an explicit positive $\gamma_s$. With a fixed fractional gap below the top, the term bound may grow as a small multiple of $\log\log N$. The separation holds for ratios that are rational perfect powers of any exponent. This is a paper proof for review.
 
 * [Top digits determine sparse completions](docs/TOP_DIGITS.md). For fixed $s$ and $0<\eta<1$, among sets with at most $s$ indices and maximum $N$ in a common square class, the digits above $(1-\eta)N$ determine the entire set for large $N$. More generally no ratio of two distinct such completions can be a rational perfect power of any exponent $k\ge2$. The proof uses a signed prefix argument and the first nonzero coefficient of a polynomial difference.

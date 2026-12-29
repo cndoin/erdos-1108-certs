@@ -6,6 +6,8 @@ combines the [last-index estimate](UNIFORM_LAST_INDEX.md), the
 [factorial curve lemma](FACTORIAL_CURVE.md). Those proofs and this
 one are not Lean certificates.
 
+[Using the spectral bound on the last two indices](PENULTIMATE_COUNT.md) improves the table below, giving polylogarithmic bounds for triples. Sections 1 and 2 here supply the determinant used there.
+
 ## Results
 
 Fix $r\ge3$. Write $F(S)=\sum_{i\in S}i!$ for
