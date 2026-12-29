@@ -8,6 +8,7 @@ public import RootCutoff
 public import IntegralTop
 public import TopCoefficient
 public import DegreeGrid
+public import EndpointGrid
 public import RootCut
 public import LowOrders
 public import CompletionCount
@@ -179,3 +180,5 @@ end Erdos1108.Spectral
 #print axioms Erdos1108.Spectral.split_degrees
 #print axioms Erdos1108.Spectral.separated_identity
 #print axioms Erdos1108.Spectral.degree_grid
+#print axioms Erdos1108.Spectral.endpoint_gap
+#print axioms Erdos1108.Spectral.endpoint_slopes

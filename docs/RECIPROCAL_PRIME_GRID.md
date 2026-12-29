@@ -139,3 +139,9 @@ The lower Newton polygon at the chosen endpoint now has one incident edge contai
 ## A version without a bound on the number of later terms
 
 The counting hypothesis (1) can be replaced by this condition for some fixed $b,\tau>0$ with $b<1/2$. For each sufficiently large $N$ a subset of $[b,1-b]$ of measure bounded below must have the following property. For $X=N^\theta$ at every parameter in that subset, each group begins with a nonempty prefix of width at most $X/(\log N)^{1+\tau}$, followed either by nothing or by a gap exceeding $3X$. Indeed Section 3 can start with this set, remove the same finite list of neighborhoods and use the specified prefixes directly. All later terms remain unrestricted within their groups. This includes groups with a single initial term followed by an arbitrary subset after a gap of size at least $N^\beta$ for any fixed $\beta>0$, subject to the same convergence to distinct scales.
+
+## Verification scope
+
+[EndpointGrid.lean](../spectral/EndpointGrid.lean) verifies the integral separation step in Section 5 and its conversion to slope cross products. For row $h$ take $q_h=p^h$, $F_h$ the slope determinant of the floors, $A=U(a)$, $C=U(c)$ and $M>4e_k$. The large case uses $dMp\le |A|$. In the small case (5) gives $|A|+|A-q_h(F_h-C)|<q_h$ for large $N$. Lean starts its row indexing at zero. The distribution of primes, selection of the scale and Hensel lifting remain on paper.
+
+Run `python -B -S -O experiments/endpoint_grid_controls.py` to check 8,694 endpoint comparisons with up to nine prime-power rows, 24 large determinant examples and 5,512 signed prefix steps. The constructed examples check the arithmetic and do not test asymptotic equidistribution.
