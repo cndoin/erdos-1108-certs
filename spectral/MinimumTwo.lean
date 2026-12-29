@@ -7,7 +7,7 @@ public import Mathlib.Algebra.BigOperators.Ring.Finset
 namespace Erdos1108.Spectral
 open Finset
 
-private def survives (M : ℕ) : ℕ → ℕ → ℕ → ℕ → Bool
+def survives (M : ℕ) : ℕ → ℕ → ℕ → ℕ → Bool
   | 0, _, f, a => a % (Nat.gcd M f) == 0
   | d+1, j, f, a =>
     (a % (Nat.gcd M f) == 0) &&
@@ -19,7 +19,7 @@ set_option maxRecDepth 8192 in
 private theorem no_survivor : survives (2^255) 253 3 6 2 = false := by
   decide +kernel
 
-private theorem survives_of_dvd (M d j a : ℕ) (S : Finset ℕ)
+theorem survives_of_dvd (M d j a : ℕ) (S : Finset ℕ)
     (hs : ∀ i ∈ S, j ≤ i)
     (hd : M ∣ a + ∑ i ∈ S, i.factorial) :
     survives M d j j.factorial a = true := by

@@ -125,7 +125,7 @@ jobs:
           lake env lean AuditVandermonde.lean | tee -a /tmp/simple-prime.out
           lake env lean AuditQuadratic.lean | tee -a /tmp/simple-prime.out
           mkdir -p /tmp/shift-oleans
-          for module in ShiftReduction ShiftEndpoint ShiftOrders ShiftCore PowerCore ShiftWidth PowerWidth Cluster TailContact BivariateTail ComparableTail SlowRatio PowerRange IntegralTop TopCoefficient DegreeGrid EndpointGrid PowerBands OuterEdges ResidueRadical PrimitiveDegree RowAvoidance TieBudget CutRoot ThinPair Cofactor ClusterGrid FreshSimple OffsetLock BranchOrder MinimumTwo OffsetDivisor; do
+          for module in ShiftReduction ShiftEndpoint ShiftOrders ShiftCore PowerCore ShiftWidth PowerWidth Cluster TailContact BivariateTail ComparableTail SlowRatio PowerRange IntegralTop TopCoefficient DegreeGrid EndpointGrid PowerBands OuterEdges ResidueRadical PrimitiveDegree RowAvoidance TieBudget CutRoot ThinPair Cofactor ClusterGrid FreshSimple OffsetLock BranchOrder MinimumTwo OffsetDivisor OddPairs; do
             LEAN_PATH="/tmp/shift-oleans:${LEAN_PATH:-}" lake env lean -R ../spectral \
               -o "/tmp/shift-oleans/$module.olean" "../spectral/$module.lean" | tee -a /tmp/simple-prime.out
           done
@@ -156,6 +156,7 @@ jobs:
                       'Spectral.branch_return', 'Spectral.branch_stable',
                       'Spectral.minimum_two_order', 'Spectral.minimum_two_power', 'Spectral.minimum_two_sharp',
                       'Spectral.offset_divisor', 'Spectral.offset_divisor_count',
+                      'Spectral.odd_pair_order', 'Spectral.odd_pair_power', 'Spectral.odd_pair_sharp',
                       'Spectral.square_cluster_of_pair', 'Spectral.powerful_cluster_of_estimate',
                       'Spectral.powerful_indices_of_estimate', 'Spectral.power_width_of_estimate',
                       'Spectral.power_gaps_of_estimate', 'Spectral.powerful_successor', 'Spectral.powerful_growth_of_estimate', 'Spectral.powerful_cutoff_of_estimate',
@@ -234,6 +235,7 @@ jobs:
           python -B -S -O experiments/unbounded_bases.py --local --check --jobs 2
           python -B -S -O experiments/minimum_two.py
           python -B -S -O experiments/offset_divisors.py
+          python -B -S -O experiments/odd_pairs.py
           python -B -S -O spectral/test_height_replay.py
           python -B -S -O experiments/tie_budget_controls.py
           python -B -S -O experiments/primitive_vertex_controls.py

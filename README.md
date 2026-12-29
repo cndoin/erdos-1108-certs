@@ -24,6 +24,8 @@ For an exact $k$-th power the [exponent-dependent Lean inequality](spectral/Root
 
 [External height inputs](docs/HEIGHT_REPLAY.md#local-result) have a separate Lean 4.34.1 rebuild. Both the truncated height inequality and sharp higher abc passed their [axiom checks](spectral/height-axioms.txt) after compilation of 1,507 OAI modules with cached dependencies. The geometric applications to factorial sums below remain paper arguments.
 
+[Odd sums](docs/ODD_PAIRS.md) obey eight sharp two-prime divisibility exclusions. In particular, no odd powerful sum is a multiple of 15, 21, 35 or 55. Lean checks the obstructions and all sixteen one-prime relaxations, with no bound on the factorial indices.
+
 [Many divisors from one exponent](docs/OFFSET_DIVISORS.md) gives $k\ll_A\sqrt N/(\log(2N))^A$ for every fixed $A>0$ when the base is even. This uses an unconditional paper argument at the minimum, with a stronger estimate there using abc. The two finite divisor steps are checked in Lean.
 
 [Even bases](docs/EVEN_BASE.md) give an effective exponent bound $k\le\max(253,r+1)$ where $r$ is the first prime not dividing the base. At minimum 2, Lean proves that the order at 2 is at most 254 and checks an example attaining 254. A perfect power then has exponent at most 253. The elementary argument for the other even sums is on paper.
