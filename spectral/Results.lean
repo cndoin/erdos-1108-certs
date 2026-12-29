@@ -27,6 +27,7 @@ public import OffsetDivisor
 public import OddPairs
 public import PrefixList
 public import SparseCode
+public import Template
 public import RootCut
 public import LowOrders
 public import CompletionCount
@@ -244,3 +245,5 @@ end Erdos1108.Spectral
 #print axioms Erdos1108.Spectral.prefix_list
 #print axioms Erdos1108.Spectral.sparse_delete
 #print axioms Erdos1108.Spectral.sparse_weight
+#print axioms Erdos1108.Spectral.template_prime
+#print axioms Erdos1108.Spectral.template_starts

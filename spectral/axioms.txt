@@ -118,3 +118,5 @@
 'Erdos1108.Spectral.prefix_list' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos1108.Spectral.sparse_delete' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos1108.Spectral.sparse_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1108.Spectral.template_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1108.Spectral.template_starts' depends on axioms: [propext, Classical.choice, Quot.sound]
