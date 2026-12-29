@@ -118,3 +118,9 @@ The sum of $(\log p)/p$ over primes $p\le a$ with $p\equiv1\bmod q$ is $o(\log a
 At all remaining primes $p\le a$ we have $Y\equiv1\bmod p$ and the binomial coefficients are $p$-integral even for $p\le l$. Since $b!\mid z+w$, one-variable contact gives order at least $\min(l v_p(x),v_p(z))\ge\min(l,B)m_p$. Thus the liminf of the normalized log size is at least 1, a contradiction. Every $k\ge2$ outside $\{2,4\}$ is covered by the cases above after subsequence extraction. This concludes the paper proof.
 
 The argument depends on both the finite height margin in (4) and the bound on growing coefficients. It leaves $a<N^{39/40}$ open in general, along with the square problem and unrestricted powerful values.
+
+## Checks
+
+[PowerRange.lean](../spectral/PowerRange.lean) verifies both inequalities in (4) from the volume bounds, the choice between two consecutive floor values, and the use of (3) to separate orders for arbitrary first exponents. The existence of the prime, coefficient bounds, interpolation and limiting arguments above remain on paper.
+
+Run `python -B -S -O experiments/power_range_controls.py` for 17,280 integer order comparisons (including 53 cells where the first floor choice is discarded), 6,150 generalized binomial coefficients and the finite margins. The examples check the arithmetic mechanism independently of the asymptotic range.

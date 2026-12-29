@@ -5,7 +5,7 @@ import ShiftHeight
 import PowerBook
 public import SmallCardinality
 public import RootCutoff
-public import SlowRatio
+public import PowerRange
 public import RootCut
 public import LowOrders
 public import CompletionCount
@@ -168,3 +168,6 @@ end Erdos1108.Spectral
 #print axioms Erdos1108.Spectral.graded_order
 #print axioms Erdos1108.Spectral.slow_ratio_budget
 #print axioms Erdos1108.Spectral.projection_orders
+#print axioms Erdos1108.Spectral.power_range_budget
+#print axioms Erdos1108.Spectral.floor_alternative
+#print axioms Erdos1108.Spectral.separate_orders
