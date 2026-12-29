@@ -223,6 +223,7 @@ jobs:
           python -B -S -O experiments/progression_completion.py
           python -B -S -O experiments/cluster_grid.py
           python -B -S -O experiments/suffix_support.py
+          python -B -S -O experiments/digit_correlations.py
           python -B -S -O spectral/test_height_replay.py
           python -B -S -O experiments/tie_budget_controls.py
           python -B -S -O experiments/primitive_vertex_controls.py
