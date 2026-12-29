@@ -3,12 +3,27 @@ public import Cluster
 public import ShiftFinite
 import ShiftHeight
 import PowerBook
-import PrimitiveHeight
+public import ArbitraryShift
 import Solution
 
 @[expose] public section
 namespace Erdos1108.Spectral
 open Real
+
+theorem arbitrary_shift {n c Q w : ℕ} (hn : 1000000 ≤ n)
+    (hc : 0 < c) (hq : 0 < Q) (hw : 0 < w) (hp : Covers w (n.factorial*Q+c)) :
+    (0.092 * log n - 3.69) * n < 2.5 * log Q + 2 * log c + 1.5 * log w :=
+  arbitrary_shift_of_global brocard_global hn hc hq hw hp
+
+theorem powerful_shift {n c : ℕ} (hn : 1000000 ≤ n) (hc : 0 < c)
+    (hp : ∀ p ∈ (n.factorial+c).primeFactors, p^2 ∣ n.factorial+c) :
+    (0.046 * log n - 1.845) * n < log c := by
+  have hh : Covers 1 (n.factorial*1+c) := by
+    rw [mul_one]
+    exact fun p h => Or.inl (hp p h)
+  have hb := arbitrary_shift hn hc (by decide : 0 < 1) (by decide) hh
+  rw [Nat.cast_one, log_one] at hb
+  linarith only [hb]
 
 theorem pair_estimate : PairEstimate := pair_of_global brocard_global
 theorem powerful_estimate : PowerfulEstimate := powerful_of_global brocard_global
@@ -102,3 +117,5 @@ end Erdos1108.Spectral
 #print axioms Erdos1108.Spectral.class5041
 #print axioms Erdos1108.Spectral.class5184
 #print axioms Erdos1108.Spectral.four_five_tail
+#print axioms Erdos1108.Spectral.arbitrary_shift
+#print axioms Erdos1108.Spectral.powerful_shift

@@ -17,3 +17,5 @@
 'Erdos1108.Spectral.class5041' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos1108.Spectral.class5184' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos1108.Spectral.four_five_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1108.Spectral.arbitrary_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1108.Spectral.powerful_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
