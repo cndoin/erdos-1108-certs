@@ -105,3 +105,15 @@ $$
                   h_1\alpha\log\alpha+h_2\beta\log\beta=0
 $$
 with $0\log0=0$. The points of the strictly convex graph $x\log x$ at $\alpha,\beta,1$ are not collinear. Thus the sum of the two gaps, divided by the actual span, is bounded above by $\log\operatorname{rad}(L)/H_*+o(1)$ in this case as well. The remaining cases include dense limiting support and sequences tracking a factorial product relation within bounded log error.
+
+## 6. Finite verification
+
+For any positive integers $A,L$ with $AL=y^q$, $q\ge2$, put $d_p=v_p(A)\bmod q$. Then
+$$
+  \operatorname{rad}(L)^q \mid L\prod_{p\mid A}p^{d_p},
+  \qquad
+  \prod_{p\mid A}p^{(q-d_p)\bmod q}\mid L .
+$$
+Indeed $d_p+v_p(L)$ is divisible by $q$ and if positive is at least $q$. These are [Lean theorems](../spectral/ResidueRadical.lean) `residue_radical` and `residue_forced`. Taking $A=m!$ gives the two finite inequalities behind Section 4.
+
+Run `python -B -S -O experiments/residue_radical_controls.py` for 3,360 exact powers, 760 finite rational identities for the residue sums, and 488,281 signed block decompositions with indices through 9, up to overall sign. The last test checks the radical cover after dividing by the full gcd, the product bound with the factorial gaps restored, and the binomial support bound. These tests cover finite arithmetic only. The asymptotic and geometric arguments remain on paper.

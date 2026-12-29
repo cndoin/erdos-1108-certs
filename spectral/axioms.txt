@@ -81,3 +81,5 @@
 'Erdos1108.Spectral.odd_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos1108.Spectral.edge_width' depends on axioms: [propext, Quot.sound]
 'Erdos1108.Spectral.mixed_multiple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1108.Spectral.residue_radical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1108.Spectral.residue_forced' depends on axioms: [propext, Classical.choice, Quot.sound]
