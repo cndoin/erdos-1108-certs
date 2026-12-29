@@ -109,3 +109,5 @@
 'Erdos1108.Spectral.minimum_two_order' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos1108.Spectral.minimum_two_power' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos1108.Spectral.minimum_two_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1108.Spectral.offset_divisor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1108.Spectral.offset_divisor_count' depends on axioms: [propext, Classical.choice, Quot.sound]

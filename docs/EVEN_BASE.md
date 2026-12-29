@@ -2,6 +2,8 @@
 
 Let $F=\sum_{i\in I}i!=y^k$, where $I$ is a nonempty finite set of positive integers, $m=\min I$, $N=\max I$, $y,k\ge2$. An even base is equivalent to $m\ge2$. Every prime through $m$ divides $y$, since $m!\mid F$. No assertion about powers with $m=1$ follows from that fact.
 
+The [asymptotic divisor argument](OFFSET_DIVISORS.md) gives an additional bound $k\ll_A\sqrt N/(\log(2N))^A$ for every fixed $A>0$.
+
 ## 1. Sharp order at minimum two
 
 For **every** positive word with minimum 2, even without a power assumption,
