@@ -22,6 +22,8 @@ For an exact $k$-th power the [exponent-dependent Lean inequality](spectral/Root
 
 ## Research updates for review
 
+[Several Legendre rows](docs/LEGENDRE_HULL.md) uses different prime powers of one prime to separate both outer edges or make every lower edge binomial. For $k+1$ distinct limiting positions on the actual span and $D=\max(1,k-1)$, the term bound $(1-\eta)\log N/(D\log\log N)$ suffices for all roots of the fixed-exponent test polynomial to be simple. The external height argument then gives full simple prime weight for the sum divided by its least factorial. With $D=1$ the weaker endpoint bound already confines powerful sequences with finitely many rescaled positions to spans of order $N/\log N$.
+
 [Primitive vertex coefficients](docs/PRIMITIVE_VERTICES.md) uses the external truncated height inequality. For finitely many limiting positions on the actual span $W$, with $W\log N/N\to\infty$, powerfulness forces the vertex coefficients on every face to be powerful after division by that face's gcd. This yields lower bounds on the widths of pairs of groups without a term limit. A single prime of order one at the primitive leading coefficient also gives a quantitative prime weight bound.
 
 [Adding several gaps](docs/MULTIPLE_GAPS.md) uses the external higher abc inequality. It allows infinitely many limiting positions and arbitrary term counts. When $W\log N/N\to\infty$, gaps whose left endpoints have rationally independent distances from the top can occupy at most half the span for powerful sums, and at most $1/q$ for $q$-th powers. In the exceptional case the proof constrains products of factorials of gap endpoints.

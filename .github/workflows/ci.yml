@@ -190,6 +190,7 @@ jobs:
           python -B -S -O experiments/power_band_controls.py
           python -B -S -O experiments/outer_edge_controls.py
           python -B -S -O experiments/residue_radical_controls.py
+          python -B -S -O experiments/legendre_hull_controls.py
           python -B -S -O experiments/primitive_vertex_controls.py
           python -B -S -O experiments/growing_degree_controls.py
           python -B -S -O experiments/four_term_exponents.py

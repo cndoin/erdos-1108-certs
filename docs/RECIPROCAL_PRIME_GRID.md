@@ -4,6 +4,8 @@
 
 S. Pineda Montoya, [*Prime orders in sparse factorial expansions and gaps around sums of factorials*, Lemma 6.2](https://hexagonmath.org/pdf/2612.02765v1#page=15), gives a first-edge argument at primes above $\sqrt N$ for a term bound with coefficient $13/28$. We use simultaneous distribution of **all relevant reciprocal prime powers**, including when the prime is much smaller than $\sqrt N$. The method also gives a last edge and allows a positive lowest scale.
 
+[The multiple row argument](LEGENDRE_HULL.md) extends this construction to the actual span and uses different targets at different powers of the same prime to control several edges simultaneously.
+
 ## 1. The edge statement
 
 Fix $k\ge1$, $0\le\lambda_0<\cdots<\lambda_k=1$, and $0<\eta<1$. Consider a sequence of signed sums of distinct positive-index factorials with maximum $N\to\infty$. Suppose the indices partition into nonempty groups $C_0,\ldots,C_k$ with
