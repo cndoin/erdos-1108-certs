@@ -132,6 +132,7 @@ jobs:
         run: |
           set -euo pipefail
           python -B -O experiments/simple_prime_controls.py
+          python -B -O experiments/above_index_controls.py
           python -B -O experiments/uniform_cardinality_controls.py
           python -B -O experiments/local_admissibility_controls.py
           cd experiments/square_windows
