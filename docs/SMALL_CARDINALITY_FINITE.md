@@ -8,6 +8,8 @@ For distinct positive indices the following implications hold.
 
 The proof uses [the spectral Lean results](../spectral/README.md) and two published prime estimates. It does not require enumeration of the billions of possible triples. The large-minimum proof below is a paper argument for review. It is a shorter application of the valuation argument of [Brindza and Erdős](https://doi.org/10.1017/S1446788700033255) and the effective estimates in the [project manuscript](../paper/erdos1108.tex). The remaining three-term family $1+a!+b!$ with $2\le a<b$ is outside the second conclusion.
 
+For the family starting at 1, the [two-tail exponent argument](TWO_TAIL_EXPONENTS.md) gives finiteness for the union of exponents that do not divide 24.
+
 ## Bounded minimum
 
 For $a=1$ in the two-term problem, use `powerful_cutoff` with shift 1. For $2\le a\le10^7$, Bertrand's theorem gives a prime $a/2<p\le a$. It occurs once in $a!$. If $b\ge2p$, all subsequent terms vanish modulo $p^2$, a contradiction. Thus $b<2a\le2\cdot10^7$.
