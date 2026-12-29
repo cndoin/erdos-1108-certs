@@ -126,10 +126,11 @@ $$
              (1+c/\alpha+o(1))T .
 $$
 This gives (2) with fixed positive slack. Factorial dominance
-distinguishes the subsets. In particular for a fixed positive lower
-sum, the whole range up to $(2-\epsilon)n$ admits boundedly many
-powerful completions. The bound permits a solution for each of
-infinitely many $n$.
+distinguishes the subsets. When the lower sum is fixed and positive, the
+[one-gap argument](CUT_BUDGET.md#3-the-fixed-lower-sum)
+even rules out all powerful completions up to $(2-\epsilon)n$
+for large $n$. In the full generality of the gcd condition the
+bounded count leaves the existence of isolated solutions open.
 
 ## 6. Powerful prefixes with few small prime divisors
 
