@@ -10,6 +10,8 @@ The square class can vary arbitrarily with $N$. Requiring the product to be a sq
 
 In particular there is at most one square sum, simultaneously among all sets of size at most $s$, with largest index $N$ and all lower indices at most $(1-\eta)N$. More generally even a shared cluster of large indices is allowed. This extends [uniqueness for two moving factorials](UNIQUE_TOP_SQUARE.md).
 
+See [the quantitative version](QUANTITATIVE_TOP.md) for a shrinking interval and a growing term bound in the case of a fixed gap.
+
 ## 1. A signed factorial sum misses a prime
 
 Fix $r\ge1$ and $0<\delta<1$. For large $n$, a signed sum

@@ -22,6 +22,8 @@ For an exact $k$-th power the [exponent-dependent Lean inequality](spectral/Root
 
 ## Research updates for review
 
+[Quantitative high-digit uniqueness](docs/QUANTITATIVE_TOP.md) allows the common high interval to shrink to length $N/(\log N)^{\gamma_s}$ for a fixed term bound $s$, with an explicit positive $\gamma_s$. With a fixed fractional gap below the top, the term bound may grow as a small multiple of $\log\log N$. The separation holds for ratios that are rational perfect powers of any exponent. This is a paper proof for review.
+
 * [Top digits determine sparse completions](docs/TOP_DIGITS.md). For fixed $s$ and $0<\eta<1$, among sets with at most $s$ indices and maximum $N$ in a common square class, the digits above $(1-\eta)N$ determine the entire set for large $N$. More generally no ratio of two distinct such completions can be a rational perfect power of any exponent $k\ge2$. The proof uses a signed prefix argument and the first nonzero coefficient of a polynomial difference.
 
 * [Uniqueness at a fixed largest index](docs/UNIQUE_TOP_SQUARE.md). For all sufficiently large $N$ there is at most one perfect-power set with maximum $N$ among all triples and all four-term sets with minimum at least 2 taken together. This paper proof uses an expansion of the product of two roots and a common factorial divisor. It leaves the existence of infinitely many isolated solutions open.
