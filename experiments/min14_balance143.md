@@ -136,10 +136,15 @@ The table takes all [432 previously retained orders](min14_order143.csv).
 When there are two assignments it counts each separately. The canonical
 assignment puts even exponents in the square and odd multiples of three
 in the cube, exactly as in the earlier 50-list audit.
+For (2,3,9) this puts the whole ninth power in the cube. An earlier
+version used the squarefree part instead, exchanging the labels on
+the two assignments for each of 392 and 932. Correcting this moves
+two canonical orders from the first column to the second. The 34
+middle orders and all counts across both assignments are unchanged.
 
 | Scope | Forced $R>U$ | Forced $R<D$ | Middle still possible | Total |
 | --- | ---: | ---: | ---: | ---: |
-| Canonical assignment in the 30 open square-cube lists | 108 | 63 | 34 | 205 |
+| Canonical assignment in the 30 open square-cube lists | 106 | 65 | 34 | 205 |
 | All assignments in the 61 lists | 209 | 177 | 64 | 450 |
 
 The [checker](min14_balance143.py) also constructs the middle candidates

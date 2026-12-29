@@ -115,6 +115,13 @@ def middle_by_products():
     return words
 
 
+def canonical_cube(w):
+    # All even exponents go to the square. An odd exponent 9 contributes
+    # three copies to the cube base, not just its squarefree part.
+    require(all(e%2==0 or e%3==0 for e in w),w)
+    return tuple(e//3 if e%2 else 0 for e in w)
+
+
 def report():
     require(ORDERS.read_text().splitlines()==audit(),'input orders')
     bins=Counter()
@@ -127,7 +134,7 @@ def report():
             for b in allocations(w):
                 a=tuple((e-3*j)//2 for e,j in zip(w,b))
                 status=classify(w,b)
-                yes=r['canonical_23']=='1' and b==tuple(e%2 for e in w)
+                yes=r['canonical_23']=='1' and b==canonical_cube(w)
                 bins[status]+=1
                 if yes:
                     canonical[status]+=1
@@ -138,7 +145,7 @@ def report():
                     middle.add(w)
                 rows.append(','.join([r['exponents'],code,''.join(map(str,b)),str(int(yes)),status]))
     require(bins=={'large_x':209,'large_y':177,'middle':64},bins)
-    require(canonical=={'large_x':108,'large_y':63,'middle':34},canonical)
+    require(canonical=={'large_x':106,'large_y':65,'middle':34},canonical)
     require(middle==middle_by_products(),'independent enumeration')
     codes={''.join(map(str,sorted(w))) for w in middle}
     require(codes==set('23 34 223 233 234 334 2223 2233 2334 22233 25 235 237 255 345 2235'.split()),codes)
@@ -154,5 +161,5 @@ if __name__=='__main__':
             require(path.read_bytes()==Path(raw).read_bytes(),('replay mismatch',raw))
     require(TABLE.read_text().splitlines()==report(),'comparison table')
     print('Both replays matched' if len(argv)==3 else 'Archives only, replay both scans separately')
-    print('All assignments by order 209 / 177 / 64, canonical 108 / 63 / 34.')
+    print('All assignments by order 209 / 177 / 64, canonical 106 / 65 / 34.')
     print('The middle range permits 16 lists, 10 canonical. No global deletion.')

@@ -1,6 +1,8 @@
 // Independent checks for the square windows. These also run in the scalar build.
 #define SQUARE446_CONTROL
 #include "min14_square446.cpp"
+#include <fstream>
+#include <sstream>
 using namespace square446;
 
 int modular_y(int m){
@@ -56,7 +58,7 @@ void sample(const Test& t,U j,U k){
     Slice s(t);
     s.window(a,b);
     // Enumerate every integer h in a slightly larger interval than necessary.
-    U lo=U(W(C)*(T-b)/T),hi=U((limit+W(C)*(T-a))/T);
+    U lo=U((W(C)*(T-b)+lower)/T)+1,hi=U((limit+W(C)*(T-a))/T);
     U idx=0;
     for(U x=lo;x<=hi;++x){
         bool valid=true;
@@ -93,7 +95,7 @@ void sample(const Test& t,U j,U k){
         W base=W(C)*(T-v);
         for(U x:s.h){
             W high=W(T)*x;
-            if(high<=base || high-base>limit)continue;
+            if(high<=base+lower || high-base>limit)continue;
             W z=high-base;
             bool accept=true;
             for(int p:filters)if(!t.pass[p][z%p]){accept=false;break;}
@@ -107,21 +109,21 @@ void sample(const Test& t,U j,U k){
 }
 void synthetic(Test& t){
     // A dense list forces a second read, including the exact upper bound.
-    // At v=0 the equality z=0 must be discarded, even with all bits set.
+    // The lower endpoint is always excluded, even with all bits set.
     mpz_class inv;
     mpz_class c=C,mod=T;
     check(mpz_invert(inv.get_mpz_t(),c.get_mpz_t(),mod.get_mpz_t())!=0);
     t.tail.clear();
-    for(W edge:{W(0),W(1),W(unit),W(unit)+1,limit-1,limit,limit+1}){
+    for(W edge:{lower,lower+1,lower+unit,lower+unit+1,limit-1,limit,limit+1}){
         mpz_class residue=(U(edge%T)*inv)%mod;
-        U v=residue.get_ui(),start=U(W(C)*(T-v)/T);
+        U v=residue.get_ui();
         W base=W(C)*(T-v);
         check((base+edge)%T==0);
         U target=U((base+edge)/T);
         Slice s(t);
-        s.h.push_back(start);
-        for(U i=1;i<=2100;++i)s.h.push_back(start+i);
-        if(target>start+2100)s.h.push_back(target);
+        U begin=U((base+lower)/T);
+        for(U i=0;i<=64*words+52;++i)s.h.push_back(begin+i);
+        if(target>s.h.back())s.h.push_back(target);
         s.h.push_back(U((base+limit)/T)+2);
         s.n=(s.h.size()+63)/64;
         s.stride=s.n+2*words;
@@ -136,7 +138,7 @@ void synthetic(Test& t){
         s.visit(v,off,got);
         for(U x:s.h){
             W hi=W(T)*x;
-            if(hi<=base || hi>base+limit)continue;
+            if(hi<=base+lower || hi>base+limit)continue;
             ++want.bins[(hi-base-1)/unit];
             ++want.hits;
         }
@@ -144,10 +146,32 @@ void synthetic(Test& t){
         if(edge>=limit-1)check(got.bins.back()==(edge<=limit));
     }
 }
-int main(){
+// Count starts by v modulo 61*71 before translation. This has no dependency
+// on the production partition of each translate into 128 subintervals.
+void check_rows(const Test& t,const char* path){
+    std::ifstream in(path);
+    std::string line;
+    check(std::getline(in,line) && line=="first,stop,rows,extra,through139,hits");
+    std::array<U,L> hist{};
+    for(U x:t.left)++hist[x%L];
+    for(U a=0;a<L;a+=61){
+        U rows=0;
+        for(U j=a;j<a+61;j++)for(U r=0;r<L;r++)
+            if(t.lv[(r+j*step)%L])rows+=hist[r];
+        check(bool(std::getline(in,line)));
+        std::replace(line.begin(),line.end(),',',' ');
+        std::istringstream input(line);
+        U first,b,n;
+        check((input>>first>>b>>n) && first==a && b==a+61 && n==rows);
+    }
+    check(!std::getline(in,line));
+}
+int main(int argc,char** argv){
+    if(argc>2)return 2;
     Test t;
     rules(t);
     crt(t);
+    if(argc==2)check_rows(t,argv[1]);
     sample(t,0,0);
     sample(t,L/2,64);
     sample(t,L-1,127);

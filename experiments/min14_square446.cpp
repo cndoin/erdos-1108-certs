@@ -1,4 +1,5 @@
-// d=143 only. All 0 < b <= 446*10^18 for which Y/b could be a square.
+// Fixed d=143. Original range through 446 units, or the disjoint
+// continuation through 1400 units when compiled with -DSQUARE1400.
 // Signed CRT windows as in min14_twocubes.cpp, here with quadratic rules.
 #include <gmpxx.h>
 #include <array>
@@ -16,14 +17,19 @@ using U=unsigned long;
 using W=unsigned __int128;
 static_assert(sizeof(U)==8);
 constexpr U unit=1000000000000000000UL;
-constexpr int end=446;
+#ifdef SQUARE1400
+constexpr int start=446,end=1400,words=64;
+#else
+constexpr int start=0,end=446,words=32;
+#endif
+constexpr W lower=W(start)*unit;
 constexpr W limit=W(end)*unit;
 constexpr U T=104637938632760UL,C=21328433545881UL;
 constexpr U L=61*71,R=59*67,step=T/L,jump=C/R;
 static_assert(T==step*L && C==jump*R);
 constexpr int filters[]={73,79,83,89,97,101,103,107,109,113,127,131,137,139};
 constexpr int nf=std::size(filters),last=599;
-constexpr int words=32;
+static_assert(T%8==0 && lower%8==0 && limit<W(T)*C);
 void check(bool ok){if(!ok)throw std::runtime_error("square check failed");}
 struct Test {
     std::array<std::vector<unsigned char>,last+1> pass;
@@ -94,7 +100,7 @@ struct Slice {
     explicit Slice(const Test& t):test(t){}
     void window(U a,U b){
         check(a<b && b<=T);
-        lo=C-U(W(C)*b/T);
+        lo=C+U(lower/T)-U(W(C)*b/T);
         hi=C+U((limit+T-1)/T)-U(W(C)*a/T);
         h.clear();
         for(U j=lo/jump;j<=hi/jump;++j){
@@ -116,8 +122,8 @@ struct Slice {
         threshold.resize(n+1);
         for(U i=0;i<n;++i){
             U x=h[std::min(h.size(),64*(i+1))-1];
-            threshold[i]=x>=C?0:U((W(T)*(C-x)+C-1)/C);
-            if(64*(i+2*words)<h.size())check(W(T)*(h[64*(i+2*words)]-x)>limit);
+            threshold[i]=W(T)*x>=W(T)*C+lower?0:U((W(T)*C+lower-W(T)*x+C-1)/C);
+            if(64*(i+2*words)<h.size())check(W(T)*(h[64*(i+2*words)]-x)>limit-lower);
         }
         threshold[n]=0;
     }
@@ -167,7 +173,7 @@ struct Slice {
         for(int k=0;k<words;k++)for(U x=keep[k];x;x&=x-1){
             U i=64*(off+k)+__builtin_ctzl(x);
             W total=W(C)*v+W(T)*h[i];
-            if(total<=W(C)*T || total>W(C)*T+limit)continue;
+            if(total<=W(C)*T+lower || total>W(C)*T+limit)continue;
             W z=total-W(C)*T;
             ++s.bins[(z-1)/unit];
             bool hit=true;
@@ -179,7 +185,7 @@ struct Slice {
         ++s.rows;
         while(v<threshold[off])++off;
         scan(v,off,s,std::make_index_sequence<nf>{});
-        if(off+words<n && W(T)*(h[64*(off+words)]-h[64*off+63])<=limit){
+        if(off+words<n && W(T)*(h[64*(off+words)]-h[64*off+63])<=limit-lower){
             ++s.extra;
             scan(v,off+words,s,std::make_index_sequence<nf>{});
         }

@@ -54,10 +54,10 @@ list,increasing_order,y_exponents,canonical_23,comparison
 238,823,201,0,large_y
 238,832,010,1,large_x
 238,832,210,0,large_y
-239,392,110,1,large_x
-239,392,130,0,large_y
-239,932,110,1,large_x
-239,932,310,0,large_y
+239,392,110,0,large_x
+239,392,130,1,large_y
+239,932,110,0,large_x
+239,932,310,1,large_y
 245,245,001,0,large_x
 245,254,010,0,large_x
 245,425,001,0,large_x

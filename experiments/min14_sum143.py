@@ -155,7 +155,7 @@ def core_orders():
         if row['canonical_23']!='1' or row['comparison']!='middle':
             continue
         w=tuple(map(int,row['increasing_order']))
-        c=[e-6*(e%2) for e in w]
+        c=[e-6*j for e,j in zip(w,old.canonical_cube(w))]
         if all(sum(c[i:])<=0 for i in range(len(c))):
             continue
         left.add(row['increasing_order'])
@@ -172,7 +172,7 @@ def full_orders(common):
           for r in DictReader(old.ORDERS.read_text().splitlines())}
 
     def outside(w,scale):
-        c=[e-6*(e%2) for e in w]
+        c=[e-6*j for e,j in zip(w,old.canonical_cube(w))]
         for j in range(len(w)):
             m,n=sum(c[j:]),sum(w[j:])
             coeff=[n*t-m*e for t,e in zip(c,w)]

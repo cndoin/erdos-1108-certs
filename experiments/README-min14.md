@@ -67,10 +67,18 @@ ratio is assumed in general.
 Put Y = (14! + 17! + 24! + 143!)/959920164403200. The
 [square and ninth-power tests](min14_powerpairs143.md) leave **61
 exponent lists in nine canonical families**, including **30** in the
-canonical coprime square-cube family. The squarefree part of Y exceeds
-446 · 10^18. There is no representation Y = x² y⁹, even allowing
+canonical coprime square-cube family. There is no representation
+Y = x² y⁹, even allowing
 common primes. The three exclusions at this step are (2,9), (2,4,7)
 and (2,2,2,7). The tuple (14,17,24,143) remains unresolved.
+
+The [square and fifth-power extension](min14_order1400.md) proves
+that the squarefree part of Y exceeds **1400 · 10^18** and that
+Y = z² w⁵ requires z > 220 · 10^18. Ten more orders by increasing
+prime are impossible. The [updated table](min14_order1400.csv)
+leaves **422 orders overall and 200 canonical orders**.
+For every Y = x² y³ with 10^(-70) ≤ x²/y³ ≤ 200, some prime
+occurs in Y with exponent exactly three.
 
 Every factorization of Y into at least two integers greater than one
 has a [gap above 10^11 between consecutive factors](min14_centers143.md)
@@ -105,17 +113,16 @@ The [table](min14_rad3_lists.csv) retains the global counts.
 The [weighted-sum sieve](min14_gap143.md) gives |x − y| > 10^30
 for every Y = x² y³, including bases with a common factor. There are
 at most two such pairs. If both occur, one has x > 10^32 y and the
-other has y > 506869115 x. In the 30 canonical lists, 205 of 265
-[orders by increasing prime](min14_order143.csv) remain possible
-under the prime bounds. This does not remove another multiset.
+other now has y > 8848685747 x. Of the 265 orders of the 30
+canonical lists, the [previous audit](min14_order143.csv) left 205.
+The new exclusions remove five of these without removing a multiset.
 
 The [sixth-root window](min14_balance143.md) gives |x² − y³| > 10^96
 in every such representation. Two interval sweeps agree at three
 cutoffs. If 10^(-17) ≤ x²/y³ ≤ 167, the representation is unique
-and only 16 lists remain in that range. In the canonical family
-this range permits 10 lists and 34 of the 205 orders. The
-[comparison table](min14_balance143_orders.csv) also covers both
-outer ranges, so the overall counts remain 61 and 30.
+and the new fifth-power test reduces the [earlier comparison](min14_balance143_orders.csv)
+from 16 lists to 14 in that range. They have 60 orders, including
+10 canonical lists with 34 orders. The overall counts remain 61 and 30.
 
 The [seventh-power scans and radical comparison](min14_radical143.md)
 show that, if Y is powerful and Y ≥ rad(Y)^5, then Y = p³ q⁵ r⁷
