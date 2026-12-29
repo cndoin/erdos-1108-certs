@@ -22,6 +22,8 @@ For an exact $k$-th power the [exponent-dependent Lean inequality](spectral/Root
 
 ## Research updates for review
 
+[Primitive vertex coefficients](docs/PRIMITIVE_VERTICES.md) uses the external truncated height inequality. For finitely many limiting positions on the actual span $W$, with $W\log N/N\to\infty$, powerfulness forces the vertex coefficients on every face to be powerful after division by that face's gcd. This yields lower bounds on the widths of pairs of groups without a term limit. A single prime of order one at the primitive leading coefficient also gives a quantitative prime weight bound.
+
 [Adding several gaps](docs/MULTIPLE_GAPS.md) uses the external higher abc inequality. It allows infinitely many limiting positions and arbitrary term counts. When $W\log N/N\to\infty$, gaps whose left endpoints have rationally independent distances from the top can occupy at most half the span for powerful sums, and at most $1/q$ for $q$-th powers. In the exceptional case the proof constrains products of factorials of gap endpoints.
 
 [Small relative span](docs/SMALL_RELATIVE_SPAN.md) uses the external truncated height inequality to study $W=N-m$ with $W\log N/N\to c\in(0,\infty)$. If the positions $(i-m)/W$ converge as a set to finitely many algebraic numbers, no exponent at least three survives asymptotically. With two limiting positions, a square requires $c=\log 2$. These are necessary conditions, and the critical width remains open.
