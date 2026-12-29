@@ -89,6 +89,14 @@ in increasing prime order. Across all families, a ratio within
 restrictions in the [order table](min14_trace143_orders.csv).
 No upper bound on the distance from 1 is assumed globally.
 
+A [simultaneous gap](min14_jointgap143.md) holds for **every** product
+S = PQ of two perfect powers greater than one and every integer k ≥ 2.
+Either |P − Q| > 10^114 or |rad(S)^k / S − 1| > 1.9 · 10^(-10).
+If both P/Q and rad(S)^k / S are between 1/2 and 2 inclusive, only
+17 prime orders of Y remain. In the canonical family this leaves
+[just five orders](min14_jointgap143_orders.csv), all with k = 3.
+The proof also gives simultaneous gaps for F = S/(2^11 · 3^5) and Y.
+
 Every factorization of Y into at least two integers greater than one
 has a [gap above 10^11 between consecutive factors](min14_centers143.md)
 after sorting, including the prime factorization. This uses 24 translated
