@@ -133,3 +133,6 @@
 'Erdos1108.Spectral.avoid_signed_sums' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos1108.Spectral.affine_diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos1108.Spectral.falling_correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1108.Spectral.legendre_compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1108.Spectral.unique_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1108.Spectral.crossing_divisor' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -24,6 +24,8 @@ For an exact $k$-th power the [exponent-dependent Lean inequality](spectral/Root
 
 [External height inputs](docs/HEIGHT_REPLAY.md#local-result) have a separate Lean 4.34.1 rebuild. Both the truncated height inequality and sharp higher abc passed their [axiom checks](spectral/height-axioms.txt) after compilation of 1,507 OAI modules with cached dependencies. The geometric applications to factorial sums below remain paper arguments.
 
+[Prefixes of large powers](docs/CROSSING.md) gives an unconditional lower bound $\gg_\eta(\log m)^2/\log\log m$ for the number of terms below $(m+k)!$ when the minimum is $m$ and the exponent satisfies $k\ge m^{1/4+\eta}$. Just the top $O_\eta(k\log\log m/\log m)$ bits below that cut determine all earlier bits. Three prime-order steps are in Lean.
+
 [Small remaining roots](docs/SMALL_SCALE.md) completes the uniform bound for binary sums $Bz^q$ with maximum $n$. For any prescribed $B\ge1$, $q\ge2$, put $R=\max(0,\log(n!/B))/(q\log n)$. There are at most $C_\epsilon 2^{(1/2+\epsilon)R}$ such sums for every $\epsilon>0$. Lean checks the pivot selection inequality, the factorial ratio error bound and the affine diameter bound.
 
 [Removing a common factorial divisor](docs/COMMON_POWER.md) gives sharper rates when the span satisfies $(n-m)\log n/n\to c$. In units of $n/\log n$, the base-two upper exponents are $(c-\log 2)_+/4$ for squares and $(c-1/2)_+/2$ for powerful sums. The first argument is elementary. The second uses the external height inequality. Lean checks two factorizations.
