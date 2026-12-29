@@ -125,7 +125,7 @@ jobs:
           lake env lean AuditVandermonde.lean | tee -a /tmp/simple-prime.out
           lake env lean AuditQuadratic.lean | tee -a /tmp/simple-prime.out
           mkdir -p /tmp/shift-oleans
-          for module in ShiftReduction ShiftEndpoint ShiftOrders ShiftCore PowerCore ShiftWidth PowerWidth Cluster TailContact BivariateTail ComparableTail SlowRatio PowerRange IntegralTop TopCoefficient DegreeGrid EndpointGrid PowerBands OuterEdges ResidueRadical PrimitiveDegree RowAvoidance TieBudget CutRoot ThinPair Cofactor ClusterGrid FreshSimple OffsetLock BranchOrder MinimumTwo OffsetDivisor OddPairs PrefixList SparseCode Template ModulusSimple NextOrder ColumnSums CommonPower SmallScale Crossing Nodes InnerOrder MomentEvent OrderPatterns SplitPrimes CutBudget; do
+          for module in ShiftReduction ShiftEndpoint ShiftOrders ShiftCore PowerCore ShiftWidth PowerWidth Cluster TailContact BivariateTail ComparableTail SlowRatio PowerRange IntegralTop TopCoefficient DegreeGrid EndpointGrid PowerBands OuterEdges ResidueRadical PrimitiveDegree RowAvoidance TieBudget CutRoot ThinPair Cofactor ClusterGrid FreshSimple OffsetLock BranchOrder MinimumTwo OffsetDivisor OddPairs PrefixList SparseCode Template ModulusSimple NextOrder ColumnSums CommonPower SmallScale Crossing Nodes InnerOrder MomentEvent OrderPatterns SplitPrimes CutBudget CutThreshold; do
             LEAN_PATH="/tmp/shift-oleans:${LEAN_PATH:-}" lake env lean -R ../spectral \
               -o "/tmp/shift-oleans/$module.olean" "../spectral/$module.lean" | tee -a /tmp/simple-prime.out
           done
@@ -172,6 +172,8 @@ jobs:
                       'Spectral.locked_valuation', 'Spectral.pattern_escape', 'Spectral.pattern_product',
                       'Spectral.fresh_excluded', 'Spectral.fresh_cut_product',
                       'Spectral.cut_radical',
+                      'Spectral.cut_cost', 'Spectral.cut_threshold',
+                      'Spectral.bare_cost', 'Spectral.bare_threshold',
                       'Spectral.square_cluster_of_pair', 'Spectral.powerful_cluster_of_estimate',
                       'Spectral.powerful_indices_of_estimate', 'Spectral.power_width_of_estimate',
                       'Spectral.power_gaps_of_estimate', 'Spectral.powerful_successor', 'Spectral.powerful_growth_of_estimate', 'Spectral.powerful_cutoff_of_estimate',
@@ -266,6 +268,7 @@ jobs:
           python -B -S -O experiments/order_patterns.py
           python -B -S -O experiments/split_primes.py
           python -B -S -O experiments/cut_budget.py
+          python -B -S -O experiments/cut_threshold.py
           python -B -S -O spectral/test_height_replay.py
           python -B -S -O experiments/tie_budget_controls.py
           python -B -S -O experiments/primitive_vertex_controls.py

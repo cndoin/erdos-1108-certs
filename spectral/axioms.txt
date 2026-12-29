@@ -149,3 +149,7 @@
 'Erdos1108.Spectral.fresh_excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos1108.Spectral.fresh_cut_product' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos1108.Spectral.cut_radical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1108.Spectral.cut_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1108.Spectral.cut_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1108.Spectral.bare_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1108.Spectral.bare_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]

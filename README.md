@@ -24,6 +24,8 @@ For an exact $k$-th power the [exponent-dependent Lean inequality](spectral/Root
 
 [External height inputs](docs/HEIGHT_REPLAY.md#local-result) have a separate Lean 4.34.1 rebuild. Both the truncated height inequality and sharp higher abc passed their [axiom checks](spectral/height-axioms.txt) after compilation of 1,507 OAI modules with cached dependencies. The geometric applications to factorial sums below remain paper arguments.
 
+[High orders at a cut](docs/CUT_THRESHOLD.md) uses rational abc to show finiteness for 24-full totals with a cut into two powerful blocks. At every cut of a 48-full sum of sufficiently large maximum, a prime above the first upper index occurs exactly once in the product of the two parts. In particular deleting the largest factorial leaves a simple prime above the maximum for every such sum of at least two terms. Four finite bounds are checked in Lean.
+
 [Every cut](docs/CUT_BUDGET.md) uses the rational abc input to force a lower bound on the order-one primes of the product of the two sides, away from the total and the factorial modulus. In particular, fixed positive lower digits eventually admit no powerful completions in $[n,(2-\delta)n]$ for fixed $\delta>0$. The underlying divisibility is checked in Lean.
 
 [Both sides of a cut](docs/SPLIT_PRIMES.md) uses the external height input to give simultaneous lower bounds for primes of order one outside the full sum, with only boundedly many exceptional cuts in any word. A lower bound on the reduced denominator gives boundedly many powerful completions in intervals of length proportional to the first new index. Powerful prefixes with at most $i^{1-\alpha}$ prime divisors through their endpoint $i$ number $O_\alpha(\log(2N))$. Two support identities are in Lean.

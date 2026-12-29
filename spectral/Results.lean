@@ -40,6 +40,7 @@ public import MomentEvent
 public import OrderPatterns
 public import SplitPrimes
 public import CutBudget
+public import CutThreshold
 public import RootCut
 public import LowOrders
 public import CompletionCount
@@ -288,3 +289,7 @@ end Erdos1108.Spectral
 #print axioms Erdos1108.Spectral.fresh_excluded
 #print axioms Erdos1108.Spectral.fresh_cut_product
 #print axioms Erdos1108.Spectral.cut_radical
+#print axioms Erdos1108.Spectral.cut_cost
+#print axioms Erdos1108.Spectral.cut_threshold
+#print axioms Erdos1108.Spectral.bare_cost
+#print axioms Erdos1108.Spectral.bare_threshold
