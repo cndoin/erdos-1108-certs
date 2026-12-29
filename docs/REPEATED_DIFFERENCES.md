@@ -1,5 +1,7 @@
 # Repeated differences in the high digits of perfect powers
 
+**Update.** [The many-row argument](COLUMN_SUMS.md) improves the leading exponent from $5/(7d)$ to $1/(2d)$, with an $o(N)$ remainder, and includes a prescribed positive multiplier.
+
 **Status.** Analytic proof draft for independent review. The finite
 checks below have a separate scope. This concerns perfect powers, not
 all powerful numbers.

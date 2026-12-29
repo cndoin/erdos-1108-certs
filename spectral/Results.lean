@@ -30,6 +30,7 @@ public import SparseCode
 public import Template
 public import ModulusSimple
 public import NextOrder
+public import ColumnSums
 public import RootCut
 public import LowOrders
 public import CompletionCount
@@ -255,3 +256,5 @@ end Erdos1108.Spectral
 #print axioms Erdos1108.Spectral.power_next
 #print axioms Erdos1108.Spectral.multiplier_dvd
 #print axioms Erdos1108.Spectral.completed_radical
+#print axioms Erdos1108.Spectral.column_count
+#print axioms Erdos1108.Spectral.comparable_terms
