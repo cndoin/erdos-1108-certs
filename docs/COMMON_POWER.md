@@ -17,13 +17,13 @@ $$
 Both $B$ and $U$ depend on the rule chosen. The respective counts satisfy
 
 * for $q$-th powers, at most
-  $2^{\,U/(2q\log n)+o(U/\log n+\sqrt n)}$ words,
+  $O_\epsilon(2^{(1/2+\epsilon)U/(q\log n)})$ words for every $\epsilon>0$,
 * for $q$-full numbers, at most
   $2^{\,U/(q\log n)+o((U+n)/\log n)}$ words.
 
-The meaning of these upper bounds is that the positive excess of
+In the second bound, the positive excess of
 $\log_2\max(1,\text{count})$ over the main exponent, divided by the
-scale inside the corresponding little-oh, tends to zero.
+scale inside the little-oh, tends to zero.
 In both cases $B>2X$ excludes every solution.
 
 For example suppose $(n-m)\log n/n\to c$ with $0<c<\infty$.
@@ -170,12 +170,11 @@ extraction, to an integer $c$ with $|c|\le k$, allowing zero.
 Equation (4) now vanishes at $z$, contrary to the frozen columns
 for every $i\in I$. This proves injectivity in the transition range.
 
-If $R=o(\sqrt n)$, fixing the top $\lceil 2R+2\rceil$ digits already
-gives uniqueness by the first derivative estimate with $n^R$
-replaced by an upper bound for $(X/B)^{1/q}$. This costs
-$O(R+1)=o(\sqrt n)$ bits. The three cases, by subsequence extraction,
-prove the first estimate of Section 1. The argument also works
-uniformly for varying $q$ with error $o(R+\sqrt n)$ in the exponent.
+For $R=o(\sqrt n)$ the [signed sum argument](SMALL_SCALE.md)
+gives the same exponent $R/2+o(R)$ when $R\to\infty$ and a bounded
+count when $R$ is bounded. Together the three regimes prove the
+first assertion of Section 1 by subsequence extraction, uniformly
+even for varying $q$.
 
 ## 4. Mixed prime orders
 

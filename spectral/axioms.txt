@@ -130,3 +130,6 @@
 'Erdos1108.Spectral.comparable_terms' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos1108.Spectral.common_completion' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos1108.Spectral.common_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1108.Spectral.avoid_signed_sums' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1108.Spectral.affine_diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1108.Spectral.falling_correction' depends on axioms: [propext, Classical.choice, Quot.sound]

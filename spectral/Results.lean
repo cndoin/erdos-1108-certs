@@ -32,6 +32,7 @@ public import ModulusSimple
 public import NextOrder
 public import ColumnSums
 public import CommonPower
+public import SmallScale
 public import RootCut
 public import LowOrders
 public import CompletionCount
@@ -261,3 +262,6 @@ end Erdos1108.Spectral
 #print axioms Erdos1108.Spectral.comparable_terms
 #print axioms Erdos1108.Spectral.common_completion
 #print axioms Erdos1108.Spectral.common_power
+#print axioms Erdos1108.Spectral.avoid_signed_sums
+#print axioms Erdos1108.Spectral.affine_diameter
+#print axioms Erdos1108.Spectral.falling_correction
