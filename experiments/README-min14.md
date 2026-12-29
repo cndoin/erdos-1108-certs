@@ -93,6 +93,13 @@ that every prime divisor of Y exceeds **527765581332480**. The
 also prove the prime bound using just two of the new progressions
 and the old 27H record.
 
+The [square-divisor comparison](min14_excess143.md) gives
+|(30030x)^12 − S^5| > 10^1221 for every x² dividing Y.
+If S is powerful and rad(S)^12/S^5 ≥ 10^(-92), all prime
+exponents of Y are 2 or 3. In the interval [1/2,2] for this ratio,
+[eight lists with 21 orders](min14_excess143_orders.csv) remain.
+This interval is not assumed in the global counts.
+
 Write T(j) = rad(S)^j / S. If S is powerful then T(5) > 11042.
 For |T(4) − 1| ≤ 4 · 10^(-26) the [updated table](min14_six143_orders.csv)
 leaves only **237, 273, 327, 372, 283, 823**. Only 283 and 823
