@@ -18,6 +18,7 @@ The notation for $s$ means the least value strictly above the cutoff. Each repre
 **Claim.** Under any one of the following conditions, $s>v$ and the bottom width satisfies $\liminf d_0/U^2>0$.
 
 * The $\mathbb Q$-rank of the $k$ positions $\nu_i$ is at least $k-1$.
+* There are at most three positive positions, by [the three-weight construction](THREE_WEIGHTS.md).
 * There are at most three representations of $s$, or a unique representation of greatest length.
 * The least positive position satisfies $\nu_1>1/(3q)$.
 * With the finite computation of Section 4, all $\nu_i$ are positive integer multiples of $s/V$ for some integer $2\le V\le64$.
