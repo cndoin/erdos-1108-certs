@@ -6,3 +6,8 @@ https://github.com/Tariolle/brocard-ramanujan/tree/064826230832ae3fdbad50cc0b242
 The adapted files identify the original sources and changes in their headers.
 Those files are licensed under Apache-2.0 (see LICENSE in this directory).
 No upstream OAI sources or generated certificates are vendored here.
+
+DivisorPlace and related cyclic estimates also adapt the DegreeSixBound
+module included in that project from OpenAI Math, Apache-2.0, revision
+d8a83e95f2784780115951f4e26343f0de305676. The original source and its
+notices are available via the upstream checkout above.
