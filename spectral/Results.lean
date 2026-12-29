@@ -29,6 +29,7 @@ public import PrefixList
 public import SparseCode
 public import Template
 public import ModulusSimple
+public import NextOrder
 public import RootCut
 public import LowOrders
 public import CompletionCount
@@ -250,3 +251,7 @@ end Erdos1108.Spectral
 #print axioms Erdos1108.Spectral.template_starts
 #print axioms Erdos1108.Spectral.reduced_radical
 #print axioms Erdos1108.Spectral.modulus_simple
+#print axioms Erdos1108.Spectral.full_next
+#print axioms Erdos1108.Spectral.power_next
+#print axioms Erdos1108.Spectral.multiplier_dvd
+#print axioms Erdos1108.Spectral.completed_radical

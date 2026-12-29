@@ -24,6 +24,8 @@ For an exact $k$-th power the [exponent-dependent Lean inequality](spectral/Root
 
 [External height inputs](docs/HEIGHT_REPLAY.md#local-result) have a separate Lean 4.34.1 rebuild. Both the truncated height inequality and sharp higher abc passed their [axiom checks](spectral/height-axioms.txt) after compilation of 1,507 OAI modules with cached dependencies. The geometric applications to factorial sums below remain paper arguments.
 
+[Completing prime orders](docs/NEXT_ORDER.md) extends the prefix bound below to any fixed $c<\log 2$ for squares and $c<7/6$ for powers of any exponent at least three. The thresholds for the corresponding square and 3-full progression counts are sharp. The external height input is used on paper. Lean checks four order calculations.
+
 [Counting powerful prefixes](docs/POWERFUL_PREFIXES.md) bounds their number for one word through $N!$ by $O(\log^2(2N))$. With all bits below $n$ fixed, only boundedly many choices in $[n,n+cn/\log n]$ yield powerful sums for fixed $0<c<1/2$. The paper proof uses the truncated height inequality. Lean verifies two divisibilities.
 
 [Prescribed initial patterns](docs/TEMPLATE_INCIDENCE.md) shows that outside $O_B(X/\log^B X)$ minima $m\in[X,2X)$ the first $\lfloor m^{0.051}\rfloor$ bits of any powerful word must have at least 20 selected positions, 19 omissions and 19 changes. With a logarithmic saving the sparse prefix estimate below also extends to every $\beta<19/20$ for all large $m$. Two finite steps are in Lean.

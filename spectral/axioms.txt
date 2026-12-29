@@ -122,3 +122,7 @@
 'Erdos1108.Spectral.template_starts' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos1108.Spectral.reduced_radical' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos1108.Spectral.modulus_simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1108.Spectral.full_next' depends on axioms: [propext, Quot.sound]
+'Erdos1108.Spectral.power_next' depends on axioms: [propext, Quot.sound]
+'Erdos1108.Spectral.multiplier_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1108.Spectral.completed_radical' depends on axioms: [propext, Classical.choice, Quot.sound]
