@@ -8,7 +8,7 @@ public import RootCutoff
 public import TailContact
 public import RootCut
 public import LowOrders
-public import CompletionGcd
+public import CompletionCount
 import Solution
 
 @[expose] public section
@@ -153,3 +153,6 @@ end Erdos1108.Spectral
 #print axioms Erdos1108.Spectral.completion_unique
 #print axioms Erdos1108.Spectral.completion_gcd
 #print axioms Erdos1108.Spectral.completion_window
+#print axioms Erdos1108.Spectral.digit_injective
+#print axioms Erdos1108.Spectral.completion_count
+#print axioms Erdos1108.Spectral.three_full_count
