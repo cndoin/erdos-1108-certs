@@ -35,6 +35,8 @@ $$
 $$
 where $r$ counts all terms in the blocks. We claim $P(B_0,\ldots,B_s)\ne0$ eventually. In fact at a single prime tending to infinity all its monomials have **pairwise distinct** orders. For $M=1$ nonvanishing follows from factorial dominance alone.
 
+For **nonvanishing alone**, [the unique minimum argument](UNIQUE_MINIMUM.md) replaces $D=\binom M2$ by $M-1$ here and in (4) below.
+
 ### Choosing the row directions
 
 We argue by extraction as in [the reciprocal prime proof, Sections 2–4](RECIPROCAL_PRIME_GRID.md#2-a-prime-exponential-sum). Use the same $\alpha(u)$ for the vector of block minima. Include 1 explicitly among the transition values, even if $a_s$ is smaller than $N^{1-o(1)}$. Choose $\theta$ in $[b,\rho/D-b]$ with $b,\tau>0$ so small that

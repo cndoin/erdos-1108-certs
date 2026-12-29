@@ -14,6 +14,7 @@ public import OuterEdges
 public import ResidueRadical
 public import PrimitiveDegree
 public import RowAvoidance
+public import TieBudget
 public import RootCut
 public import LowOrders
 public import CompletionCount
@@ -202,3 +203,5 @@ end Erdos1108.Spectral
 #print axioms Erdos1108.Spectral.hull_removal
 #print axioms Erdos1108.Spectral.avoid_row
 #print axioms Erdos1108.Spectral.unique_lowest
+#print axioms Erdos1108.Spectral.steeper_loses
+#print axioms Erdos1108.Spectral.tie_budget
