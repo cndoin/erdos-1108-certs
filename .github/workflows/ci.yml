@@ -229,6 +229,7 @@ jobs:
           python -B -S -O experiments/offset_sieve.py
           python -B -S -O experiments/base_powers.py --audit
           python -B -S -O experiments/replay_base_powers.py --bases 150
+          python -B -S -O experiments/unbounded_bases.py --local --check --jobs 2
           python -B -S -O spectral/test_height_replay.py
           python -B -S -O experiments/tie_budget_controls.py
           python -B -S -O experiments/primitive_vertex_controls.py

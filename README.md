@@ -24,6 +24,8 @@ For an exact $k$-th power the [exponent-dependent Lean inequality](spectral/Root
 
 [External height inputs](docs/HEIGHT_REPLAY.md#local-result) have a separate Lean 4.34.1 rebuild. Both the truncated height inequality and sharp higher abc passed their [axiom checks](spectral/height-axioms.txt) after compilation of 1,507 OAI modules with cached dependencies. The geometric applications to factorial sums below remain paper arguments.
 
+[All exponents for 8,795 bases](docs/BASE_POWERS.md#5-removing-the-exponent-bound) covers every composite base through 10,000 and every prime base through 100. Both computations exhausted the residue classes for $k\ge256$ with no exponent ceiling. Direct checks for $2\le k<256$ give [the same 19 pairs](experiments/unbounded_bases_10000.json), all with $k\le7$.
+
 [Fixed bases](docs/BASE_POWERS.md) gives at most $2^{(1+o(1))\log K/\log\log K}$ possible exponents in any interval of $K$ positive integers, for each fixed base $y\ge2$. Two exact computations agree on [19 pairs giving 17 values](experiments/base_powers_10000.json) for $2\le y\le10^4$ and $2\le k\le10^{100}$, with no upper limit imposed on the factorial indices. The largest exponent in that box is 7. Two local steps are checked in Lean.
 
 [The offset sieve](docs/OFFSET_SIEVE.md) bounds the number of minima $m\le X$ that permit any perfect power by $O(X\exp(-c(\log X)^{1/3}))$ for some $c>0$. This unconditional paper argument covers all exponents and all finite signed supports at once. It uses [joint cancellation](docs/DIGIT_CORRELATIONS.md) for a growing set of prime bases in one prescribed progression. Lean handles two finite reductions. The estimate leaves exceptional minima and has no bound on completions at a fixed minimum.

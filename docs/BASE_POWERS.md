@@ -69,3 +69,18 @@ python -B -S -O experiments/replay_base_powers.py --jobs 6
 ```
 
 CI runs smaller versions and compares the first program against direct enumeration for 79 bases, 449 exponents and three choices of depth. The two Lean lemmas check local obstructions. The full asymptotic argument and the two searches are separate from the Lean proof.
+
+## 5. Removing the exponent bound
+
+For $2\le y\le10000$ with a prime factor at most 100, **all** exponents $k\ge2$ give exactly the same list of 19 pairs as in Section 1. This covers 8,795 bases, including every composite in the range. The primes from 101 to 10,000 retain the finite bound in Section 4.
+
+The [unbounded search](../experiments/unbounded_bases.py) sets $t=256$ and treats $k<t$ directly. At each level it keeps *every* exponent class with the allowed digits, with no test against a maximum exponent. In particular both exponents already known to be too large for the finite run and their possible lifts are covered. Section 2 shows these classes exactly cover all $k\ge256$ passing that level. In the whole-modulus run the representatives are chosen in $[256,256+T_n)$. In the local run they are in $[0,T_n)$, and all modular evaluations are made after adding a multiple of $T_b$ of size at least 256. This ensures stabilization without changing the class in the new modulus. The local run checks only the changed prime powers as in Section 4.
+
+For every selected base the list of classes became empty by radix 213. Each run tested 16,272,607 lifts. The [ledger](../experiments/unbounded_bases_10000.json) gives the base, first empty radix and number of lifts in each row of its `closures` field. The logs agreed byte for byte before inclusion. Reproduce both comparisons with
+
+```sh
+python -B -S -O experiments/unbounded_bases.py --jobs 4 --check
+python -B -S -O experiments/unbounded_bases.py --jobs 6 --local --check
+```
+
+As a further consequence, if any integer $z\ge2$ satisfies $z\equiv y\bmod b!$ for a row $(y,b,\cdot)$, no $z^k$ with $k\ge256$ is a factorial sum. Indeed the two powers have the same residue modulo $b!$, on which the obstruction depends. The small exponents in those lifted base classes would require a separate check.
