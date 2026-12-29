@@ -25,6 +25,7 @@ public import BranchOrder
 public import MinimumTwo
 public import OffsetDivisor
 public import OddPairs
+public import PrefixList
 public import RootCut
 public import LowOrders
 public import CompletionCount
@@ -238,3 +239,5 @@ end Erdos1108.Spectral
 #print axioms Erdos1108.Spectral.odd_pair_order
 #print axioms Erdos1108.Spectral.odd_pair_power
 #print axioms Erdos1108.Spectral.odd_pair_sharp
+#print axioms Erdos1108.Spectral.integral_coverage
+#print axioms Erdos1108.Spectral.prefix_list

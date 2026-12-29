@@ -675,17 +675,19 @@ To see this, use primes $X/\ln X<p\le X/2$ and all $1\le d\le\lfloor\ln X/\ln\ln
 
 ### Positive lower density of minima excluded for all powerful sums
 
+**Update.** [Prefix lists](PREFIX_LIST.md) improves both conclusions. For the support estimate here, the cited cumulative bound alone does not establish its dyadic analogue. We now use the separate dyadic argument with $B=3.5$ in that note throughout the support proof. The minima calculation still uses $B=3.454$.
+
 The minima at which **every** factorial sum fails to be powerful have lower natural density at least
 $$
 \frac{1}{2\ln2+3.454}>0.206 \qquad (\approx 0.2066).
 $$
 There is also a uniform support bound. For every large $m$, among the $2^m$ subsets of $[m,2m]$ containing $m$, at most
 $$
-2^{(1-\sigma+o(1))m},\qquad \sigma=\frac1{2\ln3+3.454}>0.176,
+2^{(1-\sigma+o(1))m},\qquad \sigma=\frac1{2\ln3+3.5}>0.175,
 $$
 can extend to a powerful sum, with arbitrary indices above $2m$.
 
-**Prime-pair input.** Let $\mathfrak S_{\mathrm{HL}}(2h) = 2 C_2 \prod_{p\mid h,\, p>2}\frac{p-1}{p-2}$ (with $C_2 = \prod_{p>2}(1-(p-1)^{-2})$) denote the Hardy–Littlewood singular series for prime pairs of even difference $2h$. For primes $p,p+2h\le Y$ with $p>Y/(\ln Y)^4$, the Fouvry–Grupp upper-bound sieve (cited in Bazzanella–Languasco–Zaccagnini, Lemma 2) gives a pair count of at most $(B+o(1))\mathfrak S_{\mathrm{HL}}(2h)Y/(\ln Y)^2$ uniformly for $1\le h=O(\ln Y)$, where $B=3.454$; applied directly on the dyadic interval $p \in (Y/2, Y]$ of length $Y/2$, the same sieve yields at most $(B+o(1))\mathfrak S_{\mathrm{HL}}(2h)\frac{Y/2}{(\ln Y)^2}$ pairs. In Bazzanella–Languasco–Zaccagnini, Lemma 3 gives $\sum_{n\le T}\mathfrak S(n)\sim T$ summing over all integers $n\le T$ (with $\mathfrak S(n)=0$ for odd $n$), so summing over even shifts $n=2h$ gives $\sum_{1\le h\le T}\mathfrak S_{\mathrm{HL}}(2h)=\sum_{n\le 2T}\mathfrak S(n)\sim 2T$. By partial summation, as $D\to\infty$,
+**Prime-pair input.** Let $\mathfrak S_{\mathrm{HL}}(2h) = 2 C_2 \prod_{p\mid h,\, p>2}\frac{p-1}{p-2}$ (with $C_2 = \prod_{p>2}(1-(p-1)^{-2})$) denote the Hardy–Littlewood singular series for prime pairs of even difference $2h$. For primes $p,p+2h\le Y$ with $p>Y/(\ln Y)^4$, the Fouvry–Grupp upper-bound sieve (cited in Bazzanella–Languasco–Zaccagnini, Lemma 2) gives a pair count of at most $(B+o(1))\mathfrak S_{\mathrm{HL}}(2h)Y/(\ln Y)^2$ uniformly for $1\le h=O(\ln Y)$, where $B=3.454$. For both primes in $(Y/2,Y]$, we use $B=3.5$ with $Y/2$ in the numerator by [Section 1 of the later proof](PREFIX_LIST.md#1-prime-pair-inputs). In Bazzanella–Languasco–Zaccagnini, Lemma 3 gives $\sum_{n\le T}\mathfrak S(n)\sim T$ summing over all integers $n\le T$ (with $\mathfrak S(n)=0$ for odd $n$), so summing over even shifts $n=2h$ gives $\sum_{1\le h\le T}\mathfrak S_{\mathrm{HL}}(2h)=\sum_{n\le 2T}\mathfrak S(n)\sim 2T$. By partial summation, as $D\to\infty$,
 $$
 \sum_{h\ge1}(D-4h)_+\mathfrak S_{\mathrm{HL}}(2h)\sim \frac{D^2}{4},
 $$
@@ -705,11 +707,11 @@ Cauchy–Schwarz gives lower density at least $\frac{(a/2)^2}{a/2+Ba^2/4} = \fra
 
 **Exponential bound on the number of supports.** Fix $0<b<1/\ln3$ and take $\ell=\lfloor b\ln m\rfloor$. Use primes $p\in(m/2,m]$ with $2p-\ell>m$. Consider the signed weights for the block $[2p-\ell,2p-2]$ above. Differences of subset sums are nonzero integers for distinct subsets, by the growth of the absolute weights. There are at most $3^{\ell-1}$ possible differences and their magnitudes are at most $2(\ell-1)!$. The same divisor count shows that, except for $o(m/\ln m)$ primes, these differences are all nonzero modulo $p$. Thus the reconstruction argument applies at each retained prime, and also applies to every subset of its block.
 
-Let $U$ be the union of the intervals $[2p-\ell,2p-1]$ for these primes. The sum of the lengths is $(b/2+o(1))m$. Applying the dyadic Fouvry–Grupp prime-pair input directly on $p\in(m/2,m]$ (interval length $m/2$) together with $\sum_{h\ge1}(\ell-4h)_+\mathfrak S_{\mathrm{HL}}(2h)\sim \ell^2/4$, the sum of all pairwise intersection sizes (unordered pairs $p<q$) is at most $\frac{B(m/2)}{(\ln m)^2}\cdot\frac{\ell^2}{4} = (Bb^2/8+o(1))m$, so the second moment of the covering multiplicity is at most $(b/2+Bb^2/4+o(1))m$. Cauchy–Schwarz gives
+Let $U$ be the union of the intervals $[2p-\ell,2p-1]$ for these primes. The sum of the lengths is $(b/2+o(1))m$. Applying the dyadic prime-pair input with $B=3.5$ on $p\in(m/2,m]$ (interval length $m/2$) together with $\sum_{h\ge1}(\ell-4h)_+\mathfrak S_{\mathrm{HL}}(2h)\sim \ell^2/4$, the sum of all pairwise intersection sizes (unordered pairs $p<q$) is at most $\frac{B(m/2)}{(\ln m)^2}\cdot\frac{\ell^2}{4} = (Bb^2/8+o(1))m$, so the second moment of the covering multiplicity is at most $(b/2+Bb^2/4+o(1))m$. Cauchy–Schwarz gives
 $$
 |U|\ \ge\ \left(\frac{b}{2+Bb}+o(1)\right)m.
 $$
-To reconstruct on this union, order the cutoffs $t_i=2p_i$ increasingly. Truncate the block ending at $t_i-2$ by discarding indices less than the previous cutoff $t_{i-1}$, when there is one. The truncated blocks are disjoint, and their union is $U$ with just the positions $t_i-1$ removed. Each block is determined uniquely by the congruence for its own cutoff once the outside positions and previous blocks are fixed. Consequently at least $(b/(2+Bb)+o(1))m$ positions are determined, since there are only $O(m/\ln m)$ cutoffs. Taking $b$ arbitrarily close to $1/\ln3$ gives the claimed exponent $\sigma = \frac{1}{2\ln3+3.454} > 0.176$.
+To reconstruct on this union, order the cutoffs $t_i=2p_i$ increasingly. Truncate the block ending at $t_i-2$ by discarding indices less than the previous cutoff $t_{i-1}$, when there is one. The truncated blocks are disjoint, and their union is $U$ with just the positions $t_i-1$ removed. Each block is determined uniquely by the congruence for its own cutoff once the outside positions and previous blocks are fixed. Consequently at least $(b/(2+Bb)+o(1))m$ positions are determined, since there are only $O(m/\ln m)$ cutoffs. Taking $b$ arbitrarily close to $1/\ln3$ gives the claimed exponent $\sigma = \frac{1}{2\ln3+3.5} > 0.175$.
 
 ### Density-one exclusion by nearby prime multiples
 
