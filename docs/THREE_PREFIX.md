@@ -17,7 +17,7 @@ $$
               \qquad x_i=B_i/B_0 .                                    \tag{2}
 $$
 
-For squares this leaves only $\nu_1=1/4$, $1/3<\nu_2\le3/8$ and $1/2<v\le9/16$. In the mixed-order case (2) forces $F/B_0$ to be a rational square. Condition (1) and the identities are necessary. We have no example of an unbounded sequence satisfying them.
+For squares this leaves only $\nu_1=1/4$, $1/3<\nu_2\le3/8$ and $1/2<v\le9/16$. In the mixed-order case (2) forces $F/B_0$ to be a rational square. Condition (1) and the identities are necessary. The [consecutive-divisor argument](TAIL_DIVISORS.md#4-exclusion-for-three-thin-initial-groups) excludes these possibilities when the bottom width is $o((\log N/\log\log N)^2)$.
 
 ## 1. Why there must be a mixed term
 
