@@ -4,6 +4,7 @@ public import ShiftFinite
 import ShiftHeight
 import PowerBook
 public import Cut
+public import RootCutoff
 import Solution
 
 @[expose] public section
@@ -122,3 +123,6 @@ end Erdos1108.Spectral
 #print axioms Erdos1108.Spectral.cut_bound
 #print axioms Erdos1108.Spectral.cut_gap
 #print axioms Erdos1108.Spectral.penultimate_gap
+#print axioms Erdos1108.Spectral.cube_square_scale
+#print axioms Erdos1108.Spectral.square_root_cutoff
+#print axioms Erdos1108.Spectral.prefix_table_cutoff

@@ -37,6 +37,8 @@ $$
 
 Powerful means $p^2\mid v$ for each prime $p\mid v$. The second statement covers powers with every exponent at least two simultaneously. The upper bound for powerful numbers is a finiteness result. No search up to $10^{18}$ is asserted.
 
+For $c=u^2$, [RootCutoff.lean](RootCutoff.lean) sharpens the first bound to $n<\max(10^6,6u+8)$. Indeed, $u^2$ divides $(2u)!$. Three copies of this factorial and one $8!$ give the required divisibility. Hence for every $1\le u\le1183893$ one has $n<7103366$.
+
 Let $S$ be a nonempty finite set of indices in $[n,N]$, $n\ge1$, and put $v=c+\sum_{i\in S}i!$. Under $3c+8\le n$, the following bounds apply.
 
 | Condition on $v$ | Threshold | Necessary width |
@@ -93,6 +95,6 @@ python3 -B spectral/replay.py ../brocard-398 ../proof-1108 -j 4
 
 A matching Mathlib checkout and cache may instead be supplied with `--packages /path/to/lean/.lake/packages`. The output directory must be new. The driver validates all dependency revisions, regenerates six certificates, builds the import graph with Lean and compares every axiom list with the standard set. The optional `--plan` flag stops before compilation.
 
-The graph has 860 upstream modules, 252 generated modules and 20 local source modules. The upstream `Challenge` placeholder is excluded. The generated rows use `decide +kernel`. The [recorded audit](axioms.txt) contains 24 entries including the upstream theorem and global inequality. The normal CI job checks the independent arithmetic and conditional implications. Use the full replay to check the spectral inputs and all finite certificates.
+The graph has 860 upstream modules, 252 generated modules and 21 local source modules. The upstream `Challenge` placeholder is excluded. The generated rows use `decide +kernel`. The [recorded audit](axioms.txt) contains 27 entries including the upstream theorem and global inequality. The normal CI job checks the independent arithmetic and conditional implications. Use the full replay to check the spectral inputs and all finite certificates.
 
 See [NOTICE](NOTICE) and [LICENSE](LICENSE) for the adapted files.

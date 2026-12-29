@@ -22,3 +22,6 @@
 'Erdos1108.Spectral.cut_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos1108.Spectral.cut_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos1108.Spectral.penultimate_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1108.Spectral.cube_square_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1108.Spectral.square_root_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1108.Spectral.prefix_table_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
