@@ -15,8 +15,10 @@ $$
 $$
 For example, the exponent $0.942$ suffices for $k\ge m^{0.28}$.
 This is a power saving in the range of the [large-exponent prefix
-bound](CROSSING.md). For smaller exponents the separate
-[all-exponent sieve](OFFSET_SIEVE.md) still applies. No estimate here
+bound](CROSSING.md). The [inner-order argument](INNER_ORDER.md)
+subsequently extends the power saving to $k\ge m^\alpha$ for every
+fixed $\alpha>0$. The [all-exponent sieve](OFFSET_SIEVE.md)
+still applies to fixed exponents. No estimate here
 bounds the number of solutions at one minimum.
 
 Count on $X\le m<2X$, with $X$ large, and write

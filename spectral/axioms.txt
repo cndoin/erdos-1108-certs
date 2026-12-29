@@ -138,3 +138,6 @@
 'Erdos1108.Spectral.crossing_divisor' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos1108.Spectral.bounded_node' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos1108.Spectral.shifted_elimination' depends on axioms: [propext, Quot.sound]
+'Erdos1108.Spectral.strip_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1108.Spectral.order_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1108.Spectral.inner_residue' depends on axioms: [propext, Quot.sound]
