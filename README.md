@@ -22,6 +22,8 @@ For an exact $k$-th power the [exponent-dependent Lean inequality](spectral/Root
 
 ## Research updates for review
 
+[Small relative span](docs/SMALL_RELATIVE_SPAN.md) uses the external truncated height inequality to study $W=N-m$ with $W\log N/N\to c\in(0,\infty)$. If the positions $(i-m)/W$ converge as a set to finitely many algebraic numbers, no exponent at least three survives asymptotically. With two limiting positions, a square requires $c=\log 2$. These are necessary conditions, and the critical width remains open.
+
 [Required bands above the minimum](docs/ALL_POWER_BANDS.md) gives a paper argument without the geometric height input. For growing minimum $m$, a perfect power of any exponent must have an index at offset between $c_\epsilon D$ and $D$ for every $m^\epsilon\le D\le m^{1-\epsilon}$. In particular the first gap is $m^{o(1)}$, with no restriction on the last index or number of terms.
 
 [Up to five limiting scales](docs/OUTER_GROUPS.md) uses the same external height hypothesis and requires the sparse or initial segment condition only on the two outer groups. There is no term limit on intermediate groups. The argument uses a prescribed residue of a difference of factorial orders and the parity of two lower edges.
