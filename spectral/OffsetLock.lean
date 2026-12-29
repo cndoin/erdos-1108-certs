@@ -6,13 +6,12 @@ public import Mathlib.Data.Nat.Choose.Factorization
 namespace Erdos1108.Spectral
 open Finset
 
-/-- A prime divisor at a shifted index which misses the evaluated falling
-factorial sum locks the order at the minimum, even with an arbitrary tail. -/
-theorem offset_lock (s : Finset ℕ) (c : ℕ → ℤ) {m h p D q y : ℕ}
+/-- The prime order at the minimum survives multiplication by the
+normalized sum when the offset evaluation is a unit. -/
+theorem locked_valuation (s : Finset ℕ) (c : ℕ → ℤ) {m h p D : ℕ}
     (hp : p ∣ m + h) (hm : ¬ (p : ℤ) ∣ scaledDigits s c (-(h : ℤ)))
-    (he : (D : ℤ) = scaledDigits s c m)
-    (hy : m.factorial * D = y ^ q) :
-    q ∣ m.factorial.factorization p := by
+    (he : (D : ℤ) = scaledDigits s c m) :
+    (m.factorial * D).factorization p = m.factorial.factorization p := by
   have hsub : scaledDigits s c m ≡ scaledDigits s c (-(h : ℤ)) [ZMOD (p : ℤ)] := by
     unfold scaledDigits
     apply Int.ModEq.add_left
@@ -29,10 +28,18 @@ theorem offset_lock (s : Finset ℕ) (c : ℕ → ℤ) {m h p D q y : ℕ}
   rw [← he] at hsub
   have hn : ¬ p ∣ D := fun hd => hm (hsub.dvd_iff.mp (Int.ofNat_dvd.mpr hd))
   have hd : D ≠ 0 := fun hz => hn (by rw [hz]; exact dvd_zero _)
-  have hq := congrArg (fun a : ℕ => a.factorization p) hy
-  simp only [Nat.factorization_mul (Nat.factorial_ne_zero m) hd,
-    Nat.factorization_pow, Finsupp.add_apply, Nat.factorization_eq_zero_of_not_dvd hn,
-    add_zero, Finsupp.smul_apply, smul_eq_mul] at hq
+  rw [Nat.factorization_mul (Nat.factorial_ne_zero m) hd, Finsupp.add_apply,
+      Nat.factorization_eq_zero_of_not_dvd hn, add_zero]
+
+/-- A prime divisor at a shifted index which misses the evaluated falling
+factorial sum locks the order at the minimum, even with an arbitrary tail. -/
+theorem offset_lock (s : Finset ℕ) (c : ℕ → ℤ) {m h p D q y : ℕ}
+    (hp : p ∣ m + h) (hm : ¬ (p : ℤ) ∣ scaledDigits s c (-(h : ℤ)))
+    (he : (D : ℤ) = scaledDigits s c m)
+    (hy : m.factorial * D = y ^ q) :
+    q ∣ m.factorial.factorization p := by
+  have hq := (locked_valuation s c hp hm he).symm
+  rw [hy, Nat.factorization_pow, Finsupp.smul_apply, smul_eq_mul] at hq
   exact ⟨_, hq⟩
 
 /-- The two primes can be locked by different offsets. -/
@@ -53,3 +60,4 @@ theorem offset_exponent {p r m q : ℕ} (hp : p.Prime) (hr : r.Prime)
 end Erdos1108.Spectral
 #print axioms Erdos1108.Spectral.offset_lock
 #print axioms Erdos1108.Spectral.offset_exponent
+#print axioms Erdos1108.Spectral.locked_valuation

@@ -143,3 +143,6 @@
 'Erdos1108.Spectral.inner_residue' depends on axioms: [propext, Quot.sound]
 'Erdos1108.Spectral.moment_event' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos1108.Spectral.ternary_cost' depends on axioms: [propext]
+'Erdos1108.Spectral.locked_valuation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1108.Spectral.pattern_escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1108.Spectral.pattern_product' depends on axioms: [propext, Classical.choice, Quot.sound]
