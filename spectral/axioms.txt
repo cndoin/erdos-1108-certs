@@ -61,3 +61,5 @@
 'Erdos1108.Spectral.bivariate_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos1108.Spectral.graded_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos1108.Spectral.graded_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1108.Spectral.slow_ratio_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1108.Spectral.projection_orders' depends on axioms: [propext, Classical.choice, Quot.sound]

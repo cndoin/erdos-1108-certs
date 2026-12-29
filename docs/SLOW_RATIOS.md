@@ -123,3 +123,7 @@ $$
 By the [uniform progression argument](TWO_TAIL_EXPONENTS.md#3-uniformity-over-primes), the primes in the excluded class contribute $o(H_0)$ in (2). Here $q=O((\log a)^2)$, so on the interval $[\exp((\log a)^{1/4}),a]$ use the same Siegel–Walfisz theorem with log exponent 8 for the modulus bound. The other exclusions also cost $o(H_0)$. Since $\min(l,B)/B\to1$, the log size divided by $BH_0$ is at least $1-o(1)$, a contradiction. This completes the theorem.
 
 The bound (1) is used for the separation of leading weights on the scale $\log(a!)$. The proof does not extend by this argument to $a=N^\alpha$ with fixed $\alpha<1$.
+
+## Checks
+
+[SlowRatio.lean](../spectral/SlowRatio.lean) checks the strict size and dimension margins from the simplex bounds and the integer-offset case of the floor separation identity. Run `python -B -S -O experiments/slow_ratio_controls.py` to exercise 189 separate and 12 merged examples and the four volume budgets. These tests use finite arithmetic examples to check the separation mechanism. The asymptotic estimates and existence of primes in moving intervals remain on paper.

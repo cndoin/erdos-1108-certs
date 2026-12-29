@@ -114,7 +114,7 @@ jobs:
           lake env lean AuditVandermonde.lean | tee -a /tmp/simple-prime.out
           lake env lean AuditQuadratic.lean | tee -a /tmp/simple-prime.out
           mkdir -p /tmp/shift-oleans
-          for module in ShiftReduction ShiftEndpoint ShiftOrders ShiftCore PowerCore ShiftWidth PowerWidth Cluster TailContact BivariateTail ComparableTail; do
+          for module in ShiftReduction ShiftEndpoint ShiftOrders ShiftCore PowerCore ShiftWidth PowerWidth Cluster TailContact BivariateTail ComparableTail SlowRatio; do
             LEAN_PATH="/tmp/shift-oleans:${LEAN_PATH:-}" lake env lean -R ../spectral \
               -o "/tmp/shift-oleans/$module.olean" "../spectral/$module.lean" | tee -a /tmp/simple-prime.out
           done
@@ -124,6 +124,7 @@ jobs:
           expected = {'Spectral.tail_contact', 'Spectral.tail_degree',
                       'Spectral.bivariate_budget', 'Spectral.bivariate_order', 'Spectral.bivariate_lift',
                       'Spectral.graded_margin', 'Spectral.graded_order',
+                      'Spectral.slow_ratio_budget', 'Spectral.projection_orders',
                       'Spectral.square_cluster_of_pair', 'Spectral.powerful_cluster_of_estimate',
                       'Spectral.powerful_indices_of_estimate', 'Spectral.power_width_of_estimate',
                       'Spectral.power_gaps_of_estimate', 'Spectral.powerful_successor', 'Spectral.powerful_growth_of_estimate', 'Spectral.powerful_cutoff_of_estimate',
@@ -171,6 +172,7 @@ jobs:
           python -B -S -O experiments/two_tail_exponent_controls.py
           python -B -S -O experiments/bivariate_tail_controls.py
           python -B -S -O experiments/comparable_tail_controls.py
+          python -B -S -O experiments/slow_ratio_controls.py
           python -B -S -O experiments/growing_degree_controls.py
           python -B -S -O experiments/four_term_exponents.py
           python -B -S -O experiments/completion_count_controls.py
