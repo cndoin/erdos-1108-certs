@@ -165,8 +165,10 @@ jobs:
                       'monic_differences_dvd', 'difference_floor_remainder',
                       'orthogonal_sieve_moment', 'sieve_zero_hit_bound'}
           rows = re.findall(r"'Erdos1108\.([\w.]+)' depends on axioms: \[([^\]]*)\]", text)
-          if {name for name,_ in rows} != expected or 'sorryAx' in text:
-              raise SystemExit('Missing research audit results or sorryAx present')
+          found = {name for name, _ in rows}
+          if found != expected or 'sorryAx' in text:
+              raise SystemExit(f"Research audit failed. Missing {sorted(expected - found)}, "
+                               f"unexpected {sorted(found - expected)}, sorryAx {'sorryAx' in text}")
           for name, axioms in rows:
               if set(axioms.split(', ')) - {'propext', 'Classical.choice', 'Quot.sound'}:
                   raise SystemExit(f'Unexpected axiom in {name}')

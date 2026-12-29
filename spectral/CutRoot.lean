@@ -23,3 +23,4 @@ theorem normalized_cut_root {R S : Type*} [CommRing R] [CommRing S]
   exact sub_eq_zero.mp (hu.mul_left_cancel hz)
 
 end Erdos1108.Spectral
+#print axioms Erdos1108.Spectral.normalized_cut_root
