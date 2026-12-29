@@ -22,6 +22,8 @@ For an exact $k$-th power the [exponent-dependent Lean inequality](spectral/Root
 
 ## Research updates for review
 
+[Adding several gaps](docs/MULTIPLE_GAPS.md) uses the external higher abc inequality. It allows infinitely many limiting positions and arbitrary term counts. When $W\log N/N\to\infty$, gaps whose left endpoints have rationally independent distances from the top can occupy at most half the span for powerful sums, and at most $1/q$ for $q$-th powers. In the exceptional case the proof constrains products of factorials of gap endpoints.
+
 [Small relative span](docs/SMALL_RELATIVE_SPAN.md) uses the external truncated height inequality to study $W=N-m$ with $W\log N/N\to c\in(0,\infty)$. If the positions $(i-m)/W$ converge as a set to finitely many algebraic numbers, no exponent at least three survives asymptotically. With two limiting positions, a square requires $c=\log 2$. These are necessary conditions, and the critical width remains open.
 
 [Required bands above the minimum](docs/ALL_POWER_BANDS.md) gives a paper argument without the geometric height input. For growing minimum $m$, a perfect power of any exponent must have an index at offset between $c_\epsilon D$ and $D$ for every $m^\epsilon\le D\le m^{1-\epsilon}$. In particular the first gap is $m^{o(1)}$, with no restriction on the last index or number of terms.
