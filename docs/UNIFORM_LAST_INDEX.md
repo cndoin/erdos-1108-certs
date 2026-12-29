@@ -116,6 +116,10 @@ $\Delta\le\log 3+H\log(2Y)$, the parenthesis is at least
 $\lambda_\ell Y/2$ for large $Y$. Now $B\le Y\log Y$.
 Restoring all classes proves the short-block assertion.
 
+An [independent Vandermonde derivation](VANDERMONDE_TAILS.md)
+recovers the lower bound in (2) from a common polynomial divisor and
+the classes at the selected prime alone. It includes two Lean lemmas.
+
 ## 3. Single last indices
 
 For a fixed nonempty prefix $P$ of positive indices put
