@@ -22,6 +22,7 @@ public import ClusterGrid
 public import FreshSimple
 public import OffsetLock
 public import BranchOrder
+public import MinimumTwo
 public import RootCut
 public import LowOrders
 public import CompletionCount
@@ -227,3 +228,6 @@ end Erdos1108.Spectral
 #print axioms Erdos1108.Spectral.offset_exponent
 #print axioms Erdos1108.Spectral.branch_return
 #print axioms Erdos1108.Spectral.branch_stable
+#print axioms Erdos1108.Spectral.minimum_two_order
+#print axioms Erdos1108.Spectral.minimum_two_power
+#print axioms Erdos1108.Spectral.minimum_two_sharp
