@@ -38,4 +38,19 @@ def main():
     s.require(left==540,'residual')
     print('Direct comparisons',cap,'residual',left,'deepest',depth)
 
+    with Path(__file__).with_name('minimum_billion.csv').open(encoding='utf-8-sig') as inp:
+        large=list(DictReader(inp))
+    s.require(len(large)==1000 and large[:100]==rows,'ledger overlap')
+    remaining=0
+    max_depth=0
+    for j,row in enumerate(large):
+        l,h,n,r,d=map(int,row.values())
+        s.require((l,h)==(j*10**6+1,(j+1)*10**6) and min(n,r)>=0 and n+r==10**6,'large band')
+        s.require(0<=d<=28 and (d>0)==(r>(2 if j==0 else 0)),'depth')
+        remaining+=r
+        max_depth=max(max_depth,d)
+    s.require((remaining,max_depth)==(1812,15),'billion totals')
+    print('Billion ledger residual',remaining,'deepest',max_depth)
+
+
 if __name__=='__main__':main()
