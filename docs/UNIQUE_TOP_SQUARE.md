@@ -81,3 +81,9 @@ A product of two squarefree polynomials can be a square in $\mathbb Q(t)$ only i
 For triples with minimum at least 2 the largest index is already bounded, by [the small-cardinality argument](SMALL_CARDINALITY_FINITE.md). For four terms with minimum at least 2, [the minimum bound](FOUR_TERM_PRIME_PRODUCT.md) and the valuation-one obstruction put the two smallest indices below 2001, so one may take as $C$ the corresponding finite set of two-term shifts together with 1. Distinct such prefixes give distinct shifts by uniqueness of factorial digits. Thus for sufficiently large $N$ there is at most one perfect-power set with maximum $N$ among **all triples and all four-term sets with minimum at least 2 together**.
 
 This conclusion allows one isolated solution for each of infinitely many different largest indices. The proof is asymptotic and gives no numerical threshold for uniqueness.
+
+## Verification scope
+
+[IntegralTop.lean](../spectral/IntegralTop.lean) checks the exact integer identity once the cleared expansion terms and remainder meet the divisibility and size hypotheses. It also rules out the necessary equality obtained by eliminating a repeated root from the two displayed equations in Section 3, after taking absolute values. The asymptotic estimates, power series, weight specialization and polynomial factorization are paper arguments.
+
+Run `python -B -S -O experiments/integral_top_controls.py` for 144 exact rational expansions, including coincident and distinct pairs and 576 monomials exactly at the cutoff. The checks verify the common divisor on every kept monomial and recover all weights at least $2L+1$ of the squared expansion. They are finite algebraic tests and give no numerical threshold for uniqueness.

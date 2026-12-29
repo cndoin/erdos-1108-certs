@@ -5,7 +5,7 @@ import ShiftHeight
 import PowerBook
 public import SmallCardinality
 public import RootCutoff
-public import PowerRange
+public import IntegralTop
 public import RootCut
 public import LowOrders
 public import CompletionCount
@@ -171,3 +171,5 @@ end Erdos1108.Spectral
 #print axioms Erdos1108.Spectral.power_range_budget
 #print axioms Erdos1108.Spectral.floor_alternative
 #print axioms Erdos1108.Spectral.separate_orders
+#print axioms Erdos1108.Spectral.integral_top
+#print axioms Erdos1108.Spectral.trinomial_obstruction

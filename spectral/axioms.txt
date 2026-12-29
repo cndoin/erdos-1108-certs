@@ -66,3 +66,5 @@
 'Erdos1108.Spectral.power_range_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos1108.Spectral.floor_alternative' depends on axioms: [propext, Quot.sound]
 'Erdos1108.Spectral.separate_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1108.Spectral.integral_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1108.Spectral.trinomial_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
