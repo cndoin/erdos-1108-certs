@@ -24,6 +24,8 @@ For an exact $k$-th power the [exponent-dependent Lean inequality](spectral/Root
 
 [Required bands above the minimum](docs/ALL_POWER_BANDS.md) gives a paper argument without the geometric height input. For growing minimum $m$, a perfect power of any exponent must have an index at offset between $c_\epsilon D$ and $D$ for every $m^\epsilon\le D\le m^{1-\epsilon}$. In particular the first gap is $m^{o(1)}$, with no restriction on the last index or number of terms.
 
+[Up to five limiting scales](docs/OUTER_GROUPS.md) uses the same external height hypothesis and requires the sparse or initial segment condition only on the two outer groups. There is no term limit on intermediate groups. The argument uses a prescribed residue of a difference of factorial orders and the parity of two lower edges.
+
 [Vertex conditions for arbitrary group sizes](docs/SCALE_VERTICES.md) also uses the external truncated Vojta inequality. With any fixed finite number of distinct limiting scales, a perfect power eventually forces separate powers of the same exponent in both extreme groups. For three scales a powerful sum requires an exact geometric-mean identity. The argument gives a test from the limiting scales alone, without a term bound.
 
 [Primes of order one across several limiting scales](docs/SCALE_HEIGHT.md) applies the following prime selection to factorial sums. **Using the external truncated Vojta inequality**, it rules out unbounded powerful sums under these growth and scale conditions, including a positive lowest scale. The proof and the external dependency have not been formalized together here. Pineda Montoya already obtains fixed-cardinality finiteness under the height input. The unrestricted problem remains open.
