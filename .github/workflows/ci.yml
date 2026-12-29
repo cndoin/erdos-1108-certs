@@ -114,7 +114,7 @@ jobs:
           lake env lean AuditVandermonde.lean | tee -a /tmp/simple-prime.out
           lake env lean AuditQuadratic.lean | tee -a /tmp/simple-prime.out
           mkdir -p /tmp/shift-oleans
-          for module in ShiftReduction ShiftEndpoint ShiftOrders ShiftCore PowerCore ShiftWidth PowerWidth Cluster TailContact BivariateTail ComparableTail SlowRatio PowerRange IntegralTop TopCoefficient; do
+          for module in ShiftReduction ShiftEndpoint ShiftOrders ShiftCore PowerCore ShiftWidth PowerWidth Cluster TailContact BivariateTail ComparableTail SlowRatio PowerRange IntegralTop TopCoefficient DegreeGrid; do
             LEAN_PATH="/tmp/shift-oleans:${LEAN_PATH:-}" lake env lean -R ../spectral \
               -o "/tmp/shift-oleans/$module.olean" "../spectral/$module.lean" | tee -a /tmp/simple-prime.out
           done
@@ -128,6 +128,7 @@ jobs:
                       'Spectral.power_range_budget', 'Spectral.floor_alternative', 'Spectral.separate_orders',
                       'Spectral.integral_top', 'Spectral.trinomial_obstruction',
                       'Spectral.top_coefficient',
+                      'Spectral.split_degrees', 'Spectral.separated_identity', 'Spectral.degree_grid',
                       'Spectral.square_cluster_of_pair', 'Spectral.powerful_cluster_of_estimate',
                       'Spectral.powerful_indices_of_estimate', 'Spectral.power_width_of_estimate',
                       'Spectral.power_gaps_of_estimate', 'Spectral.powerful_successor', 'Spectral.powerful_growth_of_estimate', 'Spectral.powerful_cutoff_of_estimate',
@@ -179,6 +180,7 @@ jobs:
           python -B -S -O experiments/power_range_controls.py
           python -B -S -O experiments/integral_top_controls.py
           python -B -S -O experiments/top_coefficient_controls.py
+          python -B -S -O experiments/degree_grid_controls.py
           python -B -S -O experiments/growing_degree_controls.py
           python -B -S -O experiments/four_term_exponents.py
           python -B -S -O experiments/completion_count_controls.py

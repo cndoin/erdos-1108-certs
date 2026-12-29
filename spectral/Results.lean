@@ -7,6 +7,7 @@ public import SmallCardinality
 public import RootCutoff
 public import IntegralTop
 public import TopCoefficient
+public import DegreeGrid
 public import RootCut
 public import LowOrders
 public import CompletionCount
@@ -175,3 +176,6 @@ end Erdos1108.Spectral
 #print axioms Erdos1108.Spectral.integral_top
 #print axioms Erdos1108.Spectral.trinomial_obstruction
 #print axioms Erdos1108.Spectral.top_coefficient
+#print axioms Erdos1108.Spectral.split_degrees
+#print axioms Erdos1108.Spectral.separated_identity
+#print axioms Erdos1108.Spectral.degree_grid

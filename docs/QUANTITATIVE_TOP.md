@@ -111,3 +111,9 @@ $$
 one contains no value of $1-i/N$ from either set. All indices meeting these intervals would be common and there are at most $s-1$ below the top. For such a $j$ use $g=g_j$. All indices with deficit at most $g_{j+1}$ are shared. Also $g_{j+1}\le Q^{-2s-1}$ since $Q\le 2\cdot10^6/g_j^2$.
 
 Finally $g_j^{-1}=O_s((\log N)^{1/(2E)})$ for $j\le s-1$, so $Q^{2s+1}=O_s((\log N)^{(2s+1)/E})\le\sqrt{\log N}$ eventually. Thus the criterion applies. This proves the first assertion. The exponents here are deliberately conservative and no numerical threshold for $N$ is claimed.
+
+## Verification scope
+
+[DegreeGrid.lean](../spectral/DegreeGrid.lean) proves the simultaneous approximation (in the integral form $Q|qx_i-d_iN|<N$), the separation of degree sums, and polynomial equality under the stated divisor and size conditions. [TopCoefficient.lean](../spectral/TopCoefficient.lean) verifies the obstruction (4). The asymptotic estimates, construction of the polynomials and deductions about factorial sets are paper arguments.
+
+Run `python -B -S -O experiments/degree_grid_controls.py` for 81,140 exact approximation checks. Among 408 small degree cuts in the monomial tests, 330 have strict separation. These include every test at grid spacing 192. The tests deliberately include smaller spacings at which the sufficient inequality fails.
