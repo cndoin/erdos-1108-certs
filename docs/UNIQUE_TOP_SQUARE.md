@@ -82,6 +82,8 @@ For triples with minimum at least 2 the largest index is already bounded, by [th
 
 This conclusion allows one isolated solution for each of infinitely many different largest indices. The proof is asymptotic and gives no numerical threshold for uniqueness.
 
+The [top-digit theorem](TOP_DIGITS.md) extends the separation to boundedly many lower terms with any shared group of top digits.
+
 ## Verification scope
 
 [IntegralTop.lean](../spectral/IntegralTop.lean) checks the exact integer identity once the cleared expansion terms and remainder meet the divisibility and size hypotheses. It also rules out the necessary equality obtained by eliminating a repeated root from the two displayed equations in Section 3, after taking absolute values. The asymptotic estimates, power series, weight specialization and polynomial factorization are paper arguments.
