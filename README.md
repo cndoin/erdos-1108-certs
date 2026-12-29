@@ -22,6 +22,8 @@ For an exact $k$-th power the [exponent-dependent Lean inequality](spectral/Root
 
 ## Research updates for review
 
+[Reciprocal prime powers](docs/RECIPROCAL_PRIME_GRID.md) gives a prime-selection argument for signed sums concentrated at a fixed number of distinct limiting scales. It treats up to $(1-\eta)\log N/\log\log N$ terms, and also a condition allowing arbitrarily many later terms in each group. The paper proof extends the Newton polygon approach in [Pineda Montoya, Lemma 6.2](https://hexagonmath.org/pdf/2612.02765v1#page=15).
+
 [Counting with the penultimate-index bound](docs/PENULTIMATE_COUNT.md) gives $O((\log X)^{19})$ perfect-power triples and $O_r(X^{r-3}(\log X)^{18})$ sets of fixed size $r\ge4$ up to maximum $X$, in union over all exponents. The same bounds hold for powerful sums in any one prescribed square class. This paper argument uses the Lean spectral bound, the determinant method and a summation over exponents.
 
 [Quantitative high-digit uniqueness](docs/QUANTITATIVE_TOP.md) allows the common high interval to shrink to length $N/(\log N)^{\gamma_s}$ for a fixed term bound $s$, with an explicit positive $\gamma_s$. With a fixed fractional gap below the top, the term bound may grow as a small multiple of $\log\log N$. The separation holds for ratios that are rational perfect powers of any exponent. This is a paper proof for review.
