@@ -53,3 +53,10 @@ $$
 At weight $3/5$, the omitted sum is $X^3/16-Y^2/8$. If $v>3/5$, (2) requires $B_1^3=2B_0 B_2^2$. This illustrates why one must keep the terms tied at a weight. The next weight $7/10$ has a unique representation, so $v>7/10$ is excluded under the height input without a term limit.
 
 The strict cut and finite number of initial limiting positions matter. In particular the result does not settle the full question for growing sets of terms or for powerful sums with mixed orders.
+
+
+## 4. Finite and formal checks
+
+[CutRoot.lean](../spectral/CutRoot.lean) proves the uniqueness step abstractly. In the ring of formal sums modulo terms of weight at least $v$, take the constant coefficient map. Every kernel element is nilpotent because its positive weights are bounded below by a positive number depending on the element. The field has characteristic zero, so $q$ is invertible. This realizes the hypotheses of the Lean lemma. The series construction and geometric deductions remain on paper.
+
+Run `python -B -S -O experiments/prefix_power_controls.py` for 756 exact multinomial expansions, 6,048 truncation comparisons, and the example in Section 3 including two nonzero signed assignments where the coefficient of weight $3/5$ vanishes.

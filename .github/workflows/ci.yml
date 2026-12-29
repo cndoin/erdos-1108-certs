@@ -125,7 +125,7 @@ jobs:
           lake env lean AuditVandermonde.lean | tee -a /tmp/simple-prime.out
           lake env lean AuditQuadratic.lean | tee -a /tmp/simple-prime.out
           mkdir -p /tmp/shift-oleans
-          for module in ShiftReduction ShiftEndpoint ShiftOrders ShiftCore PowerCore ShiftWidth PowerWidth Cluster TailContact BivariateTail ComparableTail SlowRatio PowerRange IntegralTop TopCoefficient DegreeGrid EndpointGrid PowerBands OuterEdges ResidueRadical PrimitiveDegree RowAvoidance TieBudget; do
+          for module in ShiftReduction ShiftEndpoint ShiftOrders ShiftCore PowerCore ShiftWidth PowerWidth Cluster TailContact BivariateTail ComparableTail SlowRatio PowerRange IntegralTop TopCoefficient DegreeGrid EndpointGrid PowerBands OuterEdges ResidueRadical PrimitiveDegree RowAvoidance TieBudget CutRoot; do
             LEAN_PATH="/tmp/shift-oleans:${LEAN_PATH:-}" lake env lean -R ../spectral \
               -o "/tmp/shift-oleans/$module.olean" "../spectral/$module.lean" | tee -a /tmp/simple-prime.out
           done
@@ -147,6 +147,7 @@ jobs:
                       'Spectral.repeated_lead', 'Spectral.simple_degree', 'Spectral.vertex_product',
                       'Spectral.hull_removal', 'Spectral.avoid_row', 'Spectral.unique_lowest',
                       'Spectral.steeper_loses', 'Spectral.tie_budget',
+                      'Spectral.normalized_cut_root',
                       'Spectral.square_cluster_of_pair', 'Spectral.powerful_cluster_of_estimate',
                       'Spectral.powerful_indices_of_estimate', 'Spectral.power_width_of_estimate',
                       'Spectral.power_gaps_of_estimate', 'Spectral.powerful_successor', 'Spectral.powerful_growth_of_estimate', 'Spectral.powerful_cutoff_of_estimate',
@@ -206,6 +207,7 @@ jobs:
           python -B -S -O experiments/legendre_hull_controls.py
           python -B -S -O experiments/row_avoidance_controls.py
           python -B -S -O experiments/two_prefix_curve_controls.py
+          python -B -S -O experiments/prefix_power_controls.py
           python -B -S -O experiments/tie_budget_controls.py
           python -B -S -O experiments/primitive_vertex_controls.py
           python -B -S -O experiments/growing_degree_controls.py
