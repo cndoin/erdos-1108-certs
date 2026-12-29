@@ -39,3 +39,7 @@
 'Erdos1108.Spectral.joint_gap_set' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos1108.Spectral.high_power_gaps' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos1108.Spectral.joint_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1108.Spectral.lowOrders_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1108.Spectral.powerful_prefix_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1108.Spectral.full_prefix_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1108.Spectral.power_prefix_weight' depends on axioms: [propext, Classical.choice, Quot.sound]

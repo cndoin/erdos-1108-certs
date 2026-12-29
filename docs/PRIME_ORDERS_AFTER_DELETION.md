@@ -73,4 +73,4 @@ The lower bound follows from $\log(b!)\ge b\log b-b$ and $\log(N/b)\le N/b-1$. S
 
 ## Scope
 
-The [spectral replay](../spectral/README.md#reproduction) verifies the inequalities and the implication for a high power and a powerful prefix. The fixed-$r$ finiteness deduction uses the external minimum theorem. The lower bounds for the displayed prime products are paper applications of the Lean statements. Neither a powerful sum nor a high power is known here to force its prefix to be powerful. That distinction is essential for the unrestricted problem.
+The [spectral replay](../spectral/README.md#reproduction) verifies the inequalities and the implication for a high power and a powerful prefix. The fixed-$r$ finiteness deduction uses the external minimum theorem. [LowOrders.lean](../spectral/LowOrders.lean) verifies the explicit logarithmic lower bounds with $W_1(U)$ and $W_{12}(U)$, written as `lowOrders N 2 U` and `lowOrders N 3 U` respectively. The limiting ratio uses the minimum theorem and Stirling’s formula. Neither a powerful sum nor a high power is known here to force its prefix to be powerful. That distinction is essential for the unrestricted problem.

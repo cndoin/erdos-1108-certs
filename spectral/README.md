@@ -99,6 +99,12 @@ $$
 $$
 for $N\ge2000$, every consecutive gap $g$, minimum $m$, and $r\ge2$ terms. The Lean statements allow any exceptions at primes up to $N$ and add $29\log w$ to $41N$ when further exceptions divide $w$. See the [deduction for fixed cardinality](../docs/PRIME_ORDERS_AFTER_DELETION.md) and the lower bounds for prime products in the remaining cases.
 
+[LowOrders.lean](LowOrders.lean) defines the squarefree product $W_j$ of all primes $p>N$ with $0<v_p(U)<j$. Without any additional assumption on $U$, **powerful_prefix_weight** proves
+$$
+ \log W_3>\frac{(N-m)\log N}{29(r-1)}-\frac{41}{29}N
+$$
+whenever $F$ is powerful. **full_prefix_weight** and **power_prefix_weight** replace $W_3$ by $W_2$ when $F$ is 3-full or is a perfect power of exponent at least three.
+
 ## Two moving indices
 
 [TailContact.lean](TailContact.lean) proves the local prime-power divisibility given a contact identity, a unit and a choice of residue modulo the prime. It also verifies the real inequality and rounding step for the choice of interpolation degree. [The paper argument](../docs/TWO_TAIL_EXPONENTS.md) combines these with the shift bound and a progression estimate to obtain finiteness of $c+a!+b!=y^k$ for fixed positive $c$ and the union over $k\nmid24$. The whole argument is not a Lean theorem.
@@ -128,6 +134,6 @@ python3 -B spectral/replay.py ../brocard-398 ../proof-1108 -j 4
 
 A matching Mathlib checkout and cache may instead be supplied with `--packages /path/to/lean/.lake/packages`. The output directory must be new. The driver validates all dependency revisions, regenerates six certificates, builds the import graph with Lean and compares every axiom list with the standard set. The optional `--plan` flag stops before compilation.
 
-The graph has 860 upstream modules, 252 generated modules and 30 local source modules. The upstream `Challenge` placeholder is excluded. The generated rows use `decide +kernel`. The [recorded audit](axioms.txt) contains 41 entries including the upstream theorem and global inequality. The normal CI job checks the independent arithmetic and conditional implications. Use the full replay to check the spectral inputs and all finite certificates.
+The graph has 860 upstream modules, 252 generated modules and 31 local source modules. The upstream `Challenge` placeholder is excluded. The generated rows use `decide +kernel`. The [recorded audit](axioms.txt) contains 45 entries including the upstream theorem and global inequality. The normal CI job checks the independent arithmetic and conditional implications. Use the full replay to check the spectral inputs and all finite certificates.
 
 See [NOTICE](NOTICE) and [LICENSE](LICENSE) for the adapted files.
