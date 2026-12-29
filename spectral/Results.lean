@@ -3,7 +3,7 @@ public import Cluster
 public import ShiftFinite
 import ShiftHeight
 import PowerBook
-public import Cut
+public import SmallCardinality
 public import RootCutoff
 import Solution
 
@@ -126,3 +126,6 @@ end Erdos1108.Spectral
 #print axioms Erdos1108.Spectral.cube_square_scale
 #print axioms Erdos1108.Spectral.square_root_cutoff
 #print axioms Erdos1108.Spectral.prefix_table_cutoff
+#print axioms Erdos1108.Spectral.penultimate_effective
+#print axioms Erdos1108.Spectral.two_small_min
+#print axioms Erdos1108.Spectral.three_small_min

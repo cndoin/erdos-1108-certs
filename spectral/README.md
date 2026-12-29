@@ -70,6 +70,8 @@ $$
 
 When $\log n\ge310$, this implies $4n<100m+125(N-n)$. In particular the largest index $N$ and the penultimate index $m$ satisfy $N<25m$ once $N\ge10^6$ and $\log N\ge310$. This still allows, for instance, the indices $1,a,2a$ for arbitrarily large $a$ as far as these width inequalities alone are concerned. They do not assert that such sums are powerful.
 
+[SmallCardinality.lean](SmallCardinality.lean) also proves $N<1000m$ for $N\ge10^{18}$. Combining this with Bertrand's theorem bounds powerful sums of three terms whose minimum is between 2 and $10^7$. The [large-minimum proof](../docs/SMALL_CARDINALITY_FINITE.md) uses separate published prime estimates.
+
 ## Proof structure
 
 The starting point is [Florent Tariolle's proof of Erdős #398](https://arxiv.org/abs/2612.26449), using the cyclic spectral height inequality from [OpenAI Math](https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676/lean). We use the [pinned Lean 4.36 port](https://github.com/Tariolle/brocard-ramanujan/tree/064826230832ae3fdbad50cc0b242df1a528839b). The preprint by [Goel on factorial gaps](https://hexagonmath.org/pdf/2612.02373v2) also discusses gaps from powerful numbers. We make no priority claim. Its estimates are not inputs to this proof.
@@ -95,6 +97,6 @@ python3 -B spectral/replay.py ../brocard-398 ../proof-1108 -j 4
 
 A matching Mathlib checkout and cache may instead be supplied with `--packages /path/to/lean/.lake/packages`. The output directory must be new. The driver validates all dependency revisions, regenerates six certificates, builds the import graph with Lean and compares every axiom list with the standard set. The optional `--plan` flag stops before compilation.
 
-The graph has 860 upstream modules, 252 generated modules and 21 local source modules. The upstream `Challenge` placeholder is excluded. The generated rows use `decide +kernel`. The [recorded audit](axioms.txt) contains 27 entries including the upstream theorem and global inequality. The normal CI job checks the independent arithmetic and conditional implications. Use the full replay to check the spectral inputs and all finite certificates.
+The graph has 860 upstream modules, 252 generated modules and 22 local source modules. The upstream `Challenge` placeholder is excluded. The generated rows use `decide +kernel`. The [recorded audit](axioms.txt) contains 30 entries including the upstream theorem and global inequality. The normal CI job checks the independent arithmetic and conditional implications. Use the full replay to check the spectral inputs and all finite certificates.
 
 See [NOTICE](NOTICE) and [LICENSE](LICENSE) for the adapted files.

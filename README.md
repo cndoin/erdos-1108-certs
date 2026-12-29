@@ -12,6 +12,8 @@ There is also an estimate for every split of a powerful factorial sum into two n
 
 Combining the Lean cutoff with the finite sieves [removes the bound on the largest index](experiments/square_windows/unbounded_last.md) in two cases. There are exactly 10 square sums for sets of size at most four with at most one index above $10^8$, and exactly 15 for sets of any size with at most one index above 32. Both classifications use external finite computations.
 
+The [small-cardinality argument](docs/SMALL_CARDINALITY_FINITE.md) combines Lean with two estimates of Dusart. For powerful sums of two terms, or of three terms with minimum at least 2, the largest index is less than $10^{18}$. The argument leaves $1+a!+b!$ open in general.
+
 ## Research updates for review
 
 * [A power saving at fixed cardinality](docs/TWO_INDEX_DETERMINANT.md). This proof draft counts all perfect powers together. For three terms it gives $O_\epsilon(X^{16/17+\epsilon})$, and for fixed $r\ge4$ it gives $O_{r,\epsilon}(X^{r-2-1/32+\epsilon})$. See the [factorial curve lemma](docs/FACTORIAL_CURVE.md), [third-index estimate](docs/THIRD_INDEX.md) and the last-index estimate below. These are analytic arguments for review.

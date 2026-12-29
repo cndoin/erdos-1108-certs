@@ -25,3 +25,6 @@
 'Erdos1108.Spectral.cube_square_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos1108.Spectral.square_root_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos1108.Spectral.prefix_table_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1108.Spectral.penultimate_effective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1108.Spectral.two_small_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1108.Spectral.three_small_min' depends on axioms: [propext, Classical.choice, Quot.sound]
