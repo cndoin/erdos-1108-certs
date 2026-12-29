@@ -141,3 +141,5 @@
 'Erdos1108.Spectral.strip_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos1108.Spectral.order_level' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos1108.Spectral.inner_residue' depends on axioms: [propext, Quot.sound]
+'Erdos1108.Spectral.moment_event' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1108.Spectral.ternary_cost' depends on axioms: [propext]

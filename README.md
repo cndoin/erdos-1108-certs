@@ -24,6 +24,8 @@ For an exact $k$-th power the [exponent-dependent Lean inequality](spectral/Root
 
 [External height inputs](docs/HEIGHT_REPLAY.md#local-result) have a separate Lean 4.34.1 rebuild. Both the truncated height inequality and sharp higher abc passed their [axiom checks](spectral/height-axioms.txt) after compilation of 1,507 OAI modules with cached dependencies. The geometric applications to factorial sums below remain paper arguments.
 
+[One prime list per short word](docs/WORD_SIEVE.md) improves the upper bound for possible minima to $O(X\exp(-c\sqrt{\log X/\log\log X}))$ for some $c>0$. This is an unconditional paper proof for all exponents together, even for signed sums. Lean verifies the incidence bound and a numerical inequality paying for every short word.
+
 [Uniform exponent sieve](docs/INNER_ORDER.md) bounds the number of minima $2\le m\le X$ allowing any $k$-th power with $k\ge K\ge 2$ by $O(X^{0.942}+X\log^2(2X)/K)$. This gives a power saving for every fixed $\alpha>0$ when $k\ge m^\alpha$. Lean checks the order recursion, the width of an order level and a residue implication.
 
 [Minima for large powers](docs/NODES.md) gives a power saving for all $k\ge m^{1/4+\eta}$ in union. In particular at most $O(X^{0.942})$ minima $m\le X$ admit a power of exponent at least $m^{0.28}$. Lean checks a table of six prime-power tests and one elimination identity. The interpolation and counting argument are on paper.

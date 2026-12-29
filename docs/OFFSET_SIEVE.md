@@ -2,6 +2,9 @@
 
 **Unconditional analytic proof for review.** No height theorem or restriction on the last factorial enters the argument. Two finite reductions are [proved in Lean](../spectral/OffsetLock.lean). The estimates for correlations, moments and the final count are paper arguments.
 
+The [per-word sieve](WORD_SIEVE.md) subsequently improves the
+exponent $(\log X)^{1/3}$ to $\sqrt{\log X/\log\log X}$.
+
 ## 1. Statement
 
 Let $E(X)$ count positive integers $m\le X$ for which some nonempty finite signed sum of distinct positive-index factorials, with least index $m$, has absolute value a perfect power of **any** integer exponent $q\ge2$. Then for some absolute $c>0$,
