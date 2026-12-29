@@ -208,6 +208,7 @@ jobs:
           python -B -S -O experiments/row_avoidance_controls.py
           python -B -S -O experiments/two_prefix_curve_controls.py
           python -B -S -O experiments/prefix_power_controls.py
+          python -B -S -O spectral/test_height_replay.py
           python -B -S -O experiments/tie_budget_controls.py
           python -B -S -O experiments/primitive_vertex_controls.py
           python -B -S -O experiments/growing_degree_controls.py

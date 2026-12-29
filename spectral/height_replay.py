@@ -94,6 +94,18 @@ def audit(report):
     print(report.strip())
 
 
+def artifacts_ready(path):
+    """All module outputs of the pinned Lean version, including IR signatures."""
+    for suffix in (".olean", ".olean.server", ".olean.private", ".ir", ".ir.sig"):
+        try:
+            with path.with_suffix(suffix).open("rb") as stream:
+                if stream.read(6) != b"olean\x02":
+                    return False
+        except FileNotFoundError:
+            return False
+    return True
+
+
 def build(src, out, lean, paths, deps, jobs, resume):
     lib, logs = out / "lib", out / "logs"
     signature = json.dumps([PIN, LEAN, str(src), str(lean), paths])
@@ -106,6 +118,8 @@ def build(src, out, lean, paths, deps, jobs, resume):
         lib.mkdir()
         logs.mkdir()
         marker.write_text(signature, encoding="utf8")
+    report_path = out / "height-axioms.txt"
+    report_path.unlink(missing_ok=True)
     env = dict(os.environ, LEAN_PATH=os.pathsep.join([str(lib)] + paths),
                LEAN_NUM_THREADS="2")
 
@@ -115,14 +129,14 @@ def build(src, out, lean, paths, deps, jobs, resume):
         dest.parent.mkdir(parents=True, exist_ok=True)
         token = logs / f"{key}.ok"
         digest = sha256((src / path).read_bytes()).hexdigest()
-        if resume and dest.exists() and token.exists() and token.read_text() == digest:
+        if resume and token.exists() and token.read_text() == digest and artifacts_ready(dest):
             return
         token.unlink(missing_ok=True)
         process = run([str(lean), "-s65536", "-j2", "-DautoImplicit=false",
                        "-o", str(dest), str(path)], cwd=src, env=env, capture_output=True)
         log = (process.stdout + process.stderr).decode("utf8", errors="replace")
         (logs / f"{key}.txt").write_text(log, encoding="utf8")
-        if process.returncode or "sorryAx" in log or not dest.exists():
+        if process.returncode or "sorryAx" in log or not artifacts_ready(dest):
             raise ValueError(f"{key} failed ({process.returncode})\n{log[-3000:]}")
         token.write_text(digest)
 
@@ -153,10 +167,14 @@ def build(src, out, lean, paths, deps, jobs, resume):
     test = out / "HeightCheck.lean"
     test.write_text("".join(f"import {k}\n" for k in TARGETS) +
                     "".join(f"#print axioms {k}\n" for k in TARGETS.values()), encoding="utf8")
-    report = check_output([str(lean), "-s65536", "-j2", test.name],
-                          cwd=out, env=env, text=True, encoding="utf8")
+    result = run([str(lean), "-s65536", "-j2", test.name], cwd=out, env=env,
+                 capture_output=True, text=True, encoding="utf8")
+    report = result.stdout + result.stderr
+    (out / "height-check.log").write_text(report, encoding="utf8")
+    if result.returncode:
+        raise ValueError(f"height check failed ({result.returncode})\n{report[-3000:]}")
     audit(report)
-    (out / "height-axioms.txt").write_text(report, encoding="utf8")
+    report_path.write_text(report, encoding="utf8")
 
 
 def main():
