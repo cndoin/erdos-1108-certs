@@ -4,6 +4,9 @@ public import Mathlib.Data.Nat.Sqrt
 import Cert144
 import Cert9
 import Cert25
+import Cert121
+import Cert5041
+import Cert5184
 
 @[expose] public section
 namespace Erdos1108.Spectral
@@ -44,7 +47,25 @@ theorem class25_of_pair (h : PairEstimate) (n : ℕ) :
   classify h (c := 25) (fun i => i = 4) (by decide) (by decide) (@finite25)
     (by decide +kernel) (by intro i hi; omega) n
 
+theorem class121_of_pair (h : PairEstimate) (n : ℕ) :
+    (∃ y : ℕ, n.factorial + 121 = y^2) ↔ n = 6 :=
+  classify h (c := 121) (fun i => i = 6) (by decide) (by decide) (@finite121)
+    (by decide +kernel) (by intro i hi; omega) n
+
+theorem class5041_of_pair (h : PairEstimate) (n : ℕ) :
+    (∃ y : ℕ, n.factorial + 5041 = y^2) ↔ False :=
+  classify h (c := 5041) (fun _ => False) (by decide) (by decide) (@finite5041)
+    (by decide +kernel) (by intro _ hi; exact hi.elim) n
+
+theorem class5184_of_pair (h : PairEstimate) (n : ℕ) :
+    (∃ y : ℕ, n.factorial + 5184 = y^2) ↔ False :=
+  classify h (c := 5184) (fun _ => False) (by decide) (by decide) (@finite5184)
+    (by decide +kernel) (by intro _ hi; exact hi.elim) n
+
 end Erdos1108.Spectral
 #print axioms Erdos1108.Spectral.class144_of_pair
 #print axioms Erdos1108.Spectral.class9_of_pair
 #print axioms Erdos1108.Spectral.class25_of_pair
+#print axioms Erdos1108.Spectral.class121_of_pair
+#print axioms Erdos1108.Spectral.class5041_of_pair
+#print axioms Erdos1108.Spectral.class5184_of_pair
