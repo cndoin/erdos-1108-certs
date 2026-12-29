@@ -1,5 +1,7 @@
 # Erdős #1108 平方和的一个有限分类与任意后缀排除
 
+> 本分支的[后续证明](unbounded_last.md)已去掉单个末项的上界。以下保留原计算与当时的条件说明。
+
 这是一份独立计算证明草稿，供复核。工作基于 [主分支 f86a12d](https://github.com/cndoin/erdos-1108-certs/tree/f86a12d504aca8f85a766b6245bc1c3ac54d57f5) 与 [研究分支 dbbefd4](https://github.com/cndoin/erdos-1108-certs/tree/dbbefd4a009d5260298fbb8bdf5c6a119a88abe5)。下述脚本不读取仓库、证书表或网络。结果尚未用 Lean 形式化，也未经过独立同行评审。
 
 ## 1. 命题与量词

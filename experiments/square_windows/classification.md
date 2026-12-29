@@ -1,5 +1,7 @@
 # Squares of at most four distinct positive factorials through index 100,000,000
 
+> A [later proof](unbounded_last.md) removes the bound on the last index when at most one index exceeds 100,000,000.
+
 **Computer-assisted result for review.** No height conjecture, published
 Brocard cutoff, or external finite archive is needed. This computation is
 outside Lean. It does not classify sums with five or more terms.

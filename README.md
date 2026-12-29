@@ -10,6 +10,8 @@ The results are infinite-family exclusions, complete Lean classifications at spe
 
 There is also an estimate for every split of a powerful factorial sum into two nonempty blocks. In particular, once $N\ge10^6$ and $\log N\ge310$, its two largest indices $m<N$ must satisfy $N<25m$. See [the final statements](spectral/Results.lean), [axiom audit](spectral/axioms.txt) and [full replay instructions](spectral/README.md#reproduction). The global finiteness problem still allows widely varying index sets.
 
+Combining the Lean cutoff with the finite sieves [removes the bound on the largest index](experiments/square_windows/unbounded_last.md) in two cases. There are exactly 10 square sums for sets of size at most four with at most one index above $10^8$, and exactly 15 for sets of any size with at most one index above 32. Both classifications use external finite computations.
+
 ## Research updates for review
 
 * [A power saving at fixed cardinality](docs/TWO_INDEX_DETERMINANT.md). This proof draft counts all perfect powers together. For three terms it gives $O_\epsilon(X^{16/17+\epsilon})$, and for fixed $r\ge4$ it gives $O_{r,\epsilon}(X^{r-2-1/32+\epsilon})$. See the [factorial curve lemma](docs/FACTORIAL_CURVE.md), [third-index estimate](docs/THIRD_INDEX.md) and the last-index estimate below. These are analytic arguments for review.
