@@ -11,12 +11,12 @@ public import Mathlib.Tactic.Ring
 namespace Erdos1108.Spectral
 
 /-- Reduction for a nonzero shift. We do not assume c is a square. -/
-theorem shift_to_neighbors {n c y : ℕ}
-    (div : (4*c)^3 ∣ n.factorial) (eq : n.factorial + c = y^2) :
-    ∃ x : ℕ, 0 < x ∧ n.factorial = 4*c * (x * (x+1)) := by
+theorem multiple_to_neighbors {N c y : ℕ} (hN : 0 < N)
+    (div : (4*c)^3 ∣ N) (eq : N + c = y^2) :
+    ∃ x : ℕ, 0 < x ∧ N = 4*c * (x * (x+1)) := by
   obtain ⟨u, hu⟩ := div
   let d := (4*c)^2*u
-  have hd : n.factorial = 4*c*d := by rw [hu]; unfold d; ring
+  have hd : N = 4*c*d := by rw [hu]; unfold d; ring
   have hg : Nat.Coprime (4*d+1) c := by
     have h : c ∣ 4*d := ⟨64*c*u, by unfold d; ring⟩
     obtain ⟨r,hr⟩ := h
@@ -43,9 +43,13 @@ theorem shift_to_neighbors {n c y : ℕ}
   by_contra! h
   have hx0 : x = 0 := by omega
   rw [hx0] at hx
-  have := Nat.factorial_pos n
   simp [hx] at hd
   omega
+
+theorem shift_to_neighbors {n c y : ℕ}
+    (div : (4*c)^3 ∣ n.factorial) (eq : n.factorial + c = y^2) :
+    ∃ x : ℕ, 0 < x ∧ n.factorial = 4*c * (x * (x+1)) :=
+  multiple_to_neighbors (Nat.factorial_pos n) div eq
 
 /-- Three copies of c! and one copy of 8! fit inside (3c+8)!.
 The spare factor gives 4^3 even if c is a power of two. -/
@@ -61,5 +65,6 @@ theorem cube_scale_dvd {n c : ℕ} (hc : 0 < c) (h : 3*c+8 ≤ n) :
   exact h4.trans (Nat.factorial_dvd_factorial (by omega))
 
 end Erdos1108.Spectral
+#print axioms Erdos1108.Spectral.multiple_to_neighbors
 #print axioms Erdos1108.Spectral.shift_to_neighbors
 #print axioms Erdos1108.Spectral.cube_scale_dvd

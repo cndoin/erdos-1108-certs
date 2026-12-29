@@ -117,7 +117,7 @@ jobs:
           python3 - <<'PY'
           import re
           text = open('/tmp/simple-prime.out', encoding='utf-8').read()
-          expected = {'Spectral.shift_to_neighbors', 'Spectral.cube_scale_dvd',
+          expected = {'Spectral.multiple_to_neighbors', 'Spectral.shift_to_neighbors', 'Spectral.cube_scale_dvd',
                       'simple_prime_excludes_completion', 'dense_prefix_obstruction', 'three_phase_identity', 'local_power_extension',
                       'nested_profile_cost', 'nested_diagonal_bound', 'collision_translate_le',
                       'nested_collision_step', 'nested_collision_iterate',
