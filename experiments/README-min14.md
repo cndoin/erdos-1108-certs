@@ -80,6 +80,21 @@ leaves **422 orders overall and 200 canonical orders**.
 For every Y = x² y³ with 10^(-70) ≤ x²/y³ ≤ 200, some prime
 occurs in Y with exponent exactly three.
 
+With H = 2^44, the [30H factorial calculation](min14_six143.md) proves
+that every prime divisor of Y exceeds **527765581332480**. The
+[factorial archive](min14_six143_factorials.csv) extends the original
+27H file by one exact factorial at 30H. The [eight unit products](min14_six143_units.csv)
+also prove the prime bound using just two of the new progressions
+and the old 27H record.
+
+Write T(j) = rad(S)^j / S. If S is powerful then T(5) > 11042.
+For |T(4) − 1| ≤ 4 · 10^(-26) the [updated table](min14_six143_orders.csv)
+leaves only **237, 273, 327, 372, 283, 823**. Only 283 and 823
+are canonical. Among the original 50 lists, if 0.939 ≤ T(j) ≤ 2
+for any integer j ≥ 2, there are 16 candidate orders at j = 3
+and two at j = 4. These restrictions depend on the ratio. The
+global counts remain 61 lists and 422 orders.
+
 The [fourth-power comparison](min14_trace143.md) proves that for
 every positive x with x² dividing Y, |Y − x⁴| > 10^183.
 If S is powerful then |S − rad(S)⁴| > 10^195.
@@ -143,7 +158,8 @@ from 16 lists to 14 in that range. They have 60 orders, including
 
 The [seventh-power scans and radical comparison](min14_radical143.md)
 show that, if Y is powerful and Y ≥ rad(Y)^5, then Y = p³ q⁵ r⁷
-with distinct primes and 1 < r/p < 60.127. In Y = z³ w⁷ the bases
+with distinct primes. The [30H bound](min14_six143.md) sharpens
+the ratio to 1 < r/p < 48. In Y = z³ w⁷ the bases
 must satisfy z > 183000 · 10^18 and z > w.
 The [fifth-power gap](min14_fifth_gap143.md) gives |p − r| ≥ 122
 in (3,5,7) and |rad(Y)^5 − Y| > 10^219 in all 61 lists.
