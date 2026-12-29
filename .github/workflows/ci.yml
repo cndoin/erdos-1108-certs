@@ -194,6 +194,7 @@ jobs:
           python -B -S -O experiments/residue_radical_controls.py
           python -B -S -O experiments/legendre_hull_controls.py
           python -B -S -O experiments/row_avoidance_controls.py
+          python -B -S -O experiments/two_prefix_curve_controls.py
           python -B -S -O experiments/tie_budget_controls.py
           python -B -S -O experiments/primitive_vertex_controls.py
           python -B -S -O experiments/growing_degree_controls.py

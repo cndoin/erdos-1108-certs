@@ -117,7 +117,7 @@ $$
                 & 1/y=d\in\mathbb Z,\ d\ge3 .
  \end{cases}                                                            \tag{5}
 $$
-For example $y=1/3$ and $v=3/4$ give at least $1/12$ already from the $h=1$ summand. All three bounds are strictly positive. In the third case $\lfloor d/2\rfloor+2\le d$ and $v>1/2$ make the $h=1$ summand positive.
+For example $y=1/3$ and $v=3/4$ give the lower bound **$289/1260$**. Here $d=3$ and $L=\lfloor d/2\rfloor+1=2$. The terms of $\Xi$ for $h=1,2,3$ are $1/12,7/180,1/42$. For $h\ge4$ we have $y/h\le v/(2h+1)$, giving the telescoping tail $y/4=1/12$. Thus $\Xi=289/1260<56/243<(\log 2)/3$, using the first two terms of $2\operatorname{arctanh}(1/3)=\log 2$. All three bounds are strictly positive. In the third case $\lfloor d/2\rfloor+2\le d$ and $v>1/2$ make the $h=1$ summand positive.
 
 To prove (5), extract on a subsequence realizing a finite liminf and apply Sections 2 and 3. For any fixed $h\ge1$ take primes in
 $$
@@ -160,3 +160,7 @@ $$
 can remain. For $q=2$ this is already excluded by (5).
 
 The argument leaves the threshold $v=\tau$ open. It also leaves sums without these two separated initial groups and general wider groups. The external inequalities and the deductions in this note have distinct verification scopes. See [the external replay](HEIGHT_REPLAY.md).
+
+## 6. Verification scope
+
+Run `python -B -S -O experiments/two_prefix_curve_controls.py` for 143 exact truncated binomial expansions, 420 valuation tests, 20,500 width comparisons, 14,925 signed tail divisibilities and 4,252 endpoint checks. The example after (5) is checked with exact fractions, including the point where the tail begins to telescope. The controls do not verify the geometric and asymptotic steps.
