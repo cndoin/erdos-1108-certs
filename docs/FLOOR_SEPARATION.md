@@ -19,7 +19,7 @@ The notation for $s$ means the least value strictly above the cutoff. Each repre
 
 * The $\mathbb Q$-rank of the $k$ positions $\nu_i$ is at least $k-1$.
 * There are at most three positive positions, by [the three-weight construction](THREE_WEIGHTS.md).
-* There are four positive positions in [arithmetic progression](FOUR_PROGRESSION.md).
+* The positive positions form an arithmetic progression of [four](FOUR_PROGRESSION.md) or more generally [one plus a prime through 17](PROGRESSION_ENDPOINTS.md) positions.
 * There are at most three representations of $s$, or a unique representation of greatest length.
 * The least positive position satisfies $\nu_1>1/(3q)$.
 * After scaling to integers, the positions and target $s$ meet the [maximal length offset criterion](OFFSET_DIRECTION.md). For example, the weights may contain every integer from their minimum $a$ through $2a-1$.

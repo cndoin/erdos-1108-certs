@@ -218,6 +218,7 @@ jobs:
           python -B -S -O experiments/three_weight_direction.py
           python -B -S -O experiments/four_progression_controls.py
           python -B -S -O experiments/offset_direction.py
+          python -B -S -O experiments/progression_completion.py
           python -B -S -O spectral/test_height_replay.py
           python -B -S -O experiments/tie_budget_controls.py
           python -B -S -O experiments/primitive_vertex_controls.py
