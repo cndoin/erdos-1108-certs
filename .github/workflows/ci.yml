@@ -114,14 +114,15 @@ jobs:
           lake env lean AuditVandermonde.lean | tee -a /tmp/simple-prime.out
           lake env lean AuditQuadratic.lean | tee -a /tmp/simple-prime.out
           mkdir -p /tmp/shift-oleans
-          for module in ShiftReduction ShiftEndpoint ShiftOrders ShiftCore ShiftWidth; do
+          for module in ShiftReduction ShiftEndpoint ShiftOrders ShiftCore PowerCore ShiftWidth; do
             LEAN_PATH="/tmp/shift-oleans:${LEAN_PATH:-}" lake env lean -R ../spectral \
               -o "/tmp/shift-oleans/$module.olean" "../spectral/$module.lean" | tee -a /tmp/simple-prime.out
           done
           python3 - <<'PY'
           import re
           text = open('/tmp/simple-prime.out', encoding='utf-8').read()
-          expected = {'Spectral.normalize_suffix', 'Spectral.width_of_pair', 'Spectral.gaps_of_pair',
+          expected = {'Spectral.powerful_successor', 'Spectral.powerful_growth_of_estimate', 'Spectral.powerful_cutoff_of_estimate',
+                      'Spectral.normalize_suffix', 'Spectral.width_of_pair', 'Spectral.gaps_of_pair',
                       'Spectral.bound_of_pair', 'Spectral.growth_of_pair', 'Spectral.cutoff_of_pair',
                       'Spectral.orders', 'Spectral.small_orders', 'Spectral.prime_expenses',
                       'Spectral.log_index', 'Spectral.small_scale', 'Spectral.multiplier_bound',
