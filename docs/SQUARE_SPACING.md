@@ -1,5 +1,7 @@
 # Spacing square and fourth-power completions at the same largest index
 
+A [subsequent argument](UNIQUE_TOP_SQUARE.md) improves the pointwise bound to one by considering a product of roots. The sign comparison below gives a separate approach.
+
 **Theorem (paper proof for review).** Fix an integer $c>0$. For every sufficiently large $N$,
 $$
  \begin{aligned}

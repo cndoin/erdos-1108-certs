@@ -22,6 +22,8 @@ For an exact $k$-th power the [exponent-dependent Lean inequality](spectral/Root
 
 ## Research updates for review
 
+* [Uniqueness at a fixed largest index](docs/UNIQUE_TOP_SQUARE.md). For all sufficiently large $N$ there is at most one perfect-power set with maximum $N$ among all triples and all four-term sets with minimum at least 2 taken together. This paper proof uses an expansion of the product of two roots and a common factorial divisor. It leaves the existence of infinitely many isolated solutions open.
+
 * [Spacing at fixed largest index](docs/SQUARE_SPACING.md). For fixed $c>0$ and sufficiently large $N$, at most five choices of $1\le a<N$ make $c+a!+N!$ a square, and at most two make it a fourth power. The paper proof derives a spacing inequality by comparing the roots modulo primes.
 
 * [Three moving factorials](docs/POWER_RANGE.md). For fixed $c>0$, $c+a!+b!+N!=y^k$ with $a<b<N$, $y\ge2$ and $a\ge N^{39/40}$ has only finitely many tuples with $k\notin\{2,4\}$. The paper proof extends the [slow-ratio argument](docs/SLOW_RATIOS.md) and applies to the four-term problem starting at 1.
