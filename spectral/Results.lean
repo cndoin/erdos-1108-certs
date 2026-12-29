@@ -9,7 +9,6 @@ public import TailContact
 public import RootCut
 public import LowOrders
 public import CompletionCount
-public import WeightedPair
 import Solution
 
 @[expose] public section
@@ -159,3 +158,6 @@ end Erdos1108.Spectral
 #print axioms Erdos1108.Spectral.completion_count
 #print axioms Erdos1108.Spectral.three_full_count
 #print axioms Erdos1108.Spectral.weighted_pair
+#print axioms Erdos1108.Spectral.weighted_gcd
+#print axioms Erdos1108.Spectral.weighted_window
+#print axioms Erdos1108.Spectral.weighted_count

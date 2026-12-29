@@ -1,5 +1,6 @@
 module
 public import CompletionGcd
+public import WeightedGcd
 public import Mathlib.NumberTheory.Divisors
 public import Mathlib.Data.Finset.Powerset
 public import Mathlib.Order.Interval.Finset.Nat
@@ -142,11 +143,11 @@ private theorem window_code {N n j d : ℕ} {F : Finset (Finset ℕ)}
   simpa only [card_powerset,Nat.card_Ioc] using h
 
 
-private theorem count_group {N K D : ℕ} {L : ℝ} {F : Finset (Finset ℕ)}
-    (hn : 2000 ≤ N) (hk : 898*N*log N + 966*N + 648*L ≤ 921*K*log N)
-    (hs : ∀ S ∈ F, S ⊆ Icc 1 N)
-    (hp : ∀ S ∈ F, 0 < digitSum S ∧ LargeFull N 1 2 (digitSum S) ∧
-      log (lowOrders N 3 (digitSum S)) ≤ L)
+private theorem count_group {N K D : ℕ} {H : ℕ → Prop} {F : Finset (Finset ℕ)}
+    (hn : 2000 ≤ N) (hs : ∀ S ∈ F, S ⊆ Icc 1 N)
+    (hp : ∀ S ∈ F, 0 < digitSum S ∧ H (digitSum S))
+    (hwnd : ∀ {n U V : ℕ}, 1 ≤ n → n ≤ N → 0 < U → U < V → V ≤ 2*N.factorial →
+      U ≡ V [MOD n.factorial] → H U → H V → K < n → 2*N^(n-K) < Nat.gcd U n.factorial)
     (hg : ∀ S ∈ F, Nat.gcd (digitSum S) N.factorial = D) :
     F.card ≤ 2^K := by
   classical
@@ -174,8 +175,8 @@ private theorem count_group {N K D : ℕ} {L : ℝ} {F : Finset (Finset ℕ)}
       have hsub : B ⊆ range (N+1) :=
         fun i hi => mem_range.mpr (Nat.lt_succ_of_le (mem_Icc.mp (hs B hB hi)).2)
       exact (sum_le_sum_of_subset (f:=Nat.factorial) hsub).trans (factorial_series (by omega))
-    have hw := completion_window hn (by omega) hnN (hp A hA).1 hab hub hmod
-      (hp A hA).2.1 (hp B hB).2.2 hk hkn
+    have hw := hwnd (by omega) hnN (hp A hA).1 hab hub hmod
+      (hp A hA).2 (hp B hB).2 hkn
     let d := Nat.gcd (digitSum A) n.factorial
     have hd : 0 < d := Nat.gcd_pos_of_pos_left _ (hp A hA).1
     have hd' : d ∣ n.factorial := Nat.gcd_dvd_right _ _
@@ -192,13 +193,12 @@ private theorem count_group {N K D : ℕ} {L : ℝ} {F : Finset (Finset ℕ)}
       (one_dvd _) (fun _ _ => one_dvd _) (by omega)
     exact hb.trans (Nat.pow_le_pow_right (by decide) (by omega))
 
-/-- All subset sizes at once. Weight L only covers order-two primes above N,
-since the first prime-order hypothesis rules out order one there. -/
-theorem completion_count {N K : ℕ} {L : ℝ} {F : Finset (Finset ℕ)}
-    (hn : 2000 ≤ N) (hk : 898*N*log N + 966*N + 648*L ≤ 921*K*log N)
-    (hs : ∀ S ∈ F, S ⊆ Icc 1 N)
-    (hp : ∀ S ∈ F, 0 < digitSum S ∧ LargeFull N 1 2 (digitSum S) ∧
-      log (lowOrders N 3 (digitSum S)) ≤ L) :
+
+private theorem count_from_window {N K : ℕ} {H : ℕ → Prop} {F : Finset (Finset ℕ)}
+    (hn : 2000 ≤ N) (hs : ∀ S ∈ F, S ⊆ Icc 1 N)
+    (hp : ∀ S ∈ F, 0 < digitSum S ∧ H (digitSum S))
+    (hwnd : ∀ {n U V : ℕ}, 1 ≤ n → n ≤ N → 0 < U → U < V → V ≤ 2*N.factorial →
+      U ≡ V [MOD n.factorial] → H U → H V → K < n → 2*N^(n-K) < Nat.gcd U n.factorial) :
     F.card ≤ N.factorial.divisors.card * 2^K := by
   let G (S : Finset ℕ) := Nat.gcd (digitSum S) N.factorial
   have hm : Set.MapsTo G (↑F) (↑N.factorial.divisors) :=
@@ -208,9 +208,33 @@ theorem completion_count {N K : ℕ} {L : ℝ} {F : Finset (Finset ℕ)}
     _ ≤ ∑ _ ∈ N.factorial.divisors, 2^K := by
       apply sum_le_sum
       intro D _
-      exact count_group (D:=D) hn hk (fun S hS => hs S (mem_filter.mp hS).1)
-        (fun S hS => hp S (mem_filter.mp hS).1) (fun _ hS => (mem_filter.mp hS).2)
+      exact count_group (D:=D) (H:=H) hn (fun S hS => hs S (mem_filter.mp hS).1)
+        (fun S hS => hp S (mem_filter.mp hS).1) hwnd (fun _ hS => (mem_filter.mp hS).2)
     _ = _ := by simp
+
+/-- All subset sizes at once. Weight L only covers order-two primes above N,
+since the first prime-order hypothesis rules out order one there. -/
+theorem completion_count {N K : ℕ} {L : ℝ} {F : Finset (Finset ℕ)}
+    (hn : 2000 ≤ N) (hk : 898*N*log N + 966*N + 648*L ≤ 921*K*log N)
+    (hs : ∀ S ∈ F, S ⊆ Icc 1 N)
+    (hp : ∀ S ∈ F, 0 < digitSum S ∧ LargeFull N 1 2 (digitSum S) ∧
+      log (lowOrders N 3 (digitSum S)) ≤ L) :
+    F.card ≤ N.factorial.divisors.card * 2^K := by
+  refine count_from_window (H:=fun U => LargeFull N 1 2 U ∧ log (lowOrders N 3 U) ≤ L)
+    hn hs hp ?_
+  intro n U V h1 hnN hu hlt hv hd hU hV hkn
+  exact completion_window hn h1 hnN hu hlt hv hd hU.1 hV.2 hk hkn
+
+/-- Allow both simple and double prime factors above N, weighted at 7/2
+and 1 respectively. No restriction on the number of factorials. -/
+theorem weighted_count {N K : ℕ} {L : ℝ} {F : Finset (Finset ℕ)}
+    (hn : 2000 ≤ N) (hk : 648*N*log N + 966*N + 250*L ≤ 671*K*log N)
+    (hs : ∀ S ∈ F, S ⊆ Icc 1 N)
+    (hp : ∀ S ∈ F, 0 < digitSum S ∧ orderCost N (digitSum S) ≤ L) :
+    F.card ≤ N.factorial.divisors.card * 2^K := by
+  refine count_from_window (H:=fun U => orderCost N U ≤ L) hn hs hp ?_
+  intro n U V h1 hnN hu hlt hv hd hU hV hkn
+  exact weighted_window hn h1 hnN hu hlt hv hd hU hV hk hkn
 
 /-- No local conditions are needed at primes up to N. -/
 theorem three_full_count {N K : ℕ} {F : Finset (Finset ℕ)}
@@ -236,3 +260,4 @@ end Erdos1108.Spectral
 #print axioms Erdos1108.Spectral.digit_injective
 #print axioms Erdos1108.Spectral.completion_count
 #print axioms Erdos1108.Spectral.three_full_count
+#print axioms Erdos1108.Spectral.weighted_count

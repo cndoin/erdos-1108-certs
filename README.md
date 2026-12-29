@@ -18,6 +18,8 @@ For an exact $k$-th power the [exponent-dependent Lean inequality](spectral/Root
 
 [Deleting the largest factorial](docs/PRIME_ORDERS_AFTER_DELETION.md) gives another necessary condition. If the sum and the remaining prefix are both powerful, with one of them 3-full, each adjacent gap $g$ satisfies $g\log N<41N$ for $N\ge2000$. Combining the Lean result with Brindza and Erdős gives finiteness under these extra hypotheses for every fixed number of terms.
 
+[The common-divisor count](docs/EXPONENTIAL_FULL.md) treats every subset size at once. Among nonempty subsets of $[1,N]$ there are at most $2^{(648/671)N+O(N/\log N)}$ sums with all prime divisors above $N$ of multiplicity at least three. Lean proves the finite inequality including the digit encoding, with a weighted version allowing simple and double prime factors. The divisor function estimate is given on paper.
+
 ## Research updates for review
 
 * [Two completions of a common prefix](docs/COMPLETION_SEPARATION.md). For each fixed $r$ the number of 3-full extensions of an $(r-1)$-term prefix by one factorial is bounded uniformly in the prefix. This gives $O_r(X^{r-2})$ sets with 3-full sum among $r$-subsets of $[1,X]$ for $r\ge2$.
