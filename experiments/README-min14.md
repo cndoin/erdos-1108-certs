@@ -1,5 +1,11 @@
 # Four-term powerful sums with minimum index 14
 
+[中文本地运行指南](../LOCAL-143.zh-CN.md) · [Local launcher](../run143.py)
+
+From the repository root, `python run143.py check` verifies the archived
+30H calculation and order table, then exports the original 50 cases.
+The guide separates archive checks from the C++ replays.
+
 For strictly increasing positive indices (14,b,c,d), any powerful sum must
 have (b,c)=(17,24) and d in the following **unresolved** list.
 

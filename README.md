@@ -4,6 +4,20 @@ This repository contains partial results on [Erdős Problem #1108](https://www.e
 
 The results are infinite-family exclusions, complete Lean classifications at specified finite bounds, and deterministic computations at larger finite bounds. Both global finiteness questions remain open.
 
+## Local checks on the d = 143 research branch
+
+[中文本地运行指南](LOCAL-143.zh-CN.md) · [Research overview](experiments/README-min14.md) · [30H certificate](experiments/min14_six143.md)
+
+Windows 用户可双击 `run143.cmd` 核验证书并导出原始 50 个结构的中文表格。长计算需要手动启动。
+
+Run `python run143.py check` with 64-bit Python 3.11+ and the standard library.
+The launcher writes a separate report under `repro/min14-143/`.
+The [local guide](LOCAL-143.zh-CN.md) covers independent controls, raw output
+comparison and opt-in C++ replays on Linux or WSL2. The case
+$(14,17,24,143)$ remains open.
+
+## Scope of the original results
+
 **Literature context (Brindza–Erdős 1991):** The $v_p(F(S)) = 1$ valuation-locking argument shares the same core arithmetic idea as Theorem 1 of [Brindza and Erdős (1991)](https://doi.org/10.1017/S1446788700033255). This repository does not claim a new theoretical mechanism; its incremental contributions are the explicit infinite-family formulations valid for arbitrary finite suffixes (with no upper bound on the number of terms $r$, including the exact boundary characterization `locked_range_iff_family`), machine-checked Lean 4 certificates, and deterministic computational verification to higher finite bounds.
 
 **Trivial solution `{1}` and `IsPowerful` boundary convention:** All reported solution counts include the trivial singleton $\{1\} \mapsto 1! = 1$. Specifically, the 19 perfect powers ($N \le 45$) and 26 powerful numbers ($N \le 26$) correspond to **18 nontrivial perfect powers** and **25 nontrivial powerful numbers** once $\{1\}$ is excluded (and similarly 19, 22, 23 nontrivial powerful subsets at $N = 8, 10, 12$ and 14 nontrivial square subsets at $N = 15$). In Lean (`Erdos1108Certs.Core`), `IsPowerful n` is defined as `∀ p ∈ n.primeFactors, p ^ 2 ∣ n`, which holds **vacuously** for both `0` and `1` (while `0` is excluded from the finite classifications and searches by the nonempty-subset condition).

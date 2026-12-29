@@ -6,3 +6,6 @@ compute/hunt_1108_fast.py -text !eol whitespace=cr-at-eol
 compute/build_v32_final.py -text !eol whitespace=cr-at-eol
 compute/result_1108_release_v321.json -text !eol whitespace=cr-at-eol
 compute/result_1108_v321_*.json -text !eol whitespace=cr-at-eol
+
+# Double-clickable local certificate check on Windows.
+run143.cmd text eol=crlf
