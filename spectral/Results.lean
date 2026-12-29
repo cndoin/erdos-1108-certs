@@ -1,0 +1,103 @@
+module
+public import Cluster
+public import ShiftFinite
+import ShiftHeight
+import PowerBook
+import Solution
+
+@[expose] public section
+namespace Erdos1108.Spectral
+open Real
+
+theorem pair_estimate : PairEstimate := pair_of_global brocard_global
+theorem powerful_estimate : PowerfulEstimate := powerful_of_global brocard_global
+
+theorem square_cutoff {n c y : ℕ} (hc : 0 < c) (he : n.factorial+c = y^2) :
+    n < 1000000 ∨ n < 3*c+8 :=
+  cutoff_of_pair pair_estimate hc he
+
+theorem powerful_cutoff {n c : ℕ} (hc : 0 < c)
+    (hp : ∀ p ∈ (n.factorial+c).primeFactors, p^2 ∣ n.factorial+c) :
+    n < 10^18 ∨ n < 3*c+8 :=
+  powerful_cutoff_of_estimate powerful_estimate hc (fun p hpr hd =>
+    hp p (Nat.mem_primeFactors.mpr ⟨hpr,hd,by omega⟩))
+
+theorem powerful_indices {c : ℕ} (hc : 0 < c) :
+    Set.Finite {n : ℕ | ∀ p ∈ (n.factorial+c).primeFactors, p^2 ∣ n.factorial+c} :=
+  powerful_indices_of_estimate powerful_estimate hc
+
+theorem square_cluster (C : ℕ) :
+    (clusterValues C 109 (fun v => ∃ y : ℕ, v = y^2)).Finite :=
+  square_cluster_of_pair pair_estimate C
+
+theorem powerful_cluster (C : ℕ) :
+    (clusterValues C 103 (fun v => ∀ p ∈ v.primeFactors, p^2 ∣ v)).Finite :=
+  powerful_cluster_of_estimate powerful_estimate C
+
+theorem square_gap {n N c y : ℕ} {S : Finset ℕ}
+    (hn : 1000000 ≤ n) (hc : 0 < c) (hs : 3*c+8 ≤ n)
+    (hne : S.Nonempty) (hr : ∀ i ∈ S, n ≤ i ∧ i ≤ N)
+    (he : (∑ i ∈ S, i.factorial)+c = y^2) :
+    10001*n < 10000*N ∧ (170 ≤ log n → 109*n < 100*N) :=
+  gaps_of_pair pair_estimate hn hc hs hne hr he
+
+theorem powerful_gap {n N c : ℕ} {S : Finset ℕ}
+    (hn : 10^18 ≤ n) (hc : 0 < c) (hs : 3*c+8 ≤ n)
+    (hne : S.Nonempty) (hr : ∀ i ∈ S, n ≤ i ∧ i ≤ N)
+    (hp : ∀ p ∈ ((∑ i ∈ S, i.factorial)+c).primeFactors, p^2 ∣ (∑ i ∈ S, i.factorial)+c) :
+    1001*n < 1000*N ∧ (220 ≤ log n → 103*n < 100*N) :=
+  power_gaps_of_estimate powerful_estimate hn hc hs hne hr hp
+
+theorem class1 (n : ℕ) :
+    (∃ y : ℕ, n.factorial + 1 = y^2) ↔ n = 4 ∨ n = 5 ∨ n = 7 :=
+  _root_.erdos_398 n
+
+theorem class144 (n : ℕ) :
+    (∃ y : ℕ, n.factorial + 144 = y^2) ↔ n = 7 :=
+  class144_of_pair pair_estimate n
+
+theorem class9 (n : ℕ) :
+    (∃ y : ℕ, n.factorial + 9 = y^2) ↔ n = 6 :=
+  class9_of_pair pair_estimate n
+
+theorem class25 (n : ℕ) :
+    (∃ y : ℕ, n.factorial + 25 = y^2) ↔ n = 4 :=
+  class25_of_pair pair_estimate n
+
+theorem class121 (n : ℕ) :
+    (∃ y : ℕ, n.factorial + 121 = y^2) ↔ n = 6 :=
+  class121_of_pair pair_estimate n
+
+theorem class5041 (n : ℕ) :
+    (∃ y : ℕ, n.factorial + 5041 = y^2) ↔ False :=
+  class5041_of_pair pair_estimate n
+
+theorem class5184 (n : ℕ) :
+    (∃ y : ℕ, n.factorial + 5184 = y^2) ↔ False :=
+  class5184_of_pair pair_estimate n
+
+theorem four_five_tail (n : ℕ) :
+    (∃ y : ℕ, Nat.factorial 4 + Nat.factorial 5 + n.factorial = y^2) ↔ n = 7 := by
+  rw [show Nat.factorial 4 + Nat.factorial 5 = 144 by decide, Nat.add_comm 144]
+  exact class144 n
+
+end Erdos1108.Spectral
+#print axioms Erdos398.erdos_398
+#print axioms brocard_global
+#print axioms Erdos1108.Spectral.pair_estimate
+#print axioms Erdos1108.Spectral.powerful_estimate
+#print axioms Erdos1108.Spectral.square_cutoff
+#print axioms Erdos1108.Spectral.powerful_cutoff
+#print axioms Erdos1108.Spectral.powerful_indices
+#print axioms Erdos1108.Spectral.square_cluster
+#print axioms Erdos1108.Spectral.powerful_cluster
+#print axioms Erdos1108.Spectral.square_gap
+#print axioms Erdos1108.Spectral.powerful_gap
+#print axioms Erdos1108.Spectral.class1
+#print axioms Erdos1108.Spectral.class144
+#print axioms Erdos1108.Spectral.class9
+#print axioms Erdos1108.Spectral.class25
+#print axioms Erdos1108.Spectral.class121
+#print axioms Erdos1108.Spectral.class5041
+#print axioms Erdos1108.Spectral.class5184
+#print axioms Erdos1108.Spectral.four_five_tail
