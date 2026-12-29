@@ -22,6 +22,7 @@ The notation for $s$ means the least value strictly above the cutoff. Each repre
 * There are four positive positions in [arithmetic progression](FOUR_PROGRESSION.md).
 * There are at most three representations of $s$, or a unique representation of greatest length.
 * The least positive position satisfies $\nu_1>1/(3q)$.
+* After scaling to integers, the positions and target $s$ meet the [maximal length offset criterion](OFFSET_DIRECTION.md). For example, the weights may contain every integer from their minimum $a$ through $2a-1$.
 * With the finite computation of Section 4, all $\nu_i$ are positive integer multiples of $s/V$ for some integer $2\le V\le64$.
 
 In particular these cases all exclude an unbounded sequence when the bottom group has width $o(U^2)$. There is no condition on the tail after its least position. The assertion $s>v$ uses only the thin initial widths, before imposing the stronger bound on the bottom width.
