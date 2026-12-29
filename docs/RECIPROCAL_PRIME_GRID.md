@@ -1,6 +1,6 @@
 # Reciprocal prime powers and factorial orders at several scales
 
-**Analytic proof for review.** This note concerns prime selection and polynomial roots. Neither assertion uses a height conjecture. The application to powerful sums has a **separate geometric input**.
+**Analytic proof for review.** This note concerns prime selection and polynomial roots. Neither assertion uses a height conjecture. The [application to powerful sums](SCALE_HEIGHT.md) has a **separate geometric input**.
 
 S. Pineda Montoya, [*Prime orders in sparse factorial expansions and gaps around sums of factorials*, Lemma 6.2](https://hexagonmath.org/pdf/2612.02765v1#page=15), gives a first-edge argument at primes above $\sqrt N$ for a term bound with coefficient $13/28$. We use simultaneous distribution of **all relevant reciprocal prime powers**, including when the prime is much smaller than $\sqrt N$. The method also gives a last edge and allows a positive lowest scale.
 
