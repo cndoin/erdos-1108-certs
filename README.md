@@ -24,6 +24,8 @@ For an exact $k$-th power the [exponent-dependent Lean inequality](spectral/Root
 
 [External height inputs](docs/HEIGHT_REPLAY.md#local-result) have a separate Lean 4.34.1 rebuild. Both the truncated height inequality and sharp higher abc passed their [axiom checks](spectral/height-axioms.txt) after compilation of 1,507 OAI modules with cached dependencies. The geometric applications to factorial sums below remain paper arguments.
 
+[Removing a common factorial divisor](docs/COMMON_POWER.md) gives sharper rates when the span satisfies $(n-m)\log n/n\to c$. In units of $n/\log n$, the base-two upper exponents are $(c-\log 2)_+/4$ for squares and $(c-1/2)_+/2$ for powerful sums. The first argument is elementary. The second uses the external height inequality. Lean checks two factorizations.
+
 [Sums down columns of factorial digits](docs/COLUMN_SUMS.md) bounds the number of $b y^e$ among the words through $N!$ by $2^{(1/(2d)+o(1))N}$ for $e\ge d\ge2$, uniformly in a prescribed integer $b\ge1$. In particular the exponent for squares is at most $1/4$. The paper proof uses no height input. Two finite steps are in Lean.
 
 [Completing prime orders](docs/NEXT_ORDER.md) extends the prefix bound below to any fixed $c<\log 2$ for squares and $c<7/6$ for powers of any exponent at least three. The thresholds for the corresponding square and 3-full progression counts are sharp. The external height input is used on paper. Lean checks four order calculations.

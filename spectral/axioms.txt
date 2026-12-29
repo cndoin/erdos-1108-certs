@@ -128,3 +128,5 @@
 'Erdos1108.Spectral.completed_radical' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos1108.Spectral.column_count' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos1108.Spectral.comparable_terms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1108.Spectral.common_completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1108.Spectral.common_power' depends on axioms: [propext, Classical.choice, Quot.sound]
