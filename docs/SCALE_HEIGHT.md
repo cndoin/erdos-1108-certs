@@ -33,7 +33,7 @@ $$
               h_{K_M+D}(x)\le N^{(1)}(D,x)+\epsilon h_A(x)+O(1)
                    \qquad (x\in M(\mathbb Q)).
 $$
-The count charges $\log p$ once for each finite prime of reduction into the boundary outside a fixed finite set. We take degree one over $\mathbb Q$, so the discriminant term is zero. See the [external Lean theorem](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/OAI/NumberTheory/Vojta/Main.lean#L44-L65). The linked declaration and its proof are external to the present local audit. We have checked the statement against the use here, without independently replaying that development or formalizing the geometric deductions in this note.
+The count charges $\log p$ once for each finite prime of reduction into the boundary outside a fixed finite set. We take degree one over $\mathbb Q$, so the discriminant term is zero. See the [external Lean theorem](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/OAI/NumberTheory/Vojta/Main.lean#L44-L65). We rebuilt the external declaration locally from the pinned sources and checked its axiom dependencies. The specialization and geometric deductions in this note remain paper arguments.
 
 See [the separate height replay](HEIGHT_REPLAY.md) for the source pins, module selection and audit procedure.
 

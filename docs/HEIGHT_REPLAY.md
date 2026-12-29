@@ -7,6 +7,12 @@ The [scale proof](SCALE_HEIGHT.md) and [multiple gap proof](MULTIPLE_GAPS.md) us
 | [`truncated_height_inequality`](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/OAI/NumberTheory/Vojta/Main.lean#L44-L65) | Truncated Vojta input for the resolved torus argument |
 | [`sharp_higher_abc`](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/OAI/NumberTheory/Vojta/Unbounded/SharpHigherAbc.lean#L9-L25) | Rational specialization for several gaps |
 
+## Local result
+
+**Passed on Windows with Lean 4.34.1** at compiler commit `5045d0056413266e57c625dcd7c365b10e377c52`. The [two lines of output](../spectral/height-axioms.txt) are the final `#print axioms` report. Both declarations depend only on `propext`, `Classical.choice` and `Quot.sound`. The 1,507 modules in the OAI dependency closure were compiled from the pinned sources against cached Mathlib and package libraries.
+
+The build used `--resume` after interruptions. A first combined import detected a damaged `Tensor.ir.sig` in the local artifacts. The driver now checks the headers of all five outputs for each module. It recompiled the affected module from its source, after which the combined import, both axiom queries and the report checks succeeded. A new checkout and output directory are recommended for an independent repeat. The normal project CI runs the recovery and parser tests only.
+
 ## Reproduction
 
 The height development uses Lean 4.34.1, separately from the Lean 4.36.0 spectral build. Use Python 3.10 or later, Git with support for partial clones and Elan. Run the following from the root of this project, using new directories.

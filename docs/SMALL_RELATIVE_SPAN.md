@@ -108,4 +108,4 @@ If the extreme vertices are connected as in the [support graph argument](SCALE_V
 
 For powerfulness, Section 1 gives $c\ge1/2$ since $m\sim N$. The primes of order one in $L$ account for log weight $(c+o(1))N$, and every one of them must divide $m!$. This costs at most $\vartheta(m)\sim N$, giving $c\le1$. Without connectivity the same argument gives $c\sum_{j:m_j=1}w_j\le1$.
 
-This argument leaves the possible critical widths themselves open. It also leaves sequences with infinitely many rescaled limiting positions. The external geometric input has not been replayed in this repository.
+This argument leaves the possible critical widths themselves open. It also leaves sequences with infinitely many rescaled limiting positions. The [external height input was rebuilt separately](HEIGHT_REPLAY.md#local-result). Its use in this argument remains on paper.

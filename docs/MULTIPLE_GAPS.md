@@ -30,7 +30,7 @@ If the exponents tend to infinity then $E=[0,1]$. If **all** gap deficits $1-a_j
 
 ## 2. The higher abc input
 
-We use the rational specialization of [OpenAI, sharp higher abc, Theorem B](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/OAI/NumberTheory/Vojta/Unbounded/SharpHigherAbc.lean#L9-L25), with both fields $\mathbb Q$, ratio degree one and relative ramification zero. The external Lean declaration has been inspected, without replaying its proof here. For $t\ge1$ fixed and each $\epsilon>0$, there is a nonzero homogeneous rational polynomial $P$ in $t+1$ variables such that, for nonzero integers $B_0,\ldots,B_t$ with nonzero sum $F$, outside $P(B)=0$,
+We use the rational specialization of [OpenAI, sharp higher abc, Theorem B](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/OAI/NumberTheory/Vojta/Unbounded/SharpHigherAbc.lean#L9-L25), with both fields $\mathbb Q$, ratio degree one and relative ramification zero. The external declaration passed a [separate local Lean rebuild and axiom check](HEIGHT_REPLAY.md#local-result). The specialization here is on paper. For $t\ge1$ fixed and each $\epsilon>0$, there is a nonzero homogeneous rational polynomial $P$ in $t+1$ variables such that, for nonzero integers $B_0,\ldots,B_t$ with nonzero sum $F$, outside $P(B)=0$,
 $$
              \log(|F|/g)\le(1+\epsilon)
                    \log\operatorname{rad}\left(|F/g|\prod_{i=0}^t |B_i/g|\right)+O(1),

@@ -42,6 +42,8 @@ def test():
             except ValueError:
                 continue
             raise ArithmeticError("bad axiom report accepted")
+    with redirect_stdout(StringIO()):
+        audit(Path(__file__).with_name("height-axioms.txt").read_text(encoding="utf8"))
     print("height replay controls passed")
 
 
