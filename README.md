@@ -22,6 +22,8 @@ For an exact $k$-th power the [exponent-dependent Lean inequality](spectral/Root
 
 ## Research updates for review
 
+* [Fixed numbers of comparable moving factorials](docs/COMPARABLE_TAILS.md). Fix $c,s,C>0$. For $c+n_1!+\dots+n_s!=y^k$ with $n_1<\dots<n_s\le Cn_1$ and $y\ge2$, a paper argument gives finiteness simultaneously outside $k=2,4$. It accounts for polynomial relations among the factorials and gives necessary distributions of signs modulo primes in the remaining cases.
+
 * [Two moving factorials](docs/BIVARIATE_TAILS.md). The paper argument reduces $c+a!+b!=y^k$ for fixed positive $c$ and $y\ge2$ to the exponents 2 and 4, up to finitely many tuples in all other exponents combined. It uses weighted interpolation in both factorials, including a nonvanishing argument for tied monomials.
 
 * [Two completions of a common prefix](docs/COMPLETION_SEPARATION.md). For each fixed $r$ the number of 3-full extensions of an $(r-1)$-term prefix by one factorial is bounded uniformly in the prefix. This gives $O_r(X^{r-2})$ sets with 3-full sum among $r$-subsets of $[1,X]$ for $r\ge2$.

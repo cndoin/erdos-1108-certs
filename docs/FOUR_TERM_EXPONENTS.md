@@ -1,5 +1,7 @@
 # Explicit exponent lists with four factorials
 
+For the subfamily $a\ge\eta N$ with $\eta>0$ fixed, the [comparable-tail proof](COMPARABLE_TAILS.md) leaves only $k=2,4$. The bounds below also treat smaller $a$.
+
 Consider $1+a!+b!+N!=y^k$ with $1<a<b<N$, $k\ge2$. The following restrictions are asymptotic. They bound the **full** exponent $k$, including its prime-power factors.
 
 **Claim.** Fix one of the four values of $\alpha$ in the table. Along any sequence of solutions with $N\to\infty$ and $\liminf \log a/\log N\ge\alpha$, all sufficiently late exponents divide at least one of the integers in the last column. In particular this applies to $a\ge N^\alpha$ when $\alpha<1$. The row $\alpha=1$ includes $a\ge N/(\log N)^C$ for every fixed $C$.

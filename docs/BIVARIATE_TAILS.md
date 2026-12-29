@@ -10,6 +10,8 @@ By the [one-variable argument](TWO_TAIL_EXPONENTS.md), we only need to treat $k=
 
 The point of adding a **second variable** to the interpolation is to use all primes up to $a$, including the primes at which a prescribed branch of the root is unavailable. At those primes the auxiliary polynomial still vanishes to a lower order.
 
+A [graded algebra argument](COMPARABLE_TAILS.md) handles any fixed number of comparable moving factorials. In the two-factorial setting the spectral estimate below supplies comparability automatically.
+
 ## 1. Setup and factorial weights
 
 Fix $k=3$ or $8$ and suppose $b\to\infty$ along solutions. The [spectral bound](../spectral/Results.lean) applied to $b!$ with shift $c+a!$ gives
