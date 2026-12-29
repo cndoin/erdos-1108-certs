@@ -24,6 +24,8 @@ For an exact $k$-th power the [exponent-dependent Lean inequality](spectral/Root
 
 [External height inputs](docs/HEIGHT_REPLAY.md#local-result) have a separate Lean 4.34.1 rebuild. Both the truncated height inequality and sharp higher abc passed their [axiom checks](spectral/height-axioms.txt) after compilation of 1,507 OAI modules with cached dependencies. The geometric applications to factorial sums below remain paper arguments.
 
+[Sparse and nearly full prefixes](docs/SPARSE_CODE.md) fixes $m$ and prescribes either $r$ selected or $r$ omitted indices in $(m,2m]$. For every $\beta<13/15$ and $1\le r\le m^\beta$, at most a fraction $m^{-c(\beta)r}$ can extend to a powerful sum. For all $1\le r=o(m)$ the fraction is at most $(5/7+o(1))^r$. These are paper arguments with two coding steps in Lean.
+
 [Counting prefixes by congruences](docs/PREFIX_LIST.md) excludes a set of minima of lower density at least $0.2109$ for all powerful sums. At a fixed large minimum $m$, at most $2^{(1-0.18569+o(1))m}$ prefixes through $2m$ can have a powerful extension. Two finite steps are in Lean.
 
 [Odd sums](docs/ODD_PAIRS.md) obey eight sharp two-prime divisibility exclusions. In particular, no odd powerful sum is a multiple of 15, 21, 35 or 55. Lean checks the obstructions and all sixteen one-prime relaxations, with no bound on the factorial indices.

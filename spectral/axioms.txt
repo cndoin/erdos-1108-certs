@@ -116,3 +116,5 @@
 'Erdos1108.Spectral.odd_pair_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos1108.Spectral.integral_coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos1108.Spectral.prefix_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1108.Spectral.sparse_delete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1108.Spectral.sparse_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
