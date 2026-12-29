@@ -260,3 +260,13 @@ solution at each sufficiently large maximum, nor does it control the
 whole set of powerful numbers. The [finite checks](../experiments/repeated_difference_controls.py)
 test the arithmetic and counting steps on small samples and constructed
 families. They do not certify the asymptotic argument.
+
+## Lean checks
+
+Run `lake env lean AuditDifferences.lean` from the prepared Lean project.
+[Seven lemmas](../lean/AuditDifferences.lean) check the square identity,
+the projection argument, ordered Hamming distance and short-pair counts,
+the diagonal, the row inequality and the short-vector count. The row
+inequality takes a set of labels and their multiplicity bound as inputs.
+The analytic estimates establishing that bound, and (1) itself, remain
+outside this audit.

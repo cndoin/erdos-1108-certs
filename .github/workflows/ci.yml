@@ -103,21 +103,25 @@ jobs:
           print(f"OK: all {len(lines)} Core declarations depend only on {sorted(allowed)}.")
           PY
 
-      - name: Audit simple-prime, local power and nested collision lemmas
+      - name: Audit prime sieves, local powers and repeated differences
         run: |
           set -euo pipefail
           lake env lean AuditSimplePrime.lean | tee /tmp/simple-prime.out
           lake env lean AuditLocalPower.lean | tee -a /tmp/simple-prime.out
           lake env lean AuditNestedCollision.lean | tee -a /tmp/simple-prime.out
+          lake env lean AuditDifferences.lean | tee -a /tmp/simple-prime.out
           python3 - <<'PY'
           import re
           text = open('/tmp/simple-prime.out', encoding='utf-8').read()
           expected = {'simple_prime_excludes_completion', 'dense_prefix_obstruction', 'three_phase_identity', 'local_power_extension',
                       'nested_profile_cost', 'nested_diagonal_bound', 'collision_translate_le',
-                      'nested_collision_step', 'nested_collision_iterate'}
+                      'nested_collision_step', 'nested_collision_iterate',
+                      'square_mixed_step', 'difference_projection', 'one_bit_distance',
+                      'short_pair_lower', 'signed_zero_iff', 'signed_row_bound',
+                      'short_vector_count'}
           rows = re.findall(r"'Erdos1108\.(\w+)' depends on axioms: \[([^\]]*)\]", text)
           if {name for name,_ in rows} != expected or 'sorryAx' in text:
-              raise SystemExit('Missing simple-prime audit results or sorryAx present')
+              raise SystemExit('Missing research audit results or sorryAx present')
           for name, axioms in rows:
               if set(axioms.split(', ')) - {'propext', 'Classical.choice', 'Quot.sound'}:
                   raise SystemExit(f'Unexpected axiom in {name}')
