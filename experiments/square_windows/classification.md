@@ -91,6 +91,18 @@ The first four bands also match the earlier million program in the
 three counts and two maximum offsets. The finite controls alone do not
 replace replaying the full code.
 
+## Independent check of the last witness
+
+Only one triple needed a 43rd prime. [last_witness.py](last_witness.py)
+finds its band in the ledger, reconstructs the triple, then recomputes
+the three factorials modulo each prime by forward multiplication starting
+at 1. This last calculation uses no Wilson tables or bitsets. For
+$(a,b,c)=(71617649,71617676,71617713)$ the first 42 Euler tests pass.
+At $p=100002797$ the sum has residue 22921030 and its Euler power has
+residue 100002796, hence it cannot be a square. See the [individual
+tests](last_witness.txt). This checks one difficult leaf, not the full
+coverage argument.
+
 ## Reproduction
 
 Use Python 3.11+ with NumPy and Numba in this directory. Use a shell
@@ -100,6 +112,7 @@ that writes plain UTF-8 text. For the segmented part:
 python -B one_large.py > fresh.csv
 python -B check_bands.py fresh.csv
 diff -u one_large.csv fresh.csv
+python -B last_witness.py
 ~~~
 
 A short check uses the option --bands 4 on both Python commands and
