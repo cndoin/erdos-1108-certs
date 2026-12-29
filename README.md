@@ -4,6 +4,14 @@ This repository contains partial results on [Erdős Problem #1108](https://www.e
 
 The results are infinite-family exclusions, complete Lean classifications at specified finite bounds, and deterministic computations at larger finite bounds. Both global finiteness questions remain open.
 
+## Research updates for review
+
+* [Square classification through 100 million with at most four terms](experiments/square_windows/classification.md). The ten solutions include 1. The search uses exact modular witnesses, an independent minimum sieve and a [400-band ledger](experiments/square_windows/one_large.csv). This has not been formalized in Lean.
+* [Simple prime factors of unrestricted binary factorial sums](docs/SIMPLE_PRIME_SIEVE.md) and [bounds uniform in the number of terms](docs/UNIFORM_CARDINALITY.md). These analytic drafts concern the fraction of words that can extend to a powerful number. The [local admissibility argument](docs/LOCAL_ADMISSIBILITY.md) examines how many words survive every finite congruence test when the extension can vary.
+* [Three Lean checks](lean/AuditSimplePrime.lean) cover the extension obstruction, the initial 21 consecutive indices and the three-phase polynomial identity. They do not establish the asymptotic claims. From `lean/`, run `lake build Erdos1108Core` then `lake env lean AuditSimplePrime.lean`.
+
+The [reproduction guide](experiments/square_windows/README.md) includes the finite scripts. CI reruns the full square-minimum sieve, four of the 400 large-search bands and the arithmetic controls. The remaining bands require an explicit full replay.
+
 **Literature context (Brindza–Erdős 1991):** The $v_p(F(S)) = 1$ valuation-locking argument shares the same core arithmetic idea as Theorem 1 of [Brindza and Erdős (1991)](https://doi.org/10.1017/S1446788700033255). This repository does not claim a new theoretical mechanism; its incremental contributions are the explicit infinite-family formulations valid for arbitrary finite suffixes (with no upper bound on the number of terms $r$, including the exact boundary characterization `locked_range_iff_family`), machine-checked Lean 4 certificates, and deterministic computational verification to higher finite bounds.
 
 **Trivial solution `{1}` and `IsPowerful` boundary convention:** All reported solution counts include the trivial singleton $\{1\} \mapsto 1! = 1$. Specifically, the 19 perfect powers ($N \le 45$) and 26 powerful numbers ($N \le 26$) correspond to **18 nontrivial perfect powers** and **25 nontrivial powerful numbers** once $\{1\}$ is excluded (and similarly 19, 22, 23 nontrivial powerful subsets at $N = 8, 10, 12$ and 14 nontrivial square subsets at $N = 15$). In Lean (`Erdos1108Certs.Core`), `IsPowerful n` is defined as `∀ p ∈ n.primeFactors, p ^ 2 ∣ n`, which holds **vacuously** for both `0` and `1` (while `0` is excluded from the finite classifications and searches by the nonempty-subset condition).

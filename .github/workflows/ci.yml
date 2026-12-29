@@ -103,6 +103,51 @@ jobs:
           print(f"OK: all {len(lines)} Core declarations depend only on {sorted(allowed)}.")
           PY
 
+      - name: Run the three simple-prime algebra checks
+        run: |
+          set -euo pipefail
+          lake env lean AuditSimplePrime.lean | tee /tmp/simple-prime.out
+          python3 - <<'PY'
+          import re
+          text = open('/tmp/simple-prime.out', encoding='utf-8').read()
+          expected = {'simple_prime_excludes_completion', 'dense_prefix_obstruction', 'three_phase_identity'}
+          rows = re.findall(r"'Erdos1108\.(\w+)' depends on axioms: \[([^\]]*)\]", text)
+          if {name for name,_ in rows} != expected or 'sorryAx' in text:
+              raise SystemExit('Missing simple-prime audit results or sorryAx present')
+          for name, axioms in rows:
+              if set(axioms.split(', ')) - {'propext', 'Classical.choice', 'Quot.sound'}:
+                  raise SystemExit(f'Unexpected axiom in {name}')
+          PY
+
+  simple-prime-controls:
+    name: Simple-prime controls and square ledgers
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run arithmetic controls and verify the ledgers
+        run: |
+          set -euo pipefail
+          python -B -O experiments/simple_prime_controls.py
+          python -B -O experiments/uniform_cardinality_controls.py
+          python -B -O experiments/local_admissibility_controls.py
+          cd experiments/square_windows
+          python -B -O summary_check.py
+          python -B -O check_bands.py
+      - name: Recompute the minimum sieve and compare four full bands of the large search
+        run: |
+          set -euo pipefail
+          python -m pip install numpy numba
+          cd experiments/square_windows
+          python -B check_minimum.py
+          python -B square_minimum.py > /tmp/minima.csv
+          diff -u square_minimum.csv /tmp/minima.csv
+          python -B one_large.py --bands 4 > /tmp/bands.csv
+          python -B check_bands.py --bands 4 /tmp/bands.csv
+          head -n 5 one_large.csv | diff -u - /tmp/bands.csv
+
   effective-classification:
     name: Effective r=2,3 Scan (1e7) & Density Cross-Check
     runs-on: ubuntu-latest
