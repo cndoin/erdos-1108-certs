@@ -6,6 +6,8 @@ The [cut divisibility](../spectral/CutBudget.lean), the
 are checked in Lean. The prime number theorem and the use of abc
 below are on paper.
 
+[Counting the primitive radical](BALANCE.md) subsequently strengthens the first conclusion to 13-full totals and twelfth powers. The 48-full assertion here avoids a term for small primes of the upper block.
+
 ## 1. Results
 
 Call a positive integer $q$-full if every positive prime order is at

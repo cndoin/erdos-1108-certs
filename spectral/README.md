@@ -201,6 +201,8 @@ whenever $F$ is powerful. **full_prefix_weight** and **power_prefix_weight** rep
 
 [High orders at a cut](../docs/CUT_THRESHOLD.md) uses `CutThreshold.lean` for two prime-order inequalities and exact threshold coefficients. The passage to 24-full and 48-full totals uses rational abc and the prime number theorem on paper.
 
+[Two powerful parts](../docs/BALANCE.md) uses `Balance.lean` to check the primitive radical inequalities for 13-full sums and twelfth powers, together with the two coefficients after clearing denominators. The finiteness deduction is a paper argument using rational abc.
+
 The starting point is [Florent Tariolle's proof of Erdős #398](https://arxiv.org/abs/2612.26449), using the cyclic spectral height inequality from [OpenAI Math](https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676/lean). We use the [pinned Lean 4.36 port](https://github.com/Tariolle/brocard-ramanujan/tree/064826230832ae3fdbad50cc0b242df1a528839b). The preprint by [Goel on factorial gaps](https://hexagonmath.org/pdf/2612.02373v2) also discusses gaps from powerful numbers. We make no priority claim. Its estimates are not inputs to this proof.
 
 1. **Squares.** Write $K=4c$. If $K^3\mid n!$, coprime square extraction gives $n!Q=Kx(x+1)$ with $x>0$. The divisibility holds when $3c+8\le n$. Each prime of $x(x+1)$ divides $n\#\, Q$, where $n\#$ is the primorial. Each prime of multiplicity one divides $\binom n{\lfloor n/2\rfloor}(n+1)Q$. Applying the upstream estimate in both orientations and keeping the exact multiplier costs gives
@@ -224,6 +226,6 @@ python3 -B spectral/replay.py ../brocard-398 ../proof-1108 -j 4
 
 A matching Mathlib checkout and cache may instead be supplied with `--packages /path/to/lean/.lake/packages`. The output directory must be new. The driver validates all dependency revisions, regenerates six certificates, builds the import graph with Lean and compares every axiom list with the standard set. The optional `--plan` flag stops before compilation.
 
-The graph has 860 upstream modules, 252 generated modules and 76 local source modules. The upstream `Challenge` placeholder is excluded. The generated rows use `decide +kernel`. The [recorded audit](axioms.txt) contains 155 entries including the upstream theorem and global inequality. The normal CI job checks the independent arithmetic and conditional implications. Use the full replay to check the spectral inputs and all finite certificates.
+The graph has 860 upstream modules, 252 generated modules and 77 local source modules. The upstream `Challenge` placeholder is excluded. The generated rows use `decide +kernel`. The [recorded audit](axioms.txt) contains 159 entries including the upstream theorem and global inequality. The normal CI job checks the independent arithmetic and conditional implications. Use the full replay to check the spectral inputs and all finite certificates.
 
 See [NOTICE](NOTICE) and [LICENSE](LICENSE) for the adapted files.

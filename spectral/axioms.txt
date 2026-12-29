@@ -153,3 +153,7 @@
 'Erdos1108.Spectral.cut_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos1108.Spectral.bare_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos1108.Spectral.bare_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1108.Spectral.full_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1108.Spectral.power_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1108.Spectral.full_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1108.Spectral.power_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
