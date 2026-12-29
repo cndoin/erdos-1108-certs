@@ -100,6 +100,8 @@ At every other prime $p\le a$ except $q$ itself, $Y\equiv1\bmod p$ and $v_p(Y-1)
 
 These are necessary distributions along a hypothetical unbounded sequence. They give neither existence nor a contradiction for squares. The proof permits any fixed number of comparable moving indices, with any additional fixed positive shift. The number of moving indices and the ratio bound are not uniform. The unrestricted questions of Erdős #1108 remain open.
 
+The [spacing argument](SQUARE_SPACING.md) applies the branch estimate to a product of two radicals and bounds the number of completions sharing the same largest index.
+
 ## Checks
 
 [ComparableTail.lean](../spectral/ComparableTail.lean) proves the strict dimension margin for every positive integer $l$ by continuity of two finite geometric sums. It also proves the divisibility implication for weighted monomial support with any finite number of variables. The growth law, subsequence arguments, irreducibility and asymptotic steps above remain on paper.

@@ -22,6 +22,8 @@ For an exact $k$-th power the [exponent-dependent Lean inequality](spectral/Root
 
 ## Research updates for review
 
+* [Spacing at fixed largest index](docs/SQUARE_SPACING.md). For fixed $c>0$ and sufficiently large $N$, at most five choices of $1\le a<N$ make $c+a!+N!$ a square, and at most two make it a fourth power. The paper proof derives a spacing inequality by comparing the roots modulo primes.
+
 * [Three moving factorials](docs/POWER_RANGE.md). For fixed $c>0$, $c+a!+b!+N!=y^k$ with $a<b<N$, $y\ge2$ and $a\ge N^{39/40}$ has only finitely many tuples with $k\notin\{2,4\}$. The paper proof extends the [slow-ratio argument](docs/SLOW_RATIOS.md) and applies to the four-term problem starting at 1.
 
 * [Fixed numbers of comparable moving factorials](docs/COMPARABLE_TAILS.md). Fix $c,s,C>0$. For $c+n_1!+\dots+n_s!=y^k$ with $n_1<\dots<n_s\le Cn_1$ and $y\ge2$, a paper argument gives finiteness simultaneously outside $k=2,4$. It accounts for polynomial relations among the factorials and gives necessary distributions of signs modulo primes in the remaining cases.
