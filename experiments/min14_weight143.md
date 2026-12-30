@@ -124,6 +124,8 @@ above $144H$ through $144H+6n$ occurs in one of them. A checked
 inverse of the combined product proves the endpoint prime bound
 once the products have been established. These records are unit
 products, distinct from exact factorial residues.
+The [additional odd products](min14_exact143.md) reconstruct
+the exact factorial at 192H from the same unit records.
 
 The [checker](min14_weight143.py) rebuilds all words of weight at
 most 14 with exponent gcd one and parts at least two. It reuses the

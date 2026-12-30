@@ -209,7 +209,7 @@ def execute(args, run, log, info):
     else:
         check_script("min14_six143.py")
     check_script("min14_six143_orders.py")
-    check_script("min14_weight143.py")
+    check_script("min14_exact143.py")
     if args.mode == "audit":
         for script in ("min14_weight143_tests.py", "min14_d142.py", "min14_six143_tests.py",
                        "min14_jointgap143.py", "min14_jointgap143_tests.py"):
@@ -219,7 +219,7 @@ def execute(args, run, log, info):
         with exclusive(OUT) as fd:
             native(args.mode, run, fd, log, say, info)
     info["counts"] = export_cases(run)
-    stages = ("six", "cubetail", "wheel", "ratio", "peak", "weight")
+    stages = ("six", "cubetail", "wheel", "ratio", "peak", "weight", "exact")
     info["archives_sha256"] = {f.name: digest(f.read_bytes()) for stage in stages
                                for f in sorted(EXP.glob(f"min14_{stage}143*.csv"))}
     say("PASS " + args.mode + " | d=143 OPEN | 27/50 canonical lists, 158 orders | 52 lists, 307 orders overall")

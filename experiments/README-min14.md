@@ -3,9 +3,9 @@
 [中文本地运行指南](../LOCAL-143.zh-CN.md) · [Local launcher](../run143.py)
 
 From the repository root, `python run143.py check` verifies the archived
-unit products through 192H, cubic sieve archive and current order table,
+factorials and unit products through 192H, cubic sieve archive and current order table,
 then exports the original 50 cases. The guide separates archive checks
-from the C++ replays. For the [192H calculation](min14_weight143.md#replay)
+from the C++ replays. For the [192H factorial replay](min14_exact143.md#reproduction)
 see the individual replay instructions. In experiments run
 `python3 -SO min14_weight143_tests.py` for the independent product and
 order checks.
@@ -75,7 +75,8 @@ orders for the product after removal, or 54 for S itself. No such
 ratio is assumed in general.
 
 Put Y = S/959920164403200 and H = 2^44. The
-[unit products](min14_weight143_units.csv) prove that **every prime
+[unit products](min14_weight143_units.csv) and
+[exact factorial at 192H](min14_exact143_factorials.csv) prove that **every prime
 dividing Y exceeds 3377699720527872 = 192H**. Already at 186H the
 bound implies **Ω(Y) ≤ 14**, so its largest prime exceeds
 41167198360928285, unconditionally. The [two inequalities](min14_weight143.md)
