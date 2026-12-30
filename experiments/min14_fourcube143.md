@@ -1,8 +1,8 @@
 # A common cubic test for 23333, 2336 and 239 at d = 143
 
 **Partial scan.** The [saved rows](min14_fourcube143_prefix.csv) cover
-2048 of 17653 blocks, numbered from zero. They contain 8849340956
-admissible left classes, 1153878676 candidates through modulus 241 and
+4096 of 17653 blocks, numbered from zero. They contain 17698671358
+admissible left classes, 2307792368 candidates through modulus 241 and
 zero through 997. The blocks are in a modular coordinate. They do
 not give an initial interval of the square base. No new global
 lower bound or list exclusion follows from this prefix.
@@ -61,7 +61,7 @@ From experiments on 64-bit Linux with GMP, Python 3.11+ and GCC run
     g++ -O3 -std=c++17 -march=native -fopenmp "$src.cpp" -lgmpxx -lgmp -o "$tmp/run"
     g++ -O3 -std=c++17 -march=native "${src}_test.cpp" -lgmpxx -lgmp -o "$tmp/test"
     g++ -O3 -std=c++17 -DCUBETAIL_SCALAR "${src}_test.cpp" -lgmpxx -lgmp -o "$tmp/scalar"
-    "$tmp/run" 0 2048 > "$tmp/prefix.csv"
+    "$tmp/run" 0 4096 > "$tmp/prefix.csv"
     "$tmp/test" "$tmp/prefix.csv"
     "$tmp/scalar" "$tmp/prefix.csv"
     python3 -BSO min14_fourcube143.py --prefix "$tmp/prefix.csv"
