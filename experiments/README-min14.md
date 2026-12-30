@@ -6,6 +6,9 @@ From the repository root, `python run143.py check` verifies the archived
 30H calculation, cubic sieve archive and current order table, then
 exports the original 50 cases.
 The guide separates archive checks from the C++ replays.
+The [72H extension](min14_wheel143.md) has a separate checker in
+experiments, `python3 -SO min14_wheel143.py` for the archive and
+`python3 -SO min14_wheel143_orders.py` for its consequences.
 
 For strictly increasing positive indices (14,b,c,d), any powerful sum must
 have (b,c)=(17,24) and d in the following **unresolved** list.
@@ -78,10 +81,20 @@ whenever Y = z u³. Together with the seventh-power bound this excludes
 The orders 73 and 433 are excluded, removing the list (3,7).
 For (3,3,4) the remaining orders are 334 and 343.
 
-The [current table](min14_cubetail143_orders.csv) leaves **60 lists
+The [cubic table](min14_cubetail143_orders.csv) leaves **60 lists
 in eight canonical families, with 420 orders overall**. Of the original
 50 canonical coprime square-cube lists **30 remain, with 199 orders**.
 The tuple (14,17,24,143) remains unresolved.
+
+With H = 2^44, the [72H calculation](min14_wheel143.md) proves that
+every prime dividing Y exceeds **1266637395197952**. It adds six
+[exact factorial residues and inverses](min14_wheel143_factorials.csv)
+and twelve [unit products](min14_wheel143_units.csv). The global counts
+above are unchanged. Write T(j) = rad(S)^j / S. If S is powerful,
+**T(5) > 470965**. In the canonical family T(5) > 10^39, and
+**0.823 ≤ T(4) ≤ 850 forces order 823**. For 1/2 ≤ T(3) ≤ 2 the
+[new table](min14_wheel143_orders.csv) leaves 13 canonical orders,
+down from 18 at 30H. Neither interval is assumed globally.
 
 The earlier [square and ninth-power tests](min14_powerpairs143.md)
 excluded Y = x² y⁹ even with common factors, eliminating (2,9),
@@ -95,7 +108,7 @@ left 422 orders overall and 200 canonical orders.
 For every Y = x² y³ with 10^(-70) ≤ x²/y³ ≤ 200, some prime
 occurs in Y with exponent exactly three.
 
-With H = 2^44, the [30H factorial calculation](min14_six143.md) proves
+The earlier [30H factorial calculation](min14_six143.md) proves
 that every prime divisor of Y exceeds **527765581332480**. The
 [factorial archive](min14_six143_factorials.csv) extends the original
 27H file by one exact factorial at 30H. The [eight unit products](min14_six143_units.csv)
@@ -109,8 +122,8 @@ exponents of Y are 2 or 3. In the interval [1/2,2] for this ratio,
 [eight lists with 21 orders](min14_excess143_orders.csv) remain.
 This interval is not assumed in the global counts.
 
-Write T(j) = rad(S)^j / S. If S is powerful then T(5) > 11042.
-For |T(4) − 1| ≤ 4 · 10^(-26) the [updated table](min14_six143_orders.csv)
+At 30H the lower bound on T(5) for powerful S was 11042.
+For |T(4) − 1| ≤ 4 · 10^(-26) the [30H table](min14_six143_orders.csv)
 leaves only **237, 273, 327, 372, 283, 823**. Only 283 and 823
 are canonical. Among the original 50 lists, if 0.939 ≤ T(j) ≤ 2
 for any integer j ≥ 2, there are 16 candidate orders at j = 3
