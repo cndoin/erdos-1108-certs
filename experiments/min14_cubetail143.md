@@ -9,10 +9,10 @@ gives z > 4000 · 10¹⁸. Here we test
 ## Verified partial result
 
 The [sorted archive](min14_cubetail143_prefix.csv) contains the first
-6144 of 17653 blocks, with 26547999192 valid left classes,
-4798299017 survivors through 241 and **zero through 997**. For any
+9216 of 17653 blocks, with 39821991742 valid left classes,
+7197466719 survivors through 241 and **zero through 997**. For any
 such z within the stated interval the least residue of z/C modulo T
-must be at least 6738663090991104. Here division means multiplication
+must be at least 10107994636486656. Here division means multiplication
 by the modular inverse. The definition of T and C is below.
 
 This restriction is on the CRT coordinate, not an increased lower
@@ -101,7 +101,7 @@ after reproducing the earlier cubic and seventh-power scans:
     g++ $flags min14_cubetail143_test.cpp -lgmpxx -lgmp -o "$r/check"
     g++ $flags -DCUBETAIL_SCALAR min14_cubetail143_test.cpp -lgmpxx -lgmp -o "$r/scalar"
 
-    "$r/run" 0 6144 > "$r/prefix"
+    "$r/run" 0 9216 > "$r/prefix"
     "$r/check" "$r/prefix"
     "$r/scalar" "$r/prefix"
     python3 -SO min14_cubetail143.py --prefix "$r/prefix"
@@ -113,7 +113,7 @@ use the same local data and different mask implementations on
 AVX512VBMI hardware. They validate samples and populations, not
 two complete independent sweeps.
 
-To extend this archive, begin at block 6144. Keep each batch in a
+To extend this archive, begin at block 9216. Keep each batch in a
 separate file. Supply the archive and all further contiguous batches
 to the controls and to the [Python checker](min14_cubetail143.py)
 with --prefix. The checker rejects duplicate or missing blocks,

@@ -94,7 +94,7 @@ also prove the prime bound using just two of the new progressions
 and the old 27H record.
 
 A [partial cubic sieve](min14_cubetail143.md) covers the first
-6144 of 17653 CRT blocks for the prime in orders 433 and 73.
+9216 of 17653 CRT blocks for the prime in orders 433 and 73.
 The [checkpoint](min14_cubetail143_prefix.csv) excludes these blocks
 only. Both orders remain open.
 
