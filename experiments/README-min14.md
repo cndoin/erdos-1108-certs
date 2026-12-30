@@ -91,6 +91,10 @@ with 158 orders**. The [current table](min14_weight143_orders.csv)
 leaves **52 lists in seven families with 307 orders overall**.
 The tuple (14,17,24,143) remains unresolved.
 
+A [partial cubic scan](min14_fourcube143.md) targets 23333, 2336
+and 239 together. Its modular blocks do not yet justify removing
+any of the six affected orders.
+
 If Y = a³ b⁴ then a and b are squarefree with at most two prime
 factors each. If Y = x² y³ and Ω(y) ≥ 3 then x is prime or the product
 of two distinct primes. These conclusions allow common factors.
