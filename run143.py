@@ -44,7 +44,7 @@ def save_json(path, info):
 
 
 def export_cases(run):
-    with (EXP / "min14_six143_orders.csv").open(encoding="ascii", newline="") as f:
+    with (EXP / "min14_cubetail143_orders.csv").open(encoding="ascii", newline="") as f:
         rows = list(csv.DictReader(f))
     cases = [r for r in rows if r["original_50"] == "1"]
     with (EXP / "min14_cube6500_lists.csv").open(encoding="ascii", newline="") as f:
@@ -60,7 +60,7 @@ def export_cases(run):
         "all_open": len(live),
         "all_orders": sum(len(r["remaining_orders"].split()) for r in live),
     }
-    require(tuple(totals.values()) == (50, 30, 200, 61, 422), "Unexpected d=143 totals")
+    require(tuple(totals.values()) == (50, 30, 199, 60, 420), "Unexpected d=143 totals")
     # Keep long digit strings as labels in Excel. Omit the conditional columns here.
     with (run / "canonical50.csv").open("x", encoding="utf-8-sig", newline="") as f:
         writer = csv.writer(f)
@@ -207,6 +207,7 @@ def execute(args, run, log, info):
     else:
         check_script("min14_six143.py")
     check_script("min14_six143_orders.py")
+    check_script("min14_cubetail143_final.py")
     if args.mode == "audit":
         for script in ("min14_d142.py", "min14_six143_tests.py",
                        "min14_jointgap143.py", "min14_jointgap143_tests.py"):
@@ -216,8 +217,8 @@ def execute(args, run, log, info):
         with exclusive(OUT) as fd:
             native(args.mode, run, fd, log, say, info)
     info["counts"] = export_cases(run)
-    info["archives_sha256"] = {f.name: digest(f.read_bytes()) for f in sorted(EXP.glob("min14_six143*.csv"))}
-    say("PASS " + args.mode + " | d=143 OPEN | 30/50 canonical lists, 200 orders | 61 lists, 422 orders overall")
+    info["archives_sha256"] = {f.name: digest(f.read_bytes()) for f in sorted([*EXP.glob("min14_six143*.csv"), *EXP.glob("min14_cubetail143*.csv")])}
+    say("PASS " + args.mode + " | d=143 OPEN | 30/50 canonical lists, 199 orders | 60 lists, 420 orders overall")
 
 
 def main():

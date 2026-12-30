@@ -20,7 +20,9 @@ class ExportTest(unittest.TestCase):
                 rows = list(csv.reader(f))[1:]
             self.assertEqual(len(rows), 50)
             self.assertIn("(2,3,10)", {r[0] for r in rows})
-            self.assertEqual(sum(int(r[3]) for r in rows), 200)
+            self.assertEqual(sum(int(r[3]) for r in rows), 199)
+            self.assertEqual((counts["all_open"], counts["all_orders"]), (60, 420))
+            self.assertEqual([r[4] for r in rows if r[0]=="(3,3,4)"], ["334 / 343"])
             self.assertEqual(sum(r[1] == "已排除" for r in rows), 20)
             self.assertTrue(all((r[1] == "未排除") == bool(r[4]) for r in rows))
 

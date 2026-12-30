@@ -80,7 +80,7 @@ def apply(data):
 if __name__=='__main__':
     partial=argv[1:2]==['--prefix']
     archive=ROOT/'min14_cubetail143_prefix.csv'
-    require(sha256(archive.read_bytes()).hexdigest()=='0fcc3bfbb13060b6ea13e131a70b36ac21d57fe53fb6720430ded0554bf96d51','prefix digest')
+    require(sha256(archive.read_bytes()).hexdigest()=='5e09a9b01b2017097c91adf149ad3c61696a4a02fcd5380409466cf189b19596','prefix digest')
     baseline=coverage([archive],True)
     paths=argv[2:] if partial else argv[1:]
     require(partial or paths,'supply the complete scan or use --prefix')

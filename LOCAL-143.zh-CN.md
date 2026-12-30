@@ -16,6 +16,8 @@
 前三个模式在 Linux 下也可用，把 `py -3` 换成 `python3`。双击入口固定运行 `check`。
 这些模式复核已发表在本分支的结果，不延长搜索区间。长任务会占用较多 CPU 和内存，只有显式选择最后三种模式才会启动。
 
+[立方剩余筛](experiments/min14_cubetail143.md) 已完成 17,653 个分块。`check` 会核对归档和结构表。`replay` 与 `raw` 只针对阶乘计算复算或比对原始文件。要重新运行立方剩余筛，请按[单独复算说明](experiments/min14_cubetail143.md#verification) 执行。
+
 ## 1. 获取研究分支
 
 可以[下载研究分支 ZIP](https://github.com/cndoin/erdos-1108-certs/archive/refs/heads/research/min14-valuation-certificates.zip) 并完整解压，也可以在 PowerShell 或 Linux 终端克隆到新目录。
@@ -45,10 +47,10 @@ cd ../erdos-1108-local143
 默认检查的成功提示如下。
 
 ```text
-PASS check | d=143 OPEN | 30/50 canonical lists, 200 orders | 61 lists, 422 orders overall
+PASS check | d=143 OPEN | 30/50 canonical lists, 199 orders | 60 lists, 420 orders overall
 ```
 
-`PASS` 仅说明所选检查通过。原始 50 组中排除 20 组，余 30 组、200 个排列。全部家族共余 61 组、422 个排列。[条件表](experiments/min14_six143_orders.csv) 的 `S4_narrow` 栏另有比值假设，不能据此缩减全局范围。`audit` 中出现的 `v_p(S) = 1` 对照例属于 **142**。
+`PASS` 仅说明所选检查通过。原始 50 组中排除 20 组，余 30 组、199 个排列。全部家族共余 60 组、420 个排列。[最新结构表](experiments/min14_cubetail143_orders.csv) 已移除排列 433 和 73。[条件表](experiments/min14_six143_orders.csv) 的 `S4_narrow` 栏另有比值假设，不能据此缩减全局范围。`audit` 中出现的 `v_p(S) = 1` 对照例属于 **142**。
 
 ## 3. 在 Windows 上准备长计算
 

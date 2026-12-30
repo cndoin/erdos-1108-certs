@@ -3,7 +3,8 @@
 [中文本地运行指南](../LOCAL-143.zh-CN.md) · [Local launcher](../run143.py)
 
 From the repository root, `python run143.py check` verifies the archived
-30H calculation and order table, then exports the original 50 cases.
+30H calculation, cubic sieve archive and current order table, then
+exports the original 50 cases.
 The guide separates archive checks from the C++ replays.
 
 For strictly increasing positive indices (14,b,c,d), any powerful sum must
@@ -71,18 +72,26 @@ orders for the product after removal, or 54 for S itself. No such
 ratio is assumed in general.
 
 Put Y = (14! + 17! + 24! + 143!)/959920164403200. The
-[square and ninth-power tests](min14_powerpairs143.md) leave **61
-exponent lists in nine canonical families**, including **30** in the
-canonical coprime square-cube family. There is no representation
-Y = x² y⁹, even allowing
-common primes. The three exclusions at this step are (2,9), (2,4,7)
-and (2,2,2,7). The tuple (14,17,24,143) remains unresolved.
+[completed cubic sieve](min14_cubetail143.md) proves z > 182126 · 10^18
+whenever Y = z u³. Together with the seventh-power bound this excludes
+**Y = a³ b⁷**, even for bases sharing primes. Every Y = a³ b⁴ has a < b².
+The orders 73 and 433 are excluded, removing the list (3,7).
+For (3,3,4) the remaining orders are 334 and 343.
+
+The [current table](min14_cubetail143_orders.csv) leaves **60 lists
+in eight canonical families, with 420 orders overall**. Of the original
+50 canonical coprime square-cube lists **30 remain, with 199 orders**.
+The tuple (14,17,24,143) remains unresolved.
+
+The earlier [square and ninth-power tests](min14_powerpairs143.md)
+excluded Y = x² y⁹ even with common factors, eliminating (2,9),
+(2,4,7) and (2,2,2,7).
 
 The [square and fifth-power extension](min14_order1400.md) proves
 that the squarefree part of Y exceeds **1400 · 10^18** and that
 Y = z² w⁵ requires z > 220 · 10^18. Ten more orders by increasing
-prime are impossible. The [updated table](min14_order1400.csv)
-leaves **422 orders overall and 200 canonical orders**.
+prime are impossible. The [table at that stage](min14_order1400.csv)
+left 422 orders overall and 200 canonical orders.
 For every Y = x² y³ with 10^(-70) ≤ x²/y³ ≤ 200, some prime
 occurs in Y with exponent exactly three.
 
@@ -92,11 +101,6 @@ that every prime divisor of Y exceeds **527765581332480**. The
 27H file by one exact factorial at 30H. The [eight unit products](min14_six143_units.csv)
 also prove the prime bound using just two of the new progressions
 and the old 27H record.
-
-A [partial cubic sieve](min14_cubetail143.md) covers the first
-15360 of 17653 CRT blocks for the prime in orders 433 and 73.
-The [checkpoint](min14_cubetail143_prefix.csv) excludes these blocks
-only. Both orders remain open.
 
 The [square-divisor comparison](min14_excess143.md) gives
 |(30030x)^12 − S^5| > 10^1221 for every x² dividing Y.
@@ -111,7 +115,7 @@ leaves only **237, 273, 327, 372, 283, 823**. Only 283 and 823
 are canonical. Among the original 50 lists, if 0.939 ≤ T(j) ≤ 2
 for any integer j ≥ 2, there are 16 candidate orders at j = 3
 and two at j = 4. These restrictions depend on the ratio. The
-global counts remain 61 lists and 422 orders.
+global counts at that stage were 61 lists and 422 orders.
 
 The [fourth-power comparison](min14_trace143.md) proves that for
 every positive x with x² dividing Y, |Y − x⁴| > 10^183.
@@ -154,7 +158,7 @@ are audited individually, including the 20 earlier exclusions.
 
 The [radical comparisons](min14_rad3.md) separate these 30 cases.
 In 28, rad(Y) > 2.9 · 10^63. In (2,3,8) and (2,3,9), rad(Y) < 9 · 10^61.
-All 30 imply |S − rad(S)³| > 10^216. Among all 61 open lists, a
+All 30 imply |S − rad(S)³| > 10^216. Among the 61 lists at that stage, a
 powerful S with |S − rad(S)³| ≤ 10^215 requires (2,3,5) or (2,2,3,5).
 The [two offset sweeps](min14_rad3.csv) rule out a difference of at
 most 2 · 10^214 in absolute value for any powerful S at d = 143.
@@ -165,22 +169,23 @@ for every Y = x² y³, including bases with a common factor. There are
 at most two such pairs. If both occur, one has x > 10^32 y and the
 other now has y > 8848685747 x. Of the 265 orders of the 30
 canonical lists, the [previous audit](min14_order143.csv) left 205.
-The new exclusions remove five of these without removing a multiset.
+The square and fifth-power extension removed five of these.
+The completed cubic sieve removes one more.
 
 The [sixth-root window](min14_balance143.md) gives |x² − y³| > 10^96
 in every such representation. Two interval sweeps agree at three
 cutoffs. If 10^(-17) ≤ x²/y³ ≤ 167, the representation is unique
 and the new fifth-power test reduces the [earlier comparison](min14_balance143_orders.csv)
 from 16 lists to 14 in that range. They have 60 orders, including
-10 canonical lists with 34 orders. The overall counts remain 61 and 30.
+10 canonical lists with 34 orders. The overall counts at that stage were 61 and 30.
 
 The [seventh-power scans and radical comparison](min14_radical143.md)
 show that, if Y is powerful and Y ≥ rad(Y)^5, then Y = p³ q⁵ r⁷
 with distinct primes. The [30H bound](min14_six143.md) sharpens
-the ratio to 1 < r/p < 48. In Y = z³ w⁷ the bases
-must satisfy z > 183000 · 10^18 and z > w.
+the ratio to 1 < r/p < 48. The bound z > 183000 · 10^18
+for Y = z³ w⁷ is used in the new exclusion above.
 The [fifth-power gap](min14_fifth_gap143.md) gives |p − r| ≥ 122
-in (3,5,7) and |rad(Y)^5 − Y| > 10^219 in all 61 lists.
+in (3,5,7) and |rad(Y)^5 − Y| > 10^219 in all remaining lists.
 
 ### Earlier reductions for d = 143
 

@@ -1,50 +1,83 @@
-# Extending the cubic sieve for 143
+# Excluding the (3,7) list and order 433 at d = 143
 
-Use Y = (14! + 17! + 24! + 143!) / 959920164403200. For every
-Y = z u³ in positive integers the [previous scan](min14_twocubes.md)
-gives z > 4000 · 10¹⁸. Here we test
+Put S = 14! + 17! + 24! + 143!, Y = S / 959920164403200 and U = 10¹⁸.
+For positive integers z and u we have
 
-    4000 · 10¹⁸ < z ≤ 182126 · 10¹⁸.
+    Y = z u³  implies  z > 182126 U.
 
-## Verified partial result
+The [previous scan](min14_twocubes.md) covers z ≤ 4000 U. The
+[completed extension](min14_cubetail143_prefix.csv) covers
+4000 U < z ≤ 182126 U, including the upper endpoint.
+No coprimality of z and u is needed. In particular:
 
-The [sorted archive](min14_cubetail143_prefix.csv) contains the first
-15360 of 17653 blocks, with 66369986720 valid left classes,
-11995689412 survivors through 241 and **zero through 997**. For any
-such z within the stated interval the least residue of z/C modulo T
-must be at least 16846657727477760. Here division means multiplication
-by the modular inverse. The definition of T and C is below.
+* **There are no positive integers a,b with Y = a³ b⁷.**
+  Otherwise Y = b(ab²)³ gives b > 182126 U, while the
+  [seventh-power scan](min14_radical143.md) gives a > 183000 U.
+  But (183000 U)³ (182126 U)⁷ > Y. This excludes every such
+  representation, including ones with a common factor.
+* For every Y = a³ b⁴ we have **a < b²**. Indeed Y = b(ab)³
+  gives b > 182126 U and Y < (182126 U)¹⁰ < b¹⁰. In particular
+  Y = p⁴ q³ r³ with primes p < q < r is impossible. Taking b = p
+  and a = qr contradicts the inequality. Thus **433** drops out
+  of the canonical (3,3,4) list. Orders 334 and 343 remain.
 
-This restriction is on the CRT coordinate, not an increased lower
-bound for z. It applies to both targets below. Both orders remain
-open. The global counts are still 61 lists in 422 orders, including
-30 of the original 50 lists in 200 orders. No direct exclusion of
-143 is claimed.
+These arguments do not decide whether S is powerful.
 
-The recovered first 5120 rows match the [recorded recovery digest](https://github.com/cndoin/erdos-1108-certs/commit/4638c590650c61e6b13594a3c713b956a33e8787).
-Both controls and the prefix checker passed on that file before
-the extension. The 4096 earlier rows are unchanged.
+## Global counts
 
-## Two targets
+Digits in a word give exponents in increasing prime order. For a
+powerful Y the [30H prime bound](min14_six143.md) gives total
+weight at most 15. The [nonpower tests](min14_cosets143.md)
+exclude words with a common exponent divisor greater than one.
+The tests for prime floors from [the earlier enumeration](min14_order1400.md)
+apply with just one new floor. When all exponents except one are
+multiples of three and the exception is 1 modulo three, its prime
+takes the role of z. It must exceed 182126 U.
 
-Exponents in a word are in order of increasing prime.
+The [new table](min14_cubetail143_orders.csv) compares all 81 rows
+of the previous audit, including the 50 historical canonical rows.
+The two orders removed are 433 and 73. The latter was the last
+order of (3,7), outside the canonical square-cube family.
 
-* In **433**, write Y = p⁴ q³ r³ = p(pqr)³ with p < q < r.
-  Then p¹⁰ < Y < (182126 · 10¹⁸)¹⁰. A complete negative scan would exclude
-  this one order of the canonical list (3,3,4), leaving 334 and 343.
-* In **73**, Y = p⁷ q³ = p(p²q)³. The
-  [seventh-power bound](min14_radical143.md) gives q > 183000 · 10¹⁸,
-  hence p ≤ 181752640278388709727486. This is the last order of
-  (3,7), outside the canonical family.
+| Scope | Lists before | Lists after | Orders before | Orders after |
+|---|---:|---:|---:|---:|
+| Original 50 | 30 | 30 | 200 | 199 |
+| All | 61 | 60 | 422 | 420 |
 
-Both have z = p. The conclusions about these targets require the
-entire range, even though 73 has a slightly smaller upper bound.
-The other five orders with just one exponent nonzero modulo three
-and of residue one are 34, 43, 334, 343, 3334. In each of them
-the same test applies to the prime of exponent four when it is
-at most 182126 · 10¹⁸.
+The [checker](min14_cubetail143_final.py) independently regenerates
+words of weight at most 15. For a prime with exponent e it tests
+each earlier floor rule (m,r) when e is r modulo m and m divides
+the gcd of the other exponents. It takes running maxima of the
+floors, dividing a budget of Y−1 by each such floor raised to e.
+It compares the surviving words against the result of filtering
+the old orders directly. Eight canonical families remain, obtained
+by grouping each exponent by its least prime divisor.
+
+The power_pairs column allows shared primes. For Y = x^m y^n with
+2 ≤ m < n, x,y > 1 we need m+n ≤ 15 and every exponent must be
+a nonnegative combination of m,n. Since Y is not a perfect power,
+neither base can be omitted. Counting lists for each pair gives
+
+| Pair | (2,3) | (2,5) | (2,7) | (3,4) | (3,5) | (4,5) |
+|---|---:|---:|---:|---:|---:|---:|
+| Lists | 60 | 13 | 2 | 6 | 3 | 1 |
+
+## Scan record
+
+All 17653 blocks were completed. There were 76277956608 admissible
+left classes, 13786477755 candidates through 241 and **zero through
+997**. The historical prefix filename now contains the whole table.
+The SHA-256 digest of the sorted LF-terminated CSV including its
+header is
+
+    5e09a9b01b2017097c91adf149ad3c61696a4a02fcd5380409466cf189b19596
+
+The checker verifies the archived 4096, 5120 and 12288 block prefixes.
+The recovered 5120 rows match the [digest saved after disconnection](https://github.com/cndoin/erdos-1108-certs/commit/4638c590650c61e6b13594a3c713b956a33e8787).
+The actual rows, not the digest alone, were used in the completed scan.
 
 ## Partition and exact endpoints
+
 
 Use the existing local classes for exponent one. At 9 and at each
 prime congruent to 1 modulo 3 through 997, z is Y times a unit cube.
@@ -101,10 +134,10 @@ after reproducing the earlier cubic and seventh-power scans:
     g++ $flags min14_cubetail143_test.cpp -lgmpxx -lgmp -o "$r/check"
     g++ $flags -DCUBETAIL_SCALAR min14_cubetail143_test.cpp -lgmpxx -lgmp -o "$r/scalar"
 
-    "$r/run" 0 15360 > "$r/prefix"
+    "$r/run" 0 17653 > "$r/prefix"
     "$r/check" "$r/prefix"
     "$r/scalar" "$r/prefix"
-    python3 -SO min14_cubetail143.py --prefix "$r/prefix"
+    python3 -SO min14_cubetail143_final.py "$r/prefix"
 
 The scanner takes half-open block ranges. The new interval was
 computed in batches. After a disconnect we kept complete rows,
@@ -113,11 +146,10 @@ use the same local data and different mask implementations on
 AVX512VBMI hardware. They validate samples and populations, not
 two complete independent sweeps.
 
-To extend this archive, begin at block 15360. Keep each batch in a
-separate file. Supply the archive and all further contiguous batches
-to the controls and to the [Python checker](min14_cubetail143.py)
-with --prefix. The checker rejects duplicate or missing blocks,
-nonzero hits and differences from the archived rows. Without
---prefix it requires all 17653 blocks before testing the stronger
-bound against the previous orders. Archive checks alone do not
-establish the computational exclusions.
+For a split replay give the same list of batch files to each
+control and to min14_cubetail143_final.py. Use a separate CSV with
+header per nonoverlapping batch. Input order is immaterial. The
+checker compares by block number and rejects duplicates, omissions
+and any mismatch with the complete archive. Without arguments it
+checks archives and inequalities only. The C++ sweeps establish
+the interval exclusions.
