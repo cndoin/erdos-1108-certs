@@ -9,10 +9,10 @@ gives z > 4000 · 10¹⁸. Here we test
 ## Verified partial result
 
 The [sorted archive](min14_cubetail143_prefix.csv) contains the first
-4096 of 17653 blocks, with 17698648150 valid left classes,
-3198865636 survivors through 241 and **zero through 997**. For any
+6144 of 17653 blocks, with 26547999192 valid left classes,
+4798299017 survivors through 241 and **zero through 997**. For any
 such z within the stated interval the least residue of z/C modulo T
-must be at least 4492442060660736. Here division means multiplication
+must be at least 6738663090991104. Here division means multiplication
 by the modular inverse. The definition of T and C is below.
 
 This restriction is on the CRT coordinate, not an increased lower
@@ -21,23 +21,9 @@ open. The global counts are still 61 lists in 422 orders, including
 30 of the original 50 lists in 200 orders. No direct exclusion of
 143 is claimed.
 
-### Recovery check for the next batch
-
-On 2026-12-30 both controls reported that the first 5120 rows
-passed before the execution environment disconnected. The sorted
-CSV with the header and LF endings had SHA-256
-
-    375e6b4ec6599fe1bda020998535706e09f28005e373d41207a63e4b5424bdcb
-
-The reported column sums were 22123321131, 3998556047 and 0.
-This digest is for recovery only. The additional 1024 rows are
-not included in the bound above. If the raw files are available,
-retain complete lines, sort by numeric block number and compare
-the first 4096 rows with the archive. Check the digest and run
-both controls and the Python prefix check on the recovered file.
-If missing, replay blocks [4096,5120) and concatenate the data
-rows to the archive before sorting. A digest alone cannot certify
-the scan.
+The recovered first 5120 rows match the [recorded recovery digest](https://github.com/cndoin/erdos-1108-certs/commit/4638c590650c61e6b13594a3c713b956a33e8787).
+Both controls and the prefix checker passed on that file before
+the extension. The 4096 earlier rows are unchanged.
 
 ## Two targets
 
@@ -115,7 +101,7 @@ after reproducing the earlier cubic and seventh-power scans:
     g++ $flags min14_cubetail143_test.cpp -lgmpxx -lgmp -o "$r/check"
     g++ $flags -DCUBETAIL_SCALAR min14_cubetail143_test.cpp -lgmpxx -lgmp -o "$r/scalar"
 
-    "$r/run" 0 4096 > "$r/prefix"
+    "$r/run" 0 6144 > "$r/prefix"
     "$r/check" "$r/prefix"
     "$r/scalar" "$r/prefix"
     python3 -SO min14_cubetail143.py --prefix "$r/prefix"
@@ -127,7 +113,7 @@ use the same local data and different mask implementations on
 AVX512VBMI hardware. They validate samples and populations, not
 two complete independent sweeps.
 
-To extend this archive, begin at block 4096. Keep each batch in a
+To extend this archive, begin at block 6144. Keep each batch in a
 separate file. Supply the archive and all further contiguous batches
 to the controls and to the [Python checker](min14_cubetail143.py)
 with --prefix. The checker rejects duplicate or missing blocks,
