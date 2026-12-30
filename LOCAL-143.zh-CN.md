@@ -47,10 +47,10 @@ cd ../erdos-1108-local143
 默认检查的成功提示如下。
 
 ```text
-PASS check | d=143 OPEN | 30/50 canonical lists, 199 orders | 60 lists, 420 orders overall
+PASS check | d=143 OPEN | 27/50 canonical lists, 158 orders | 52 lists, 307 orders overall
 ```
 
-`PASS` 仅说明所选检查通过。原始 50 组中排除 20 组，余 30 组、199 个排列。全部家族共余 60 组、420 个排列。[最新结构表](experiments/min14_cubetail143_orders.csv) 已移除排列 433 和 73。[条件表](experiments/min14_six143_orders.csv) 的 `S4_narrow` 栏另有比值假设，不能据此缩减全局范围。`audit` 中出现的 `v_p(S) = 1` 对照例属于 **142**。
+`PASS` 仅说明所选检查通过。原始 50 组中已排除 23 组，余 27 组、158 个排列。全部家族共余 52 组、307 个排列。根据[素因子总数和立方剩余的联合限制](experiments/min14_weight143.md)，[最新结构表](experiments/min14_weight143_orders.csv) 又排除了原始 50 组中的 `222333`、`23334` 和 `3334`。[条件表](experiments/min14_six143_orders.csv) 的 `S4_narrow` 栏另有比值假设，不能据此缩减全局范围。`audit` 中出现的 `v_p(S) = 1` 对照例属于 **142**。
 
 ## 3. 在 Windows 上准备长计算
 
@@ -109,6 +109,6 @@ node experiments/min14_six143_audit.cjs "$raw/long.csv" "$raw"
 
 - 令 $H=2^{44}$，$Y=S/959920164403200$。[原始长计算](experiments/min14_frontier143.md) 到 27H。核验包含旧 4H 前缀及 20H、21H、27H 的摘要。六段输出共有 50 条控制或乘积记录，与原始 50 个指数结构是两种不同的数据。
 - [30H 证明](experiments/min14_six143.md) 给出 $\gcd((30H)!,Y)=1$，所以每个整除 $Y$ 的素数均大于 527765581332480。[阶乘表](experiments/min14_six143_factorials.csv) 在 27H 后直接附加 30H，没有单独的 28H、29H 阶乘记录。[八个区间乘积](experiments/min14_six143_units.csv) 单独保留余数和逆元。
-- `check` 和 `audit` 使用已归档的大数结果。`replay` 覆盖上述阶乘与等差乘积，其他历史筛法各有独立复现步骤。参见[研究总览](experiments/README-min14.md)和[联合不等式](experiments/min14_jointgap143.md)。
+- [最新区间乘积](experiments/min14_weight143_units.csv) 把素因子下界推进到 $192H=3377699720527872$。在 $186H$ 已足以推出 $Y$ 的素因子按重数计至多 14 个。`check` 和 `audit` 核验这些归档。`replay` 和 `raw` 对原始计算的覆盖范围仍到 $30H$。后续各段请按[分段复算说明](experiments/min14_weight143.md#replay) 执行。参见[研究总览](experiments/README-min14.md)和[联合不等式](experiments/min14_jointgap143.md)。
 - [Lean 4 编译](README.md#lean-4) 和[原版有限搜索](README.md#reproduce-the-computation) 独立运行。如只想接着编译 $N=12$，可在已有工具链的 `lean/` 目录执行 `lake build Erdos1108Certs.PowerfulClosure12`。建议与长计算错开，避免内存竞争。该 Lean 模块不覆盖 143。
 - 维护入口时可运行 `python3 -B -S -O experiments/test_run143.py -v`。Linux 测试涵盖重复启动、截断、多余行、错误内容、非零退出和缓存篡改。

@@ -3,13 +3,12 @@
 [中文本地运行指南](../LOCAL-143.zh-CN.md) · [Local launcher](../run143.py)
 
 From the repository root, `python run143.py check` verifies the archived
-30H calculation, cubic sieve archive and current order table, then
-exports the original 50 cases.
-The guide separates archive checks from the C++ replays.
-The [144H extension](min14_peak143.md) has a separate checker in
-experiments. Run `python3 -SO min14_peak143.py` to check the archives
-and order table, followed by `python3 -SO min14_peak143_tests.py`
-for an independent BigInt reconstruction and corruption tests.
+unit products through 192H, cubic sieve archive and current order table,
+then exports the original 50 cases. The guide separates archive checks
+from the C++ replays. For the [192H calculation](min14_weight143.md#replay)
+see the individual replay instructions. In experiments run
+`python3 -SO min14_weight143_tests.py` for the independent product and
+order checks.
 
 For strictly increasing positive indices (14,b,c,d), any powerful sum must
 have (b,c)=(17,24) and d in the following **unresolved** list.
@@ -75,28 +74,45 @@ coprime products and the two contributions after removing 2^11 and
 orders for the product after removal, or 54 for S itself. No such
 ratio is assumed in general.
 
-Put Y = (14! + 17! + 24! + 143!)/959920164403200. The
+Put Y = S/959920164403200 and H = 2^44. The
+[unit products](min14_weight143_units.csv) prove that **every prime
+dividing Y exceeds 3377699720527872 = 192H**. Already at 186H the
+bound implies **Ω(Y) ≤ 14**, so its largest prime exceeds
+41167198360928285, unconditionally. The [two inequalities](min14_weight143.md)
+exclude eight more exponent lists, including **222333, 23334 and 3334**
+from the original 50 coprime square-cube lists. Of those 50, **27 remain
+with 158 orders**. The [current table](min14_weight143_orders.csv)
+leaves **52 lists in seven families with 307 orders overall**.
+The tuple (14,17,24,143) remains unresolved.
+
+If Y = a³ b⁴ then a and b are squarefree with at most two prime
+factors each. If Y = x² y³ and Ω(y) ≥ 3 then x is prime or the product
+of two distinct primes. These conclusions allow common factors.
+Powerfulness would imply rad(Y)^5 > 8447037 Y.
+
+The
 [completed cubic sieve](min14_cubetail143.md) proves z > 182126 · 10^18
 whenever Y = z u³. Together with the seventh-power bound this excludes
 **Y = a³ b⁷**, even for bases sharing primes. Every Y = a³ b⁴ has a < b².
 The orders 73 and 433 are excluded, removing the list (3,7).
 For (3,3,4) the remaining orders are 334 and 343.
 
-The [cubic table](min14_cubetail143_orders.csv) leaves **60 lists
-in eight canonical families, with 420 orders overall**. Of the original
-50 canonical coprime square-cube lists **30 remain, with 199 orders**.
-The tuple (14,17,24,143) remains unresolved.
+### Earlier prime bounds and order counts for d = 143
+
+The [cubic table](min14_cubetail143_orders.csv) left 60 lists
+in eight canonical families with 420 orders overall, including 30
+of the original 50 lists with 199 orders.
 
 With H = 2^44, the [144H factorial](min14_peak143_factorials.csv)
 and [unit products](min14_peak143_units.csv) prove that every prime
 dividing Y exceeds **2533274790395904**. If the largest prime P of Y
 satisfies **15063442212808266 < P ≤ 41167198360928285**, then
-**v_P(S) = 1**. The location of P remains unknown.
+**v_P(S) = 1**. The 186H bound now puts P above this gap.
 
 The [largest-prime argument](min14_peak143.md) splits the original
-50 lists. Of the 30 still open, only 222333 and 23334 can occur on
+50 lists. Of the 30 then open, only 222333 and 23334 can occur on
 the smaller side of this gap. The other 28 require P above the gap.
-The [new table](min14_peak143_orders.csv) retains the global counts.
+The [144H table](min14_peak143_orders.csv) retained the global counts.
 Write T(j) = rad(S)^j / S. For 0.168 ≤ T(3) ≤ 234.5, only 234 and
 2334 remain in the canonical family, with nine orders. For the same
 interval at T(4) only 823 remains in that family. If 1/2 ≤ T(j) ≤ 2
@@ -225,7 +241,8 @@ from 16 lists to 14 in that range. They have 60 orders, including
 
 The [seventh-power scans and radical comparison](min14_radical143.md)
 show that, if Y is powerful and Y ≥ rad(Y)^5, then Y = p³ q⁵ r⁷
-with distinct primes. The [30H bound](min14_six143.md) sharpens
+with distinct primes. The 186H bound now excludes that list.
+The [30H bound](min14_six143.md) sharpens
 the ratio to 1 < r/p < 48. The bound z > 183000 · 10^18
 for Y = z³ w⁷ is used in the new exclusion above.
 The [fifth-power gap](min14_fifth_gap143.md) gives |p − r| ≥ 122

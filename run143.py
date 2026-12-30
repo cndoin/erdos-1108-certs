@@ -44,7 +44,7 @@ def save_json(path, info):
 
 
 def export_cases(run):
-    with (EXP / "min14_cubetail143_orders.csv").open(encoding="ascii", newline="") as f:
+    with (EXP / "min14_weight143_orders.csv").open(encoding="ascii", newline="") as f:
         rows = list(csv.DictReader(f))
     cases = [r for r in rows if r["original_50"] == "1"]
     with (EXP / "min14_cube6500_lists.csv").open(encoding="ascii", newline="") as f:
@@ -60,15 +60,17 @@ def export_cases(run):
         "all_open": len(live),
         "all_orders": sum(len(r["remaining_orders"].split()) for r in live),
     }
-    require(tuple(totals.values()) == (50, 30, 199, 60, 420), "Unexpected d=143 totals")
+    require(tuple(totals.values()) == (50, 27, 158, 52, 307), "Unexpected d=143 totals")
     # Keep long digit strings as labels in Excel. Omit the conditional columns here.
     with (run / "canonical50.csv").open("x", encoding="utf-8-sig", newline="") as f:
         writer = csv.writer(f)
-        writer.writerow(["指数结构", "全局状态", "原表判定", "未排除排列数", "按素数递增的未排除排列"])
+        writer.writerow(["指数结构", "全局状态", "判定依据", "未排除排列数", "按素数递增的未排除排列"])
+        new_exclusions = {"222333": "weight15", "23334": "weight15", "3334": "cube_and_prime"}
         for r in cases:
             orders = r["remaining_orders"].split()
             old = original[r["exponents"]]
-            require(r["decision"] == old["decision"], "Unexpected change of decision")
+            require(r["decision"] == new_exclusions.get(r["exponents"], old["decision"]),
+                    "Unexpected change of decision")
             label = "(" + old["exponents"].replace(" ", ",") + ")"
             writer.writerow([label, "未排除" if r["decision"] == "open" else "已排除",
                              r["decision"], len(orders), " / ".join(orders)])
@@ -207,9 +209,9 @@ def execute(args, run, log, info):
     else:
         check_script("min14_six143.py")
     check_script("min14_six143_orders.py")
-    check_script("min14_cubetail143_final.py")
+    check_script("min14_weight143.py")
     if args.mode == "audit":
-        for script in ("min14_d142.py", "min14_six143_tests.py",
+        for script in ("min14_weight143_tests.py", "min14_d142.py", "min14_six143_tests.py",
                        "min14_jointgap143.py", "min14_jointgap143_tests.py"):
             check_script(script)
     if args.mode in CPP:
@@ -217,8 +219,10 @@ def execute(args, run, log, info):
         with exclusive(OUT) as fd:
             native(args.mode, run, fd, log, say, info)
     info["counts"] = export_cases(run)
-    info["archives_sha256"] = {f.name: digest(f.read_bytes()) for f in sorted([*EXP.glob("min14_six143*.csv"), *EXP.glob("min14_cubetail143*.csv")])}
-    say("PASS " + args.mode + " | d=143 OPEN | 30/50 canonical lists, 199 orders | 60 lists, 420 orders overall")
+    stages = ("six", "cubetail", "wheel", "ratio", "peak", "weight")
+    info["archives_sha256"] = {f.name: digest(f.read_bytes()) for stage in stages
+                               for f in sorted(EXP.glob(f"min14_{stage}143*.csv"))}
+    say("PASS " + args.mode + " | d=143 OPEN | 27/50 canonical lists, 158 orders | 52 lists, 307 orders overall")
 
 
 def main():
