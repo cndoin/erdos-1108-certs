@@ -24,6 +24,8 @@ For an exact $k$-th power the [exponent-dependent Lean inequality](spectral/Root
 
 [External height inputs](docs/HEIGHT_REPLAY.md#local-result) have a separate Lean 4.34.1 rebuild. Both the truncated height inequality and sharp higher abc passed their [axiom checks](spectral/height-axioms.txt) after compilation of 1,507 OAI modules with cached dependencies. The geometric applications to factorial sums below remain paper arguments.
 
+[Mixed prime orders](docs/MIXED_CUT.md) gives four finiteness results with a powerful lower block. These include a cube total with a 3-full upper block and a 3-full total with a cube upper block. The proof uses rational abc on paper. Lean checks the local inequalities and the four coefficient bounds.
+
 [Two powerful parts](docs/BALANCE.md) lowers the 24-full threshold below to 13-full and includes every perfect power of exponent at least 12. Under the rational abc input, only finitely many such totals have even one cut with both parts powerful. There is no bound on the number of factorials in either part. Lean checks both local inequalities and the two strict coefficient bounds.
 
 [High orders at a cut](docs/CUT_THRESHOLD.md) uses rational abc to show finiteness for 24-full totals with a cut into two powerful blocks. At every cut of a 48-full sum of sufficiently large maximum, a prime above the first upper index occurs exactly once in the product of the two parts. In particular deleting the largest factorial leaves a simple prime above the maximum for every such sum of at least two terms. Four finite bounds are checked in Lean.

@@ -157,3 +157,8 @@
 'Erdos1108.Spectral.power_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos1108.Spectral.full_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos1108.Spectral.power_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1108.Spectral.four_upper_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1108.Spectral.five_total_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1108.Spectral.cube_total_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1108.Spectral.cube_upper_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1108.Spectral.mixed_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]

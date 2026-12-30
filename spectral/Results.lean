@@ -42,6 +42,7 @@ public import SplitPrimes
 public import CutBudget
 public import CutThreshold
 public import Balance
+public import MixedCut
 public import RootCut
 public import LowOrders
 public import CompletionCount
@@ -298,3 +299,8 @@ end Erdos1108.Spectral
 #print axioms Erdos1108.Spectral.power_balance
 #print axioms Erdos1108.Spectral.full_coefficient
 #print axioms Erdos1108.Spectral.power_coefficient
+#print axioms Erdos1108.Spectral.four_upper_cost
+#print axioms Erdos1108.Spectral.five_total_cost
+#print axioms Erdos1108.Spectral.cube_total_cost
+#print axioms Erdos1108.Spectral.cube_upper_cost
+#print axioms Erdos1108.Spectral.mixed_coefficients
