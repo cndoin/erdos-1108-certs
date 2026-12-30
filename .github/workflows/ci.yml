@@ -44,18 +44,29 @@ jobs:
           mkdir -p repro
           gcc -std=c11 -O3 -march=native -fPIC -shared hunt_1108_core.c -o repro/gcc-check.so
           clang -std=c11 -O3 -march=native -fPIC -shared hunt_1108_core.c -o repro/hunt_1108_core.so
+          printf 'CC=%s\n' "$(command -v clang)" >> "$GITHUB_ENV"
       - name: Build (Windows)
         if: matrix.os == 'windows-latest'
         shell: msys2 -e {0}
         run: |
           mkdir -p repro
           gcc -std=c11 -O3 -march=native -shared -static-libgcc hunt_1108_core.c -o repro/hunt_1108_core.dll
+          compiler=$(command -v gcc)
+          printf 'CC=%s\n' "$(cygpath -aw "${compiler%.exe}.exe")" >> "$GITHUB_ENV"
       - name: Witness & Tamper Tests
         shell: pwsh
         run: python -X utf8 test_hunt_1108.py --dll-path $env:LIBRARY
       - name: Mini End-to-End Coverage
         shell: pwsh
-        run: python -X utf8 hunt_1108_fast.py --mode full_v32 --t1-end 5 --t2-end 5 --dll-path $env:LIBRARY --out-dir repro/mini
+        run: |
+          python -X utf8 hunt_1108_fast.py --mode full_v32 --t1-end 5 --t2-end 5 --dll-path $env:LIBRARY --out-dir repro/mini --compiler-cmd "$env:CC"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $release = Get-Content -Raw -LiteralPath repro/mini/result_1108_release_v321.json | ConvertFrom-Json
+          $compiler = $release.provenance.compiler
+          if (-not $env:CC -or $compiler.executable -cne $env:CC -or -not $compiler.version_output) {
+            throw "The recorded compiler must match the one that built the verified library."
+          }
+          Write-Output $compiler.version_output[0]
 
   lean-core:
     name: Lean 4 Core Build & Axiom Audit
@@ -102,6 +113,192 @@ jobs:
                   raise SystemExit(f"ERROR: non-standard axioms {extra} in line: {ln}")
           print(f"OK: all {len(lines)} Core declarations depend only on {sorted(allowed)}.")
           PY
+
+      - name: Audit prime sieves, power counts and determinant lemmas
+        run: |
+          set -euo pipefail
+          lake env lean AuditSimplePrime.lean | tee /tmp/simple-prime.out
+          lake env lean AuditLocalPower.lean | tee -a /tmp/simple-prime.out
+          lake env lean AuditNestedCollision.lean | tee -a /tmp/simple-prime.out
+          lake env lean AuditDifferences.lean | tee -a /tmp/simple-prime.out
+          lake env lean AuditAuxiliary.lean | tee -a /tmp/simple-prime.out
+          lake env lean AuditVandermonde.lean | tee -a /tmp/simple-prime.out
+          lake env lean AuditQuadratic.lean | tee -a /tmp/simple-prime.out
+          mkdir -p /tmp/shift-oleans
+          for module in ShiftReduction ShiftEndpoint ShiftOrders ShiftCore PowerCore ShiftWidth PowerWidth Cluster TailContact BivariateTail ComparableTail SlowRatio PowerRange IntegralTop TopCoefficient DegreeGrid EndpointGrid PowerBands OuterEdges ResidueRadical PrimitiveDegree RowAvoidance TieBudget CutRoot ThinPair Cofactor ClusterGrid FreshSimple OffsetLock BranchOrder MinimumTwo OffsetDivisor OddPairs PrefixList SparseCode Template ModulusSimple NextOrder ColumnSums CommonPower SmallScale Crossing Nodes InnerOrder MomentEvent OrderPatterns SplitPrimes CutBudget CutThreshold Balance MixedCut; do
+            LEAN_PATH="/tmp/shift-oleans:${LEAN_PATH:-}" lake env lean -R ../spectral \
+              -o "/tmp/shift-oleans/$module.olean" "../spectral/$module.lean" | tee -a /tmp/simple-prime.out
+          done
+          python3 - <<'PY'
+          import re
+          text = open('/tmp/simple-prime.out', encoding='utf-8').read()
+          expected = {'Spectral.tail_contact', 'Spectral.tail_degree',
+                      'Spectral.bivariate_budget', 'Spectral.bivariate_order', 'Spectral.bivariate_lift',
+                      'Spectral.graded_margin', 'Spectral.graded_order',
+                      'Spectral.slow_ratio_budget', 'Spectral.projection_orders',
+                      'Spectral.power_range_budget', 'Spectral.floor_alternative', 'Spectral.separate_orders',
+                      'Spectral.integral_top', 'Spectral.trinomial_obstruction',
+                      'Spectral.top_coefficient',
+                      'Spectral.split_degrees', 'Spectral.separated_identity', 'Spectral.degree_grid',
+                      'Spectral.endpoint_gap', 'Spectral.endpoint_slopes',
+                      'Spectral.crossing_prime', 'Spectral.crossing_product', 'Spectral.power_band',
+                      'Spectral.primitive_edge', 'Spectral.odd_edge', 'Spectral.edge_width', 'Spectral.mixed_multiple',
+                      'Spectral.residue_radical', 'Spectral.residue_forced',
+                      'Spectral.repeated_lead', 'Spectral.simple_degree', 'Spectral.vertex_product',
+                      'Spectral.hull_removal', 'Spectral.avoid_row', 'Spectral.unique_lowest',
+                      'Spectral.steeper_loses', 'Spectral.tie_budget',
+                      'Spectral.normalized_cut_root',
+                      'Spectral.thin_first_pair', 'Spectral.thin_second_pair', 'Spectral.thin_third_pair',
+                      'Spectral.cofactor_count', 'Spectral.cofactor_triangle', 'Spectral.tail_missing_divisor',
+                      'Spectral.cluster_grid', 'Spectral.cluster_words',
+                      'Spectral.fresh_square', 'Spectral.fresh_scale',
+                      'Spectral.offset_lock', 'Spectral.offset_exponent',
+                      'Spectral.branch_return', 'Spectral.branch_stable',
+                      'Spectral.minimum_two_order', 'Spectral.minimum_two_power', 'Spectral.minimum_two_sharp',
+                      'Spectral.offset_divisor', 'Spectral.offset_divisor_count',
+                      'Spectral.odd_pair_order', 'Spectral.odd_pair_power', 'Spectral.odd_pair_sharp',
+                      'Spectral.integral_coverage', 'Spectral.prefix_list',
+                      'Spectral.sparse_delete', 'Spectral.sparse_weight',
+                      'Spectral.template_prime', 'Spectral.template_starts',
+                      'Spectral.reduced_radical', 'Spectral.modulus_simple',
+                      'Spectral.full_next', 'Spectral.power_next', 'Spectral.multiplier_dvd', 'Spectral.completed_radical',
+                      'Spectral.column_count', 'Spectral.comparable_terms',
+                      'Spectral.common_completion', 'Spectral.common_power',
+                      'Spectral.avoid_signed_sums', 'Spectral.affine_diameter', 'Spectral.falling_correction',
+                      'Spectral.legendre_compare', 'Spectral.unique_crossing', 'Spectral.crossing_divisor',
+                      'Spectral.bounded_node', 'Spectral.shifted_elimination',
+                      'Spectral.strip_quotient', 'Spectral.order_level', 'Spectral.inner_residue',
+                      'Spectral.moment_event', 'Spectral.ternary_cost',
+                      'Spectral.locked_valuation', 'Spectral.pattern_escape', 'Spectral.pattern_product',
+                      'Spectral.fresh_excluded', 'Spectral.fresh_cut_product',
+                      'Spectral.cut_radical',
+                      'Spectral.cut_cost', 'Spectral.cut_threshold',
+                      'Spectral.bare_cost', 'Spectral.bare_threshold',
+                      'Spectral.full_balance', 'Spectral.power_balance', 'Spectral.full_coefficient', 'Spectral.power_coefficient',
+                      'Spectral.four_upper_cost', 'Spectral.five_total_cost', 'Spectral.cube_total_cost', 'Spectral.cube_upper_cost', 'Spectral.mixed_coefficients',
+                      'Spectral.square_cluster_of_pair', 'Spectral.powerful_cluster_of_estimate',
+                      'Spectral.powerful_indices_of_estimate', 'Spectral.power_width_of_estimate',
+                      'Spectral.power_gaps_of_estimate', 'Spectral.powerful_successor', 'Spectral.powerful_growth_of_estimate', 'Spectral.powerful_cutoff_of_estimate',
+                      'Spectral.normalize_suffix', 'Spectral.width_of_pair', 'Spectral.gaps_of_pair',
+                      'Spectral.bound_of_pair', 'Spectral.growth_of_pair', 'Spectral.cutoff_of_pair',
+                      'Spectral.orders', 'Spectral.small_orders', 'Spectral.prime_expenses',
+                      'Spectral.log_index', 'Spectral.small_scale', 'Spectral.multiplier_bound',
+                      'Spectral.multiple_to_neighbors', 'Spectral.shift_to_neighbors', 'Spectral.cube_scale_dvd',
+                      'simple_prime_excludes_completion', 'dense_prefix_obstruction', 'three_phase_identity', 'local_power_extension',
+                      'nested_profile_cost', 'nested_diagonal_bound', 'collision_translate_le',
+                      'nested_collision_step', 'nested_collision_iterate',
+                      'square_mixed_step', 'difference_projection', 'one_bit_distance',
+                      'short_pair_lower', 'signed_zero_iff', 'signed_row_bound',
+                      'short_vector_count', 'auxiliary_columns_dvd', 'auxiliary_det_zero',
+                      'monic_differences_dvd', 'difference_floor_remainder',
+                      'orthogonal_sieve_moment', 'sieve_zero_hit_bound'}
+          rows = re.findall(r"'Erdos1108\.([\w.]+)' depends on axioms: \[([^\]]*)\]", text)
+          found = {name for name, _ in rows}
+          if found != expected or 'sorryAx' in text:
+              raise SystemExit(f"Research audit failed. Missing {sorted(expected - found)}, "
+                               f"unexpected {sorted(found - expected)}, sorryAx {'sorryAx' in text}")
+          for name, axioms in rows:
+              if set(axioms.split(', ')) - {'propext', 'Classical.choice', 'Quot.sound'}:
+                  raise SystemExit(f'Unexpected axiom in {name}')
+          PY
+
+  simple-prime-controls:
+    name: Simple-prime controls and square ledgers
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run arithmetic controls and verify the ledgers
+        run: |
+          set -euo pipefail
+          python -B -O experiments/simple_prime_controls.py
+          python -B -O experiments/above_index_controls.py
+          python -B -S -O experiments/nested_collision_controls.py
+          python -B -S -O experiments/joint_sieve_controls.py
+          python -B -S -O experiments/quadratic_weight_controls.py
+          python -B -S -O experiments/repeated_difference_controls.py
+          python -B -S -O experiments/tail_pair_controls.py
+          python -B -S -O experiments/factorial_curve_controls.py
+          python -B -S -O experiments/third_index_controls.py
+          python -B -S -O experiments/two_tail_exponent_controls.py
+          python -B -S -O experiments/bivariate_tail_controls.py
+          python -B -S -O experiments/comparable_tail_controls.py
+          python -B -S -O experiments/slow_ratio_controls.py
+          python -B -S -O experiments/power_range_controls.py
+          python -B -S -O experiments/integral_top_controls.py
+          python -B -S -O experiments/top_coefficient_controls.py
+          python -B -S -O experiments/degree_grid_controls.py
+          python -B -S -O experiments/endpoint_grid_controls.py
+          python -B -S -O experiments/power_band_controls.py
+          python -B -S -O experiments/outer_edge_controls.py
+          python -B -S -O experiments/residue_radical_controls.py
+          python -B -S -O experiments/legendre_hull_controls.py
+          python -B -S -O experiments/row_avoidance_controls.py
+          python -B -S -O experiments/two_prefix_curve_controls.py
+          python -B -S -O experiments/prefix_power_controls.py
+          python -B -S -O experiments/three_prefix_controls.py
+          python -B -S -O experiments/tail_divisor_controls.py
+          python -B -S -O experiments/floor_separation.py
+          python -B -S -O experiments/three_weight_direction.py
+          python -B -S -O experiments/four_progression_controls.py
+          python -B -S -O experiments/offset_direction.py
+          python -B -S -O experiments/progression_completion.py
+          python -B -S -O experiments/cluster_grid.py
+          python -B -S -O experiments/suffix_support.py
+          python -B -S -O experiments/digit_correlations.py
+          python -B -S -O experiments/offset_sieve.py
+          python -B -S -O experiments/base_powers.py --audit
+          python -B -S -O experiments/replay_base_powers.py --bases 150
+          python -B -S -O experiments/unbounded_bases.py --local --check --jobs 2
+          python -B -S -O experiments/minimum_two.py
+          python -B -S -O experiments/offset_divisors.py
+          python -B -S -O experiments/odd_pairs.py
+          python -B -S -O experiments/prefix_list.py
+          python -B -S -O experiments/sparse_code.py
+          python -B -S -O experiments/template_incidence.py
+          python -B -S -O experiments/modulus_simple.py
+          python -B -S -O experiments/next_order.py
+          python -B -S -O experiments/column_sums.py
+          python -B -S -O experiments/common_power.py
+          python -B -S -O experiments/small_scale.py
+          python -B -S -O experiments/crossing.py
+          python -B -S -O experiments/nodes.py
+          python -B -S -O experiments/inner_order.py
+          python -B -S -O experiments/word_sieve.py
+          python -B -S -O experiments/order_patterns.py
+          python -B -S -O experiments/split_primes.py
+          python -B -S -O experiments/cut_budget.py
+          python -B -S -O experiments/cut_threshold.py
+          python -B -S -O experiments/balance.py
+          python -B -S -O experiments/mixed_cut.py
+          python -B -S -O spectral/test_height_replay.py
+          python -B -S -O experiments/tie_budget_controls.py
+          python -B -S -O experiments/primitive_vertex_controls.py
+          python -B -S -O experiments/growing_degree_controls.py
+          python -B -S -O experiments/four_term_exponents.py
+          python -B -S -O experiments/completion_count_controls.py
+          python -B -S -O experiments/two_index_controls.py
+          python -B -O experiments/uniform_cardinality_controls.py
+          python -B -O experiments/local_admissibility_controls.py
+          cd experiments/square_windows
+          python -B -O summary_check.py
+          python -B -O check_bands.py
+          python -B -O compare_ledgers.py
+      - name: Recompute the minimum sieve and compare four full bands of the large search
+        run: |
+          set -euo pipefail
+          python -m pip install numpy numba
+          NUMBA_BOUNDSCHECK=1 python -B -O experiments/four_term_prime_product.py > /tmp/product.jsonl
+          diff -u experiments/four_term_prime_product.jsonl /tmp/product.jsonl
+          cd experiments/square_windows
+          python -B check_minimum.py
+          python -B square_minimum.py > /tmp/minima.csv
+          diff -u square_minimum.csv /tmp/minima.csv
+          python -B one_large.py --bands 4 > /tmp/bands.csv
+          python -B check_bands.py --bands 4 /tmp/bands.csv
+          head -n 5 one_large.csv | diff -u - /tmp/bands.csv
 
   effective-classification:
     name: Effective r=2,3 Scan (1e7) & Density Cross-Check

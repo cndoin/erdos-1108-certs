@@ -1,0 +1,2 @@
+{"lo": 1001, "hi": 2000000, "groups": 78404, "minima": 1999000, "refined_minima": 1363257, "refined_groups": 35415, "largest_refined_minimum": 1999705, "pairs": 34895736, "first_prime_divides": 35601, "max_rank": 2, "direct_groups": 1276, "direct_visits": 189343671}
+{"lo": 2000001, "hi": 1000000000, "groups": 26277370, "minima": 998000000, "refined_minima": 274312, "refined_groups": 2431, "largest_refined_minimum": 12068785, "pairs": 16714828, "first_prime_divides": 2440, "max_rank": 2, "direct_groups": 0, "direct_visits": 0}

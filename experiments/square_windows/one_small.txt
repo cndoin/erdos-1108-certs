@@ -1,0 +1,4 @@
+Square pairs (a): [4, 5, 7]
+Square triples (a, b, root): [(2, 3, 3), (5, 6, 29)]
+Square sums (a, b, c, root): [(4, 8, 9, 635)]
+Exact checks below the last-index cutoffs: 503134
