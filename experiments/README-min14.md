@@ -6,9 +6,10 @@ From the repository root, `python run143.py check` verifies the archived
 30H calculation, cubic sieve archive and current order table, then
 exports the original 50 cases.
 The guide separates archive checks from the C++ replays.
-The [72H extension](min14_wheel143.md) has a separate checker in
-experiments, `python3 -SO min14_wheel143.py` for the archive and
-`python3 -SO min14_wheel143_orders.py` for its consequences.
+The [108H extension](min14_ratio143.md) has a separate checker in
+experiments. Run `python3 -SO min14_ratio143.py` to check the archives
+and order table, followed by `python3 -SO min14_ratio143_tests.py`
+for an independent BigInt reconstruction and corruption tests.
 
 For strictly increasing positive indices (14,b,c,d), any powerful sum must
 have (b,c)=(17,24) and d in the following **unresolved** list.
@@ -86,14 +87,28 @@ in eight canonical families, with 420 orders overall**. Of the original
 50 canonical coprime square-cube lists **30 remain, with 199 orders**.
 The tuple (14,17,24,143) remains unresolved.
 
-With H = 2^44, the [72H calculation](min14_wheel143.md) proves that
+With H = 2^44, the [108H factorial](min14_ratio143_factorials.csv)
+proves that every prime dividing Y exceeds **1899956092796928**.
+The [unit products](min14_ratio143_units.csv) give the same bound.
+The global counts are unchanged.
+
+The [simultaneous gap for the bases](min14_ratio143.md) applies to every
+S = U² V³, including bases with common factors. Write T(j) = rad(S)^j / S.
+If **1/2 ≤ T(j) ≤ 2** for any integer j ≥ 2, then
+**|U − V| > 2.16 · 10^49**. The [order table](min14_ratio143_orders.csv)
+leaves 42 orders at j = 3 and 11 at j = 4 in this interval. Of these,
+13 and one respectively are canonical. For 0.095 ≤ T(4) ≤ 850, the only
+canonical order is 823. No such interval is assumed globally. If S is
+powerful then T(5) > 2677107.
+
+The earlier [72H calculation](min14_wheel143.md) proved that
 every prime dividing Y exceeds **1266637395197952**. It adds six
 [exact factorial residues and inverses](min14_wheel143_factorials.csv)
 and twelve [unit products](min14_wheel143_units.csv). The global counts
-above are unchanged. Write T(j) = rad(S)^j / S. If S is powerful,
+above are unchanged. At that stage, for powerful S,
 **T(5) > 470965**. In the canonical family T(5) > 10^39, and
 **0.823 ≤ T(4) ≤ 850 forces order 823**. For 1/2 ≤ T(3) ≤ 2 the
-[new table](min14_wheel143_orders.csv) leaves 13 canonical orders,
+[72H table](min14_wheel143_orders.csv) leaves 13 canonical orders,
 down from 18 at 30H. Neither interval is assumed globally.
 
 The earlier [square and ninth-power tests](min14_powerpairs143.md)
