@@ -21,6 +21,24 @@ open. The global counts are still 61 lists in 422 orders, including
 30 of the original 50 lists in 200 orders. No direct exclusion of
 143 is claimed.
 
+### Recovery check for the next batch
+
+On 2026-12-30 both controls reported that the first 5120 rows
+passed before the execution environment disconnected. The sorted
+CSV with the header and LF endings had SHA-256
+
+    375e6b4ec6599fe1bda020998535706e09f28005e373d41207a63e4b5424bdcb
+
+The reported column sums were 22123321131, 3998556047 and 0.
+This digest is for recovery only. The additional 1024 rows are
+not included in the bound above. If the raw files are available,
+retain complete lines, sort by numeric block number and compare
+the first 4096 rows with the archive. Check the digest and run
+both controls and the Python prefix check on the recovered file.
+If missing, replay blocks [4096,5120) and concatenate the data
+rows to the archive before sorting. A digest alone cannot certify
+the scan.
+
 ## Two targets
 
 Exponents in a word are in order of increasing prime.
