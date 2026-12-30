@@ -6,9 +6,9 @@ From the repository root, `python run143.py check` verifies the archived
 30H calculation, cubic sieve archive and current order table, then
 exports the original 50 cases.
 The guide separates archive checks from the C++ replays.
-The [108H extension](min14_ratio143.md) has a separate checker in
-experiments. Run `python3 -SO min14_ratio143.py` to check the archives
-and order table, followed by `python3 -SO min14_ratio143_tests.py`
+The [144H extension](min14_peak143.md) has a separate checker in
+experiments. Run `python3 -SO min14_peak143.py` to check the archives
+and order table, followed by `python3 -SO min14_peak143_tests.py`
 for an independent BigInt reconstruction and corruption tests.
 
 For strictly increasing positive indices (14,b,c,d), any powerful sum must
@@ -87,15 +87,31 @@ in eight canonical families, with 420 orders overall**. Of the original
 50 canonical coprime square-cube lists **30 remain, with 199 orders**.
 The tuple (14,17,24,143) remains unresolved.
 
-With H = 2^44, the [108H factorial](min14_ratio143_factorials.csv)
+With H = 2^44, the [144H factorial](min14_peak143_factorials.csv)
+and [unit products](min14_peak143_units.csv) prove that every prime
+dividing Y exceeds **2533274790395904**. If the largest prime P of Y
+satisfies **15063442212808266 < P ≤ 41167198360928285**, then
+**v_P(S) = 1**. The location of P remains unknown.
+
+The [largest-prime argument](min14_peak143.md) splits the original
+50 lists. Of the 30 still open, only 222333 and 23334 can occur on
+the smaller side of this gap. The other 28 require P above the gap.
+The [new table](min14_peak143_orders.csv) retains the global counts.
+Write T(j) = rad(S)^j / S. For 0.168 ≤ T(3) ≤ 234.5, only 234 and
+2334 remain in the canonical family, with nine orders. For the same
+interval at T(4) only 823 remains in that family. If 1/2 ≤ T(j) ≤ 2
+for an integer j ≥ 2, every S = U² V³ has **|U − V| > 9.78 · 10^49**.
+No such interval is assumed globally.
+
+The previous [108H factorial](min14_ratio143_factorials.csv)
 proves that every prime dividing Y exceeds **1899956092796928**.
 The [unit products](min14_ratio143_units.csv) give the same bound.
 The global counts are unchanged.
 
 The [simultaneous gap for the bases](min14_ratio143.md) applies to every
-S = U² V³, including bases with common factors. Write T(j) = rad(S)^j / S.
+S = U² V³, including bases with common factors. At 108H the result was as follows.
 If **1/2 ≤ T(j) ≤ 2** for any integer j ≥ 2, then
-**|U − V| > 2.16 · 10^49**. The [order table](min14_ratio143_orders.csv)
+**|U − V| > 2.16 · 10^49**. The [108H order table](min14_ratio143_orders.csv)
 leaves 42 orders at j = 3 and 11 at j = 4 in this interval. Of these,
 13 and one respectively are canonical. For 0.095 ≤ T(4) ≤ 850, the only
 canonical order is 823. No such interval is assumed globally. If S is
