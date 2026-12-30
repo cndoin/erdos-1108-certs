@@ -93,6 +93,11 @@ that every prime divisor of Y exceeds **527765581332480**. The
 also prove the prime bound using just two of the new progressions
 and the old 27H record.
 
+A [partial cubic sieve](min14_cubetail143.md) covers the first
+1024 of 17653 CRT blocks for the prime in orders 433 and 73.
+The [checkpoint](min14_cubetail143_prefix.csv) excludes these blocks
+only. Both orders remain open.
+
 The [square-divisor comparison](min14_excess143.md) gives
 |(30030x)^12 − S^5| > 10^1221 for every x² dividing Y.
 If S is powerful and rad(S)^12/S^5 ≥ 10^(-92), all prime
