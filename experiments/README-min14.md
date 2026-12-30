@@ -68,6 +68,11 @@ not rely on any exponent-pattern counts.
 Write S = 14! + 17! + 24! + 143!. If S = P Q with P and Q
 nontrivial perfect powers, then one is a square, the other a cube,
 and **|P − Q| > 10^104**. There are zero, two or four unordered pairs.
+For P = U² and Q = V³, the [full-sum base gap](min14_liftgap143.md)
+gives **|U − V| > 10^32** with no ratio hypothesis. For each of
+the two small-prime assignments, a separate conditional comparison
+at the fifth power of rad(Y) leaves twelve orders in six canonical
+lists. These restrictions do not change the global counts.
 The [full-sum argument](min14_sum143.md) also treats pairwise
 coprime products and the two contributions after removing 2^11 and
 3^5. A factor ratio between 2/3 and 3/2 permits 29 canonical prime
