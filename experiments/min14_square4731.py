@@ -1,0 +1,107 @@
+"""Check the disjoint d=143 square-class extension and the 1400-unit input."""
+from csv import DictReader
+from hashlib import sha256
+from pathlib import Path
+from sys import argv
+
+import min14_order1400 as old
+import min14_odd143 as odd
+from min14_order1400 import BHEAD, IHEAD, rows, text
+from min14_odd143 import K, ROOT, U, Y, require
+
+BLOCKS=ROOT/'min14_square4731_prefix.csv'
+BINS=ROOT/'min14_square4731_bins.csv'
+START,END=1400,4731
+CUT=END*U
+CHECKPOINTS={
+    4:'d0b2fda007e200fee7bf478d053e59db54db0a7c42e61cde346bb030fd26bb16',
+}
+BIN_SEAL='d5c3dded11f459fc89672311b1b9d256a526ea3316f7f8888efad955583ce2e0'
+
+
+def parts(paths):
+    require(paths and len(paths)%2==0,'expected block and bin file pairs')
+    blocks=[]
+    sums=[0]*END
+    for output,counts in zip(paths[::2],paths[1::2]):
+        for p in (output,counts):
+            require(Path(p).read_bytes().endswith(b'\n'),('truncated',p))
+        part=rows(output,BHEAD)
+        bins=rows(counts,IHEAD)
+        require(part and len(bins)==END,'partial coverage')
+        require(sum(r[4] for r in part)==sum(t for _,t in bins),'batch and bin totals')
+        for j,(i,t) in enumerate(bins):
+            require(i==j+1 and t>=0 and (i>START or not t),('raw bin',j))
+            sums[j]+=t
+        blocks.extend(part)
+    return blocks,list(enumerate(sums[START:],START+1))
+
+
+def validate(blocks,bins):
+    before=old.rows(old.BLOCKS,BHEAD)
+    old.square(before,old.rows(old.BINS,IHEAD))
+    require(0<len(blocks)<=len(before)==71,'block count')
+    for k,(a,b,n,x,t,h) in enumerate(blocks):
+        require((a,b,n)==before[k][:3] and (a,b)==(61*k,61*k+61),'wrong CRT rows')
+        require(n>=x>=0 and n>t>0 and h==0,('counts',k))
+    require(len(bins)==END-START,'length')
+    require(all(i==j and t>0 for j,(i,t) in enumerate(bins,START+1)),'bin indices')
+    require(sum(r[4] for r in blocks)==sum(t for i,t in bins),'totals')
+    if len(blocks)==71:
+        require(sum(r[2] for r in blocks)==15602932800,'all left rows')
+    return text(BHEAD,blocks).encode('ascii'),text(IHEAD,bins).encode('ascii')
+
+
+def control(main,wide):
+    a,b=parts(main)
+    c,d=parts(wide)
+    validate(a,b)
+    validate(c,d)
+    signature=lambda data:[r[:3]+r[4:] for r in data]
+    require(len(a)==4 and signature(a)==signature(c) and b==d,'wider windows')
+    return a,b
+
+
+def archive(paths=()):
+    blocks,bins=rows(BLOCKS,BHEAD),rows(BINS,IHEAD)
+    data,counts=validate(blocks,bins)
+    require(data==BLOCKS.read_bytes() and counts==BINS.read_bytes(),'canonical CSV')
+    require(len(blocks)==max(CHECKPOINTS) and sha256(counts).hexdigest()==BIN_SEAL,'archive')
+    for n,digest in CHECKPOINTS.items():
+        require(sha256(text(BHEAD,blocks[:n]).encode('ascii')).hexdigest()==digest,('prefix',n))
+    if paths:
+        require(validate(*parts(paths))==(data,counts),'raw comparison')
+    return blocks
+
+
+def targets():
+    require(K==192*2**44 and old.L==START*U,'input bounds')
+    z=4730968027384675461005
+    require(CUT-U<z<CUT and K**8*z**5<Y<K**8*(z+1)**5,'crossing')
+    # Test a proposed cut independently of whether the computation has reached it.
+    gone=set()
+    require(odd.ORDERS.read_text().splitlines()==list(odd.report()),'previous table')
+    for r in DictReader(odd.ORDERS.read_text().splitlines()):
+        for w in r['remaining_orders'].split():
+            es=list(map(int,w))
+            indices=[i for i,e in enumerate(es) if e%2]
+            if sum(es)>=13 and len(indices)==1:
+                i=indices[0]
+                if es[i]>=5 or i<len(es)-1:
+                    require(sum(es[i:])>=5 and sum(es)==13,'odd prime')
+                    gone.add(w)
+    require(gone==set('222232 22225 22432 2245 24232 2425 2632 265 42232 4225 4432 6232 625 832'.split()),
+            'scope')
+    return gone
+
+
+def check(paths=()):
+    data=archive(paths)
+    targets()
+    print('Blocks',len(data),'of 71. Through 139:',sum(r[4] for r in data))
+    require(len(data)<71,'final deductions need a complete review')
+    print('Partial CRT coverage. No change to the 1400-unit bound or the order table.')
+
+
+if __name__=='__main__':
+    check(argv[1:])
