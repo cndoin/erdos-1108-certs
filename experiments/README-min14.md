@@ -95,6 +95,12 @@ The [current table](min14_odd143_orders.csv) leaves **49 lists
 in seven families with 299 orders overall**. The tuple (14,17,24,143)
 remains unresolved.
 
+For the original coprime family alone, a [short independent
+derivation](min14_suffix143.md) uses one factorial bound and three
+local power bounds. Each of the 93 discarded prime orders of weight
+at most 14 has a [single inequality](min14_suffix143.csv). It gives
+the same 24 lists and 152 orders without reading the earlier tables.
+
 In every Y = x² y³ the cube base y is cube-free with at most three
 prime factors counted with multiplicity, and x > 135000 · 10^18.
 When Ω(Y) is even, any such representation is unique and y is a
