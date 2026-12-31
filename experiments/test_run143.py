@@ -15,16 +15,17 @@ class ExportTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp)
             counts = local.export_cases(path)
-            self.assertEqual(counts["canonical_open"], 27)
+            self.assertEqual(counts["canonical_open"], 24)
             with (path / "canonical50.csv").open(encoding="utf-8-sig", newline="") as f:
                 rows = list(csv.reader(f))[1:]
             self.assertEqual(len(rows), 50)
             self.assertIn("(2,3,10)", {r[0] for r in rows})
-            self.assertEqual(sum(int(r[3]) for r in rows), 158)
-            self.assertEqual((counts["all_open"], counts["all_orders"]), (52, 307))
+            self.assertEqual(sum(int(r[3]) for r in rows), 152)
+            self.assertEqual((counts["all_open"], counts["all_orders"]), (49, 301))
             self.assertEqual([r[4] for r in rows if r[0]=="(3,3,4)"], ["334 / 343"])
-            self.assertEqual(sum(r[1] == "已排除" for r in rows), 23)
-            for label in ("(2,2,2,3,3,3)", "(2,3,3,3,4)", "(3,3,3,4)"):
+            self.assertEqual(sum(r[1] == "已排除" for r in rows), 26)
+            for label in ("(2,2,2,3,3,3)", "(2,3,3,3,4)", "(3,3,3,4)",
+                          "(2,3,3,3,3)", "(2,3,3,6)", "(2,3,9)"):
                 self.assertEqual([(r[1], r[3], r[4]) for r in rows if r[0] == label], [("已排除", "0", "")])
             self.assertTrue(all((r[1] == "未排除") == bool(r[4]) for r in rows))
 

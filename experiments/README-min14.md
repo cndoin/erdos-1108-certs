@@ -3,7 +3,7 @@
 [中文本地运行指南](../LOCAL-143.zh-CN.md) · [Local launcher](../run143.py)
 
 From the repository root, `python run143.py check` verifies the archived
-factorials and unit products through 192H, cubic sieve archive and current order table,
+factorials and unit products through 192H, both cubic sieve archives and the current order table,
 then exports the original 50 cases. The guide separates archive checks
 from the C++ replays. For the [192H factorial replay](min14_exact143.md#reproduction)
 see the individual replay instructions. In experiments run
@@ -86,14 +86,18 @@ dividing Y exceeds 3377699720527872 = 192H**. Already at 186H the
 bound implies **Ω(Y) ≤ 14**, so its largest prime exceeds
 41167198360928285, unconditionally. The [two inequalities](min14_weight143.md)
 exclude eight more exponent lists, including **222333, 23334 and 3334**
-from the original 50 coprime square-cube lists. Of those 50, **27 remain
-with 158 orders**. The [current table](min14_weight143_orders.csv)
-leaves **52 lists in seven families with 307 orders overall**.
-The tuple (14,17,24,143) remains unresolved.
+from the original 50 coprime square-cube lists. The [completed square-base scan](min14_fourcube143.md)
+excludes **23333, 2336 and 239**, leaving **24 of 50 with 152 orders**.
+The [current table](min14_fourcube143_orders.csv) leaves **49 lists
+in seven families with 301 orders overall**. The tuple (14,17,24,143)
+remains unresolved.
 
-A [partial cubic scan](min14_fourcube143.md) targets 23333, 2336
-and 239 together. Its modular blocks do not yet justify removing
-any of the six affected orders.
+In every Y = x² y³ the cube base y is cube-free with at most three
+prime factors counted with multiplicity, and x > 135000 · 10^18.
+When Ω(Y) is even, any such representation is unique and y is a
+product of two distinct primes. When there are two representations,
+exactly one cube base is prime. If Y is powerful, no prime exponent
+exceeds eight.
 
 If Y = a³ b⁴ then a and b are squarefree with at most two prime
 factors each. If Y = x² y³ and Ω(y) ≥ 3 then x is prime or the product
@@ -215,8 +219,8 @@ give 11 lists in that range, including 5 of the canonical 30.
 
 For Y = x^m y^n with positive bases and 2 ≤ m < n, the
 [representation audit](min14_powerpairs143_lists.csv) gives n ≤ 7
-and at most three representations across all pairs. The only remaining
-list with an individual prime exponent of nine is
+and at most three representations across all pairs. The only list then left
+with an individual prime exponent of nine was
 (2,3,9). See the [proof and replay](min14_powerpairs143.md).
 
 The [second cubic scan](min14_cube6500.md) proves z > 6500 · 10^18
