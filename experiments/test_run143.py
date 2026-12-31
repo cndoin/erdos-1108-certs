@@ -21,7 +21,7 @@ class ExportTest(unittest.TestCase):
             self.assertEqual(len(rows), 50)
             self.assertIn("(2,3,10)", {r[0] for r in rows})
             self.assertEqual(sum(int(r[3]) for r in rows), 152)
-            self.assertEqual((counts["all_open"], counts["all_orders"]), (49, 301))
+            self.assertEqual((counts["all_open"], counts["all_orders"]), (49, 299))
             self.assertEqual([r[4] for r in rows if r[0]=="(3,3,4)"], ["334 / 343"])
             self.assertEqual(sum(r[1] == "已排除" for r in rows), 26)
             for label in ("(2,2,2,3,3,3)", "(2,3,3,3,4)", "(3,3,3,4)",

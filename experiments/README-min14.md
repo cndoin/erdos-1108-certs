@@ -3,7 +3,7 @@
 [中文本地运行指南](../LOCAL-143.zh-CN.md) · [Local launcher](../run143.py)
 
 From the repository root, `python run143.py check` verifies the archived
-factorials and unit products through 192H, both cubic sieve archives and the current order table,
+factorials and unit products through 192H, both cubic sieve archives, the fifth-power test and the current order table,
 then exports the original 50 cases. The guide separates archive checks
 from the C++ replays. For the [192H factorial replay](min14_exact143.md#reproduction)
 see the individual replay instructions. In experiments run
@@ -88,8 +88,11 @@ bound implies **Ω(Y) ≤ 14**, so its largest prime exceeds
 exclude eight more exponent lists, including **222333, 23334 and 3334**
 from the original 50 coprime square-cube lists. The [completed square-base scan](min14_fourcube143.md)
 excludes **23333, 2336 and 239**, leaving **24 of 50 with 152 orders**.
-The [current table](min14_fourcube143_orders.csv) leaves **49 lists
-in seven families with 301 orders overall**. The tuple (14,17,24,143)
+The [fifth-power test](min14_odd143.md) gives **a > 24 · 10^18**
+in every Y = a³ b⁵. Outside the original 50 this removes two orders
+for the list (3,5,5), leaving only 553 in increasing prime order.
+The [current table](min14_odd143_orders.csv) leaves **49 lists
+in seven families with 299 orders overall**. The tuple (14,17,24,143)
 remains unresolved.
 
 In every Y = x² y³ the cube base y is cube-free with at most three

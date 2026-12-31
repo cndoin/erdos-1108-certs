@@ -47,10 +47,10 @@ cd ../erdos-1108-local143
 默认检查的成功提示如下。
 
 ```text
-PASS check | d=143 OPEN | 24/50 canonical lists, 152 orders | 49 lists, 301 orders overall
+PASS check | d=143 OPEN | 24/50 canonical lists, 152 orders | 49 lists, 299 orders overall
 ```
 
-`PASS` 仅说明所选检查通过。原始 50 组中已排除 26 组，余 24 组、152 个排列。全部家族共余 49 组、301 个排列。[最新结构表](experiments/min14_fourcube143_orders.csv) 已排除 `23333`、`2336` 和 `239`。[平方底数的立方剩余筛](experiments/min14_fourcube143.md#replay) 共 17,653 块，需另行复算。[条件表](experiments/min14_six143_orders.csv) 的 `S4_narrow` 栏另有比值假设，不能据此缩减全局范围。`audit` 中出现的 `v_p(S) = 1` 对照例属于 **142**。
+`PASS` 仅说明所选检查通过。原始 50 组中已排除 26 组，余 24 组、152 个排列。全部家族共余 49 组、299 个排列。[最新结构表](experiments/min14_odd143_orders.csv) 在原始 50 组之外进一步排除 `355`、`535` 两个排列，保留 `553`，见[五次剩余复算](experiments/min14_odd143.md#replay)。此前已排除 `23333`、`2336` 和 `239`。[平方底数的立方剩余筛](experiments/min14_fourcube143.md#replay) 共 17,653 块，需另行复算。[条件表](experiments/min14_six143_orders.csv) 的 `S4_narrow` 栏另有比值假设，不能据此缩减全局范围。`audit` 中出现的 `v_p(S) = 1` 对照例属于 **142**。
 
 ## 3. 在 Windows 上准备长计算
 
