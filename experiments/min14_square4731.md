@@ -1,28 +1,74 @@
-# Square classes for the odd exponent at d = 143
+# The squarefree part and the largest prime at d = 143
 
-**Partial coverage.** The [blocks](min14_square4731_prefix.csv) cover
-56 of 71 CRT blocks, with 12306533889 left classes, 8515525278 candidates
-through 139 and zero through 599 in those blocks. The [unit counts](min14_square4731_bins.csv)
-are the totals over exactly these blocks. They do not cover all residue
-classes in any one unit interval. **No change to the 1400-unit bound
-or to the [order table](min14_odd143_orders.csv) follows.**
+For Y = (14! + 17! + 24! + 143!)/959920164403200 and U = 10¹⁸,
 
-## Why this endpoint
+    Y = b t²  implies  b > L = 4731 U
 
-Let U = 10¹⁸, Y = (14! + 17! + 24! + 143!)/959920164403200 and
-K = 192 · 2⁴⁴. Every prime dividing Y exceeds K by the
-[factorial certificate](min14_exact143.md). Suppose Y is powerful
-with Ω(Y) ≥ 13 and has just one prime b of odd exponent. If this
-exponent exceeds three or b is not the largest prime, at least five
-factors counted with multiplicity are at least b. Hence
+for positive integers b and t. Combine the [previous bound](min14_order1400.md)
+with the full sweep of (1400 U, 4731 U] below. All 71 [blocks](min14_square4731_prefix.csv)
+are present. The filename preserves the history of the computation.
+There are 15602932800 left classes, 10796394306 candidates through 139
+and zero through 599. The [3331 unit counts](min14_square4731_bins.csv)
+sum to the same intermediate total.
 
-    K⁸ b⁵ < Y,     b ≤ 4730968027384675461005 < 4731 U.
+## Five prime factors above one bound
 
-This gives a common target for 14 orders, eight from the original
-50 lists. In particular it applies to every order still open for
-22225, 2245 and 256. The [checker](min14_square4731.py) derives the
-targets from the preceding table. Ruling them out by this argument
-requires the full interval, starting from the [earlier bound](min14_order1400.md).
+Put K = 192 · 2⁴⁴. Every prime divisor of Y exceeds K by the
+[factorial certificate](min14_exact143.md). Suppose Y is powerful,
+Ω(Y) ≥ 13 and only one prime b occurs to an odd exponent. It is
+the squarefree part of Y, so b > L. If its exponent exceeds three
+or some prime exceeds b, at least five factors counted with multiplicity
+are at least b. Eight other factors exceed K. This would imply
+
+    Y > K⁸ b⁵,     floor((Y/K⁸)^(1/5)) = 4730968027384675461005 < L.
+
+Thus **b is the largest prime and occurs exactly three times**.
+In fact for every other prime p, remove b³ and p² to get
+K⁸ b³ p² < Y, hence
+
+    p ≤ 4730920068866827753369,     b − p > 79931133172246631.
+
+In the [previous table](min14_odd143_orders.csv) this rules out
+eight orders in the coprime square-cube family and six outside it.
+The digits in each order correspond to increasing primes.
+
+* Original 50 lists, removed orders 222232, 22432, 24232, 2632,
+  42232, 4432, 6232 and 832.
+* All remaining orders of 22225, 2245 and 256 disappear, namely
+  22225, 2245, 2425, 4225, 265 and 625.
+
+The [new table](min14_square4731_orders.csv) has **24 of 50 lists
+with 144 orders** and **46 lists with 285 orders overall**. The
+[checker](min14_square4731.py) compares this single exclusion rule
+with a fresh enumeration by prime bounds. The [tests](min14_square4731_tests.py)
+derive all 144 orders separately using the [suffix argument](min14_suffix143.md)
+with the new square bound. Whether Y is powerful remains open.
+
+## Two square-cube representations force the coprime family
+
+A prime exponent at most eight admits two nonnegative splittings
+2i + 3j precisely for six and eight. By the [exponent cap](min14_fourcube143.md)
+and the new table, two different pairs in Y = x² y³ are possible
+only for **236, 238 and 2236**. Each is in the original coprime
+family. In 236 and 2236 both pairs are coprime. In 238 only the
+pair with the eighth power entirely in the square is coprime.
+In particular, if S = 14! + 17! + 24! + 143! has four unordered
+products of two nontrivial perfect powers, the [two lifts](min14_sum143.md)
+give at least two representations S = X² V³ with gcd(X,V) = 6.
+Both small coefficient pairs have gcd 6 and are supported on the
+primes dividing S/Y.
+
+Write the two pairs as (a, b r²) and (a r³, b), where b is the
+prime of exponent three and r is the prime of exponent six or eight.
+With Z = 135000 U we have a > Z, b > L and Y = a² b³ r⁶. Therefore
+
+    r ≤ 165843580163850466786,     b > 28 r,     a > 814 r.
+
+Moreover (b r²/a)² = (b r²)⁵/Y > (L K²)⁵/Y > K² by the same
+five-factor comparison. In the other direction
+(a r³/b)³ = (a r³)⁵/Y > (Z K³)⁵/Y > K⁶. Thus one cube base
+exceeds K times its square base and the other square base exceeds
+K² times its cube base.
 
 ## Coverage
 
@@ -39,9 +85,8 @@ changes only the interval selection and window width of the production
 code. The runtime check on consecutive windows ensures that at most
 two reads cover all possible h for a left class. The endpoint tests
 discard padding. Scalar and vector controls check local rules, CRT
-classes, masks, 387 sampled rows and injected endpoints. The left
-populations for this partition are identical to the previous sweep,
-so both controls can use the completed 1400-unit table. The first four
+classes, masks, 387 sampled rows and injected endpoints. Both controls verify the left
+populations of all 71 blocks. These agree with the 1400-unit table. The first four
 new blocks also agree with a 256-word replay of the 224-word windows,
 including the 3331 unit counts.
 
@@ -62,14 +107,12 @@ From experiments on 64-bit Linux with Python 3.11+, GCC and GMP run
     testfile="$tmp/src/min14_square446_test.cpp"
     g++ $flags "$testfile" -lgmpxx -lgmp -o "$tmp/test"
     g++ -std=c++17 -O3 "$testfile" -lgmpxx -lgmp -o "$tmp/scalar"
-    "$tmp/test" min14_square1400.csv
-    "$tmp/scalar" min14_square1400.csv
+    "$tmp/test" min14_square4731_prefix.csv
+    "$tmp/scalar" min14_square4731_prefix.csv
     python3 -BSO min14_square4731_tests.py "$tmp/src/out" "$tmp/src/bins" "$tmp/wide/out" "$tmp/wide/bins"
     set -- "$tmp/src/out" "$tmp/src/bins"
-    if [ 3416 -gt 244 ]; then
-        OMP_NUM_THREADS=8 "$tmp/src/run" 244 3416 > "$tmp/rest" 2> "$tmp/restbins"
-        set -- "$@" "$tmp/rest" "$tmp/restbins"
-    fi
+    OMP_NUM_THREADS=8 "$tmp/src/run" 244 4331 > "$tmp/rest" 2> "$tmp/restbins"
+    set -- "$@" "$tmp/rest" "$tmp/restbins"
     python3 -BSO min14_square4731.py "$@"
 
 For a split replay supply consecutive pairs of block and bin files.

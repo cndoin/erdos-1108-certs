@@ -44,7 +44,7 @@ def save_json(path, info):
 
 
 def export_cases(run):
-    with (EXP / "min14_odd143_orders.csv").open(encoding="ascii", newline="") as f:
+    with (EXP / "min14_square4731_orders.csv").open(encoding="ascii", newline="") as f:
         rows = list(csv.DictReader(f))
     cases = [r for r in rows if r["original_50"] == "1"]
     with (EXP / "min14_cube6500_lists.csv").open(encoding="ascii", newline="") as f:
@@ -60,7 +60,7 @@ def export_cases(run):
         "all_open": len(live),
         "all_orders": sum(len(r["remaining_orders"].split()) for r in live),
     }
-    require(tuple(totals.values()) == (50, 24, 152, 49, 299), "Unexpected d=143 totals")
+    require(tuple(totals.values()) == (50, 24, 144, 46, 285), "Unexpected d=143 totals")
     # Keep long digit strings as labels in Excel. Omit the conditional columns here.
     with (run / "canonical50.csv").open("x", encoding="utf-8-sig", newline="") as f:
         writer = csv.writer(f)
@@ -213,8 +213,10 @@ def execute(args, run, log, info):
     check_script("min14_exact143.py")
     check_script("min14_fourcube143.py")
     check_script("min14_odd143.py")
+    check_script("min14_square4731.py")
     if args.mode == "audit":
-        for script in ("min14_odd143_tests.py", "min14_fourcube143_tests.py",
+        for script in ("min14_square4731_tests.py", "min14_odd143_tests.py",
+                       "min14_fourcube143_tests.py",
                        "min14_weight143_tests.py", "min14_d142.py", "min14_six143_tests.py",
                        "min14_jointgap143.py", "min14_jointgap143_tests.py"):
             check_script(script)
@@ -226,7 +228,9 @@ def execute(args, run, log, info):
     stages = ("six", "cubetail", "wheel", "ratio", "peak", "weight", "exact", "fourcube", "odd")
     info["archives_sha256"] = {f.name: digest(f.read_bytes()) for stage in stages
                                for f in sorted(EXP.glob(f"min14_{stage}143*.csv"))}
-    say("PASS " + args.mode + " | d=143 OPEN | 24/50 canonical lists, 152 orders | 49 lists, 299 orders overall")
+    info["archives_sha256"].update({f.name: digest(f.read_bytes())
+                                     for f in EXP.glob("min14_square4731*.csv")})
+    say("PASS " + args.mode + " | d=143 OPEN | 24/50 canonical lists, 144 orders | 46 lists, 285 orders overall")
 
 
 def main():

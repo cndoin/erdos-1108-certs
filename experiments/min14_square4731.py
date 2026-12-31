@@ -28,8 +28,12 @@ CHECKPOINTS={
     48:'bdbe72b70f46836a8fc9be22e0231a8542a949cbb42f5e8787b3060983103392',
     52:'a55d04216c7e95910cb68d162f5a21104f98064deea6b233323d469e4ec8ab28',
     56:'dc163426a2a91160f1b53b640297de80d494780f1ae2e7be92544ae0f7ddef08',
+    60:'1d89247cf6d063ce7dd05501adc0a83d9518ed7faeffca0cbcb70a91f340d77a',
+    64:'92fca9340ab1448bc1c958e6519707f76f10612e62c5ae9b3fe507d3a2696d7f',
+    68:'a011db9134142c4d5d72c4f3775b13ed7ef9007bc0eb688d60098564f798aafd',
+    71:'17c4fffe7be169d1ae70f8539a36c2b3851bef2372d53b1bd5dc3f1c8de5cfa8',
 }
-BIN_SEAL='5c0c8b9526cc5f4e6b95782fcf7c3169e63e30b6b35f5ff1cd8e62636a2dec6a'
+BIN_SEAL='5ffe3c8cf02026f128dc931499d76c5e7dd20e1962e5ecab41e52aad7b3caec9'
 
 
 def parts(paths):
@@ -91,7 +95,6 @@ def targets():
     require(K==192*2**44 and old.L==START*U,'input bounds')
     z=4730968027384675461005
     require(CUT-U<z<CUT and K**8*z**5<Y<K**8*(z+1)**5,'crossing')
-    # Test a proposed cut independently of whether the computation has reached it.
     gone=set()
     require(odd.ORDERS.read_text().splitlines()==list(odd.report()),'previous table')
     for r in DictReader(odd.ORDERS.read_text().splitlines()):
@@ -108,12 +111,84 @@ def targets():
     return gone
 
 
+ORDERS=ROOT/'min14_square4731_orders.csv'
+
+
+def propagated():
+    from math import gcd
+    from min14_order1400_tests import words
+    rules={**odd.prev.m.old.RULE,(3,2):odd.prev.END,(5,3):odd.A,(2,1):CUT}
+    for w in words(14):
+        limit=K
+        room=Y-1
+        for i,e in enumerate(w):
+            other=gcd(*(w[:i]+w[i+1:]))
+            for (d,r),bound in rules.items():
+                if other%d==0 and e%d==r:
+                    limit=max(limit,bound)
+            room//=limit**e
+        if room:
+            require(max(w)<=8,'encoding')
+            yield ''.join(map(str,w))
+
+
+def report():
+    require(len(archive())==71,'full square sweep required')
+    lost=targets()
+    live=set(propagated())
+    original=list(DictReader(odd.ORDERS.read_text().splitlines()))
+    before={w for row in original for w in row['remaining_orders'].split()}
+    require(live==before-lost and len(before)==299,'two derivations')
+    gone=set()
+    canonical=set()
+    multiple=set()
+    families=set()
+    yield 'exponents,original_50,decision,removed_here,remaining_orders,power_pairs'
+    for row in original:
+        code=row['exponents']
+        oldnames=set(row['remaining_orders'].split())
+        kept=oldnames&live
+        row['removed_here']=' '.join(sorted(oldnames-kept))
+        row['remaining_orders']=' '.join(sorted(kept))
+        if oldnames and not kept:
+            require(row['original_50']=='0' and row['decision']=='open','excluded list')
+            row['decision']='five_factors'
+            row['power_pairs']=''
+            gone.add(code)
+        if kept:
+            es=tuple(map(int,code))
+            if row['original_50']=='1':
+                canonical.update(kept)
+            if any(e in (6,8) for e in es):
+                multiple.add(code)
+            families.add(tuple(sorted({next(i for i in range(2,e+1) if e%i==0) for e in es})))
+        yield ','.join(row.values())
+    require(gone=={'22225','2245','256'} and len(families)==7,'families')
+    require(multiple=={'236','238','2236'},'double representations')
+    labels=lambda ws:{''.join(sorted(w)) for w in ws}
+    require((len(live),len(labels(live)),len(canonical),len(labels(canonical)))==(285,46,144,24),
+            'counts')
+
+
+def limits():
+    from math import isqrt
+    p=isqrt(Y//(K**8*CUT**3))
+    require(p==4730920068866827753369 and CUT-p==79931133172246631,'prime gap')
+    z=odd.prev.END
+    r=165843580163850466786
+    require(z==135000*U and r**6*z**2*CUT**3<Y<(r+1)**6*z**2*CUT**3,'sixth power')
+    require(CUT>28*r and z>814*r,'prime order')
+    require((z*K**3)**5>Y*K**6 and (CUT*K**2)**5>Y*K**2,'base separation')
+
+
 def check(paths=()):
     data=archive(paths)
-    targets()
-    print('Blocks',len(data),'of 71. Through 139:',sum(r[4] for r in data))
-    require(len(data)<71,'final deductions need a complete review')
-    print('Partial CRT coverage. No change to the 1400-unit bound or the order table.')
+    require(len(data)==71,'coverage')
+    require(ORDERS.read_text().splitlines()==list(report()),'orders')
+    limits()
+    print('Checked 71 square blocks. Through 139:',sum(r[4] for r in data))
+    print('Canonical 24 of 50 / 144 orders. Overall 46 lists / 285 orders. d=143 OPEN.')
+    print('Raw output matched.' if paths else 'Archive only. Replay the C++ sweeps separately.')
 
 
 if __name__=='__main__':

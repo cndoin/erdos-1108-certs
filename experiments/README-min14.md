@@ -3,8 +3,9 @@
 [中文本地运行指南](../LOCAL-143.zh-CN.md) · [Local launcher](../run143.py)
 
 From the repository root, `python run143.py check` verifies the archived
-factorials and unit products through 192H, both cubic sieve archives, the fifth-power test and the current order table,
-then exports the original 50 cases. The guide separates archive checks
+factorials and unit products through 192H, both cubic sieve archives,
+the fifth-power test, the square-class extension and the current order
+table. It then exports the original 50 cases. The guide separates archive checks
 from the C++ replays. For the [192H factorial replay](min14_exact143.md#reproduction)
 see the individual replay instructions. In experiments run
 `python3 -SO min14_weight143_tests.py` for the independent product and
@@ -87,19 +88,20 @@ bound implies **Ω(Y) ≤ 14**, so its largest prime exceeds
 41167198360928285, unconditionally. The [two inequalities](min14_weight143.md)
 exclude eight more exponent lists, including **222333, 23334 and 3334**
 from the original 50 coprime square-cube lists. The [completed square-base scan](min14_fourcube143.md)
-excludes **23333, 2336 and 239**, leaving **24 of 50 with 152 orders**.
+excludes **23333, 2336 and 239**.
 The [fifth-power test](min14_odd143.md) gives **a > 24 · 10^18**
 in every Y = a³ b⁵. Outside the original 50 this removes two orders
 for the list (3,5,5), leaving only 553 in increasing prime order.
-The [current table](min14_odd143_orders.csv) leaves **49 lists
-in seven families with 299 orders overall**. The tuple (14,17,24,143)
-remains unresolved.
+The [square-class extension](min14_square4731.md) gives **b > 4731 · 10^18**
+for Y = b t². It excludes 22225, 2245 and 256 and removes eight orders
+in the original 50 lists. The [current table](min14_square4731_orders.csv)
+leaves **24 of 50 with 144 orders** and **46 lists in seven families
+with 285 orders overall**. The tuple (14,17,24,143) remains unresolved.
 
-For the original coprime family alone, a [short independent
-derivation](min14_suffix143.md) uses one factorial bound and three
-local power bounds. Each of the 93 discarded prime orders of weight
-at most 14 has a [single inequality](min14_suffix143.csv). It gives
-the same 24 lists and 152 orders without reading the earlier tables.
+For the coprime family the [suffix derivation](min14_suffix143.md)
+gave 152 orders at 1400 units. The [independent comparison](min14_square4731_tests.py)
+repeats it with the new bound. Two distinct representations Y = x² y³
+now force the coprime family, with list 236, 238 or 2236.
 
 In every Y = x² y³ the cube base y is cube-free with at most three
 prime factors counted with multiplicity, and x > 135000 · 10^18.
