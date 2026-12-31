@@ -1,7 +1,7 @@
 # Square classes for the odd exponent at d = 143
 
 **Partial coverage.** The [blocks](min14_square4731_prefix.csv) cover
-32 of 71 CRT blocks, with 7032300907 left classes, 4866098110 candidates
+44 of 71 CRT blocks, with 9669411169 left classes, 6690736639 candidates
 through 139 and zero through 599 in those blocks. The [unit counts](min14_square4731_bins.csv)
 are the totals over exactly these blocks. They do not cover all residue
 classes in any one unit interval. **No change to the 1400-unit bound
@@ -66,8 +66,8 @@ From experiments on 64-bit Linux with Python 3.11+, GCC and GMP run
     "$tmp/scalar" min14_square1400.csv
     python3 -BSO min14_square4731_tests.py "$tmp/src/out" "$tmp/src/bins" "$tmp/wide/out" "$tmp/wide/bins"
     set -- "$tmp/src/out" "$tmp/src/bins"
-    if [ 1952 -gt 244 ]; then
-        OMP_NUM_THREADS=8 "$tmp/src/run" 244 1952 > "$tmp/rest" 2> "$tmp/restbins"
+    if [ 2684 -gt 244 ]; then
+        OMP_NUM_THREADS=8 "$tmp/src/run" 244 2684 > "$tmp/rest" 2> "$tmp/restbins"
         set -- "$@" "$tmp/rest" "$tmp/restbins"
     fi
     python3 -BSO min14_square4731.py "$@"
