@@ -1,7 +1,7 @@
 # Second-prime bounds for 3233 and 353 at d = 143
 
 **Partial sweep only.** The [archive](min14_twoorders143_prefix.csv)
-covers 6144 of 17653 modular blocks. It gives no increase in the
+covers 8192 of 17653 modular blocks. It gives no increase in the
 square-base floor. The [current table](min14_square4731_orders.csv)
 and all counts are unchanged.
 
@@ -35,7 +35,7 @@ Use GMP, GCC and Python 3.11+ on 64-bit Linux. From experiments run
     g++ -O3 -std=c++17 -march=native -fopenmp "$src.cpp" -lgmpxx -lgmp -o "$tmp/run"
     g++ -O3 -std=c++17 -march=native "${src}_test.cpp" -lgmpxx -lgmp -o "$tmp/test"
     g++ -O3 -std=c++17 -DCUBETAIL_SCALAR "${src}_test.cpp" -lgmpxx -lgmp -o "$tmp/scalar"
-    OMP_NUM_THREADS=8 "$tmp/run" 0 6144 > "$tmp/out"
+    OMP_NUM_THREADS=8 "$tmp/run" 0 8192 > "$tmp/out"
     "$tmp/test" "$tmp/out"
     "$tmp/scalar" "$tmp/out"
     python3 -BSO min14_twoorders143.py "$tmp/out"
